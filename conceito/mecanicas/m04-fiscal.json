@@ -1,0 +1,42 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Crítica r1: ameaça no local no protótipo: (a) só a ampulheta, e o segurado como testemunha depois do portão [recomendo]; (b) segurado andando e vigiando desde já.",
+      "de": "agente",
+      "em": "2026-11-22 13:53",
+      "resposta": "Só o tempo no protótipo. \"O tempo tem que ser bem claro na tela... usar uma ampulheta não deixa claro o tempo que falta.\" Sobre ter alguém atrás: pediu análise se atrapalha o roguelite (resposta no conceito-r2 §2: só como condição escrita no contrato, com regra visível, depois do greybox).",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T16:50:57",
+      "texto": "\"Sim, comece\" (fechou o conceito para o protótipo jogável)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "Relógio na tela e laudo com carimbo",
+  "resumo": "Relógio numérico grande no topo (2:30). Fica vermelho e tica nos últimos 30 s. O jogador pode tocar o sino e encerrar antes. O Fiscal chega, o laudo se escreve linha a linha, cada prova esquecida mostra onde estava, e o carimbo bate.",
+  "ordem": [
+    "Relógio mm:ss sempre visível; +10s voam até ele quando ganhos",
+    "Últimos 30 s: vermelho, pulso, tique",
+    "Laudo: linha por prova restante com lugar e valor; carimbo NEGADO ou PAGO PARCIAL"
+  ],
+  "outro_lado": [
+    "O Fiscal aparece só como retrato e voz no laudo"
+  ],
+  "ferramentas": [
+    "Sino para encerrar antes (bônus de pressa)"
+  ],
+  "o_que_da_errado": [
+    "Fim seco: o carimbo é o momento mais forte da partida e precisa de som e peso",
+    "Timer curto demais em sala grande frustra: medir no greybox"
+  ]
+}

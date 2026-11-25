@@ -1,0 +1,116 @@
+{
+  "pedido": "provas r02: passe curto nas pecas mais fracas do lote 1 (chinelo de casco, pegada de casco, escama grande, copinho PB)",
+  "palavras_do_dono": "\"agora a gente tem que mexer nos placeholders, ne? Que estao no cenario\" (D032)",
+  "jogo": "Pork Barrel",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-23",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_chinelo_casco.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "chinelo_casco.glb",
+      "prompt": "r02: pantufa de porco: focinho com narinas, orelhinhas, olhinhos, sola de casco fendido",
+      "dimensoes_m": {
+        "min": [
+          -0.09,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          0.09,
+          0.1469,
+          0.16
+        ],
+        "tamanho": [
+          0.18,
+          0.1469,
+          0.32
+        ]
+      }
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_lama_pegada_casco.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "lama_pegada_casco.glb",
+      "prompt": "r02: casco de porco: duas unhas em gota fechando em V, fenda clara, esporoes atras",
+      "dimensoes_m": {
+        "min": [
+          -0.325,
+          0.002,
+          -0.575
+        ],
+        "max": [
+          0.325,
+          0.002,
+          0.575
+        ],
+        "tamanho": [
+          0.65,
+          0.0,
+          1.15
+        ]
+      }
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_escama_grande.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "escama_grande.glb",
+      "prompt": "r02: azul limpo como o ferro da ref 05: 3 tons por faceta + 1 aglomerado de brilho + filete",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.2184
+        ],
+        "max": [
+          0.25,
+          0.0813,
+          0.21
+        ],
+        "tamanho": [
+          0.5,
+          0.0813,
+          0.4284
+        ]
+      }
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_copinho_cafe_pb.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "copinho_cafe_pb.glb",
+      "prompt": "r02: copinho de papel bege de escritorio, sem asa, borda enrolada, selo porquinho PB de 4 x 3 px",
+      "dimensoes_m": {
+        "min": [
+          -0.0512,
+          0.0,
+          -0.0487
+        ],
+        "max": [
+          0.0512,
+          0.1125,
+          0.0487
+        ],
+        "tamanho": [
+          0.1025,
+          0.1125,
+          0.0975
+        ]
+      }
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r02.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "prompt": "antes (r01) e depois (r02) das 4 pecas mais fracas do lote 1"
+    }
+  ]
+}

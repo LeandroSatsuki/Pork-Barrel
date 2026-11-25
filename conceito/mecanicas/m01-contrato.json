@@ -1,0 +1,43 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Idioma do jogo: (a) inglês + português [recomendo: jam global], (b) só inglês, (c) só português.",
+      "de": "agente",
+      "em": "2026-11-22 13:50",
+      "resposta": "Inglês e português. \"O inglês é o primeiro... por a urgência ser global.\"",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T16:50:57",
+      "texto": "\"Sim, comece\" (fechou o conceito para o protótipo jogável)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "O contrato (início da partida)",
+  "resumo": "Um contrato bobo chega: retrato do segurado, o motivo absurdo em uma frase (\"o dragão espirrou, estava resfriado\"), o valor pedido e o tempo. Tudo o que muda a partida aparece no contrato antes de assinar.",
+  "ordem": [
+    "Contrato em pixel art desliza na mesa do escritório",
+    "Lê-se em 5 s: retrato, motivo bobo, valor, tempo (2:30) e cenário/tamanho",
+    "Clicar no selo de cera abre o local"
+  ],
+  "outro_lado": [
+    "Cenário (forja, moinho, torre) e sinistro (slime, gigante, dragão) são sorteados separados",
+    "O tom é absurdo, não burocrático: \"nossa, que absurdo\""
+  ],
+  "ferramentas": [
+    "Sorteio: cenário × tamanho × sinistro × segurado; condições extras (ex.: testemunha) só depois do greybox e sempre escritas no contrato"
+  ],
+  "o_que_da_errado": [
+    "Texto demais mata o ritmo: no máximo 1 frase + 3 números",
+    "Se todo contrato parece igual, o roguelite morre: o sinistro precisa mudar as provas, não só o texto"
+  ]
+}

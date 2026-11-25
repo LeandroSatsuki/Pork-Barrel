@@ -1,0 +1,5 @@
+{"description": "r20: guarda o livro-selo na estante da galeria; a estante gira à vista e a escadinha abre",
+ "steps": [{"wait": 0.8},
+  {"goto": "perto:selo", "timeout": 25}, {"aim": "selo", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.3},
+  {"goto": "perto:slot", "timeout": 20}, {"aim": "slot", "frames": 8}, {"wait": 0.5}, {"button": "left", "hold": 0.05}, {"wait": 0.4},
+  {"aim": [-1.8, 3.3, 1.17], "frames": 12}, {"wait": 2.5}]}

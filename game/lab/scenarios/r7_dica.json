@@ -1,0 +1,1 @@
+{"description": "r7: abre o contrato, espera a dica com b\u00f4nus, assina e vai ao local", "steps": [{"wait": 0.6}, {"press": "confirmar", "hold": 0.1}, {"wait": 2.6}, {"press": "confirmar", "hold": 0.1}, {"wait": 3.0}]}

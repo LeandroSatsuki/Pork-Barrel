@@ -1,0 +1,299 @@
+{
+  "pedido": "rodada r04: o dono aprovou \"Sim, faca o kit\". Kit de ambiente da forja no estilo A (paleta A3, cenario um passo abaixo): paredes 2x3 (lisa, variante b, com porta, com janela), porta, piso 2x2 (lajotas e tabuas), viga e teto, pilar de canto; modular em grade de 1 m, pivo no canto inferior, tileavel",
+  "palavras_do_dono": "Sim, faca o kit",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "densidade": {
+    "arquitetura_px_m": 32,
+    "objetos_px_m": 64
+  },
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_parede_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): rodape de pedra (3 fiadas de blocos variados) + reboco descascado mostrando tijolo + viga de madeira no topo.",
+      "job": "local",
+      "glb": "take01_parede_2x3.glb",
+      "textura": "take01_parede_2x3_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "asset_forge": "parede_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_parede_2x3_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): mesma parede com outro desenho de descascado (outra semente).",
+      "job": "local",
+      "glb": "take02_parede_2x3_b.glb",
+      "textura": "take02_parede_2x3_b_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "asset_forge": "parede_2x3",
+      "variante_textura": "b"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_parede_porta_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): vao de 1 x 2,1 m com batente de madeira.",
+      "job": "local",
+      "glb": "take03_parede_porta_2x3.glb",
+      "textura": "take03_parede_porta_2x3_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.325
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.325
+        ]
+      },
+      "asset_forge": "parede_porta_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_porta.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): 5 tabuas verticais com travessas em Z, 2 dobradicas de ferro com pregos e argola.",
+      "job": "local",
+      "glb": "take04_porta.glb",
+      "textura": "take04_porta_textura.png",
+      "dimensoes_m": {
+        "min": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.975,
+          2.0875,
+          0.15
+        ],
+        "tamanho": [
+          0.975,
+          2.0875,
+          0.15
+        ]
+      },
+      "asset_forge": "porta",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_parede_janela_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): janela de 0,5 x 0,8 m com trelica de madeira em losango e peitoril de pedra.",
+      "job": "local",
+      "glb": "take05_parede_janela_2x3.glb",
+      "textura": "take05_parede_janela_2x3_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          -0.0187
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3312
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "parede_janela_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_piso_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): lajotas de pedra irregulares (Voronoi periodico), escuras, rejunte de 1 texel.",
+      "job": "local",
+      "glb": "take06_piso_2x2.glb",
+      "textura": "take06_piso_2x2_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "piso_2x2",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_piso_2x2_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): tabuas de 6 larguras ao longo de X com emendas de topo desencontradas.",
+      "job": "local",
+      "glb": "take07_piso_2x2_b.glb",
+      "textura": "take07_piso_2x2_b_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "piso_2x2",
+      "variante_textura": "b"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_teto_viga.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): viga de 4 m chanfrada, veio ao longo do comprimento e duas rachaduras.",
+      "job": "local",
+      "glb": "take08_teto_viga.glb",
+      "textura": "take08_teto_viga_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "max": [
+          4.0,
+          0.3,
+          0.25
+        ],
+        "tamanho": [
+          4.0,
+          0.3,
+          0.25
+        ]
+      },
+      "asset_forge": "teto_viga",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_teto_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): tabuas escuras do teto, 6 larguras.",
+      "job": "local",
+      "glb": "take09_teto_2x2.glb",
+      "textura": "take09_teto_2x2_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.1,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "teto_2x2",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_canto.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Kit A3 cenario (32 px/m, nearest): pilar de pedra em blocos desencontrados com sombra junto ao chao.",
+      "job": "local",
+      "glb": "take10_canto.glb",
+      "textura": "take10_canto_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.35,
+          3.0,
+          0.35
+        ],
+        "tamanho": [
+          0.35,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "canto",
+      "variante_textura": "default"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r04.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "canto de sala montado: 3 paredes, piso, porta, janela, pilar + objetos da r03 (hierarquia)",
+      "job": "local"
+    }
+  ]
+}

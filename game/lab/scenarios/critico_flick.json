@@ -1,0 +1,308 @@
+{
+ "description": "Critico: arremesso por flick (gira para longe e volta girando, solta durante o giro), 6 vezes. (controles de 22/11: 1º clique pega, 2º arremessa para a mira, direito larga)",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "flick 0"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "log": "flick 1"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "log": "flick 2"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "log": "flick 3"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "log": "flick 4"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "log": "flick 5"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "mouse": [
+    -300,
+    60
+   ],
+   "frames": 10
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "mouse": [
+    300,
+    -60
+   ],
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 2.0
+  }
+ ]
+}

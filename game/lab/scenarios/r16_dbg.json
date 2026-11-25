@@ -1,0 +1,1 @@
+{"steps":[{"wait":0.5},{"goto":[2.6,1.2,2.4],"timeout":16},{"log":"lab"},{"goto":[1.6,-2.4,4.0],"timeout":16},{"log":"terraco"},{"goto":[-1.5,1.2,8.0],"timeout":24},{"log":"desce"},{"goto":[2.0,2.0,0.0],"timeout":20}]}

@@ -1,0 +1,129 @@
+{
+ "description": "Consertar: erra o anel uma vez (prego entorta, +1 clique) e acerta o resto no tempo.",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "consertar dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "log": "errar o anel"
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "log": "consertar dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 6.5
+  }
+ ]
+}

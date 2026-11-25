@@ -1,0 +1,131 @@
+{
+ "description": "Frame & Deny: joga um contrato P com entrada real de teclado e mouse. Anda, esfrega uma mancha, arremessa um resto na fornalha, martela um dano no ritmo, toca o sino (segura E), passa o laudo e escolhe a cláusula 1. Alvos nomeados resolvidos pelo jogador (lab_point). (controles de 22/11: 1º clique pega, 2º arremessa para a mira, direito larga)",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "andar ate a mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 5,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "pegar um resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "log": "arremessar na fornalha"
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.2
+  },
+  {
+   "log": "martelar o dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "log": "tocar o sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 7.0
+  },
+  {
+   "press": "confirmar",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "press": "card_1",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

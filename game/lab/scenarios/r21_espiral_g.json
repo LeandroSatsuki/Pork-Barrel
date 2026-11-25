@@ -1,0 +1,118 @@
+{
+ "description": "r21: a espiral do laborat\u00f3rio ao terra\u00e7o (G), subida e descida 5 vezes",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "log": "sobe 1"
+  },
+  {
+   "goto": [
+    -1.5,
+    1.2,
+    8.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "desce 1"
+  },
+  {
+   "goto": [
+    1.0,
+    -2.6,
+    4.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "sobe 2"
+  },
+  {
+   "goto": [
+    -1.5,
+    1.2,
+    8.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "desce 2"
+  },
+  {
+   "goto": [
+    1.0,
+    -2.6,
+    4.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "sobe 3"
+  },
+  {
+   "goto": [
+    -1.5,
+    1.2,
+    8.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "desce 3"
+  },
+  {
+   "goto": [
+    1.0,
+    -2.6,
+    4.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "sobe 4"
+  },
+  {
+   "goto": [
+    -1.5,
+    1.2,
+    8.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "desce 4"
+  },
+  {
+   "goto": [
+    1.0,
+    -2.6,
+    4.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "sobe 5"
+  },
+  {
+   "goto": [
+    -1.5,
+    1.2,
+    8.0
+   ],
+   "timeout": 14
+  },
+  {
+   "log": "desce 5"
+  },
+  {
+   "goto": [
+    1.0,
+    -2.6,
+    4.0
+   ],
+   "timeout": 14
+  }
+ ]
+}

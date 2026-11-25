@@ -1,0 +1,11 @@
+{
+ "description": "r12: escritório — vê a mesa (contrato duplo), a cafeteira e a lareira",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "wait": 2.5
+  }
+ ]
+}

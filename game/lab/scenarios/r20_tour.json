@@ -1,0 +1,8 @@
+{"description": "r20: Torre G — térreo (poço de baixo, brilho do atanor), galeria, estante-selo, laboratório e atanor, terraço com o jardim (um canteiro dormindo), poço de cima, calha",
+ "steps": [{"wait": 0.8},
+  {"log": "terreo"}, {"goto": [0.6, 2.9, 0.0], "timeout": 5}, {"aim": [0.0, 1.0, 0.0], "frames": 12}, {"wait": 1.0}, {"aim": [-0.3, 8.0, -0.6], "frames": 12}, {"wait": 1.2},
+  {"log": "galeria"}, {"goto": [2.6, 1.2, 2.4], "timeout": 16}, {"aim": [-2.5, 2.6, 1.4], "frames": 12}, {"wait": 1.0}, {"aim": [3.0, 3.4, 1.0], "frames": 12}, {"wait": 1.0},
+  {"log": "laboratorio"}, {"goto": [1.6, -2.4, 4.0], "timeout": 16}, {"aim": [-1.9, 4.6, -3.29], "frames": 12}, {"wait": 1.0}, {"aim": [0.0, 1.0, 0.0], "frames": 12}, {"wait": 1.0},
+  {"log": "terraco"}, {"goto": [-1.5, 1.2, 8.0], "timeout": 24}, {"aim": [-2.6, 8.4, 2.2], "frames": 12}, {"wait": 1.2}, {"aim": [2.2, 8.4, 2.6], "frames": 12}, {"wait": 1.2},
+  {"aim": [0.0, 0.0, 0.0], "frames": 12}, {"wait": 1.2}, {"aim": [2.0, 8.6, -2.8], "frames": 12}, {"wait": 1.2}, {"aim": [-2.4, 8.4, -2.4], "frames": 12}, {"wait": 4.0},
+  {"log": "calha"}, {"goto": [2.0, 2.0, 0.0], "timeout": 20}, {"wait": 0.5}]}

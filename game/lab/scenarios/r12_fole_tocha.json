@@ -1,0 +1,77 @@
+{
+ "description": "r12: Fole de Bolso — leva a prova de queimar até a tocha do quintal (G) e solta nela",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "goto": "perto:queimar",
+   "timeout": 10
+  },
+  {
+   "aim": "queimar",
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.06
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "goto": [
+    3.0,
+    6.6
+   ],
+   "timeout": 16,
+   "olhar": true
+  },
+  {
+   "aim": [
+    3.55,
+    2.08,
+    6.6
+   ],
+   "frames": 20
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "button": "right",
+   "hold": 0.06
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

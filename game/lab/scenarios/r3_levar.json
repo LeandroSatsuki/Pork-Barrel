@@ -1,0 +1,54 @@
+{
+ "description": "Levar ao carro: pega o artefato, leva pela rota até a carroça e entrega (r8: de verdade).",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "levar ao carro"
+  },
+  {
+   "goto": "perto:artefato",
+   "timeout": 10
+  },
+  {
+   "aim": "artefato",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "goto": "perto:carroca",
+   "timeout": 16,
+   "olhar": true
+  },
+  {
+   "aim": "carroca",
+   "frames": 30
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "release": "left"
+  },
+  {
+   "wait": 0.8
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 6.5
+  }
+ ]
+}

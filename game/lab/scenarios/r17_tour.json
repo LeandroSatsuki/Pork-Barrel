@@ -1,0 +1,10 @@
+{"description": "r17: moinho com a arte (moenda, engrenagem, celeiro, ponte, roda, terreiro)",
+ "steps": [{"wait": 0.6},
+  {"log": "moenda"}, {"goto": [1.8, -0.8], "timeout": 8}, {"aim": [-1.2, 0.9, 0.9], "frames": 14}, {"wait": 1.0},
+  {"aim": [-1.0, 1.7, 2.7], "frames": 14}, {"wait": 1.0},
+  {"aim": [-3.0, 1.6, 0.6], "frames": 14}, {"wait": 1.0},
+  {"log": "celeiro"}, {"goto": [6.6, 0.2], "timeout": 14}, {"aim": [4.0, 0.8, 1.0], "frames": 14}, {"wait": 1.0},
+  {"log": "ponte"}, {"goto": [2.0, 4.5], "timeout": 16}, {"aim": [-1.0, 1.6, 4.0], "frames": 14}, {"wait": 1.2},
+  {"log": "terreiro"}, {"goto": [1.0, 8.6], "timeout": 12}, {"aim": [0.0, 1.5, 3.3], "frames": 14}, {"wait": 1.2},
+  {"aim": [-2.6, 0.6, 8.6], "frames": 14}, {"wait": 1.0},
+  {"aim": [0.0, 1.0, 30.0], "frames": 14}, {"wait": 1.0}]}

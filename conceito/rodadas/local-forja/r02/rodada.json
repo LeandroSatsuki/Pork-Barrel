@@ -1,0 +1,81 @@
+{
+  "pedido": "rodada r02: o dono escolheu \"A Pintado Quente\". Refinar A nas 3 pecas (ferro limpo como a ref 05, martelo mais forte com couro legivel, bigorna_quente opcional), fornalha nova (o ralo que engole lixo e arrota moedas) e prova de slime para teste de legibilidade",
+  "palavras_do_dono": "A Pintado Quente",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_bigorna.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: bigorna da r01 com ferro limpo: 3 tons por faceta + aglomerado de brilho nas faces de cima + filete; sem manchas. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take01_bigorna.glb",
+      "textura": "take01_bigorna_textura.png",
+      "asset_forge": "bigorna",
+      "variante_textura": "r02"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_bigorna_quente.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: bigorna r02 com mancha de brasa pequena (laranja) so na face da mesa; textura alternativa da mesma geometria. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take02_bigorna_quente.glb",
+      "textura": "take02_bigorna_quente_textura.png",
+      "asset_forge": "bigorna",
+      "variante_textura": "quente"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_barril.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: barril da r01 com aros de ferro limpos (3 tons + brilho + filete); madeira igual. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take03_barril.glb",
+      "textura": "take03_barril_textura.png",
+      "asset_forge": "barril",
+      "variante_textura": "r02"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_martelo.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: martelo novo exagerado (cabeca 0,36 m, cabo grosso), ferro limpo, pegada de couro em tiras largas com arremate escuro. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take04_martelo.glb",
+      "textura": "take04_martelo_textura.png",
+      "asset_forge": "martelo_r02",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_fornalha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: fornalha 1,4 m: base de pedra, corpo e chamine de tijolo (juntas de 1 texel, fiadas desencontradas), chapeu de ferro, boca em arco com brasa subindo do fundo, sobrancelha de ferro franzida, bandeja-labio com carvoes e 2 moedas; fuligem acima da boca. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take05_fornalha.glb",
+      "textura": "take05_fornalha_textura.png",
+      "asset_forge": "fornalha",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_prova_slime.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente refinada: chao de tabuas 1,0 x 0,8 m um passo abaixo em saturacao + poca de gosma verde-limao pintada (borda escura, brilho em aglomerado, sombra no chao) e 3 bolhas facetadas. Pixel 64 px/m, nearest, rampas de 3-4 tons com hue shift, aglomerados sem pixel solto, filete de 1 px nas arestas de cima, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take06_prova_slime.glb",
+      "textura": "take06_prova_slime_textura.png",
+      "asset_forge": "prova_slime",
+      "variante_textura": "default"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r02.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "linha 1: pecas r02 em escala real lado a lado; linha 2: bigorna, barril e martelo da r01-A (antes)",
+      "job": "local"
+    }
+  ]
+}

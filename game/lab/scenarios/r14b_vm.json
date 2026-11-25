@@ -1,0 +1,1 @@
+{"steps":[{"wait":0.5},{"goto":"perto:mancha","timeout":6},{"aim":"mancha","frames":8},{"wait":1.2},{"aim":"dano","frames":12},{"wait":1.2},{"goto":"perto:mancha","timeout":6},{"aim":"mancha","frames":8},{"button":"left","hold":-1},{"wiggle":[220,160],"hz":2.5,"ratio":1.37,"dur":1.5},{"release":"left"},{"wait":0.5}]}

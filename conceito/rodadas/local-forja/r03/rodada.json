@@ -1,0 +1,82 @@
+{
+  "pedido": "rodada r03: o dono aprovou \"Sim, corrija e siga\". Passe de correcao unico (so textura e pequenos ajustes) a partir da critica isolada da r02: ferro como material unico, madeira menos saturada com sombra ameixa, fornalha com tijolo variado, fuligem, carvoes facetados, sobrancelha em chapa e moedas legiveis, slime mais calmo",
+  "palavras_do_dono": "Sim, corrija e siga",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "base": "r02/critica.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_bigorna.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: ferro unico: 3 tons com rampa por face (escuro embaixo), aglomerados de brilho, filete, sombra roxa; madeira do tronco C* ~20 com sombra ameixa. Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take01_bigorna.glb",
+      "textura": "take01_bigorna_textura.png",
+      "asset_forge": "bigorna",
+      "variante_textura": "r03"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_bigorna_quente.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: bigorna r03 + brasa na face da mesa com halo vermelho-escuro (o ferro em volta esquenta). Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take02_bigorna_quente.glb",
+      "textura": "take02_bigorna_quente_textura.png",
+      "asset_forge": "bigorna",
+      "variante_textura": "quente_r03"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_barril.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: madeira C* ~20 com sombra ameixa; rebites fora de coluna (cada aro no seu angulo, um aro sem rebite). Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take03_barril.glb",
+      "textura": "take03_barril_textura.png",
+      "asset_forge": "barril",
+      "variante_textura": "r03"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_martelo.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: mesma receita de ferro da bigorna, anel de desgaste claro na face de bater, pomo sem a ponteira amarela, couro A3. Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take04_martelo.glb",
+      "textura": "take04_martelo_textura.png",
+      "asset_forge": "martelo_r02",
+      "variante_textura": "r03"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_fornalha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: tijolo de 3 larguras com juntas deslocadas, 8% lascados; fuligem preto-azulada em leque acima da boca; chapeu com rampa e fuligem junto da chamine (sem a mancha-decalque); sobrancelha em chapa lisa em V com 3 rebites; carvoes facetados preto-azulados com aresta laranja; 5 moedas maiores (pilha de 3 + 2 soltas). Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take05_fornalha.glb",
+      "textura": "take05_fornalha_textura.png",
+      "asset_forge": "fornalha_r03",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_prova_slime.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "A Pintado Quente, r03: chao de madeira A dessaturada (menos bege), tabuas de 6 larguras, pregos fora de grade; gosma um passo mais calma (miolo abaixo de L* 75), borda oliva de 2 texels, sombra mais marcada. Pixel 64 px/m, nearest.",
+      "job": "local",
+      "glb": "take06_prova_slime.glb",
+      "textura": "take06_prova_slime_textura.png",
+      "asset_forge": "prova_slime",
+      "variante_textura": "r03"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r03.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "linha 1: r03; linha 2: r02 (antes); mesma camera 3/4 e escala real",
+      "job": "local"
+    }
+  ]
+}

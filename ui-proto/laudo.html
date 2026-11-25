@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laudo do Fiscal</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .tx { position: absolute; color: var(--tinta); white-space: nowrap; }
+  .lin { position: absolute; height: 16px; opacity: 0; }
+  .lin.on { opacity: 1; animation: entra .16s steps(2); }
+  @keyframes entra { 0% { transform: translateX(-4px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .lin canvas { position: absolute; left: 0; top: 0; }
+  .lin .o { position: absolute; left: 20px; top: 2px; font: 12px/1 var(--f-texto); color: var(--tinta); }
+  .lin .o i { font-style: normal; color: var(--tinta-fraca); }
+  .lin .v { position: absolute; right: 0; top: -1px; font: 20px/1 var(--f-display); color: var(--cera-2); }
+  .lin .v.ok { color: var(--tinta); }
+  .lin .v.fraco { font: 16px/1 var(--f-display); top: 1px; color: var(--tinta-fraca); }
+  .lin.gato s, .lin.gato .v.risco { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--tinta-fraca); }
+  .lin.gato .o i { color: var(--ouro-3); }
+  .lin.gato .ga { position: absolute; left: 20px; top: 2px; }
+  .sec { position: absolute; font: 10px/1 var(--f-texto); color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 1px; opacity: 0; }
+  .sec.on { opacity: 1; }
+  .tot { position: absolute; opacity: 0; color: var(--tinta); }
+  .tot.on { opacity: 1; }
+  .tot .k { font: 12px/1 var(--f-texto); position: absolute; left: 0; top: 3px; }
+  .tot .n { font: 20px/1 var(--f-display); position: absolute; right: 0; top: 0; }
+  .comissao .k { font: 30px/1 var(--f-display); top: 0; }
+  .comissao .n { font: 40px/1 var(--f-display); top: -6px; }
+
+  .carimbo { position: absolute; opacity: 0; transform-origin: 50% 50%; pointer-events: none; }
+  .carimbo.bate { animation: bate .32s steps(1) forwards; }
+  @keyframes bate {
+    0% { opacity: 1; transform: scale(3); }
+    30% { opacity: 1; transform: scale(2); }
+    55% { opacity: 1; transform: scale(1) translateY(1px); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .palco.treme { animation: treme .24s steps(1); }
+  @keyframes treme { 0% { transform: var(--s) translate(2px, 2px); } 25% { transform: var(--s) translate(-2px, 1px); } 50% { transform: var(--s) translate(1px, -1px); } 75% { transform: var(--s) translate(-1px, 0); } 100% { transform: var(--s); } }
+  .tinta { position: absolute; width: 2px; height: 2px; }
+  .cont { position: absolute; left: 0; width: 640px; top: 343px; text-align: center; font: 12px/1 var(--f-texto); color: var(--papel); text-shadow: var(--sombra-texto); animation: piscar 1s steps(2) infinite; opacity: 0; }
+  .cont.on { opacity: 1; }
+  @keyframes piscar { 50% { opacity: .25; } }
+</style></head>
+<body>
+<div class="revisao">
+  <button id="bParcial">PAGO PARCIAL</button><button id="bNegado">NEGADO</button><button id="bDeNovo">carimbar de novo</button><button id="bLang">PT / EN</button>
+</div>
+<script src="pixel.js"></script>
+<script>
+const S = {
+  titulo: ['LAUDO DO FISCAL', "INSPECTOR'S REPORT"],
+  sub: ['Mestre Ulrich · Slime · A Forja P', 'Master Ulrich · Slime · The Forge S'],
+  ficou: ['Provas que ficaram', 'Evidence left behind'],
+  erros: ['Erros', 'Mistakes'],
+  pedido: ['Valor pedido', 'Claim'],
+  pago: ['Pago ao segurado', 'Paid to policyholder'],
+  artefato: ['Ovo de slime (quebrado)', 'Slime egg (broken)'],
+  artefato_ok: ['Ovo de slime', 'Slime egg'],
+  pressa: ['Pressa (22 s)', 'Rush (22 s)'],
+  comissao: ['COMISSÃO', 'COMMISSION'],
+  continuar: ['Clique para continuar', 'Click to continue'],
+  limpo: ['Nenhum vestígio. O Fiscal desconfia.', 'Not a trace. The Inspector is suspicious.'],
+  queixa: ['“E cadê o meu ovo?!”', '“And where is my egg?!”'],
+  carimbo_negado: ['NEGADO', 'DENIED'],
+  carimbo_parcial: [['PAGO', 'PARCIAL'], ['PAID', 'IN PART']],
+};
+// cada linha: ícone, o quê, onde, valor
+const L = {
+  poca: [['poça de gosma', 'goo puddle'], ['parede da fornalha', 'furnace wall']],
+  poca2: [['poça de gosma', 'goo puddle'], ['chão, perto da bigorna', 'floor, by the anvil']],
+  pote: [['pote fora do lugar', 'jar out of place'], ['bancada', 'workbench']],
+  prateleira: [['prateleira derretida', 'melted shelf'], ['parede dos fundos', 'back wall']],
+  goteira: [['goteira no teto', 'ceiling leak'], ['foi o gato', 'the cat did it']],
+  pregos: [['2 pregos tortos', '2 bent nails'], ['prateleira', 'shelf']],
+  ovo: [['ovo de slime quebrou', 'slime egg broke'], ['bateu na porta', 'hit the door']],
+};
+const PRESETS = {
+  parcial: {
+    ficou: [['mancha16', 'poca', 23], ['mancha16', 'poca2', 18], ['livro16', 'pote', 15], ['prego16', 'prateleira', 38], ['gato16', 'goteira', 37, 'gato']],
+    erros: [['prego16', 'pregos', ['+2 cliques', '+2 clicks']], ['cacos16', 'ovo', '−50%']],
+    tot: [['pedido', '276', 'ok'], ['pago', '−94', 'neg'], ['artefato', '+17', 'pos']],
+    comissao: 199, carimbo: 'parcial',
+  },
+  negado: {
+    ficou: [['gato16', 'goteira', 37, 'gato']],
+    limpo: true,
+    erros: [],
+    tot: [['pedido', '276', 'ok'], ['pago', '0', 'ok'], ['artefato_ok', '+34', 'pos'], ['pressa', '+11', 'pos']],
+    comissao: 321, carimbo: 'negado',
+  },
+};
+const preset = PRESETS[params.get('p') || 'parcial'];
+
+function el(tag, cls, css, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; }
+const px = v => v + 'px';
+function pos(e, x, y) { e.style.left = px(x); e.style.top = px(y); return e; }
+
+const palco = el('div', 'palco', {}, document.body);
+// fundo: a captura real do local, congelada e escurecida em ameixa
+const fundo = el('img', 'camada px', {}, palco); fundo.src = 'fundo/local_forja_sem_hud.png';
+el('div', 'camada', { background: PAL.K, opacity: .62 }, palco);
+
+const X = 158, Y = 8, W = 324, H = 328;
+const folha = papel(W, H, { seed: 31, dobra: true }); folha.className = 'camada'; Object.assign(folha.style, { left: px(X), top: px(Y), width: px(W), height: px(H) }); palco.appendChild(folha);
+// cabeçalho: título em display, linha dupla
+const t = el('div', 'tx', { font: '30px/1 var(--f-display)', width: px(W), textAlign: 'center' }, palco); pos(t, X, Y + 8); t.textContent = T(S.titulo);
+const sb = el('div', 'tx', { font: '10px/1 var(--f-texto)', color: 'var(--tinta-fraca)', width: px(W), textAlign: 'center' }, palco); pos(sb, X, Y + 36); sb.textContent = T(S.sub);
+const dupla = document.createElement('canvas'); dupla.width = W - 28; dupla.height = 4; const dg = dupla.getContext('2d');
+dg.fillStyle = PAL.R; dg.fillRect(0, 0, W - 28, 1); dg.fillRect(0, 3, W - 28, 1);
+dupla.className = 'camada'; Object.assign(dupla.style, { left: px(X + 14), top: px(Y + 50), width: px(W - 28), height: '4px' }); palco.appendChild(dupla);
+
+const seq = []; // tudo que entra em sequência
+let y = Y + 60;
+function secao(txt) { const s = el('div', 'sec', {}, palco); pos(s, X + 14, y); s.textContent = txt; y += 14; seq.push(s); }
+function linha([sp, chave, valor, tipo]) {
+  const l = el('div', 'lin' + (tipo === 'gato' ? ' gato' : ''), { width: px(W - 28) }, palco); pos(l, X + 14, y);
+  l.appendChild(spriteCanvas(sp));
+  const o = el('div', 'o', {}, l);
+  o.innerHTML = (tipo === 'gato' ? '<s>' + T(L[chave][0]) + '</s>' : T(L[chave][0])) + ' <i>· ' + T(L[chave][1]) + '</i>';
+  const v = el('div', 'v' + (typeof valor !== 'number' ? ' fraco' : ''), {}, l);
+  v.textContent = typeof valor === 'number' ? valor : T(valor);
+  if (tipo === 'gato') {
+    v.textContent = valor; v.classList.add('ok', 'risco');
+    const ok = el('div', 'v ok', { right: '24px' }, l); ok.textContent = '0';
+    l.dataset.dica = window.LANG ? '<b>Blame the Cat</b>The priciest leftover is the cat’s fault. Not paid.' : '<b>Culpar o Gato</b>A prova mais cara que ficou é culpa do gato. Não é paga.';
+  }
+  y += 17; seq.push(l);
+}
+secao(T(S.ficou));
+preset.ficou.forEach(linha);
+if (preset.limpo) { const s = el('div', 'tx', { font: '12px/1 var(--f-texto)', color: 'var(--tinta-fraca)' }, palco); pos(s, X + 14, y + 2); s.textContent = T(S.limpo); s.className += ' sec'; s.style.textTransform = 'none'; s.style.letterSpacing = '0'; y += 18; seq.push(s); }
+if (preset.erros.length) { y += 4; secao(T(S.erros)); preset.erros.forEach(linha); }
+// queixa do segurado (piada curta), só quando o artefato foi levado
+const q = el('div', 'sec', { textTransform: 'none', letterSpacing: '0', font: '12px/1 var(--f-texto)', color: 'var(--tinta-fraca)' }, palco); pos(q, X + 14, y + 3); q.textContent = T(S.queixa); y += 20; seq.push(q);
+
+// totais
+y = Math.max(y, Y + 214);
+const div2 = el('div', '', { position: 'absolute', left: px(X + 14), top: px(y), width: px(W - 28), height: '1px', background: PAL.R }, palco); y += 5;
+const yTot = y;
+preset.tot.forEach(([k, n, tipo]) => {
+  const r = el('div', 'tot', { width: px(W / 2), height: '18px' }, palco); pos(r, X + W / 2 - 14, y);
+  const kk = el('div', 'k', {}, r); kk.textContent = T(S[k]);
+  const nn = el('div', 'n', { color: tipo === 'neg' ? 'var(--cera-2)' : tipo === 'pos' ? 'var(--ouro-3)' : 'var(--tinta)' }, r); nn.textContent = n;
+  y += 18; seq.push(r);
+});
+const com = el('div', 'tot comissao', { width: px(W - 28), height: '32px' }, palco); pos(com, X + 14, Y + H - 40);
+const ck = el('div', 'k', {}, com); ck.textContent = T(S.comissao);
+const cn = el('div', 'n', {}, com); cn.textContent = '0';
+seq.push(com);
+const cont = el('div', 'cont', {}, palco); cont.textContent = T(S.continuar);
+
+// carimbo: texto pixel de verdade (desenhado a 1x, alfa duro), moldura dupla e falhas de tinta
+async function fazCarimbo(tipo) {
+  const txt = T(tipo === 'negado' ? S.carimbo_negado : S.carimbo_parcial);
+  const linhas = Array.isArray(txt) ? txt : [txt];
+  const cor = tipo === 'negado' ? PAL.X : PAL.B;
+  const corEsc = tipo === 'negado' ? PAL.x : PAL.n;
+  const tam = tipo === 'negado' ? 40 : 20;
+  const cs = [];
+  for (const l of linhas) cs.push(await textoDuro(l, 'Jersey 10', tam, cor));
+  const lw = Math.max(...cs.map(c => c.width)), passo = Math.round(tam * .82);
+  const w = lw + 18, h = passo * (cs.length - 1) + cs[cs.length - 1].height + 10;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = cor; g.fillRect(0, 0, w, 3); g.fillRect(0, h - 3, w, 3); g.fillRect(0, 0, 3, h); g.fillRect(w - 3, 0, 3, h);
+  g.fillRect(5, 5, w - 10, 1); g.fillRect(5, h - 6, w - 10, 1); g.fillRect(5, 5, 1, h - 10); g.fillRect(w - 6, 5, 1, h - 10);
+  cs.forEach((l, i) => g.drawImage(l, Math.floor((w - l.width) / 2), 4 + i * passo));
+  // falhas de tinta: buracos em aglomerado de 1-2 px, sempre os mesmos
+  const R = rnd(tipo === 'negado' ? 4 : 8);
+  const d = g.getImageData(0, 0, w, h);
+  for (let k = 0; k < w * h / (tipo === 'negado' ? 26 : 48); k++) {
+    const x = Math.floor(R() * w), yy = Math.floor(R() * h), big = R() < .4;
+    for (let a = 0; a < (big ? 2 : 1); a++) for (let b = 0; b < (big ? 2 : 1); b++) { const i = ((yy + b) * w + (x + a)) * 4 + 3; if (i < d.data.length) d.data[i] = 0; }
+  }
+  // tinta mais grossa na borda inferior direita (pressão do carimbo)
+  g.putImageData(d, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = corEsc; g.fillRect(Math.floor(w * .62), Math.floor(h * .55), w, h); g.globalCompositeOperation = 'source-over';
+  c.style.width = px(w); c.style.height = px(h);
+  return c;
+}
+
+let carimboEl = null;
+async function carimbar() {
+  if (carimboEl) carimboEl.remove();
+  const tipo = preset.carimbo;
+  const c = await fazCarimbo(tipo);
+  carimboEl = el('div', 'carimbo', {}, palco); carimboEl.appendChild(c);
+  const cx = Math.round(X + 12 + c.width / 2), cy = Math.round(yTot + 32);
+  pos(carimboEl, Math.round(cx - c.width / 2), Math.round(cy - c.height / 2));
+  void carimboEl.offsetWidth; carimboEl.classList.add('bate');
+  setTimeout(() => {
+    palco.style.setProperty('--s', palco.style.transform);
+    palco.classList.remove('treme'); void palco.offsetWidth; palco.classList.add('treme');
+    // respingo de tinta em volta, em pixels de 2x2
+    const R = rnd(Date.now() & 255);
+    for (let k = 0; k < 14; k++) {
+      const s = el('div', 'tinta', { background: tipo === 'negado' ? PAL.X : PAL.B }, palco);
+      const ang = R() * 6.28, dist = c.width / 2 + 4 + R() * 14;
+      pos(s, Math.round(cx + Math.cos(ang) * dist), Math.round(cy + Math.sin(ang) * dist * .45));
+    }
+  }, 170);
+}
+
+async function anima() {
+  palco.querySelectorAll('.tinta').forEach(e => e.remove());
+  seq.forEach(e => e.classList.remove('on')); cont.classList.remove('on'); cn.textContent = '0';
+  await document.fonts.ready;
+  for (const e of seq) { await new Promise(r => setTimeout(r, params.has('rapido') ? 0 : 110)); e.classList.add('on'); }
+  // comissão sobe contando
+  const alvo = preset.comissao, t0 = performance.now(), dur = params.has('rapido') ? 1 : 500;
+  await new Promise(res => { const f = now => { const k = Math.min(1, (now - t0) / dur); cn.textContent = Math.round(alvo * k); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+  await new Promise(r => setTimeout(r, 180));
+  await carimbar();
+  setTimeout(() => cont.classList.add('on'), 500);
+}
+
+encaixar([{ el: palco, x: 0, y: 0 }], 640, 360);
+ligarDica(palco);
+anima().then(() => setTimeout(() => document.body.dataset.pronto = 1, 600));
+
+const go = q => { const u = new URLSearchParams(location.search); for (const [k, v] of Object.entries(q)) v === null ? u.delete(k) : u.set(k, v); location.search = u.toString(); };
+bParcial.onclick = () => go({ p: 'parcial' }); bNegado.onclick = () => go({ p: 'negado' });
+bDeNovo.onclick = () => anima();
+bLang.onclick = () => go({ lang: window.LANG ? null : 'en' });
+(params.get('p') === 'negado' ? bNegado : bParcial).classList.add('on');
+</script>
+</body></html>

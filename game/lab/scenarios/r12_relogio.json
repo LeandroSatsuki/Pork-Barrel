@@ -1,0 +1,15 @@
+{
+ "description": "r12: Relógio de Bolso — segura T",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "press": "cha",
+   "hold": 0.8
+  },
+  {
+   "wait": 3.0
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+  "pedido": "rodada r05: pilar que combine com as paredes, ligacao parede-chao (rodape + decal de sujeira), gosma sem volume",
+  "palavras_do_dono": "\"questao de composicao no cenario esta muito bacana... Barril, a bigorna sao referencias aprovadas... A parede tambem ficou bacana... O caibro la em cima tambem... ta muito bacana.\" Pedidos: \"aqueles pilares... em xadrez... nao combinou com o cenario, com essas paredes\"; \"tente colocar alguma coisa, algum rodape... para que essa ligacao entre o chao e a parede seja mais natural. Ou use alguma tecnica que facilite essa integracao\"; \"as gosmas eu nao gostei muito, porque elas ficaram muito artificiais, principalmente as 3D... ganharam volume, ficaram muito antinatural\"",
+  "keep": [
+    "estilo A3",
+    "kit r04b",
+    "barril",
+    "bigorna",
+    "parede",
+    "caibro"
+  ],
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_canto.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: poste de madeira (a mesma do caibro, veio vertical, uma rachadura) sobre base de pedra suja da altura do rodape",
+      "job": "local",
+      "glb": "take01_canto.glb",
+      "textura": "take01_canto_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.35,
+          3.0,
+          0.35
+        ],
+        "tamanho": [
+          0.35,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "canto_madeira"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_canto_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: pilar de reboco com quinas de tijolo irregulares (longos/curtos, alguns faltando) e base de pedra suja",
+      "job": "local",
+      "glb": "take02_canto_b.glb",
+      "textura": "take02_canto_b_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.35,
+          3.0,
+          0.35
+        ],
+        "tamanho": [
+          0.35,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "canto_reboco"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_rodape_2m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: tabua de rodape de madeira velha acinzentada, filete gasto, sujeira subindo, 2 pregos",
+      "job": "local",
+      "glb": "take03_rodape_2m.glb",
+      "textura": "take03_rodape_2m_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.15,
+          0.06
+        ],
+        "tamanho": [
+          2.0,
+          0.15,
+          0.06
+        ]
+      },
+      "asset_forge": "rodape_2m"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_piso_sujeira_borda.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: decal: degrade escuro junto da parede + tufos de poeira, borda recortada em aglomerado",
+      "job": "local",
+      "glb": "take04_piso_sujeira_borda.glb",
+      "textura": "take04_piso_sujeira_borda_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.002,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.002,
+          0.4
+        ],
+        "tamanho": [
+          2.0,
+          0.0,
+          0.4
+        ]
+      },
+      "asset_forge": "piso_sujeira_borda"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_gosma_poca.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: decal: poca plana de 2 lobos com respingos, borda escura + faixa fina meio translucida, menisco claro, brilho em aglomerado",
+      "job": "local",
+      "glb": "take05_gosma_poca.glb",
+      "textura": "take05_gosma_poca_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.002,
+          0.0
+        ],
+        "max": [
+          1.2,
+          0.002,
+          0.9
+        ],
+        "tamanho": [
+          1.2,
+          0.0,
+          0.9
+        ]
+      },
+      "asset_forge": "gosma_poca"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_gosma_parede.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: decal: impacto no alto e 5 escorridos de comprimentos diferentes com gota na ponta",
+      "job": "local",
+      "glb": "take06_gosma_parede.glb",
+      "textura": "take06_gosma_parede_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.002
+        ],
+        "max": [
+          0.8,
+          1.2,
+          0.002
+        ],
+        "tamanho": [
+          0.8,
+          1.2,
+          0.0
+        ]
+      },
+      "asset_forge": "gosma_parede"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_gosma_pedaco.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: pedaco pegavel achatado (3,75 cm), contorno irregular de poca grossa, topo com brilho em aglomerado",
+      "job": "local",
+      "glb": "take07_gosma_pedaco.glb",
+      "textura": "take07_gosma_pedaco_textura.png",
+      "dimensoes_m": {
+        "min": [
+          -0.125,
+          0.0,
+          -0.0906
+        ],
+        "max": [
+          0.1219,
+          0.0375,
+          0.1063
+        ],
+        "tamanho": [
+          0.2469,
+          0.0375,
+          0.1969
+        ]
+      },
+      "asset_forge": "gosma_pedaco"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_prova_slime.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "r05: chao de tabuas com a poca so pintada (sem bolhas 3D) e respingos",
+      "job": "local",
+      "glb": "take08_prova_slime.glb",
+      "textura": "take08_prova_slime_textura.png",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.0,
+          0.05,
+          0.8
+        ],
+        "tamanho": [
+          1.0,
+          0.05,
+          0.8
+        ]
+      },
+      "asset_forge": "prova_slime_r05"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r05.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "canto montado (parede, rodape, decal de sujeira, pilar, piso) e a gosma nova ao lado da antiga",
+      "job": "local"
+    }
+  ]
+}

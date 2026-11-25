@@ -1,0 +1,55 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Primeiro local do protótipo: a forja do ferreiro [recomendo: fogo, metal e madeira mostram bem o estilo] ou outro lugar?",
+      "de": "agente",
+      "em": "2026-11-22 13:50",
+      "resposta": "Forja do ferreiro. \"Eu acho que é um ótimo cenário.\"",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    },
+    {
+      "id": "Q2",
+      "texto": "Crítica r1: ferramenta (a) automática pela mira: mirou na mancha, vira esfregão [recomendo]; (b) troca manual 1/2/3.",
+      "de": "agente",
+      "em": "2026-11-22 13:53",
+      "resposta": "Automática. \"Clicou na mancha, vira esfregão, a gente esfrega com o próprio mouse, limpando.\"",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T16:50:57",
+      "texto": "\"Sim, comece\" (fechou o conceito para o protótipo jogável)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "Acabar com as provas (limpar, esconder, consertar)",
+  "resumo": "O núcleo: cada prova tem um verbo claro e um valor. Na 1ª partida: esfregar (mexendo o mouse), jogar fora no ralo e consertar. Esconder, abafar, raspar, endireitar e desculpa boba chegam pela árvore. As provas são coerentes com o sinistro (slime = gosma verde).",
+  "ordem": [
+    "Clicar na mancha: o cursor vira esfregão; mexer o mouse apaga sob o cursor no mesmo quadro",
+    "Pegar resto e arremessar no ralo (fornalha que arrota moedas)",
+    "Segurar no dano e martelar; 3 marteladas no ritmo = conserto perfeito",
+    "Cada prova fechada: estalo, partículas e moedas voando até a bolsa"
+  ],
+  "outro_lado": [
+    "Kits por sinistro: slime (gosma verde, gota do teto que cria poça a cada 20 s), gigante (pegadas de lama, viga torta, meia gigante), dragão (fuligem, escamas, brasa que espalha em 30 s)",
+    "O cenário dá as superfícies, o sinistro dá as provas"
+  ],
+  "ferramentas": [
+    "Esfregão, mão (física estilo R.E.P.O.), martelo. Troca instantânea (1/2/3 ou roda do mouse)"
+  ],
+  "o_que_da_errado": [
+    "Verbo que não se vê acontecer: toda ação tem resposta visual antes do som",
+    "Física que trava o objeto na parede: o arremesso precisa ser perdoador",
+    "Prova pequena demais para achar: segurar Shift destaca o que falta"
+  ]
+}

@@ -1,0 +1,88 @@
+/* Frame & Deny: protótipo de UI. Tokens comuns às 4 telas.
+   Tela-base 640x360 (o viewport do Godot), escalada só por inteiro. */
+:root {
+  /* paleta "Pintado Quente": luz amarelada, sombra puxada para ameixa */
+  --k-contorno: #24152a;
+  --k-ameixa-esc: #3f2540;
+  --k-ameixa: #6b3a5a;
+  --creme: #fff3d6;
+  --papel: #f0dcae;
+  --papel-2: #d9b783;
+  --papel-3: #b48660;
+  --madeira-1: #eea55e;
+  --madeira-2: #c46a38;
+  --madeira-3: #85402f;
+  --ferro-1: #cfc9df;
+  --ferro-2: #8f88ab;
+  --ferro-3: #5b527c;
+  --cera-1: #f26c4c;
+  --cera-2: #c43a3c;
+  --cera-3: #7e2238;
+  --ouro-1: #ffe27a;
+  --ouro-2: #f0aa3a;
+  --ouro-3: #b5652e;
+  --gosma-1: #c8ee5c;
+  --gosma-2: #76b63e;
+  --frio-1: #a9cdf0;
+  --frio-2: #5c79b6;
+  --tinta: #3a2232;          /* texto sobre papel */
+  --tinta-fraca: #7a5548;
+
+  /* tipografia (Google Fonts, OFL) */
+  --f-display: 'Jersey 10', monospace;   /* títulos, números grandes, carimbo */
+  --f-texto: 'Pixelify Sans', monospace; /* texto corrido, rótulos */
+  --t-xs: 8px;   /* só em etiqueta de custo */
+  --t-s: 10px;
+  --t-m: 12px;
+  --t-l: 20px;
+  --t-xl: 30px;
+  --t-xxl: 40px;
+
+  /* espaço: múltiplos de 4 */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px;
+
+  --sombra-texto: 1px 1px 0 var(--k-contorno);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #120a14; color: var(--papel);
+  font-family: var(--f-texto);
+}
+canvas, img.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+
+/* palco 640x360 escalado por inteiro, centrado */
+.palco {
+  position: absolute; left: 0; top: 0;
+  width: 640px; height: 360px; overflow: hidden;
+  transform-origin: 0 0;
+  background: #1c1220;
+}
+.camada { position: absolute; left: 0; top: 0; width: 640px; height: 360px; }
+
+/* barra de revisão do dono (fora do jogo; some em ?limpo) */
+.revisao {
+  position: fixed; right: 6px; top: 6px; z-index: 99;
+  display: flex; gap: 4px; font: 12px var(--f-texto);
+}
+.revisao button {
+  font: inherit; background: #2a1a2c; color: var(--papel);
+  border: 1px solid #6b3a5a; padding: 3px 8px; cursor: pointer;
+}
+.revisao button.on { background: #6b3a5a; }
+body.limpo .revisao { display: none; }
+
+/* dica de hover: papel pequeno */
+.dica {
+  position: absolute; z-index: 50; pointer-events: none;
+  max-width: 170px; padding: 4px 6px 5px;
+  background: var(--papel); color: var(--tinta);
+  border: 1px solid var(--k-contorno);
+  box-shadow: 1px 1px 0 var(--k-ameixa), inset -1px -1px 0 var(--papel-2), inset 1px 1px 0 var(--creme);
+  font: var(--t-s)/1.25 var(--f-texto);
+  opacity: 0; transition: opacity .08s;
+}
+.dica.on { opacity: 1; }
+.dica b { font: var(--t-m)/1 var(--f-display); font-size: 16px; display: block; margin-bottom: 1px; }
+.dica .custo { color: var(--ouro-3); }

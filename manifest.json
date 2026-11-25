@@ -1,0 +1,40 @@
+{
+  "jogo": "<nome do jogo>",
+  "versao": 1,
+  "raiz_saida": "game",
+  "lotes": {
+    "A": { "nome": "personagens e criaturas", "skill": "character-pipeline", "dono": null, "estado": "aberto" },
+    "B": { "nome": "kit modular do cenário", "skill": "game-asset-kit", "dono": null, "estado": "aberto" },
+    "C": { "nome": "props", "skill": "game-asset-kit", "dono": null, "estado": "aberto" },
+    "D": { "nome": "UI, ícones e fontes", "skill": "game-ui", "dono": null, "estado": "aberto" },
+    "E": { "nome": "áudio", "skill": "game-audio", "dono": null, "estado": "aberto" }
+  },
+  "assets": [
+    {
+      "id": "prop_exemplo",
+      "tipo": "modelo",
+      "lote": "C",
+      "descricao": "Substitua: o que é, para que serve no jogo, de qual concept art ele sai",
+      "referencia": "concept/ambiente_1.png",
+      "fonte": "procedural",
+      "saida": "assets/models/prop_exemplo.glb",
+      "orcamento": { "triangulos": 1500, "tamanho_m": [0.6, 0.6, 0.6] },
+      "estado": "proposta",
+      "evidencia": null,
+      "licenca": null
+    },
+    {
+      "id": "fonte_titulo",
+      "tipo": "fonte",
+      "lote": "D",
+      "descricao": "Fonte do título e dos menus (importada, nunca gerada)",
+      "referencia": null,
+      "fonte": "ofl",
+      "saida": "assets/fonts/<arquivo>.ttf",
+      "orcamento": null,
+      "estado": "proposta",
+      "evidencia": null,
+      "licenca": "SIL Open Font License 1.1 — <origem, ex.: Google Fonts>"
+    }
+  ]
+}

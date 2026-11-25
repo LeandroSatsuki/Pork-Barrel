@@ -1,0 +1,29 @@
+{
+ "description": "r12: corvo (\u00faltimos 30 s) e rato, olhando para o ch\u00e3o",
+ "steps": [
+  {
+   "wait": 2.0
+  },
+  {
+   "aim": "resto",
+   "frames": 20
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "aim": "mancha",
+   "frames": 20
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "aim": "dano",
+   "frames": 20
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

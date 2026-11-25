@@ -1,0 +1,313 @@
+{
+  "pedido": "lote 4: ferramentas de 1a pessoa (esfregao, martelo, mao, balde, fole) e figuras (rato, Juninho, corvo, gato, carimbo RH)",
+  "palavras_do_dono": "\"continue fazendo os placeholders, substituindo os placeholders que ta faltando\"",
+  "jogo": "Pork Barrel",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-23",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_esfregao.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/mao/esfregao.glb",
+      "prompt": "esfregao 3D do jogador (troca as caixas de _esfregao_criar); estilo A3, 128 px/m",
+      "nos": "cabeca, cabo",
+      "pivo": "centro da base da cabeca, no chao",
+      "dimensoes_m": {
+        "min": [
+          -0.1714,
+          -0.0115,
+          -0.1215
+        ],
+        "max": [
+          0.176,
+          1.0692,
+          0.1212
+        ],
+        "tamanho": [
+          0.3474,
+          1.0807,
+          0.2427
+        ]
+      }
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_martelo_corretor.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/mao/martelo_corretor.glb",
+      "prompt": "martelo na mao (viewmodel _vm); estilo A3, 128 px/m",
+      "nos": "pegada (a 0,1 m do fim do cabo)",
+      "pivo": "fim do cabo",
+      "dimensoes_m": {
+        "min": [
+          -0.1437,
+          0.0,
+          -0.091
+        ],
+        "max": [
+          0.1437,
+          0.4445,
+          0.091
+        ],
+        "tamanho": [
+          0.2875,
+          0.4445,
+          0.182
+        ]
+      }
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_mao_bart.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/mao/mao_bart.glb",
+      "prompt": "mao direita do Bart (luva + punho da camisa); estilo A3, 128 px/m",
+      "nos": "pegada (origem; cabo no eixo Y)",
+      "pivo": "pegada; o braco sai para +Z",
+      "dimensoes_m": {
+        "min": [
+          -0.0815,
+          -0.0747,
+          -0.0531
+        ],
+        "max": [
+          0.0718,
+          0.0928,
+          0.2125
+        ],
+        "tamanho": [
+          0.1533,
+          0.1675,
+          0.2656
+        ]
+      }
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_balde.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/mao/balde.glb",
+      "prompt": "no Balde (restos guardados); estilo A3, 128 px/m",
+      "nos": "-",
+      "pivo": "centro da base",
+      "dimensoes_m": {
+        "min": [
+          -0.1886,
+          0.0,
+          -0.1791
+        ],
+        "max": [
+          0.1886,
+          0.3826,
+          0.1791
+        ],
+        "tamanho": [
+          0.3773,
+          0.3826,
+          0.3581
+        ]
+      }
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_fole_bolso.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/mao/fole_bolso.glb",
+      "prompt": "Fole de Bolso; estilo A3, 128 px/m",
+      "nos": "-",
+      "pivo": "centro da base; bico em +Z",
+      "dimensoes_m": {
+        "min": [
+          -0.0625,
+          -0.0142,
+          -0.152
+        ],
+        "max": [
+          0.0625,
+          0.0842,
+          0.2125
+        ],
+        "tamanho": [
+          0.125,
+          0.0983,
+          0.3645
+        ]
+      }
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_rato.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/rato.glb",
+      "prompt": "rato faxineiro; estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "centro da base; frente +X",
+      "dimensoes_m": {
+        "min": [
+          -0.2347,
+          -0.0,
+          -0.0775
+        ],
+        "max": [
+          0.2075,
+          0.1981,
+          0.1298
+        ],
+        "tamanho": [
+          0.4422,
+          0.1981,
+          0.2073
+        ]
+      }
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_rato_cheio.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/rato_cheio.glb",
+      "prompt": "rato faxineiro de barriga cheia; estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "centro da base; frente +X",
+      "dimensoes_m": {
+        "min": [
+          -0.2347,
+          -0.0,
+          -0.0857
+        ],
+        "max": [
+          0.2075,
+          0.1981,
+          0.1298
+        ],
+        "tamanho": [
+          0.4422,
+          0.1981,
+          0.2156
+        ]
+      }
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_juninho.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/juninho.glb",
+      "prompt": "Juninho, o ajudante (sem rig: o jogo desliza/balanca); estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "entre os pes; frente +Z",
+      "dimensoes_m": {
+        "min": [
+          -0.1913,
+          0.0,
+          -0.1545
+        ],
+        "max": [
+          0.1981,
+          1.15,
+          0.1545
+        ],
+        "tamanho": [
+          0.3894,
+          1.15,
+          0.3091
+        ]
+      }
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_corvo.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/corvo.glb",
+      "prompt": "corvo fofoqueiro pousado; estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "entre os pes; frente +X",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0006,
+          -0.0875
+        ],
+        "max": [
+          0.2687,
+          0.3594,
+          0.0875
+        ],
+        "tamanho": [
+          0.5188,
+          0.3588,
+          0.175
+        ]
+      }
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_gato.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/gato.glb",
+      "prompt": "gato esnobe deitado (mesa do Barao); estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "centro da base; frente +X",
+      "dimensoes_m": {
+        "min": [
+          -0.2375,
+          0.0029,
+          -0.1039
+        ],
+        "max": [
+          0.2625,
+          0.3031,
+          0.1498
+        ],
+        "tamanho": [
+          0.5,
+          0.3002,
+          0.2537
+        ]
+      }
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_carimbo_rh.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/figuras/carimbo_rh.glb",
+      "prompt": "artefato: carimbo de borracha do RH; estilo A3, 64 px/m",
+      "nos": "-",
+      "pivo": "centro da base",
+      "dimensoes_m": {
+        "min": [
+          -0.0562,
+          0.0,
+          -0.0375
+        ],
+        "max": [
+          0.0562,
+          0.1594,
+          0.0375
+        ],
+        "tamanho": [
+          0.1125,
+          0.1594,
+          0.075
+        ]
+      }
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote4.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "prompt": "maos e figuras ao lado da bigorna r03, escala real"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+ "jogo": "Pork Barrel (Frame & Deny): árvore r2 (D034)",
+ "descricao": "1 run = 1 contrato (3 por semana: P, M, G). ganho_base = média das comissões do robô limpa-tudo (r10/r11: P ~420, M ~500, G ~550 -> 490). O robô limpa quase tudo: é o 'rapido' (habilidade 1,0). O mediano (0,55) tira ~270 por contrato, ~800 por semana, como a estimativa do arvore-r2.md (600-900). Os efeitos dos nós em ganho são hipóteses (+2% a +10%); recalibrar com playtest.",
+ "ganho_base": 490,
+ "variacao": 0.25,
+ "areas": [
+  {
+   "id": "forja",
+   "ganho": 1.0
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "balde",
+   "custo": 120,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   }
+  },
+  {
+   "id": "esfregao3",
+   "custo": 250,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.06
+   },
+   "requer": [
+    "balde"
+   ]
+  },
+  {
+   "id": "carrinho",
+   "custo": 400,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "esfregao3"
+   ]
+  },
+  {
+   "id": "martelo_pesado",
+   "custo": 550,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "carrinho"
+   ]
+  },
+  {
+   "id": "fole_bolso",
+   "custo": 700,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "martelo_pesado"
+   ]
+  },
+  {
+   "id": "balde_sem_fundo",
+   "custo": 1000,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "fole_bolso"
+   ]
+  },
+  {
+   "id": "lupa",
+   "custo": 150,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   }
+  },
+  {
+   "id": "culpar_gato",
+   "custo": 300,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "lupa"
+   ]
+  },
+  {
+   "id": "relogio_bolso",
+   "custo": 450,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "culpar_gato"
+   ]
+  },
+  {
+   "id": "letra_dourada",
+   "custo": 600,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.05
+   },
+   "requer": [
+    "relogio_bolso"
+   ]
+  },
+  {
+   "id": "carimbo_ouro",
+   "custo": 800,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "letra_dourada"
+   ]
+  },
+  {
+   "id": "contrato_duplo",
+   "custo": 1100,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.1
+   },
+   "requer": [
+    "carimbo_ouro"
+   ]
+  },
+  {
+   "id": "cafe",
+   "custo": 100,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   }
+  },
+  {
+   "id": "rato",
+   "custo": 300,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "cafe"
+   ]
+  },
+  {
+   "id": "juninho",
+   "custo": 450,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "rato"
+   ]
+  },
+  {
+   "id": "corvo",
+   "custo": 600,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   },
+   "requer": [
+    "juninho"
+   ]
+  },
+  {
+   "id": "primo",
+   "custo": 750,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   },
+   "requer": [
+    "corvo"
+   ]
+  },
+  {
+   "id": "lareira",
+   "custo": 1000,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "primo"
+   ]
+  }
+ ],
+ "jogadores": {
+  "rapido": {
+   "habilidade": 1.0,
+   "estrategia": "melhor_razao"
+  },
+  "mediano": {
+   "habilidade": 0.55,
+   "estrategia": "mais_barato",
+   "explora": 0.0
+  }
+ },
+ "metas": {
+  "runs_ate_fim": {
+   "rapido": [
+    18,
+    30
+   ],
+   "mediano": [
+    24,
+    30
+   ]
+  },
+  "uso_minimo_por_area": 0.0
+ }
+}

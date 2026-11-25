@@ -1,0 +1,635 @@
+{
+  "pedido": "forja M = oficina + DEPOSITO; G = + QUINTAL externo com a carroca (D033, 5 cenarios aprovados com salas P/M/G); trocar os placeholders do cenario",
+  "lote": "lote 3 (deposito + quintal)",
+  "estado": "proposta (ainda nao vista pelo dono)",
+  "estilo": "A Pintado Quente, paleta de cenario A3c; chama e vidro aceso na rampa quente do A3",
+  "keep": [
+    "estilo A3",
+    "kit r04b",
+    "barril",
+    "bigorna",
+    "carroca (lote 2)"
+  ],
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "custo": "0 (local)",
+  "criado_em": "2026-11-23",
+  "lista": "LISTA.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_prateleira_alta.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: estante de deposito 2,0 x 2,4 x 0,5 m: 6 postes, 4 niveis de tabuas, travessas, mao-francesa em X",
+      "job": "local",
+      "glb": "take01_prateleira_alta.glb",
+      "textura": "take01_prateleira_alta_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/prateleira_alta.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.006,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.006,
+          2.4,
+          0.5
+        ],
+        "tamanho": [
+          2.012,
+          2.4,
+          0.5
+        ]
+      },
+      "asset_forge": "dep_prateleira",
+      "variante": null
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_caixote_p.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: caixote 0,5 m com moldura, diagonal e pregos",
+      "job": "local",
+      "glb": "take02_caixote_p.glb",
+      "textura": "take02_caixote_p_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/caixote_p.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.271
+        ],
+        "max": [
+          0.25,
+          0.5,
+          0.271
+        ],
+        "tamanho": [
+          0.5,
+          0.5,
+          0.542
+        ]
+      },
+      "asset_forge": "dep_caixote_p",
+      "variante": null
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_caixote_g.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: caixote 1,0 x 0,6 x 0,6 m",
+      "job": "local",
+      "glb": "take03_caixote_g.glb",
+      "textura": "take03_caixote_g_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/caixote_g.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.321
+        ],
+        "max": [
+          0.5,
+          0.6,
+          0.321
+        ],
+        "tamanho": [
+          1.0,
+          0.6,
+          0.642
+        ]
+      },
+      "asset_forge": "dep_caixote_g",
+      "variante": null
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_caixote_g_pb.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: o caixote grande com o carimbo PB desbotado nas laterais e na tampa",
+      "job": "local",
+      "glb": "take04_caixote_g_pb.glb",
+      "textura": "take04_caixote_g_pb_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/caixote_g_pb.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.321
+        ],
+        "max": [
+          0.5,
+          0.6,
+          0.321
+        ],
+        "tamanho": [
+          1.0,
+          0.6,
+          0.642
+        ]
+      },
+      "asset_forge": "dep_caixote_g",
+      "variante": "pb"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_saco_carvao.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: saco de juta escura amarrado, carvao na boca, fuligem",
+      "job": "local",
+      "glb": "take05_saco_carvao.glb",
+      "textura": "take05_saco_carvao_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/saco_carvao.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.2378,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.2378,
+          0.655,
+          0.2
+        ],
+        "tamanho": [
+          0.4755,
+          0.655,
+          0.4
+        ]
+      },
+      "asset_forge": "dep_saco",
+      "variante": "carvao"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_saco_farinha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: a mesma geometria em juta clara com po de farinha",
+      "job": "local",
+      "glb": "take06_saco_farinha.glb",
+      "textura": "take06_saco_farinha_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/saco_farinha.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.2378,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.2378,
+          0.655,
+          0.2
+        ],
+        "tamanho": [
+          0.4755,
+          0.655,
+          0.4
+        ]
+      },
+      "asset_forge": "dep_saco",
+      "variante": "farinha"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_tonel.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: tonel de 12 aduelas, 1,0 x 1,13 m, 3 aros, tampa com pegador",
+      "job": "local",
+      "glb": "take07_tonel.glb",
+      "textura": "take07_tonel_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/tonel.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.4975,
+          0.0,
+          -0.4975
+        ],
+        "max": [
+          0.4975,
+          1.17,
+          0.4975
+        ],
+        "tamanho": [
+          0.9949,
+          1.17,
+          0.9949
+        ]
+      },
+      "asset_forge": "dep_tonel",
+      "variante": null
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_escada.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: escada 2,4 m, 7 degraus roliços",
+      "job": "local",
+      "glb": "take08_escada.glb",
+      "textura": "take08_escada_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/escada.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.035
+        ],
+        "max": [
+          0.25,
+          2.4,
+          0.035
+        ],
+        "tamanho": [
+          0.5,
+          2.4,
+          0.07
+        ]
+      },
+      "asset_forge": "dep_escada",
+      "variante": null
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_barras_ferro.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: 21 barras em 4 camadas sobre 2 calcos, ferrugem",
+      "job": "local",
+      "glb": "take09_barras_ferro.glb",
+      "textura": "take09_barras_ferro_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/barras_ferro.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.53,
+          0.0,
+          -0.21
+        ],
+        "max": [
+          0.5296,
+          0.248,
+          0.21
+        ],
+        "tamanho": [
+          1.0595,
+          0.248,
+          0.42
+        ]
+      },
+      "asset_forge": "dep_barras",
+      "variante": null
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_lampiao.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: lampiao octogonal com vidro aceso, grade, chapeu, braco e chapa",
+      "job": "local",
+      "glb": "take10_lampiao.glb",
+      "textura": "take10_lampiao_textura.png",
+      "glb_no_jogo": "game/assets/modelos/deposito/lampiao.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0785,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0785,
+          0.42,
+          0.2785
+        ],
+        "tamanho": [
+          0.1571,
+          0.42,
+          0.2785
+        ]
+      },
+      "asset_forge": "dep_lampiao",
+      "variante": null
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_chao_terra.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: terra batida com manchas e seixos, 32 px/m, repete a cada 2 m",
+      "job": "local",
+      "glb": "take11_chao_terra.glb",
+      "textura": "take11_chao_terra_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/chao_terra.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "qt_chao",
+      "variante": null
+    },
+    {
+      "id": "take12",
+      "arquivo": "take12_chao_terra_grama.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: o mesmo chao com tufos de grama rala",
+      "job": "local",
+      "glb": "take12_chao_terra_grama.glb",
+      "textura": "take12_chao_terra_grama_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/chao_terra_grama.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "qt_chao",
+      "variante": "grama"
+    },
+    {
+      "id": "take13",
+      "arquivo": "take13_cerca_2m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: cerca de tabua velha: 2 postes, 3 travessas, musgo no pe",
+      "job": "local",
+      "glb": "take13_cerca_2m.glb",
+      "textura": "take13_cerca_2m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/cerca_2m.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0004,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0004,
+          1.14,
+          0.16
+        ],
+        "tamanho": [
+          2.0009,
+          1.14,
+          0.16
+        ]
+      },
+      "asset_forge": "qt_cerca",
+      "variante": null
+    },
+    {
+      "id": "take14",
+      "arquivo": "take14_cerca_poste.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: poste da cerca",
+      "job": "local",
+      "glb": "take14_cerca_poste.glb",
+      "textura": "take14_cerca_poste_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/cerca_poste.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.055,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.055,
+          1.14,
+          0.11
+        ],
+        "tamanho": [
+          0.11,
+          1.14,
+          0.11
+        ]
+      },
+      "asset_forge": "qt_cerca_poste",
+      "variante": null
+    },
+    {
+      "id": "take15",
+      "arquivo": "take15_portao_2m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: folha de 9 ripas com travessas, diagonal, dobradicas e trinco",
+      "job": "local",
+      "glb": "take15_portao_2m.glb",
+      "textura": "take15_portao_2m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/portao_2m.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.96,
+          1.14,
+          0.225
+        ],
+        "tamanho": [
+          1.96,
+          1.14,
+          0.225
+        ]
+      },
+      "asset_forge": "qt_portao",
+      "variante": null
+    },
+    {
+      "id": "take16",
+      "arquivo": "take16_muro_2m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: muro 0,8 m de pedra em fiadas com capa de lajes e musgo",
+      "job": "local",
+      "glb": "take16_muro_2m.glb",
+      "textura": "take16_muro_2m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/muro_2m.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          2.0,
+          0.82,
+          0.4
+        ],
+        "tamanho": [
+          2.0,
+          0.82,
+          0.4
+        ]
+      },
+      "asset_forge": "qt_muro",
+      "variante": null
+    },
+    {
+      "id": "take17",
+      "arquivo": "take17_poco.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: poco de pedra com telhadinho, sarilho com corda, manivela e balde",
+      "job": "local",
+      "glb": "take17_poco.glb",
+      "textura": "take17_poco_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/poco.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.82,
+          0.0,
+          -0.6472
+        ],
+        "max": [
+          0.82,
+          2.2,
+          0.6472
+        ],
+        "tamanho": [
+          1.64,
+          2.2,
+          1.2943
+        ]
+      },
+      "asset_forge": "qt_poco",
+      "variante": null
+    },
+    {
+      "id": "take18",
+      "arquivo": "take18_lenha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: 22 toras em 4 fiadas com aneis na ponta, 2 estacas",
+      "job": "local",
+      "glb": "take18_lenha.glb",
+      "textura": "take18_lenha_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/lenha.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.65,
+          -0.0,
+          -0.28
+        ],
+        "max": [
+          0.65,
+          0.75,
+          0.28
+        ],
+        "tamanho": [
+          1.3,
+          0.75,
+          0.56
+        ]
+      },
+      "asset_forge": "qt_lenha",
+      "variante": null
+    },
+    {
+      "id": "take19",
+      "arquivo": "take19_bigorna_velha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: bigorna enferrujada e trincada, outra silhueta, sobre bloco de pedra com musgo",
+      "job": "local",
+      "glb": "take19_bigorna_velha.glb",
+      "textura": "take19_bigorna_velha_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/bigorna_velha.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.28,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.3608,
+          0.6325,
+          0.19
+        ],
+        "tamanho": [
+          0.6408,
+          0.6325,
+          0.39
+        ]
+      },
+      "asset_forge": "qt_bigorna_velha",
+      "variante": null
+    },
+    {
+      "id": "take20",
+      "arquivo": "take20_poste_tocha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: poste de tabua velha, braco de ferro, cesto e chama",
+      "job": "local",
+      "glb": "take20_poste_tocha.glb",
+      "textura": "take20_poste_tocha_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/poste_tocha.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.11,
+          0.0,
+          -0.11
+        ],
+        "max": [
+          0.11,
+          2.22,
+          0.2385
+        ],
+        "tamanho": [
+          0.22,
+          2.22,
+          0.3485
+        ]
+      },
+      "asset_forge": "qt_poste_tocha",
+      "variante": null
+    },
+    {
+      "id": "take21",
+      "arquivo": "take21_mato.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote3: tufo de capim 0,52 x 0,42 m",
+      "job": "local",
+      "glb": "take21_mato.glb",
+      "textura": "take21_mato_textura.png",
+      "glb_no_jogo": "game/assets/modelos/quintal/mato.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.26,
+          0.0,
+          -0.2252
+        ],
+        "max": [
+          0.26,
+          0.42,
+          0.2252
+        ],
+        "tamanho": [
+          0.52,
+          0.42,
+          0.4503
+        ]
+      },
+      "asset_forge": "qt_mato",
+      "variante": null
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "canto de deposito montado e trecho de quintal com a carroca e o barril aprovados",
+      "job": "local"
+    }
+  ]
+}

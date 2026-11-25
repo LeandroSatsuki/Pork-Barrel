@@ -1,0 +1,807 @@
+{
+  "pedido": "provas r01, lote 1: manchas, restos, danos com pregos, queimar e artefatos no estilo A3",
+  "palavras_do_dono": "\"agora a gente tem que mexer nos placeholders, ne? Que estao no cenario\" (D032)",
+  "jogo": "Pork Barrel (Pork Barrel Assurance, logo PB)",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-23",
+  "keep": [
+    "estilo A3",
+    "barril",
+    "bigorna",
+    "parede",
+    "caibro"
+  ],
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_lama_pegada_bota.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "lama_pegada_bota.glb",
+      "prompt": "mancha (esfregar), roubo: trilha de pegadas; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "p_mancha_roubo",
+      "dimensoes_m": {
+        "min": [
+          -0.17,
+          0.002,
+          -0.3
+        ],
+        "max": [
+          0.17,
+          0.002,
+          0.3
+        ],
+        "tamanho": [
+          0.34,
+          0.0,
+          0.6
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_lama_pegada_casco.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "lama_pegada_casco.glb",
+      "prompt": "mancha (esfregar), gigante: pegadas de lama; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "p_mancha_gigante",
+      "dimensoes_m": {
+        "min": [
+          -0.325,
+          0.002,
+          -0.575
+        ],
+        "max": [
+          0.325,
+          0.002,
+          0.575
+        ],
+        "tamanho": [
+          0.65,
+          0.0,
+          1.15
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_fuligem_a.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "fuligem_a.glb",
+      "prompt": "mancha (esfregar), dragao: fuligem; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "p_mancha_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.002,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.002,
+          0.5
+        ],
+        "tamanho": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_fuligem_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "fuligem_b.glb",
+      "prompt": "mancha (esfregar), dragao: fuligem com brasinhas; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "p_mancha_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.002,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.002,
+          0.5
+        ],
+        "tamanho": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_vinho.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "vinho.glb",
+      "prompt": "mancha (esfregar), assassinato: mancha vermelha ('e vinho'); estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.002,
+          -0.45
+        ],
+        "max": [
+          0.5,
+          0.002,
+          0.45
+        ],
+        "tamanho": [
+          1.0,
+          0.0,
+          0.9
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_oleo.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "oleo.glb",
+      "prompt": "mancha (esfregar), geral: poca de oleo; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "mancha (esfregar)",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          0.002,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          0.002,
+          0.45
+        ],
+        "tamanho": [
+          0.9,
+          0.0,
+          0.9
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_escama_pequena_a.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "escama_pequena_a.glb",
+      "prompt": "resto (jogar fora), dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "p_resto_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.14,
+          0.0,
+          -0.1144
+        ],
+        "max": [
+          0.14,
+          0.05,
+          0.11
+        ],
+        "tamanho": [
+          0.28,
+          0.05,
+          0.2244
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_escama_pequena_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "escama_pequena_b.glb",
+      "prompt": "resto (jogar fora), dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "p_resto_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.125,
+          0.0,
+          -0.11
+        ],
+        "max": [
+          0.125,
+          0.05,
+          0.11
+        ],
+        "tamanho": [
+          0.25,
+          0.05,
+          0.22
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_escama_pequena_c.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "escama_pequena_c.glb",
+      "prompt": "resto (jogar fora), dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "p_resto_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.1337,
+          0.0,
+          -0.12
+        ],
+        "max": [
+          0.1337,
+          0.05,
+          0.12
+        ],
+        "tamanho": [
+          0.2675,
+          0.05,
+          0.24
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_telha_quebrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "telha_quebrada.glb",
+      "prompt": "resto (jogar fora), gigante; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "p_resto_gigante",
+      "dimensoes_m": {
+        "min": [
+          -0.185,
+          0.0,
+          -0.13
+        ],
+        "max": [
+          0.18,
+          0.06,
+          0.13
+        ],
+        "tamanho": [
+          0.365,
+          0.06,
+          0.26
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_tabua_quebrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "tabua_quebrada.glb",
+      "prompt": "resto (jogar fora), gigante; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "p_resto_gigante_b",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          -0.0,
+          -0.09
+        ],
+        "max": [
+          0.45,
+          0.07,
+          0.0908
+        ],
+        "tamanho": [
+          0.9,
+          0.07,
+          0.1808
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take12",
+      "arquivo": "take12_cacos_ceramica.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cacos_ceramica.glb",
+      "prompt": "resto (jogar fora), geral; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "resto (jogar fora)",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.2438,
+          0.0,
+          -0.1875
+        ],
+        "max": [
+          0.2375,
+          0.0375,
+          0.2
+        ],
+        "tamanho": [
+          0.4813,
+          0.0375,
+          0.3875
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take13",
+      "arquivo": "take13_prateleira_derretida.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "prateleira_derretida.glb",
+      "prompt": "dano (consertar com anel), slime; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "p_dano_prateleira",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          0.0165,
+          -0.16
+        ],
+        "max": [
+          0.45,
+          0.2325,
+          0.16
+        ],
+        "tamanho": [
+          0.9,
+          0.216,
+          0.32
+        ]
+      },
+      "pregos": 4
+    },
+    {
+      "id": "take14",
+      "arquivo": "take14_porta_chamuscada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "porta_chamuscada.glb",
+      "prompt": "dano (consertar com anel), dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "p_dano_porta",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.04
+        ],
+        "max": [
+          0.45,
+          1.8,
+          0.0662
+        ],
+        "tamanho": [
+          0.9,
+          1.8,
+          0.1062
+        ]
+      },
+      "pregos": 4
+    },
+    {
+      "id": "take15",
+      "arquivo": "take15_gaveta_arrombada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "gaveta_arrombada.glb",
+      "prompt": "dano (consertar com anel), roubo; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "p_dano_gaveta",
+      "dimensoes_m": {
+        "min": [
+          -0.35,
+          0.0,
+          -0.225
+        ],
+        "max": [
+          0.35,
+          0.51,
+          0.35
+        ],
+        "tamanho": [
+          0.7,
+          0.51,
+          0.575
+        ]
+      },
+      "pregos": 4
+    },
+    {
+      "id": "take16",
+      "arquivo": "take16_cofre_arrombado.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cofre_arrombado.glb",
+      "prompt": "dano (consertar com anel), roubo; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "p_dano_cofre",
+      "dimensoes_m": {
+        "min": [
+          -0.275,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.2875,
+          0.61,
+          0.3375
+        ],
+        "tamanho": [
+          0.5625,
+          0.61,
+          0.5875
+        ]
+      },
+      "pregos": 3
+    },
+    {
+      "id": "take17",
+      "arquivo": "take17_mesa_achatada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "mesa_achatada.glb",
+      "prompt": "dano (consertar com anel), gigante e outros; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "p_dano_mesa",
+      "dimensoes_m": {
+        "min": [
+          -0.5002,
+          0.0115,
+          -0.3
+        ],
+        "max": [
+          0.5002,
+          0.45,
+          0.3
+        ],
+        "tamanho": [
+          1.0004,
+          0.4385,
+          0.6
+        ]
+      },
+      "pregos": 5
+    },
+    {
+      "id": "take18",
+      "arquivo": "take18_cadeira_quebrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cadeira_quebrada.glb",
+      "prompt": "dano (consertar com anel), assassinato; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "dano (consertar com anel)",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.225,
+          0.0,
+          -0.2344
+        ],
+        "max": [
+          0.2516,
+          0.901,
+          0.2917
+        ],
+        "tamanho": [
+          0.4766,
+          0.901,
+          0.5261
+        ]
+      },
+      "pregos": 3
+    },
+    {
+      "id": "take19",
+      "arquivo": "take19_goteira.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "goteira.glb",
+      "prompt": "goteira (consertar com anel, no teto), slime; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "goteira (consertar com anel, no teto)",
+      "nome_no_gerador": "p_goteira",
+      "dimensoes_m": {
+        "min": [
+          -0.2,
+          -0.05,
+          -0.2
+        ],
+        "max": [
+          0.2,
+          -0.0,
+          0.2
+        ],
+        "tamanho": [
+          0.4,
+          0.05,
+          0.4
+        ]
+      },
+      "pregos": 2
+    },
+    {
+      "id": "take20",
+      "arquivo": "take20_pe_de_cabra.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "pe_de_cabra.glb",
+      "prompt": "queimar, roubo; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "queimar",
+      "nome_no_gerador": "p_queimar_cabra",
+      "dimensoes_m": {
+        "min": [
+          -0.325,
+          0.0038,
+          -0.0469
+        ],
+        "max": [
+          0.3297,
+          0.0525,
+          0.0594
+        ],
+        "tamanho": [
+          0.6547,
+          0.0487,
+          0.1062
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take21",
+      "arquivo": "take21_escama_grande.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "escama_grande.glb",
+      "prompt": "queimar, dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "queimar",
+      "nome_no_gerador": "p_queimar_escama",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.2184
+        ],
+        "max": [
+          0.25,
+          0.0813,
+          0.21
+        ],
+        "tamanho": [
+          0.5,
+          0.0813,
+          0.4284
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take22",
+      "arquivo": "take22_carta_lacrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "carta_lacrada.glb",
+      "prompt": "queimar, assassinato: carta de ameaca; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "queimar",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.11,
+          0.0,
+          -0.075
+        ],
+        "max": [
+          0.11,
+          0.0175,
+          0.075
+        ],
+        "tamanho": [
+          0.22,
+          0.0175,
+          0.15
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take23",
+      "arquivo": "take23_ovo_slime.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "ovo_slime.glb",
+      "prompt": "artefato, slime; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "art_slime",
+      "dimensoes_m": {
+        "min": [
+          -0.1688,
+          0.0,
+          -0.1581
+        ],
+        "max": [
+          0.1688,
+          0.4375,
+          0.1581
+        ],
+        "tamanho": [
+          0.3375,
+          0.4375,
+          0.3162
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take24",
+      "arquivo": "take24_dente_ouro_derretido.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "dente_ouro_derretido.glb",
+      "prompt": "artefato, dragao; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "art_dragao",
+      "dimensoes_m": {
+        "min": [
+          -0.1337,
+          0.0,
+          -0.11
+        ],
+        "max": [
+          0.1337,
+          0.22,
+          0.11
+        ],
+        "tamanho": [
+          0.2675,
+          0.22,
+          0.22
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take25",
+      "arquivo": "take25_saco_tesouro.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "saco_tesouro.glb",
+      "prompt": "artefato, roubo (em cima do barril); estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "art_roubo",
+      "dimensoes_m": {
+        "min": [
+          -0.2,
+          -0.0,
+          -0.14
+        ],
+        "max": [
+          0.2,
+          0.26,
+          0.2062
+        ],
+        "tamanho": [
+          0.4,
+          0.26,
+          0.3462
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take26",
+      "arquivo": "take26_cartola_ggg.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cartola_ggg.glb",
+      "prompt": "artefato, gigante; estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "art_gigante",
+      "dimensoes_m": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.25,
+          0.45,
+          0.25
+        ],
+        "tamanho": [
+          0.5,
+          0.45,
+          0.5
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take27",
+      "arquivo": "take27_chinelo_casco.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "chinelo_casco.glb",
+      "prompt": "artefato, gigante (alternativa); estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.09,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          0.09,
+          0.1563,
+          0.16
+        ],
+        "tamanho": [
+          0.18,
+          0.1563,
+          0.32
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "take28",
+      "arquivo": "take28_copinho_cafe_pb.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "copinho_cafe_pb.glb",
+      "prompt": "artefato, Pork Barrel (logo PB); estilo A3 (64 px/m, nearest)",
+      "tipo_prova": "artefato",
+      "nome_no_gerador": "-",
+      "dimensoes_m": {
+        "min": [
+          -0.0487,
+          0.0,
+          -0.0464
+        ],
+        "max": [
+          0.0851,
+          0.11,
+          0.0464
+        ],
+        "tamanho": [
+          0.1338,
+          0.11,
+          0.0927
+        ]
+      },
+      "pregos": 0
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote1.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "prompt": "5 faixas (manchas, restos, danos, queimar, artefatos), cada uma com a bigorna r03 na mesma escala"
+    }
+  ]
+}

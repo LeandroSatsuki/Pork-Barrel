@@ -1,0 +1,342 @@
+{
+  "pedido": "'continue... substituindo os placeholders que ta faltando' (dono). Visto no jogo: alem da cerca do quintal so ha horizonte liso, e pelas janelas nao se ve nada",
+  "lote": "lote 5 (fundo)",
+  "estado": "proposta (ainda nao vista pelo dono)",
+  "estilo": "A Pintado Quente, perspectiva atmosferica: A3f (fundo) e A3l (morro), janelas acesas quentes",
+  "keep": [
+    "estilo A3",
+    "kit r04b",
+    "barril",
+    "bigorna",
+    "carroca (lote 2)",
+    "quintal (lote 3)"
+  ],
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "custo": "0 (local)",
+  "criado_em": "2026-11-23",
+  "lista": "LISTA.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_casa_palha.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: casa vizinha de telhado de palha, enxaimel, chamine com fumaca (cartao)",
+      "job": "local",
+      "glb": "take01_casa_palha.glb",
+      "textura": "take01_casa_palha_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/casa_palha.glb",
+      "dimensoes_m": {
+        "min": [
+          -3.31,
+          0.0,
+          -3.1284
+        ],
+        "max": [
+          3.31,
+          10.75,
+          3.1284
+        ],
+        "tamanho": [
+          6.62,
+          10.75,
+          6.2569
+        ]
+      },
+      "asset_forge": "fd_casa_palha"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_casa_sobrado.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: sobrado de telha, 2 andares, janelas acesas, chamine com fumaca",
+      "job": "local",
+      "glb": "take02_casa_sobrado.glb",
+      "textura": "take02_casa_sobrado_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/casa_sobrado.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.81,
+          0.0,
+          -3.0619
+        ],
+        "max": [
+          2.81,
+          12.75,
+          3.0619
+        ],
+        "tamanho": [
+          5.62,
+          12.75,
+          6.1237
+        ]
+      },
+      "asset_forge": "fd_casa_sobrado"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_casa_puxado.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: casinha de meia-agua (puxado), telha, chamine com fumaca",
+      "job": "local",
+      "glb": "take03_casa_puxado.glb",
+      "textura": "take03_casa_puxado_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/casa_puxado.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.35,
+          0.0,
+          -2.1302
+        ],
+        "max": [
+          2.35,
+          9.05,
+          2.2802
+        ],
+        "tamanho": [
+          4.7,
+          9.05,
+          4.4104
+        ]
+      },
+      "asset_forge": "fd_casa_puxado"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_muro_rua_8m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: muro de pedra da rua, modulo de 8 m (pivo no canto, frente +Z)",
+      "job": "local",
+      "glb": "take04_muro_rua_8m.glb",
+      "textura": "take04_muro_rua_8m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/muro_rua_8m.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          8.0,
+          1.92,
+          0.6
+        ],
+        "tamanho": [
+          8.0,
+          1.92,
+          0.6
+        ]
+      },
+      "asset_forge": "fd_muro_rua"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_arvore_redonda.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: arvore de copa facetada redonda, 6 m",
+      "job": "local",
+      "glb": "take05_arvore_redonda.glb",
+      "textura": "take05_arvore_redonda_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/arvore_redonda.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.659,
+          0.0,
+          -2.659
+        ],
+        "max": [
+          2.659,
+          6.1,
+          2.659
+        ],
+        "tamanho": [
+          5.318,
+          6.1,
+          5.318
+        ]
+      },
+      "asset_forge": "fd_arvore_redonda"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_arvore_dupla.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: arvore de copa dupla (galho lateral), 6,5 m",
+      "job": "local",
+      "glb": "take06_arvore_dupla.glb",
+      "textura": "take06_arvore_dupla_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/arvore_dupla.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.3909,
+          0.0,
+          -2.3909
+        ],
+        "max": [
+          3.3421,
+          6.5,
+          2.3909
+        ],
+        "tamanho": [
+          5.7329,
+          6.5,
+          4.7817
+        ]
+      },
+      "asset_forge": "fd_arvore_dupla"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_pinheiro.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: pinheiro de 4 camadas, 8 m",
+      "job": "local",
+      "glb": "take07_pinheiro.glb",
+      "textura": "take07_pinheiro_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/pinheiro.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.0325,
+          0.0,
+          -2.0325
+        ],
+        "max": [
+          2.0325,
+          8.1,
+          2.0325
+        ],
+        "tamanho": [
+          4.0651,
+          8.1,
+          4.0651
+        ]
+      },
+      "asset_forge": "fd_pinheiro"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_morro_moinho.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: morro de roças em gomos com o moinho no topo (prenuncio do capitulo 2), 80 m de diametro, 25 m ate a ponta da pa",
+      "job": "local",
+      "glb": "take08_morro_moinho.glb",
+      "textura": "take08_morro_moinho_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/morro_moinho.glb",
+      "dimensoes_m": {
+        "min": [
+          -38.637,
+          0.0,
+          -38.637
+        ],
+        "max": [
+          38.637,
+          27.1292,
+          38.637
+        ],
+        "tamanho": [
+          77.2741,
+          27.1292,
+          77.2741
+        ]
+      },
+      "asset_forge": "fd_morro_moinho"
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_janela_vista.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: cartao 4 x 3 m pintado: rua de pedra, casa da frente com enxaimel e janela acesa, telhados, ceu",
+      "job": "local",
+      "glb": "take09_janela_vista.glb",
+      "textura": "take09_janela_vista_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/janela_vista.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.0
+        ],
+        "tamanho": [
+          4.0,
+          3.0,
+          0.0
+        ]
+      },
+      "asset_forge": "fd_janela_vista"
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_fumaca.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: fumaca solta (2 cartoes cruzados, alpha), 1,6 x 5 m",
+      "job": "local",
+      "glb": "take10_fumaca.glb",
+      "textura": "take10_fumaca_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/fumaca.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.8,
+          0.0,
+          -0.8
+        ],
+        "max": [
+          0.8,
+          5.0,
+          0.8
+        ],
+        "tamanho": [
+          1.6,
+          5.0,
+          1.6
+        ]
+      },
+      "asset_forge": "fd_fumaca"
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_campo_120m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote5: chao de fundo 120 x 120 m (capim, manchas de terra, a rua de terra com sulcos em z -12,5 a -3), topo em y = -0,02",
+      "job": "local",
+      "glb": "take11_campo_120m.glb",
+      "textura": "take11_campo_120m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/fundo/campo_120m.glb",
+      "dimensoes_m": {
+        "min": [
+          -60.0,
+          -0.3,
+          -60.0
+        ],
+        "max": [
+          60.0,
+          -0.02,
+          60.0
+        ],
+        "tamanho": [
+          120.0,
+          0.28,
+          120.0
+        ]
+      },
+      "asset_forge": "fd_campo"
+    },
+    {
+      "id": "ceu",
+      "arquivo": "ceu_fim_de_tarde.png",
+      "modelo": "script lote5_ceu.py",
+      "prompt": "ceu pixel de fim de tarde nublado, equiretangular 512 x 256",
+      "job": "local"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote5.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "quintal montado com o fundo, a carroca e a tocha; anel de cima; vista da janela",
+      "job": "local"
+    }
+  ]
+}

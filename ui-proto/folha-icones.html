@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Folha de ícones</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { overflow: auto; height: auto; }
+  body { padding: 12px; background: #2b1d2c; }
+  h1 { font: 32px var(--f-display); margin: 0 0 8px; color: var(--papel); }
+  .grade { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cel { background: #3a2a3c; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 12px var(--f-texto); }
+  .cel.claro { background: #f0dcae; color: #3a2232; }
+  .lin { display: flex; gap: 8px; align-items: end; }
+  .pal { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0 14px; }
+  .pal span { width: 24px; height: 24px; font: 10px var(--f-texto); color: #fff; display: flex; align-items: end; justify-content: center; text-shadow: 1px 1px 0 #000; }
+</style></head>
+<body>
+<h1>Folha de ícones: 1x e 4x, sobre escuro e sobre papel</h1>
+<div class="pal" id="pal"></div>
+<div class="grade" id="g"></div>
+<script src="pixel.js"></script>
+<script>
+for (const [k, v] of Object.entries(PAL)) { const s = document.createElement('span'); s.style.background = v; s.textContent = k; pal.appendChild(s); }
+for (const nome of Object.keys(SPR)) {
+  for (const claro of [false, true]) {
+    if (claro && SPR[nome].tam > 40) continue;
+    const cel = document.createElement('div'); cel.className = 'cel' + (claro ? ' claro' : '');
+    const lin = document.createElement('div'); lin.className = 'lin';
+    const a = spriteCanvas(nome); const b = spriteCanvas(nome);
+    const t = SPR[nome].tam; b.style.width = b.style.height = (t * 4) + 'px';
+    lin.append(a, b); cel.append(lin, document.createTextNode(nome)); g.appendChild(cel);
+  }
+}
+</script>
+</body></html>

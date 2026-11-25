@@ -1,0 +1,56 @@
+{
+ "description": "r14: Juninho leva \u00e0 fornalha o que foi largado na porta (olhando o caminho)",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 8
+  },
+  {
+   "aim": "resto",
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.06
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "goto": [
+    0.0,
+    1.6
+   ],
+   "timeout": 8
+  },
+  {
+   "aim": [
+    0.0,
+    0.4,
+    2.6
+   ],
+   "frames": 10
+  },
+  {
+   "button": "right",
+   "hold": 0.06
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "aim": [
+    0.0,
+    0.6,
+    0.3
+   ],
+   "frames": 12
+  },
+  {
+   "wait": 3.5
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Feel da corrida (FEEL §1): corre 0,3 s (Shift + direita, +X) e para.",
+  "events": [
+    { "t": 0.50, "action": "run", "pressed": true },
+    { "t": 0.50, "action": "move_right", "pressed": true },
+    { "t": 0.80, "action": "move_right", "pressed": false },
+    { "t": 0.80, "action": "run", "pressed": false }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Crítica r1: artefatos (a) ganância pura em coroas, teto de ~25% do contrato, e as relíquias com efeito se fundem nas cláusulas [recomendo]; (b) relíquias com efeito, como está.",
+      "de": "agente",
+      "em": "2026-11-22 13:53",
+      "resposta": "Recomendado: ganância em coroas, teto de ~25%. \"Não quero que seja um clone também de outros jogos... nosso toque, nosso diferencial.\" Toque proposto: o artefato é a coisa mais boba do lugar e o segurado reclama no laudo (conceito-r2 §6).",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T16:50:57",
+      "texto": "\"Sim, comece\" (fechou o conceito para o protótipo jogável)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "Artefatos para levar para casa",
+  "resumo": "Cada local tem 1–3 artefatos bobos e valiosos (a meia do gigante, a dentadura de ouro do ferreiro). Se o jogador os leva até a carroça, viram coroas (teto ~25% do contrato), e o segurado reclama no laudo: \"e cadê a minha dentadura?!\"",
+  "ordem": [
+    "O artefato brilha discreto; pegar mostra peso e valor",
+    "Carregar ocupa as duas mãos (não dá para limpar junto): escolha de risco",
+    "Bater o artefato perde valor com som de rachadura"
+  ],
+  "outro_lado": [
+    "Sem relíquias com efeito no protótipo: os efeitos vivem na árvore e nas cláusulas"
+  ],
+  "ferramentas": [
+    "Carroça na porta do local"
+  ],
+  "o_que_da_errado": [
+    "Se roubar rende mais que limpar, o jogo vira outro: valores calibrados no simulador de economia"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+ "description": "r21: a espiral nova (galeria \u2192 laborat\u00f3rio) vista do p\u00e9, do meio e de cima",
+ "steps": [
+  {
+   "wait": 0.8
+  },
+  {
+   "log": "pe"
+  },
+  {
+   "goto": [
+    2.6,
+    0.9,
+    2.4
+   ],
+   "timeout": 20
+  },
+  {
+   "aim": [
+    2.83,
+    3.6,
+    -2.83
+   ],
+   "frames": 12
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "log": "meio"
+  },
+  {
+   "goto": [
+    3.1,
+    -2.4,
+    3.1
+   ],
+   "timeout": 20,
+   "tol": 0.6
+  },
+  {
+   "aim": [
+    -0.69,
+    4.6,
+    -3.94
+   ],
+   "frames": 12
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "log": "cima"
+  },
+  {
+   "goto": [
+    -1.3,
+    -2.7,
+    4.0
+   ],
+   "timeout": 20
+  },
+  {
+   "aim": [
+    2.0,
+    2.6,
+    -3.46
+   ],
+   "frames": 12
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "aim": [
+    0,
+    0.5,
+    0
+   ],
+   "frames": 12
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

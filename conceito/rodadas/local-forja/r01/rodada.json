@@ -1,0 +1,113 @@
+{
+  "pedido": "rodada de estilo: 3 variantes (A Pintado Quente, B Saturado Vivo, C Forja Fria) × bigorna, barril, martelo",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_A_bigorna.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Pintado Quente (A): bigorna facetada (corpo octogonal chanfrado, chifre de 8 lados) sobre tronco de 10 lados; 0,83 x 0,6 m. Pintura procedural em pixel 64 px/m, nearest: madeira laranja com sombra puxada para o vinho, ferro cinza-roxo, filete amarelado de 1 px nas arestas de cima. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take01_A_bigorna.glb",
+      "textura": "take01_A_bigorna_textura.png",
+      "variante": "A",
+      "peca": "bigorna"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_A_barril.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Pintado Quente (A): barril de 10 aduelas com barriga e 4 aros de ferro; 0,9 m. Pintura procedural em pixel 64 px/m, nearest: madeira laranja com sombra puxada para o vinho, ferro cinza-roxo, filete amarelado de 1 px nas arestas de cima. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take02_A_barril.glb",
+      "textura": "take02_A_barril_textura.png",
+      "variante": "A",
+      "peca": "barril"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_A_martelo.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Pintado Quente (A): martelo de ferreiro, cabo de 8 lados com pegada de couro, cabeca octogonal com pena em cunha; 0,4 m. Pintura procedural em pixel 64 px/m, nearest: madeira laranja com sombra puxada para o vinho, ferro cinza-roxo, filete amarelado de 1 px nas arestas de cima. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take03_A_martelo.glb",
+      "textura": "take03_A_martelo_textura.png",
+      "variante": "A",
+      "peca": "martelo"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_B_bigorna.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Saturado Vivo (B): bigorna facetada (corpo octogonal chanfrado, chifre de 8 lados) sobre tronco de 10 lados; 0,83 x 0,6 m. Pintura procedural em pixel 64 px/m, nearest: cores saturadas (madeira laranja viva, ferro azul), filete limao, contorno escuro nas arestas fortes, musgo limao no pe. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take04_B_bigorna.glb",
+      "textura": "take04_B_bigorna_textura.png",
+      "variante": "B",
+      "peca": "bigorna"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_B_barril.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Saturado Vivo (B): barril de 10 aduelas com barriga e 4 aros de ferro; 0,9 m. Pintura procedural em pixel 64 px/m, nearest: cores saturadas (madeira laranja viva, ferro azul), filete limao, contorno escuro nas arestas fortes, musgo limao no pe. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take05_B_barril.glb",
+      "textura": "take05_B_barril_textura.png",
+      "variante": "B",
+      "peca": "barril"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_B_martelo.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Saturado Vivo (B): martelo de ferreiro, cabo de 8 lados com pegada de couro, cabeca octogonal com pena em cunha; 0,4 m. Pintura procedural em pixel 64 px/m, nearest: cores saturadas (madeira laranja viva, ferro azul), filete limao, contorno escuro nas arestas fortes, musgo limao no pe. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take06_B_martelo.glb",
+      "textura": "take06_B_martelo_textura.png",
+      "variante": "B",
+      "peca": "martelo"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_C_bigorna.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Forja Fria (C): bigorna facetada (corpo octogonal chanfrado, chifre de 8 lados) sobre tronco de 10 lados; 0,83 x 0,6 m. Pintura procedural em pixel 64 px/m, nearest: base fria azul-petroleo escura, filete laranja so nas arestas viradas para a forja, calor so no metal quente e nas brasas. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take07_C_bigorna.glb",
+      "textura": "take07_C_bigorna_textura.png",
+      "variante": "C",
+      "peca": "bigorna"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_C_barril.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Forja Fria (C): barril de 10 aduelas com barriga e 4 aros de ferro; 0,9 m. Pintura procedural em pixel 64 px/m, nearest: base fria azul-petroleo escura, filete laranja so nas arestas viradas para a forja, calor so no metal quente e nas brasas. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take08_C_barril.glb",
+      "textura": "take08_C_barril_textura.png",
+      "variante": "C",
+      "peca": "barril"
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_C_martelo.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "Forja Fria (C): martelo de ferreiro, cabo de 8 lados com pegada de couro, cabeca octogonal com pena em cunha; 0,4 m. Pintura procedural em pixel 64 px/m, nearest: base fria azul-petroleo escura, filete laranja so nas arestas viradas para a forja, calor so no metal quente e nas brasas. Rampas de 4 tons + tinta + filete, aglomerados de 2-4 texels sem pixel solto, oclusao nas frestas.",
+      "job": "local",
+      "glb": "take09_C_martelo.glb",
+      "textura": "take09_C_martelo_textura.png",
+      "variante": "C",
+      "peca": "martelo"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r01.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "linhas = variantes A/B/C, colunas = bigorna/barril/martelo, mesma camera 3/4 e mesma escala",
+      "job": "local"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"description": "Critico: toca o sino logo de cara (testa CR-01).", "steps": [{"wait": 0.5}, {"press": "interact", "hold": 0.8}, {"wait": 7.0}, {"press": "confirmar", "hold": 0.1}, {"wait": 1.0}]}

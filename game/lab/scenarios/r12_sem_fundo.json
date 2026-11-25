@@ -1,0 +1,26 @@
+{
+ "description": "r12: Balde Sem Fundo — clica num resto e ele some",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 8
+  },
+  {
+   "aim": "resto",
+   "frames": 8
+  },
+  {
+   "button": "left",
+   "hold": 0.06
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "wait": 1.0
+  }
+ ]
+}

@@ -1,0 +1,1035 @@
+{
+ "description": "Robô limpa tudo no M (dragao, contrato-seed 2): {\"mancha\": 9, \"resto\": 6, \"dano\": [5, 5], \"goteira\": [], \"guardar\": 6, \"queimar\": 1, \"brasa\": 3}",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "brasa"
+  },
+  {
+   "goto": "perto:brasa",
+   "timeout": 6
+  },
+  {
+   "aim": "brasa",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    160,
+    120
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "brasa"
+  },
+  {
+   "goto": "perto:brasa",
+   "timeout": 6
+  },
+  {
+   "aim": "brasa",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    160,
+    120
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "brasa"
+  },
+  {
+   "goto": "perto:brasa",
+   "timeout": 6
+  },
+  {
+   "aim": "brasa",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    160,
+    120
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "jogar fora"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "consertar dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "log": "consertar dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "wait_until": "lab_anel_pronto",
+   "timeout": 2.0
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.12
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "guardar"
+  },
+  {
+   "goto": "perto:guardar",
+   "timeout": 7
+  },
+  {
+   "aim": "guardar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:slot",
+   "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "queimar"
+  },
+  {
+   "goto": "perto:queimar",
+   "timeout": 7
+  },
+  {
+   "aim": "queimar",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.08
+  },
+  {
+   "wait": 0.15
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "aim": "fogo",
+   "frames": 4
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "log": "levar ao carro"
+  },
+  {
+   "goto": "perto:artefato",
+   "timeout": 10
+  },
+  {
+   "aim": "artefato",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "goto": "perto:carroca",
+   "timeout": 16,
+   "olhar": true
+  },
+  {
+   "aim": "carroca",
+   "frames": 30
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "release": "left"
+  },
+  {
+   "wait": 0.8
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 6.5
+  }
+ ]
+}

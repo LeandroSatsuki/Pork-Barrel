@@ -1,0 +1,793 @@
+{
+ "description": "Critico: limpa tudo que achar (mancha, resto, dano em rodizio) e toca o sino. (controles de 22/11: 1º clique pega, 2º arremessa para a mira, direito larga)",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "dano"
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "mancha"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 0.1
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 7.0
+  },
+  {
+   "press": "confirmar",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.0
+  }
+ ]
+}

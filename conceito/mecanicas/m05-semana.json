@@ -1,0 +1,42 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Trilha da jam (uma por jogo): (a) Simulation & management [recomendo], (b) Puzzle & casual, (c) Action & adventure. A trilha da ElevenLabs corre em paralelo se usarmos voz/som deles.",
+      "de": "agente",
+      "em": "2026-11-22 13:50",
+      "resposta": "Simulation & management. \"Acho que é o correto.\" ElevenLabs liberado; \"se faltar token, você me fala\". Áudio não pode soar artificial nem estourar.",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T16:50:57",
+      "texto": "\"Sim, comece\" (fechou o conceito para o protótipo jogável)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "A semana (estrutura roguelite)",
+  "resumo": "Uma run = uma semana de trabalho do escritório: 3 a 5 contratos, o cenário cresce de tamanho (sala → mais cômodos) ao longo da semana, e o chefe cobra uma cota em coroas. Bateu a cota: segue. Falhou: demitido, e parte do dinheiro vai para a árvore.",
+  "ordem": [
+    "Segunda: contrato fácil; sexta: contrato grande com sinistro duplo",
+    "Entre contratos: escolher 1 de 3 cláusulas (bônus da run, como cartas)",
+    "Fim da semana: cota conferida, cena cômica de promoção ou demissão"
+  ],
+  "outro_lado": [
+    "A cota sobe a cada semana sobrevivida"
+  ],
+  "ferramentas": [
+    "Cláusulas que mudam regras: \"Letra miúda\" (manchas valem dobrado), \"Estagiário goblin\" (limpa uma prova por minuto), \"Seguro do seguro\" (1 prova esquecida não conta)"
+  ],
+  "o_que_da_errado": [
+    "Perder tudo dói demais na 1ª run: a primeira semana é quase garantida",
+    "Cláusula só de % não se sente: toda cláusula muda um verbo, uma regra ou o visual"
+  ]
+}

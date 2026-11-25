@@ -1,0 +1,12 @@
+{
+  "description": "ESC pausa e despausa; R reinicia o contrato (volta ao início com o mesmo seed).",
+  "steps": [
+    {"wait": 0.5},
+    {"press": "pausa", "hold": 0.1},
+    {"wait": 0.5},
+    {"press": "pausa", "hold": 0.1},
+    {"wait": 0.5},
+    {"press": "restart", "hold": 0.1},
+    {"wait": 1.0}
+  ]
+}

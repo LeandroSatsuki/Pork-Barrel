@@ -1,0 +1,42 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Crítica r1: tamanho da árvore na jam: (a) ~12 nós em 3 ramos agora, crescendo depois que o núcleo for aprovado [recomendo]; (b) grande desde o protótipo (5 ramos).",
+      "de": "agente",
+      "em": "2026-11-22 13:53",
+      "resposta": "3 ramos agora e maior depois. \"Não é uma guilda, né? Vai ser do nosso escritório.\" Quer ver os ramos antes: \"não seja só aumento de recompensa, aumento de velocidade... mais criativo\". Ramos propostos no conceito-r2 §7.",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T14:28:21",
+      "texto": "\"Sim, siga\" (aprovou a árvore do escritório r1 e a fusão do reenquadrar em Esconder + Desculpa boba)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "Árvore do escritório (meta-progressão incremental)",
+  "resumo": "Quadro de cortiça no escritório, com barbante entre os papéis. 3 ramos de 6 nós (Maleta, Lábia, Contatos). Todo nó muda um verbo, uma regra, um visual ou traz alguém; +% só como degrau. Lista completa no conceito-r2 §7.",
+  "ordem": [
+    "Maleta: Tapete Enrolável, Esfregão de Três Cabeças, Espuma Teimosa, Martelo de Arremesso, · Bolsos fundos, Vassoura-Ventania",
+    "Lábia: Culpar o Gato, Letra Miúda, Carimbo Pesado, Hora do Chá, · Comissão gorda, Dois Contratos na Mesa",
+    "Contatos: Estagiário Goblin, Rato Faxineiro, Corvo Fofoqueiro, Primo Marceneiro, · Rede de contatos, Bode Comilão"
+  ],
+  "outro_lado": [
+    "Novos cenários (moinho, torre) também entram pela árvore"
+  ],
+  "ferramentas": [
+    "Simulador de progressão (tools/pacing-sim) para contar as runs até fechar a árvore"
+  ],
+  "o_que_da_errado": [
+    "Árvore enorme e rasa cansa: cada nó com uma frase e uma prévia animada no hover",
+    "Nó que não se percebe em jogo é cortado"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+ "description": "Primeiro minuto com as dicas (1º contrato da run): para em cada dica para a captura.",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "log": "dica esfregar"
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 5,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "wait": 0.8
+  },
+  {
+   "log": "dica resto"
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "log": "dica fornalha"
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 7
+  },
+  {
+   "aim": "dano",
+   "frames": 6
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "log": "dica martelo"
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 0.32
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "description": "Levar ao carro: gira a câmera de uma vez carregando; o artefato bate e quebra em cacos.",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "quebrar"
+  },
+  {
+   "goto": "perto:artefato",
+   "timeout": 8
+  },
+  {
+   "aim": "artefato",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "mouse": [
+    1500,
+    0
+   ],
+   "frames": 3
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "mouse": [
+    -1500,
+    0
+   ],
+   "frames": 3
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "release": "left"
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 6.5
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"description": "r18b: pega um resto, larga no fundo do quintal (Forja G) e espera; antes da correção ele leva 'puf' para o meio da oficina",
+ "steps": [{"wait": 0.6},
+  {"goto": "perto:resto", "timeout": 8}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.2},
+  {"log": "quintal"}, {"goto": [0.5, 7.6], "timeout": 12}, {"aim": [1.2, 0.0, 8.6], "frames": 8}, {"button": "left", "hold": 0.05},
+  {"log": "largou no quintal"}, {"wait": 6.0}, {"log": "fim"}]}

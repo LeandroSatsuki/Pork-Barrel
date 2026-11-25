@@ -1,0 +1,5 @@
+{"description": "r18: leva um resto até o terreiro, joga na água antes da roda e olha a roda cuspir",
+ "steps": [{"wait": 0.6},
+  {"goto": "perto:resto", "timeout": 8}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.2},
+  {"goto": [2.4, -10.2], "timeout": 25}, {"aim": [0.0, -0.1, -10.4], "frames": 8}, {"button": "left", "hold": 0.05}, {"wait": 0.2},
+  {"aim": [0.0, 0.6, -13.6], "frames": 12}, {"wait": 4.5}]}

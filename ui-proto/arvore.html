@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Árvore do escritório</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .tx { position: absolute; color: var(--tinta); white-space: nowrap; }
+  .no { position: absolute; width: 40px; height: 40px; }
+  .no.degrau { width: 28px; height: 28px; }
+  .no canvas.cartao { position: absolute; left: 0; top: 0; }
+  .no canvas.spr { position: absolute; }
+  .no .pino { position: absolute; left: 50%; top: -3px; margin-left: -4px; }
+  .no .preco { position: absolute; top: 41px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; align-items: center; padding: 0 3px 0 1px; height: 13px;
+    background: var(--papel); border: 1px solid var(--k-contorno); font: 16px/1 var(--f-display); color: var(--tinta); }
+  .no.degrau .preco { top: 29px; }
+  .no .preco canvas { position: static; margin-top: -1px; }
+  .no.caro .preco { color: var(--cera-2); }
+  .no.travado .preco, .no.portao .preco { display: none; }
+  .no.comprado .preco { display: none; }
+  .no.disponivel { cursor: pointer; }
+  .no.disponivel::after { content: ''; position: absolute; inset: -3px; border: 1px solid var(--ouro-1); animation: piscar .6s steps(2) infinite; pointer-events: none; }
+  .no.disponivel:hover { transform: translateY(-1px); }
+  @keyframes piscar { 50% { border-color: transparent; } }
+  .no .cad { position: absolute; right: -4px; bottom: -4px; }
+  .no.batida { animation: batida .18s steps(1); }
+  @keyframes batida { 0% { transform: translateY(1px) scaleY(.95); } 50% { transform: translateY(1px); } 100% { transform: none; } }
+  .no.revela canvas.spr { animation: revela .5s steps(1); }
+  @keyframes revela { 0%, 40% { filter: brightness(3); } 41%, 70% { filter: none; } 71%, 85% { filter: brightness(2); } 100% { filter: none; } }
+
+  .etiqueta { position: absolute; }
+  .etiqueta canvas { position: absolute; left: 0; top: 0; }
+  .etiqueta span { position: absolute; left: 0; width: 100%; text-align: center; font: 20px/1 var(--f-display); color: var(--tinta); top: 2px; }
+  .botao { cursor: pointer; }
+  .botao:hover { transform: translateY(-1px); }
+  .moeda-voa { position: absolute; z-index: 30; pointer-events: none; }
+  .poeira { position: absolute; width: 2px; height: 2px; background: var(--papel-3); z-index: 31; pointer-events: none; }
+  .pino-cai { position: absolute; z-index: 32; pointer-events: none; }
+</style></head>
+<body>
+<div class="revisao">
+  <button id="bMais">+500</button><button id="bReset">reiniciar</button><button id="bLang">PT / EN</button>
+</div>
+<script src="pixel.js"></script>
+<script>
+const S = {
+  maleta: ['MALETA', 'BRIEFCASE'], labia: ['LÁBIA', 'SMOOTH TALK'], contatos: ['CONTATOS', 'CONTACTS'],
+  voltar: ['Escritório', 'Office'], raiz: ['ESCRITÓRIO', 'THE OFFICE'],
+  portao: ['Depois do protótipo.', 'After the prototype.'],
+  precisa: ['Precisa do anterior.', 'Needs the one below.'],
+};
+// ramos e nós (GDD §7 para os 6 do protótipo; conceito-r2 §7 para o resto). Custos do feel.gd (×2,5).
+const RAMOS = [
+  { id: 'maleta', x: 112, nos: [
+    { id: 'espuma', spr: 'espuma', custo: 300, proto: true, n: ['Espuma Teimosa', 'Stubborn Foam'], d: ['Onde você esfregou continua limpando sozinho por 3 s.', 'Where you scrubbed keeps cleaning by itself for 3 s.'] },
+    { id: 'tapete', spr: 'tapete', custo: 500, proto: true, n: ['Tapete Enrolável', 'Roll-up Rug'], d: ['Libera Esconder: solte o tapete sobre uma mancha do chão. Conta 70%.', 'Unlocks Hide: drop the rug on a floor stain. Counts 70%.'] },
+    { id: 'esfregao3', spr: 'esfregao3', n: ['Esfregão de Três Cabeças', 'Three-Headed Mop'], d: ['O esfregão vira três e limpa uma faixa larga.', 'The mop splits in three and cleans a wide strip.'] },
+    { id: 'martelo', spr: 'martelo_arremesso', n: ['Martelo de Arremesso', 'Throwing Hammer'], d: ['Jogue o martelo num dano longe: ele conserta e volta.', 'Throw the hammer at a far damage: it fixes it and comes back.'] },
+    { id: 'bolsos', spr: 'bolso16', degrau: true, n: ['Bolsos Fundos', 'Deep Pockets'], d: ['Carrega 2 objetos de uma vez.', 'Carry 2 objects at once.'] },
+    { id: 'vassoura', spr: 'vassoura', n: ['Vassoura-Ventania', 'Gale Broom'], d: ['Um arremesso puxa os restos de perto junto, numa bola de lixo.', 'One throw drags nearby debris along in a ball of trash.'] },
+  ]},
+  { id: 'labia', x: 320, nos: [
+    { id: 'cha', spr: 'cha', custo: 375, proto: true, n: ['Hora do Chá', 'Tea Time'], d: ['Uma vez por contrato, segure T: o relógio para por 10 s.', 'Once per contract, hold T: the clock stops for 10 s.'] },
+    { id: 'gato', spr: 'gato', custo: 625, proto: true, n: ['Culpar o Gato', 'Blame the Cat'], d: ['No laudo, a prova mais cara que ficou vira "foi o gato" e não é paga.', 'On the report, the priciest leftover becomes "the cat did it" and is not paid.'] },
+    { id: 'letra', spr: 'letra_miuda', n: ['Letra Miúda', 'Fine Print'], d: ['O contrato mostra 1 prova dourada que vale o triplo.', 'The contract shows 1 golden piece of evidence worth triple.'] },
+    { id: 'carimbo', spr: 'carimbo', n: ['Carimbo Pesado', 'Heavy Stamp'], d: ['O carimbo final vira um tempo de clique. Perfeito = laudo em dobro.', 'The final stamp becomes a timed click. Perfect = double report.'] },
+    { id: 'gorda', spr: 'saco16', degrau: true, n: ['Comissão Gorda', 'Fat Commission'], d: ['+10% do que não foi pago.', '+10% of what was not paid.'] },
+    { id: 'dois', spr: 'dois_contratos', n: ['Dois Contratos na Mesa', 'Two Contracts on the Desk'], d: ['Chegam 2 contratos por dia e você escolhe.', 'Two contracts arrive each day and you pick one.'] },
+  ]},
+  { id: 'contatos', x: 528, nos: [
+    { id: 'corvo', spr: 'corvo', custo: 375, proto: true, n: ['Corvo Fofoqueiro', 'Gossip Crow'], d: ['Nos últimos 30 s, um corvo pousa sobre as 3 últimas provas.', 'In the last 30 s, a crow lands on the last 3 pieces of evidence.'] },
+    { id: 'goblin', spr: 'goblin', custo: 750, proto: true, n: ['Estagiário Goblin', 'Goblin Intern'], d: ['O que você larga perto da porta ele leva até a fornalha.', 'Whatever you drop by the door, he carries to the furnace.'] },
+    { id: 'rato', spr: 'rato', n: ['Rato Faxineiro', 'Janitor Rat'], d: ['Come sozinho as migalhas perto dele. A barriga cresce.', 'Eats nearby crumbs on his own. His belly grows.'] },
+    { id: 'primo', spr: 'serrote', n: ['Primo Marceneiro', 'Carpenter Cousin'], d: ['Todo contrato já chega com um dano consertado (ele cobra 1 coroa).', 'Every contract arrives with one damage fixed (he charges 1 crown).'] },
+    { id: 'rede', spr: 'bota16', degrau: true, n: ['Rede de Contatos', 'Network'], d: ['O goblin anda mais rápido.', 'The goblin walks faster.'] },
+    { id: 'bode', spr: 'bode', n: ['Bode Comilão', 'Hungry Goat'], d: ['Um ralo que te segue pelo local.', 'A drain that follows you around the site.'] },
+  ]},
+];
+const INICIAL = { economias: 520, comprados: ['espuma', 'cha'] };
+let estado = JSON.parse(JSON.stringify(INICIAL));
+
+function el(tag, cls, css, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; }
+const px = v => v + 'px';
+function pos(e, x, y) { e.style.left = px(x); e.style.top = px(y); return e; }
+
+const palco = el('div', 'palco', {}, document.body);
+
+// ---------- quadro de cortiça com moldura de madeira ----------
+function quadro() {
+  // placa escura de madeira e ameixa (V ~0,30), no tom do 3D
+  const c = document.createElement('canvas'); c.width = 640; c.height = 360; c.className = 'camada';
+  const g = c.getContext('2d'); const f = (col, x, y, w = 1, h = 1) => { g.fillStyle = PAL[col] || col; g.fillRect(x, y, w, h); };
+  const BASE = '#4a2c3c', SEAM = '#2e1a28', LUZ = '#5c3848', VEIO = '#3e2432';
+  f(BASE, 0, 0, 640, 360);
+  const R = rnd(42);
+  for (let y = 0, i = 0; y < 360; y += 24, i++) {
+    f(LUZ, 0, y + 1, 640, 1); f(SEAM, 0, y, 640, 1);
+    const off = (i * 173) % 260;
+    for (let x = off; x < 640; x += 260) { f(SEAM, x, y, 1, 24); f(LUZ, x + 1, y + 1, 1, 22); }
+    for (let k = 0; k < 7; k++) { // veio em aglomerados de 2-3 px
+      const gx = Math.floor(R() * 620), gy = y + 5 + Math.floor(R() * 14), L = 8 + Math.floor(R() * 20);
+      f(VEIO, gx, gy, L, 1); f(VEIO, gx + 3, gy + 1, Math.max(3, L - 9), 1);
+    }
+  }
+  // moldura 8 px
+  f('K', 0, 0, 640, 8); f('K', 0, 352, 640, 8); f('K', 0, 0, 8, 360); f('K', 632, 0, 8, 360);
+  f('O', 1, 1, 638, 3); f('D', 1, 4, 638, 3); f('O', 1, 1, 3, 358); f('D', 4, 4, 3, 352);
+  f('p', 1, 353, 638, 3); f('k', 1, 356, 638, 3); f('p', 633, 1, 3, 358); f('k', 636, 1, 3, 358);
+  f('K', 8, 8, 624, 1); f('K', 8, 8, 1, 344);
+  return c;
+}
+palco.appendChild(quadro());
+const fios = document.createElement('canvas'); fios.width = 640; fios.height = 360; fios.className = 'camada'; palco.appendChild(fios);
+const gf = fios.getContext('2d');
+
+// ---------- posições ----------
+const ROWS = [266, 220, 174, 128, 82, 38];
+const NOS = {};
+RAMOS.forEach(r => r.nos.forEach((n, i) => {
+  n.ramo = r; n.i = i;
+  const tam = n.degrau ? 28 : 40;
+  n.cx = r.x + (i % 2 ? 20 : -20); n.cy = ROWS[i] + 20;
+  n.x = n.cx - tam / 2; n.y = n.cy - tam / 2; n.tam = tam;
+  NOS[n.id] = n;
+}));
+const RAIZ = { cx: 320, cy: 338 };
+
+function estadoDe(n) {
+  if (!n.proto) return 'portao';
+  if (estado.comprados.includes(n.id)) return 'comprado';
+  const ant = n.i > 0 ? n.ramo.nos[n.i - 1] : null;
+  if (ant && !estado.comprados.includes(ant.id)) return 'travado';
+  return estado.economias >= n.custo ? 'disponivel' : 'caro';
+}
+
+// barbante: curva com barriga, plotada pixel a pixel, com sombra de 1 px
+function barbante(a, b, barriga, cor, sombra = true) {
+  const passos = Math.max(Math.abs(b.cx - a.cx), Math.abs(b.cy - a.cy)) * 2;
+  let ux = null, uy = null;
+  for (let k = 0; k <= passos; k++) {
+    const t = k / passos;
+    const x = Math.round(a.cx + (b.cx - a.cx) * t + barriga * 4 * t * (1 - t) * .35);
+    const y = Math.round(a.cy + (b.cy - a.cy) * t + barriga * 4 * t * (1 - t));
+    if (x === ux && y === uy) continue; ux = x; uy = y;
+    if (sombra) { gf.fillStyle = PAL.K; gf.fillRect(x, y + 2, 1, 1); }
+    gf.fillStyle = cor; gf.fillRect(x, y, 1, 2);
+  }
+}
+let tensao = {}; // barriga por ligação (anima ao comprar)
+function desenhaFios() {
+  gf.clearRect(0, 0, 640, 360);
+  RAMOS.forEach(r => {
+    const n0 = r.nos[0];
+    const st0 = estadoDe(n0);
+    barbante(RAIZ, n0, tensao['raiz-' + n0.id] ?? 3, PAL.X);
+    r.nos.forEach((n, i) => {
+      if (i === 0) return;
+      const a = r.nos[i - 1], k = a.id + '-' + n.id;
+      const sa = estadoDe(a), sn = estadoDe(n);
+      const viva = sa === 'comprado' && n.proto;
+      const cor = viva ? (sn === 'comprado' ? PAL.X : PAL.r) : (n.proto ? '#9a7a78' : '#7a5a6a');
+      barbante(a, n, tensao[k] ?? (viva ? 3 : 9), cor, viva);
+    });
+  });
+}
+
+// ---------- nós ----------
+function cartao(st, tam) {
+  const o = (st === 'portao' || st === 'travado') ? { base: '#b7a283', meio: '#9c8670', esc: '#7d6a62' } : {};
+  const c = papel(tam, tam, { manchas: false, ...o }); c.className = 'cartao'; c.style.width = c.style.height = px(tam);
+  if (st === 'comprado') { // canto dourado: "já é seu"
+    const g = c.getContext('2d');
+    for (let i = 0; i < 9; i++) { g.fillStyle = PAL.Y; g.fillRect(1, 1 + i, 9 - i, 1); g.fillStyle = PAL.y; g.fillRect(1, 1 + i, Math.max(0, 6 - i), 1); g.fillStyle = PAL.G; g.fillRect(9 - i, 1 + i, 1, 1); }
+  }
+  return c;
+}
+function montaNo(n) {
+  const st = estadoDe(n);
+  let d = NOS[n.id].el;
+  if (!d) { d = el('div', 'no' + (n.degrau ? ' degrau' : ''), {}, palco); NOS[n.id].el = d; d.onclick = () => comprar(n); }
+  d.innerHTML = ''; d.className = 'no ' + (n.degrau ? 'degrau ' : '') + st; pos(d, n.x, n.y);
+  d.appendChild(cartao(st, n.tam));
+  const icTam = SPR[n.spr].tam;
+  const ic = (st === 'portao' || st === 'travado') ? spriteCanvas(n.spr, { apagado: st === 'travado' ? .7 : .58 }) : spriteCanvas(n.spr);
+  pos(ic, (n.tam - icTam) / 2, (n.tam - icTam) / 2); d.appendChild(ic);
+  const pino = spriteCanvas(st === 'comprado' ? 'pino' : 'pino_lata'); pino.classList.add('pino'); d.appendChild(pino);
+  if (st === 'travado' || st === 'portao') { const cd = spriteCanvas('cadeado16'); cd.classList.add('cad'); cd.style.position = 'absolute'; d.appendChild(cd); }
+  if (n.custo) {
+    const p = el('div', 'preco', {}, d); p.appendChild(spriteCanvas('moeda16')); p.appendChild(document.createTextNode(n.custo));
+    if (n.degrau) p.style.top = '29px';
+  }
+  const nota = st === 'portao' ? `<br><i style="color:var(--tinta-fraca)">${T(S.portao)}</i>` : st === 'travado' ? `<br><i style="color:var(--tinta-fraca)">${T(S.precisa)}</i>` : '';
+  const custo = n.custo && st !== 'comprado' ? `<br><span class="custo">${n.custo}</span>` : '';
+  d.dataset.dica = `<b>${T(n.n)}</b>${T(n.d)}${custo}${nota}`;
+}
+function montaTudo() { Object.values(NOS).forEach(montaNo); desenhaFios(); econ.textContent = estado.economias; }
+
+// ---------- etiquetas: ramos, raiz, economias, voltar ----------
+function etiqueta(x, y, w, h, txt, opt = {}) {
+  const e = el('div', 'etiqueta' + (opt.botao ? ' botao' : ''), { width: px(w), height: px(h) }, palco); pos(e, x, y);
+  e.appendChild(papel(w, h, { manchas: false, ...(opt.papel || {}) }));
+  const s = el('span', '', opt.css || {}, e); s.innerHTML = txt;
+  if (opt.pino !== false) { const p = spriteCanvas(opt.pinoSpr || 'pino'); p.style.position = 'absolute'; p.style.left = px(w / 2 - 4); p.style.top = '-3px'; e.appendChild(p); }
+  return e;
+}
+RAMOS.forEach(r => etiqueta(r.x - 44, 12, 88, 18, T(S[r.id])));
+// raiz: plaquinha de latão
+const raiz = etiqueta(RAIZ.cx - 44, RAIZ.cy - 9, 88, 18, T(S.raiz), { papel: { base: 'y', meio: 'Y', esc: 'G' }, pinoSpr: 'pino_lata' });
+// economias
+const ec = etiqueta(554, 330, 72, 20, '', { pino: false, css: { textAlign: 'left' } });
+const mc = spriteCanvas('moeda16'); mc.style.position = 'absolute'; pos(mc, 6, 2); ec.appendChild(mc);
+const econ = el('span', '', { left: '24px', width: 'auto', top: '2px' }, ec);
+ec.dataset.dica = LANG ? '<b>Savings</b>From promoted weeks.' : '<b>Economias</b>Vêm das semanas em que você foi promovido.';
+// voltar
+const vt = etiqueta(14, 330, 86, 20, '◂ ' + T(S.voltar), { pino: false, botao: true });
+vt.onclick = () => location.href = 'contrato.html' + location.search;
+
+// ---------- compra: moedas voam, prego bate, barbante estica ----------
+function espera(ms) { return new Promise(r => setTimeout(r, ms)); }
+async function comprar(n) {
+  if (estadoDe(n) !== 'disponivel') return;
+  const de = { x: 560, y: 334 };
+  // moedas: 5 moedas pulam das economias até o cartão, em passos
+  const total = n.custo, ini = estado.economias;
+  for (let k = 0; k < 5; k++) {
+    const m = spriteCanvas('moeda16'); m.classList.add('moeda-voa'); palco.appendChild(m); pos(m, de.x, de.y);
+    const dx = n.cx - 8 - de.x, dy = n.cy - 8 - de.y;
+    m.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${dx * .5}px, ${dy * .5 - 30}px)` }, { transform: `translate(${dx}px, ${dy}px)` }],
+      { duration: 360, delay: k * 60, easing: 'steps(9)', fill: 'forwards' });
+    setTimeout(() => m.remove(), 360 + k * 60);
+  }
+  const t0 = performance.now();
+  await new Promise(res => { const f = now => { const k = Math.min(1, (now - t0) / 600); econ.textContent = Math.round(ini - total * k); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+  estado.economias -= total; estado.comprados.push(n.id);
+  // o percevejo vermelho cai do alto e bate
+  const pino = spriteCanvas('pino'); pino.classList.add('pino-cai'); palco.appendChild(pino); pos(pino, n.cx - 4, n.y - 3);
+  await pino.animate([{ transform: 'translateY(-26px)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 140, easing: 'steps(3)', fill: 'forwards' }).finished;
+  pino.remove();
+  montaNo(n); n.el.classList.add('batida');
+  palco.style.setProperty('--s', palco.style.transform);
+  for (let k = 0; k < 6; k++) {
+    const p = el('div', 'poeira', {}, palco); pos(p, n.cx - 2, n.y);
+    const dx = (k - 2.5) * 5, dy = -4 - (k % 3) * 3;
+    p.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${dx}px, ${dy}px)` }, { transform: `translate(${dx * 1.4}px, ${dy + 8}px)`, opacity: 0 }], { duration: 320, easing: 'steps(6)', fill: 'forwards' });
+    setTimeout(() => p.remove(), 340);
+  }
+  // barbante até o nó: estica de frouxo para esticado, com um balanço
+  const ant = n.i > 0 ? n.ramo.nos[n.i - 1] : null;
+  const k = ant ? ant.id + '-' + n.id : 'raiz-' + n.id;
+  const prox = n.ramo.nos[n.i + 1]; const kp = prox ? n.id + '-' + prox.id : null;
+  for (const b of [12, 0, -3, 4, 1, 3]) { tensao[k] = b; if (kp) tensao[kp] = 9 - (12 - b) / 2; desenhaFios(); await espera(55); }
+  delete tensao[k]; if (kp) delete tensao[kp];
+  montaTudo();
+  if (prox) { prox.el.classList.add('revela'); setTimeout(() => prox.el.classList.remove('revela'), 520); }
+}
+
+encaixar([{ el: palco, x: 0, y: 0 }], 640, 360);
+ligarDica(palco);
+montaTudo();
+document.fonts.ready.then(() => document.body.dataset.pronto = 1);
+if (params.has('comprar')) setTimeout(() => comprar(NOS[params.get('comprar')]), 400);
+
+bMais.onclick = () => { estado.economias += 500; montaTudo(); };
+bReset.onclick = () => { estado = JSON.parse(JSON.stringify(INICIAL)); montaTudo(); };
+const go = q => { const u = new URLSearchParams(location.search); for (const [k, v] of Object.entries(q)) v === null ? u.delete(k) : u.set(k, v); location.search = u.toString(); };
+bLang.onclick = () => go({ lang: window.LANG ? null : 'en' });
+</script>
+</body></html>

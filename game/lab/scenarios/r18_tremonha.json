@@ -1,0 +1,8 @@
+{"description": "r18: pega um resto, sobe ao mezanino e joga na tremonha; depois joga outro no canal e olha a roda",
+ "steps": [{"wait": 0.6},
+  {"goto": "perto:resto", "timeout": 8}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.2},
+  {"goto": [2.55, -1.6], "timeout": 8}, {"goto": [2.55, -4.2], "timeout": 6}, {"goto": [2.5, -4.75], "timeout": 4},
+  {"aim": "tremonha", "frames": 10}, {"wait": 0.3}, {"button": "left", "hold": 0.05}, {"wait": 2.5},
+  {"goto": [2.55, -1.6], "timeout": 6}, {"goto": "perto:resto", "timeout": 8}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.2},
+  {"goto": "perto:fornalha", "timeout": 8}, {"aim": "fornalha", "frames": 6}, {"button": "left", "hold": 0.05}, {"wait": 0.3},
+  {"goto": [1.6, -7.6], "timeout": 12}, {"aim": [0.0, 0.4, -10.5], "frames": 10}, {"wait": 6.0}]}

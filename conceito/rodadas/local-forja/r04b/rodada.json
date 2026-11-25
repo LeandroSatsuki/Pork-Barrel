@@ -1,0 +1,313 @@
+{
+  "pedido": "passe r04b no kit (so textura), seguindo critica-engine.md da r04: rodape escuro e sujo (base), manchas de reboco com motivos diferentes por peca e variante, menos contraste e ~15% de tijolo exposto, reboco um tom mais escuro e frio, tablado (piso_2x2_b) mais escuro e acinzentado",
+  "palavras_do_dono": "Sim, faca o kit",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-22",
+  "base": "r04/critica-engine.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_parede_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: parede_2x3",
+      "job": "local",
+      "glb": "take01_parede_2x3.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "asset_forge": "parede_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_parede_2x3_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: parede_2x3_b",
+      "job": "local",
+      "glb": "take02_parede_2x3_b.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "asset_forge": "parede_2x3",
+      "variante_textura": "b"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_parede_porta_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: parede_porta_2x3",
+      "job": "local",
+      "glb": "take03_parede_porta_2x3.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.325
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.325
+        ]
+      },
+      "asset_forge": "parede_porta_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_porta.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: porta",
+      "job": "local",
+      "glb": "take04_porta.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.975,
+          2.0875,
+          0.15
+        ],
+        "tamanho": [
+          0.975,
+          2.0875,
+          0.15
+        ]
+      },
+      "asset_forge": "porta",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_parede_janela_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: parede_janela_2x3",
+      "job": "local",
+      "glb": "take05_parede_janela_2x3.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          -0.0187
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3312
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "parede_janela_2x3",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_piso_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: piso_2x2",
+      "job": "local",
+      "glb": "take06_piso_2x2.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "piso_2x2",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_piso_2x2_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: piso_2x2_b",
+      "job": "local",
+      "glb": "take07_piso_2x2_b.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "piso_2x2",
+      "variante_textura": "b"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_teto_viga.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: teto_viga",
+      "job": "local",
+      "glb": "take08_teto_viga.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "max": [
+          4.0,
+          0.3,
+          0.25
+        ],
+        "tamanho": [
+          4.0,
+          0.3,
+          0.25
+        ]
+      },
+      "asset_forge": "teto_viga",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_teto_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: teto_2x2",
+      "job": "local",
+      "glb": "take09_teto_2x2.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.1,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "teto_2x2",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_canto.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: canto",
+      "job": "local",
+      "glb": "take10_canto.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.35,
+          3.0,
+          0.35
+        ],
+        "tamanho": [
+          0.35,
+          3.0,
+          0.35
+        ]
+      },
+      "asset_forge": "canto",
+      "variante_textura": "default"
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_parede_2x3_c.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "kit r04b: parede_2x3_c",
+      "job": "local",
+      "glb": "take11_parede_2x3_c.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "asset_forge": "parede_2x3",
+      "variante_textura": "c"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_r04b.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "canto de sala montado: r04 a esquerda, r04b a direita, mesma camera",
+      "job": "local"
+    }
+  ]
+}

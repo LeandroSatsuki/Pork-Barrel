@@ -1,0 +1,87 @@
+# GDD: Frame & Deny (protótipo)
+
+Dono do arquivo: `game-designer`. Mudanças por Change Request, com o changelog no fim.
+Base: o conceito assinado em 22/11 (D017), `conceito/conceito-r2.md`, `conceito/mecanicas/*.json` e `FEEL.md`.
+Escopo deste GDD: o **protótipo pequeno e completo**, para o portão "divertido sem arte?". Uma semana com 3 contratos na forja, 3 sinistros, 3 verbos, laudo, cláusulas e 6 nós da árvore.
+
+## 1. Fantasia em uma frase
+Você é o corretor cara de pau que some com as provas de um sinistro bobo antes do Fiscal chegar. Cada prova apagada vira moeda no seu bolso.
+
+## 2. Mapa da experiência (telas e cenas)
+| # | Tela/cena | Para que existe | Sai para |
+|---|---|---|---|
+| 1 | **Título** | Nome, "Jogar", idioma (EN/PT), volume | 2 |
+| 2 | **Escritório (2D)**: mesa com o contrato do dia | Ler o sinistro bobo, ver o tempo e o valor; quebrar o selo. Botão para o quadro da árvore | 3 ou 6 |
+| 3 | **Local: a forja** (1ª pessoa) | O loop: esfregar, jogar fora, consertar, levar o artefato. Relógio na tela | 4 |
+| 4 | **Laudo** (2D, sobre o local congelado) | As provas restantes linha por linha, com o lugar; o carimbo; a comissão | 5 |
+| 5 | **Cláusula** (2D): escolher 1 de 3 cartas | Decisão da run | 2 (próximo dia) |
+| 5b | **Fim da semana** | Cota conferida: promovido (continua) ou demitido (fim da run) | 6 |
+| 6 | **Quadro da árvore** (2D) | Gastar as economias em nós que mudam o jogo | 2 (nova semana) |
+
+## 3. O loop do contrato (2:30 no tamanho P)
+1. **Contrato** sorteado: cenário (forja) × tamanho (P, M ou G conforme o dia) × sinistro (slime, gigante ou dragão) × segurado. Ele mostra o motivo bobo, o **valor pedido** e o tempo.
+2. **Local:** o gerador espalha as provas do kit do sinistro sobre as superfícies da forja (§4). O jogador entra pela porta. A carroça fica do lado de fora da porta e a fornalha é o ralo.
+3. **Ações** (§5). Cada prova fechada tira o valor dela do pedido do segurado e manda moedas para a bolsa.
+4. **Fim:** o relógio zera, ou o jogador segura **E** no sino. O laudo lista as provas restantes (o que sobrou é pago ao segurado). **Comissão = valor pedido − soma das provas restantes** + artefato levado + bônus de pressa (1 coroa por segundo que sobrou, **só se o jogador tirou 80% ou mais do pedido**). A comissão nunca fica negativa.
+
+## 4. Sinistros: o kit de provas (coerente com o sinistro)
+| Sinistro | Motivo bobo (exemplos) | Manchas (esfregar) | Restos (jogar fora) | Danos (consertar) | Prova que cresce |
+|---|---|---|---|---|---|
+| **Slime** | "o slime veio só tomar água" | 4–6 poças e respingos verde-limão (chão e parede) | 4–6 bolhas de gosma (pegáveis) | prateleira derretida (1) | **gota do teto**: a cada 20 s cria uma poça nova embaixo, até tampar a goteira (martelar o teto) |
+| **Gigante** | "tropeçou no telhado" | 4–6 pegadas enormes de lama | 3–5 telhas/tábuas + **a meia gigante** (artefato) | viga torta, mesa achatada (2) | nenhuma |
+| **Dragão** | "espirrou, estava resfriado" | 4–6 manchas de fuligem | 4–6 escamas | porta chamuscada (1) | **brasa**: se não for apagada (esfregar) em 30 s, cria uma mancha de fuligem em volta |
+
+Valor de cada prova: mancha 15–25, resto 10–20, dano 30–45. Valor pedido no tamanho P = soma das provas (~250–320). Artefato: 1 por contrato, até 25% do pedido. É a coisa mais boba do lugar, e o segurado reclama no laudo.
+
+## 5. Verbos (números no `FEEL.md`)
+- **Esfregar:** clicar na mancha, segurar e mexer o mouse. A sujeira sai sob o cursor e a mancha fecha a 96%.
+- **Jogar fora:** clicar no resto para pegar; arremessar soltando com o mouse em movimento ou com o clique direito. A fornalha engole o que chega perto da boca (ajuda de mira) e arrota moedas.
+- **Consertar:** clicar no dano para martelar. São 3 marteladas; dentro do ritmo, o conserto é perfeito (+50%).
+- **Artefato:** pegar como um resto, só que pesado (andar 60% mais devagar). Levar até a carroça.
+- **Mira:** contorno que pulsa e ícone do verbo no alvo. Nos últimos 30 s, as provas restantes brilham.
+
+## 6. A semana (roguelite)
+- 3 contratos: segunda **P**, quarta **M**, sexta **G**. Cota da semana 1: **65% da soma dos 3 pedidos**, em comissão somada. Ela é 65% da soma dos pedidos da semana e sobe +15% a cada semana sobrevivida.
+- Depois de cada contrato, escolha **1 de 3 cláusulas**, sorteadas de um conjunto de 6. Valem até o fim da semana:
+  1. **Letra Miúda:** manchas valem o dobro.
+  2. **Seguro do Seguro:** a prova esquecida mais cara não entra no laudo.
+  3. **Fornalha Faminta:** o ralo puxa restos num raio de 1,5 m.
+  4. **Botas de Espuma:** correr deixa um rastro que limpa as manchas do chão por onde passa.
+  5. **Martelo Leve:** a janela da martelada perfeita dobra.
+  6. **Contrato Relâmpago:** −30 s nos próximos contratos, +50% no valor pedido.
+- **Fim da semana:** bateu a cota = promovido, e todas as comissões viram economias. Falhou = demitido: 50% das comissões da semana viram economias e a run acaba.
+
+## 7. A árvore do escritório (protótipo: 6 nós, 2 por ramo)
+| Ramo | Nó | Custo | Efeito visível |
+|---|---|---|---|
+| Maleta | **Espuma Teimosa** | 120 | onde você esfregou, continua limpando sozinho por 3 s |
+| Maleta | **Tapete Enrolável** | 200 | libera *Esconder*: soltar o tapete sobre uma mancha do chão conta 70% do valor |
+| Lábia | **Hora do Chá** | 150 | uma vez por contrato, segurar **T**: o relógio para por 10 s |
+| Lábia | **Culpar o Gato** | 250 | no laudo, a prova restante mais cara vira "foi o gato" e não é paga |
+| Contatos | **Corvo Fofoqueiro** | 150 | nos últimos 30 s, um corvo pousa sobre as 3 últimas provas |
+| Contatos | **Estagiário Goblin** | 300 | o que você larga perto da porta ele leva até a fornalha |
+
+A árvore completa de 18 nós (`conceito-r2.md` §7) entra depois do portão.
+
+## 8. Recursos e fluxo
+Comissão (por contrato) → soma na semana contra a cota → economias (entre runs) → nós da árvore. Não há outra moeda.
+
+## 9. Tuning inicial (a calibrar com o `tools/pacing-sim` e o dono)
+- Pedido do P ~280, do M ~420, do G ~600. Tempo P 2:30, M 3:30, G 4:30.
+- Meta para o jogador mediano na 1ª semana: deixar 10–25% do valor no laudo e bater a cota com folga pequena.
+- Meta de progressão: fechar os 6 nós em 4–6 semanas.
+
+## 10. Interface e idioma
+- Idiomas: inglês (padrão) e português. Todo texto sai de uma tabela de tradução.
+- HUD: relógio `m:ss` no topo central, valor pedido do segurado (diminuindo) em cima à esquerda, bolsa em cima à direita, mira no centro.
+- Mouse e teclado; o jogo responde ao redimensionar a janela.
+
+## Changelog
+| Data | Mudança | Motivo |
+|---|---|---|
+| 2026-11-22 | Primeira versão (protótipo) | Portão do conceito assinado (D017) |
+| 2026-11-22 | CR-01: pressa só com 80% limpo; comissão mínima 0; demitido = 50% das comissões da semana | O greybox mostrou que tocar o sino no segundo 0 batia a cota sem limpar nada |
+| 2026-11-22 | CR-02 (crítica de jogabilidade r1): tempos P/M/G 100/140/180 s; pressa 0,5/s; cota = 65% da soma dos pedidos da semana, +15% por semana; custos dos nós ×2,5; pegar/arremessar por clique alternado; dicas do 1º contrato; "clique para começar" no Web | O robô limpava o P em 24–56 s, sem pressão; a árvore fechava na 1ª semana; o arremesso por flick errava 4 de 6 |
+| 2026-11-22 | CR-03 (D019): as ações e os acontecimentos passam a seguir `conceito/conceito-r3-acoes.md` §1–§6. Esfregar igual; consertar com anel (3–5 pregos, 0,8 s, ±0,06/±0,15); guardar por contorno (encaixe só no certo); queimar com fole (8 bombadas, −10%/s parado); artefato segurando (2,7 m/s, quebra acima de 3,5 m/s, metade do valor); erro custa tempo ou valor, nunca prova de outro tipo; acontecimentos do protótipo: slime, dragão e roubo (gigante sai do sorteio até o próximo portão) | Rodada 1: "está muito fácil", "cada ação atrelada a um tipo" |
+| 2026-11-22 | r3b: pregos_P 4 e guardar_P 5 (orquestrador) | O robô limpava slime e dragão em ~33 s de 100 s; a tensão vem da carga de ações, sem cortar tempo (o dono pediu para não aumentar tempo) |
+| 2026-11-23 | CR-05 (D034): §7 passa a ser a árvore r2 de `conceito/arvore-r2.md` (18 nós, 3 ramos). Os 6 nós do protótipo saem. D035: o dano consertado troca para o modelo inteiro | O dono: "a árvore incremental não está me dando coisas legais de começo" |

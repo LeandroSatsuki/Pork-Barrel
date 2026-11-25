@@ -1,0 +1,76 @@
+{
+  "pitch": "Você é o corretor de seguros mais cara de pau do reino. Um slime fez a festa na forja, um gigante tropeçou no telhado, um dragão espirrou porque estava resfriado. O segurado quer o dinheiro; você tem 3 minutos para sumir com as provas: esfregar, esconder, consertar, jogar no fogo. O que não for pago vai para o seu bolso. E se sobrar alguma prova, sempre dá para dizer que \"foi o gato\".",
+  "fantasia": "Ser o burocrata desonesto que salva o próprio bolso na correria, com a satisfação de ver a bagunça sumir e o carimbo NEGADO bater.",
+  "tom": "Absurdo e bobo de cara: \"nossa, que absurdo\". Motivos e desculpas bobas; o contrato é só pretexto, nada de burocracia séria.",
+  "pilares": [
+    {
+      "nome": "Toda ação paga na hora",
+      "texto": "Cada clique tem resposta visual no 1º quadro, som e moedas voando. Se não se vê acontecer, não entra."
+    },
+    {
+      "nome": "Regras fixas, montagem sorteada",
+      "texto": "Contrato de ~3 min; a run é uma semana com cota. O sorteio monta o contrato (cenário, tamanho, sinistro); as regras nunca mudam e tudo aparece no contrato antes de assinar."
+    },
+    {
+      "nome": "Upgrade que se vê",
+      "texto": "A árvore muda verbos, ferramentas, regras e ajudantes. Porcentagem só como passagem."
+    },
+    {
+      "nome": "A piada é o sistema",
+      "texto": "O humor sai do contrato sorteado, das desculpas plantadas e do laudo, não de diálogo longo."
+    }
+  ],
+  "elenco": [
+    {
+      "nome": "Mãos e ferramentas do corretor (1ª pessoa)",
+      "papel": "esfregão, martelo, mão, carimbo",
+      "peca": "maos-ferramentas",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Cenário 1: a forja do ferreiro (P, M, G)",
+      "papel": "primeiro cenário, em 3 tamanhos",
+      "peca": "local-forja",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Kits de prova dos 3 sinistros",
+      "papel": "slime (gosma verde), gigante (lama, viga, meia), dragão (fuligem, escamas, brasa)",
+      "peca": "provas",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Segurados (retratos)",
+      "papel": "3 caricaturas para o contrato e o laudo",
+      "peca": "segurados",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Fiscal (retrato)",
+      "papel": "aparece no laudo",
+      "peca": "fiscal",
+      "obrigatorio": true
+    },
+    {
+      "nome": "UI de contratos em pixel art",
+      "papel": "contrato, selo, relógio, laudo, carimbo",
+      "peca": "ui-contratos",
+      "obrigatorio": true
+    },
+    {
+      "nome": "Escritório do corretor (hub)",
+      "papel": "mesa e o quadro de cortiça da árvore",
+      "peca": "escritorio",
+      "obrigatorio": true
+    }
+  ],
+  "elenco_fechado": true,
+  "referencias": [
+    "referencias/dono/01..07 (imagens do dono)",
+    "Quest Cleaners (MagmaDev): feel das interações",
+    "Delver: 3D com texturas pixeladas",
+    "Goblin Cleanup, R.E.P.O."
+  ],
+  "rascunho_do_agente": false,
+  "nota": "Pitch r2 redigido pelo agente a partir do que o dono disse no chat; o dono aprovou com \"Sim, comece\" em 22/11."
+}

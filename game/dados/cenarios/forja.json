@@ -1,0 +1,1534 @@
+{
+ "_sobre": "Cenário A Forja (D033, ROTEIRO.md). Um cenário é dados: salas (retângulo no chão xz em metros, teto, obstáculos, paredes onde cabem provas, marcos para o laudo), portas entre salas (rota do robô e do jogador), e por tamanho P/M/G: quais salas existem, onde fica a carroça, onde ficam a estante e o painel (mobília de guardar) e a trilha de pegadas do roubo. A montagem 3D de cada sala está em scripts/local/sala.gd (função 'montagem'). Vetores: [x, y, z] ou [x, z] no chão. Moinho, Torre, Porto e Mansão seguem o mesmo formato.",
+ "id": "forja",
+ "salas": {
+  "oficina": {
+   "montagem": "oficina_forja",
+   "ret": [
+    -3.0,
+    -3.0,
+    3.0,
+    3.0
+   ],
+   "teto": true,
+   "provas": true,
+   "nome": "l_sala_oficina",
+   "obst": [
+    [
+     [
+      0.0,
+      -2.2
+     ],
+     0.95
+    ],
+    [
+     [
+      0.0,
+      -1.2
+     ],
+     0.75
+    ],
+    [
+     [
+      -0.7,
+      -0.1
+     ],
+     0.6
+    ],
+    [
+     [
+      -1.5,
+      -1.9
+     ],
+     0.55
+    ],
+    [
+     [
+      0.0,
+      2.45
+     ],
+     0.75
+    ]
+   ],
+   "paredes": {
+    "n": {
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "plano": -3.0,
+     "u": [
+      -2.4,
+      2.4
+     ],
+     "excl": [
+      [
+       -1.0,
+       1.0
+      ]
+     ]
+    },
+    "s": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "plano": 3.0,
+     "u": [
+      -2.4,
+      2.4
+     ],
+     "excl": [
+      [
+       -0.8,
+       0.8
+      ]
+     ]
+    },
+    "o": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "plano": -3.0,
+     "u": [
+      -2.4,
+      2.4
+     ],
+     "excl": [
+      [
+       -1.15,
+       1.15
+      ]
+     ]
+    },
+    "l": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "plano": 3.0,
+     "u": [
+      -2.4,
+      2.4
+     ],
+     "excl": []
+    }
+   },
+   "marcos": {
+    "perto_fornalha": [
+     0.0,
+     -2.0
+    ],
+    "perto_bigorna": [
+     -0.7,
+     -0.1
+    ],
+    "perto_barril": [
+     -1.5,
+     -1.9
+    ],
+    "perto_porta": [
+     0.0,
+     2.8
+    ],
+    "perto_janela": [
+     -2.9,
+     0.0
+    ]
+   },
+   "janelas": [
+    {
+     "glb": "fundo/janela_vista",
+     "pos": [
+      -5.3,
+      0.4,
+      0.0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  "deposito": {
+   "montagem": "deposito_kit",
+   "ret": [
+    3.3,
+    -1.0,
+    7.3,
+    3.0
+   ],
+   "teto": true,
+   "provas": true,
+   "nome": "l_sala_deposito",
+   "obst": [
+    [
+     [
+      3.9,
+      -0.6
+     ],
+     0.65
+    ],
+    [
+     [
+      3.7,
+      0.55
+     ],
+     0.5
+    ],
+    [
+     [
+      4.55,
+      2.62
+     ],
+     0.6
+    ],
+    [
+     [
+      5.6,
+      2.75
+     ],
+     0.5
+    ],
+    [
+     [
+      6.6,
+      2.75
+     ],
+     0.5
+    ],
+    [
+     [
+      6.75,
+      1.8
+     ],
+     0.6
+    ],
+    [
+     [
+      6.6,
+      -0.5
+     ],
+     0.35
+    ],
+    [
+     [
+      5.4,
+      -0.72
+     ],
+     0.45
+    ],
+    [
+     [
+      3.7,
+      2.0
+     ],
+     0.5
+    ]
+   ],
+   "paredes": {
+    "dn": {
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "plano": -1.0,
+     "u": [
+      3.7,
+      6.9
+     ],
+     "excl": [
+      [
+       4.5,
+       6.9
+      ]
+     ]
+    },
+    "dl": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "plano": 7.3,
+     "u": [
+      -0.6,
+      2.6
+     ],
+     "excl": [
+      [
+       -0.75,
+       1.45
+      ],
+      [
+       1.2,
+       3.0
+      ]
+     ]
+    },
+    "ds": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "plano": 3.0,
+     "u": [
+      3.7,
+      6.9
+     ],
+     "excl": [
+      [
+       3.9,
+       7.2
+      ]
+     ]
+    }
+   },
+   "marcos": {
+    "perto_caixotes": [
+     3.9,
+     -0.4
+    ],
+    "perto_prateleiras": [
+     6.0,
+     2.4
+    ]
+   },
+   "props": [
+    {
+     "glb": "deposito/prateleira_alta",
+     "pos": [
+      7.1,
+      0,
+      3.0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "col": {
+      "caixa": [
+       2.01,
+       2.4,
+       0.5
+      ],
+      "centro": [
+       6.095,
+       1.2,
+       2.75
+      ]
+     }
+    },
+    {
+     "glb": "deposito/caixote_g_pb",
+     "pos": [
+      3.9,
+      0,
+      -0.62
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "col": {
+      "caixa": [
+       1.0,
+       0.6,
+       0.64
+      ],
+      "centro": [
+       3.9,
+       0.3,
+       -0.62
+      ]
+     }
+    },
+    {
+     "glb": "deposito/caixote_p",
+     "pos": [
+      3.8,
+      0.6,
+      -0.6
+     ],
+     "rot": [
+      0,
+      12,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.5,
+       0.5,
+       0.54
+      ],
+      "centro": [
+       3.8,
+       0.85,
+       -0.6
+      ]
+     }
+    },
+    {
+     "glb": "deposito/caixote_g",
+     "pos": [
+      4.55,
+      0,
+      2.62
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "col": {
+      "caixa": [
+       1.0,
+       0.6,
+       0.64
+      ],
+      "centro": [
+       4.55,
+       0.3,
+       2.62
+      ]
+     }
+    },
+    {
+     "glb": "deposito/saco_carvao",
+     "pos": [
+      3.62,
+      0,
+      0.3
+     ],
+     "rot": [
+      0,
+      80,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.42,
+       0.66,
+       0.5
+      ],
+      "centro": [
+       3.62,
+       0.33,
+       0.3
+      ]
+     }
+    },
+    {
+     "glb": "deposito/saco_farinha",
+     "pos": [
+      3.65,
+      0,
+      0.82
+     ],
+     "rot": [
+      0,
+      100,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.42,
+       0.66,
+       0.5
+      ],
+      "centro": [
+       3.65,
+       0.33,
+       0.82
+      ]
+     }
+    },
+    {
+     "glb": "deposito/tonel",
+     "pos": [
+      6.75,
+      0,
+      1.8
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ],
+     "col": {
+      "cil": [
+       0.5,
+       1.17
+      ],
+      "centro": [
+       6.75,
+       0.585,
+       1.8
+      ]
+     }
+    },
+    {
+     "glb": "deposito/escada",
+     "pos": [
+      6.6,
+      0,
+      -0.4
+     ],
+     "rot": [
+      -15,
+      0,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.55,
+       1.2,
+       0.3
+      ],
+      "centro": [
+       6.6,
+       0.6,
+       -0.55
+      ]
+     }
+    },
+    {
+     "glb": "deposito/barras_ferro",
+     "pos": [
+      5.4,
+      0,
+      -0.72
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "col": {
+      "caixa": [
+       1.06,
+       0.25,
+       0.42
+      ],
+      "centro": [
+       5.4,
+       0.125,
+       -0.72
+      ]
+     }
+    },
+    {
+     "glb": "deposito/lampiao",
+     "pos": [
+      3.3,
+      1.7,
+      0.0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "luz": {
+      "cor": [
+       1.0,
+       0.7,
+       0.4
+      ],
+      "energia": 1.6,
+      "alcance": 5.0
+     }
+    }
+   ],
+   "janelas": [
+    {
+     "glb": "fundo/janela_vista",
+     "pos": [
+      9.6,
+      0.4,
+      2.0
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    }
+   ],
+   "janela_parede": {
+    "lado": "leste",
+    "z0": 1.0
+   }
+  },
+  "quintal": {
+   "montagem": "quintal_terra",
+   "ret": [
+    -4.0,
+    3.3,
+    4.0,
+    9.3
+   ],
+   "teto": false,
+   "provas": true,
+   "nome": "l_sala_quintal",
+   "obst": [
+    [
+     [
+      2.6,
+      8.0
+     ],
+     1.15
+    ],
+    [
+     [
+      3.55,
+      6.6
+     ],
+     0.3
+    ],
+    [
+     [
+      -3.2,
+      4.6
+     ],
+     0.8
+    ],
+    [
+     [
+      -2.4,
+      7.6
+     ],
+     0.95
+    ],
+    [
+     [
+      -0.6,
+      8.6
+     ],
+     0.45
+    ],
+    [
+     [
+      0.0,
+      3.9
+     ],
+     0.6
+    ]
+   ],
+   "paredes": {},
+   "marcos": {
+    "perto_carroca": [
+     2.6,
+     8.0
+    ],
+    "perto_lenha": [
+     -3.2,
+     4.6
+    ]
+   },
+   "props": [
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      -4,
+      0,
+      9.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      -4,
+      0,
+      7.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      -4,
+      0,
+      5.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_poste",
+     "pos": [
+      -4,
+      0,
+      3.3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_poste",
+     "pos": [
+      -3.35,
+      0,
+      3.3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      4,
+      0,
+      9.3
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/portao_2m",
+     "pos": [
+      2,
+      0,
+      9.3
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      0,
+      0,
+      9.3
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/cerca_2m",
+     "pos": [
+      -2,
+      0,
+      9.3
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/muro_2m",
+     "pos": [
+      4,
+      0,
+      3.3
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/muro_2m",
+     "pos": [
+      4,
+      0,
+      5.3
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/muro_2m",
+     "pos": [
+      4,
+      0,
+      7.3
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "glb": "quintal/poco",
+     "pos": [
+      -2.4,
+      0,
+      7.6
+     ],
+     "rot": [
+      0,
+      15,
+      0
+     ],
+     "col": {
+      "cil": [
+       0.8,
+       1.0
+      ],
+      "centro": [
+       -2.4,
+       0.5,
+       7.6
+      ]
+     }
+    },
+    {
+     "glb": "quintal/lenha",
+     "pos": [
+      -3.2,
+      0,
+      4.6
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.56,
+       0.75,
+       1.3
+      ],
+      "centro": [
+       -3.2,
+       0.375,
+       4.6
+      ]
+     }
+    },
+    {
+     "glb": "quintal/bigorna_velha",
+     "pos": [
+      -0.6,
+      0,
+      8.6
+     ],
+     "rot": [
+      0,
+      30,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.6,
+       0.63,
+       0.5
+      ],
+      "centro": [
+       -0.6,
+       0.315,
+       8.6
+      ]
+     }
+    },
+    {
+     "glb": "quintal/poste_tocha",
+     "pos": [
+      3.55,
+      0,
+      6.6
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "col": {
+      "caixa": [
+       0.25,
+       2.2,
+       0.25
+      ],
+      "centro": [
+       3.55,
+       1.1,
+       6.6
+      ]
+     },
+     "luz": {
+      "cor": [
+       1.0,
+       0.62,
+       0.32
+      ],
+      "energia": 1.5,
+      "alcance": 4.5
+     }
+    }
+   ],
+   "chao": {
+    "x": [
+     -4,
+     4
+    ],
+    "z": [
+     3.3,
+     9.3
+    ],
+    "terra": "quintal/chao_terra",
+    "grama": "quintal/chao_terra_grama",
+    "grama_frac": 0.4
+   },
+   "mato": {
+    "n": 18,
+    "seed": 4,
+    "glb": "quintal/mato"
+   }
+  },
+  "fora": {
+   "montagem": "fora_kit",
+   "ret": [
+    -2.0,
+    3.3,
+    2.0,
+    7.3
+   ],
+   "teto": false,
+   "provas": false,
+   "nome": "l_fora",
+   "obst": [],
+   "paredes": {},
+   "marcos": {}
+  }
+ },
+ "portas": [
+  {
+   "a": "oficina",
+   "b": "deposito",
+   "pos": [
+    3.15,
+    2.0
+   ],
+   "normal": [
+    1,
+    0
+   ]
+  },
+  {
+   "a": "oficina",
+   "b": "quintal",
+   "pos": [
+    0.0,
+    3.15
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "a": "oficina",
+   "b": "fora",
+   "pos": [
+    0.0,
+    3.15
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  }
+ ],
+ "mobilia": {
+  "oficina": {
+   "estante_off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "painel_off": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "obst": {
+    "oficina": [
+     [
+      [
+       2.6,
+       -1.4
+      ],
+      0.9
+     ],
+     [
+      [
+       2.6,
+       -0.4
+      ],
+      0.5
+     ],
+     [
+      [
+       2.6,
+       -2.4
+      ],
+      0.5
+     ]
+    ]
+   },
+   "excl": {
+    "n": [
+     [
+      1.0,
+      2.7
+     ]
+    ],
+    "l": [
+     [
+      -2.5,
+      -0.3
+     ]
+    ]
+   }
+  },
+  "deposito": {
+   "estante_off": [
+    4.3,
+    0.0,
+    1.75
+   ],
+   "painel_off": [
+    3.55,
+    0.0,
+    2.0
+   ],
+   "obst": {
+    "deposito": [
+     [
+      [
+       7.0,
+       -0.3
+      ],
+      0.45
+     ],
+     [
+      [
+       7.0,
+       0.35
+      ],
+      0.45
+     ],
+     [
+      [
+       7.0,
+       1.0
+      ],
+      0.45
+     ]
+    ]
+   },
+   "excl": {
+    "l": [
+     [
+      1.3,
+      2.7
+     ]
+    ]
+   }
+  }
+ },
+ "tamanhos": {
+  "P": {
+   "salas": [
+    "oficina",
+    "fora"
+   ],
+   "carroca": [
+    0.0,
+    0.0,
+    4.6
+   ],
+   "mobilia": "oficina",
+   "trilha_roubo": [
+    [
+     0.4,
+     2.1
+    ],
+    [
+     -0.6,
+     1.4
+    ],
+    [
+     -1.6,
+     0.9
+    ],
+    [
+     -2.1,
+     0.1
+    ],
+    [
+     -2.0,
+     -0.7
+    ],
+    [
+     -1.7,
+     -1.3
+    ],
+    [
+     -0.4,
+     1.8
+    ],
+    [
+     -1.2,
+     1.1
+    ]
+   ]
+  },
+  "M": {
+   "salas": [
+    "oficina",
+    "deposito",
+    "fora"
+   ],
+   "carroca": [
+    0.0,
+    0.0,
+    4.6
+   ],
+   "mobilia": "deposito",
+   "trilha_roubo": [
+    [
+     0.4,
+     2.1
+    ],
+    [
+     1.3,
+     2.0
+    ],
+    [
+     2.2,
+     1.9
+    ],
+    [
+     3.9,
+     1.8
+    ],
+    [
+     4.7,
+     1.3
+    ],
+    [
+     5.5,
+     0.8
+    ],
+    [
+     6.1,
+     0.3
+    ],
+    [
+     5.0,
+     0.6
+    ],
+    [
+     -0.6,
+     1.4
+    ],
+    [
+     -1.6,
+     0.9
+    ],
+    [
+     -2.1,
+     0.1
+    ],
+    [
+     -2.0,
+     -0.7
+    ],
+    [
+     -1.7,
+     -1.3
+    ],
+    [
+     -1.2,
+     1.1
+    ]
+   ]
+  },
+  "G": {
+   "salas": [
+    "oficina",
+    "deposito",
+    "quintal"
+   ],
+   "carroca": [
+    2.6,
+    0.0,
+    8.0
+   ],
+   "mobilia": "deposito",
+   "trilha_roubo": [
+    [
+     -3.6,
+     6.2
+    ],
+    [
+     -2.8,
+     5.9
+    ],
+    [
+     -2.0,
+     5.6
+    ],
+    [
+     -1.2,
+     5.2
+    ],
+    [
+     -0.5,
+     4.7
+    ],
+    [
+     0.1,
+     3.8
+    ],
+    [
+     0.4,
+     2.1
+    ],
+    [
+     1.3,
+     2.0
+    ],
+    [
+     2.2,
+     1.9
+    ],
+    [
+     3.9,
+     1.8
+    ],
+    [
+     4.7,
+     1.3
+    ],
+    [
+     5.5,
+     0.8
+    ],
+    [
+     6.1,
+     0.3
+    ],
+    [
+     -0.6,
+     1.4
+    ],
+    [
+     -1.6,
+     0.9
+    ],
+    [
+     -2.1,
+     0.1
+    ],
+    [
+     -2.0,
+     -0.7
+    ],
+    [
+     -1.7,
+     -1.3
+    ]
+   ],
+   "luz": "fim_de_tarde",
+   "fundo": {
+    "_sobre": "Lote 5 (conceito/rodadas/lote5/r01/LISTA.md): o anel da vila em volta do quintal. Coordenadas do anel convertidas: z = 9,3 - z_anel (a cerca sul do quintal é o z=0 do anel e a rua fica para +Z aqui); rot Y = 180 - rot_anel (frente das casas para o quintal). Sem colisão.",
+    "pecas": [
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -9.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -1.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       7.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       -5,
+       0,
+       31.3
+      ],
+      "rot": [
+       0,
+       165,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       5,
+       0,
+       34.3
+      ],
+      "rot": [
+       0,
+       190,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_puxado",
+      "pos": [
+       13,
+       0,
+       28.3
+      ],
+      "rot": [
+       0,
+       210,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       21,
+       0,
+       40.3
+      ],
+      "rot": [
+       0,
+       220,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       -15,
+       0,
+       38.3
+      ],
+      "rot": [
+       0,
+       150,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       -0.5,
+       0,
+       26.8
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       10,
+       0,
+       41.3
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -10,
+       0,
+       27.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       17,
+       0,
+       33.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       25,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       120,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       -17,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       200,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -12,
+       0,
+       13.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       19,
+       0,
+       14.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/morro_moinho",
+      "pos": [
+       -28,
+       -2,
+       109.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/campo_120m",
+      "pos": [
+       3,
+       0,
+       19.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     }
+    ],
+    "nevoa": [
+     18.0,
+     160.0
+    ],
+    "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png"
+   }
+  }
+ },
+ "pecas": {
+  "_sobre": "Arte por nome: se o arquivo existe e Feel 'arte_noct' está ligado, o GLB substitui o greybox. Trocar = mudar o caminho aqui.",
+  "carroca": "res://assets/modelos/guardar/carroca.glb",
+  "estante": "res://assets/modelos/guardar/estante.glb",
+  "painel": "res://assets/modelos/guardar/painel_ferramentas.glb"
+ }
+}

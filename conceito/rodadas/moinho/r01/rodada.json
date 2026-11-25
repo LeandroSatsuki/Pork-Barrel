@@ -1,0 +1,772 @@
+{
+  "pedido": "moinho r01: kit modular, moenda e provas novas do moinho (P = moenda)",
+  "palavras_do_dono": "\"Pode comecar\" (D037)",
+  "jogo": "Pork Barrel",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-24",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_parede_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/parede_2x3.glb",
+      "prompt": "parede do moinho 2 x 3 m: pedra cinza-areia na base, enxaimel com tabuas/reboco e farinha nos ressaltos. Mesma grade e pivo do kit da forja.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_parede_2x3_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/parede_2x3_b.glb",
+      "prompt": "parede do moinho 2 x 3 m: pedra cinza-areia na base, enxaimel com tabuas/reboco e farinha nos ressaltos. Mesma grade e pivo do kit da forja.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_parede_2x3_c.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/parede_2x3_c.glb",
+      "prompt": "parede do moinho 2 x 3 m: pedra cinza-areia na base, enxaimel com tabuas/reboco e farinha nos ressaltos. Mesma grade e pivo do kit da forja.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.3
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_parede_porta_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/parede_porta_2x3.glb",
+      "prompt": "parede do moinho com porta (vao 1 x 2,1 m). Mesmo encaixe da forja (porta da forja serve).",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.325
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.325
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_parede_janela_2x3.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/parede_janela_2x3.glb",
+      "prompt": "parede do moinho com janelinha de veneziana (frestas de luz).",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          -0.0187
+        ],
+        "max": [
+          2.0,
+          3.0,
+          0.3312
+        ],
+        "tamanho": [
+          2.0,
+          3.0,
+          0.35
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_piso_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/piso_2x2.glb",
+      "prompt": "piso 2 x 2 m de tabuas largas com farinha nas frestas (topo em y = 0).",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_piso_2x2_b.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/piso_2x2_b.glb",
+      "prompt": "piso 2 x 2 m de tabuas largas com farinha nas frestas (topo em y = 0).",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_teto_2x2.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/teto_2x2.glb",
+      "prompt": "teto 2 x 2 m de tabuas com 2 vigas grossas (face de baixo das tabuas em y = 0; vigas descem 0,3 m).",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.3,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.1,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.4,
+          2.0
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_pilar.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/pilar.glb",
+      "prompt": "pilar de madeira clara (0,35 x 0,35 x 3 m) sobre base de pedra empoeirada. Pivo no canto.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.35,
+          3.0,
+          0.35
+        ],
+        "tamanho": [
+          0.35,
+          3.0,
+          0.35
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_rodape_2m.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/rodape_2m.glb",
+      "prompt": "rodape de tabua 2 x 0,15 x 0,06 m com farinha em cima. Pivo no canto inferior de tras.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.15,
+          0.06
+        ],
+        "tamanho": [
+          2.0,
+          0.15,
+          0.06
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_farinha_borda.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/kit/farinha_borda.glb",
+      "prompt": "decal 2 x 0,4 m de farinha acumulada junto a parede (alpha recortado). Borda z = 0 na parede.",
+      "tipo": "kit",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.002,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.002,
+          0.4
+        ],
+        "tamanho": [
+          2.0,
+          0.0,
+          0.4
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take12",
+      "arquivo": "take12_moenda.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/moenda.glb",
+      "prompt": "moenda: par de mos sobre estrado octogonal, eixo vertical e lanterna (~1,7 x 1,8 m).",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.85,
+          0.0,
+          -0.85
+        ],
+        "max": [
+          0.85,
+          1.8,
+          0.85
+        ],
+        "tamanho": [
+          1.7,
+          1.8,
+          1.7
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take13",
+      "arquivo": "take13_engrenagem_grande.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/engrenagem_grande.glb",
+      "prompt": "roda dentada de madeira ~2,5 m, eixo em Z. Pivo no centro do cubo.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -1.25,
+          -1.25,
+          -0.1437
+        ],
+        "max": [
+          1.25,
+          1.25,
+          0.1437
+        ],
+        "tamanho": [
+          2.5,
+          2.5,
+          0.2875
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take14",
+      "arquivo": "take14_eixo_horizontal.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/eixo_horizontal.glb",
+      "prompt": "eixo horizontal 0,3 x 4 m ao longo de -Z. Pivo no centro da ponta z = 0.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.1386,
+          -0.1386,
+          -4.0
+        ],
+        "max": [
+          0.1386,
+          0.1386,
+          0.0
+        ],
+        "tamanho": [
+          0.2772,
+          0.2772,
+          4.0
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take15",
+      "arquivo": "take15_tremonha.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/tremonha.glb",
+      "prompt": "tremonha (funil de grao) sobre 4 pernas, ~1,0 x 1,63 m.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.0141,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.625,
+          0.5
+        ],
+        "tamanho": [
+          1.0,
+          1.6109,
+          1.0
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take16",
+      "arquivo": "take16_balanca.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/balanca.glb",
+      "prompt": "balanca de pesar sacos, ~1,0 x 1,4 x 0,65 m.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.5375,
+          0.0,
+          -0.3625
+        ],
+        "max": [
+          0.5,
+          1.4,
+          0.325
+        ],
+        "tamanho": [
+          1.0375,
+          1.4,
+          0.6875
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take17",
+      "arquivo": "take17_peneira.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/peneira.glb",
+      "prompt": "peneira redonda 0,55 m.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.275,
+          -0.0,
+          -0.2681
+        ],
+        "max": [
+          0.275,
+          0.075,
+          0.2681
+        ],
+        "tamanho": [
+          0.55,
+          0.075,
+          0.5362
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take18",
+      "arquivo": "take18_saco_farinha.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/saco_farinha.glb",
+      "prompt": "saco de farinha aberto ~0,5 x 0,66 m.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.2562,
+          0.0,
+          -0.1875
+        ],
+        "max": [
+          0.2562,
+          0.6563,
+          0.1875
+        ],
+        "tamanho": [
+          0.5125,
+          0.6563,
+          0.375
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take19",
+      "arquivo": "take19_pa_madeira.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/pa_madeira.glb",
+      "prompt": "pa de madeira de grao ~1,3 m, deitada.",
+      "tipo": "prop",
+      "dimensoes_m": {
+        "min": [
+          -0.6688,
+          0.0,
+          -0.1813
+        ],
+        "max": [
+          0.6625,
+          0.0516,
+          0.1813
+        ],
+        "tamanho": [
+          1.3313,
+          0.0516,
+          0.3625
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take20",
+      "arquivo": "take20_farinha.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/farinha.glb",
+      "prompt": "prova: mancha de farinha (decal 1,0 x 0,9 m), esfregar.",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.002,
+          -0.45
+        ],
+        "max": [
+          0.5,
+          0.002,
+          0.45
+        ],
+        "tamanho": [
+          1.0,
+          0.0,
+          0.9
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take21",
+      "arquivo": "take21_pegada_farinha_bota.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/pegada_farinha_bota.glb",
+      "prompt": "prova: pegadas de bota na farinha (decal 0,34 x 0,6 m).",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.17,
+          0.002,
+          -0.3
+        ],
+        "max": [
+          0.17,
+          0.002,
+          0.3
+        ],
+        "tamanho": [
+          0.34,
+          0.0,
+          0.6
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take22",
+      "arquivo": "take22_pegada_farinha_casco.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/pegada_farinha_casco.glb",
+      "prompt": "prova: pegadas de casco na farinha, o invasor (decal 0,65 x 1,15 m).",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.325,
+          0.002,
+          -0.575
+        ],
+        "max": [
+          0.325,
+          0.002,
+          0.575
+        ],
+        "tamanho": [
+          0.65,
+          0.0,
+          1.15
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take23",
+      "arquivo": "take23_graos.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/graos.glb",
+      "prompt": "prova (resto): graos espalhados ~0,3 x 0,03 x 0,2 m.",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.1637,
+          -0.0125,
+          -0.1007
+        ],
+        "max": [
+          0.1663,
+          0.0375,
+          0.1217
+        ],
+        "tamanho": [
+          0.33,
+          0.05,
+          0.2224
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take24",
+      "arquivo": "take24_saco_rasgado.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/saco_rasgado.glb",
+      "prompt": "prova (resto): saco rasgado com farinha derramada.",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.225,
+          0.0,
+          -0.1813
+        ],
+        "max": [
+          0.4125,
+          0.0812,
+          0.2812
+        ],
+        "tamanho": [
+          0.6375,
+          0.0812,
+          0.4625
+        ]
+      },
+      "nos": "-"
+    },
+    {
+      "id": "take25",
+      "arquivo": "take25_engrenagem_quebrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/engrenagem_quebrada.glb",
+      "prompt": "prova (dano): engrenagem com dente quebrado; prego_0..2.",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.35,
+          -0.0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          0.1313,
+          0.35
+        ],
+        "tamanho": [
+          0.7,
+          0.1313,
+          0.7
+        ]
+      },
+      "nos": "prego_0..2"
+    },
+    {
+      "id": "take26",
+      "arquivo": "take26_engrenagem_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/engrenagem_ok.glb",
+      "prompt": "engrenagem consertada (mesmo pivo e nos).",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.35,
+          -0.0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          0.1313,
+          0.35
+        ],
+        "tamanho": [
+          0.7,
+          0.1313,
+          0.7
+        ]
+      },
+      "nos": "prego_0..2"
+    },
+    {
+      "id": "take27",
+      "arquivo": "take27_pa_quebrada.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/pa_quebrada.glb",
+      "prompt": "prova (dano): pa com o cabo partido; prego_0..1.",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.6688,
+          0.0,
+          -0.1813
+        ],
+        "max": [
+          0.6625,
+          0.0631,
+          0.1813
+        ],
+        "tamanho": [
+          1.3313,
+          0.0631,
+          0.3625
+        ]
+      },
+      "nos": "prego_0..1"
+    },
+    {
+      "id": "take28",
+      "arquivo": "take28_pa_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "game/assets/modelos/moinho/props/pa_ok.glb",
+      "prompt": "pa consertada (mesmo pivo e nos).",
+      "tipo": "prova",
+      "dimensoes_m": {
+        "min": [
+          -0.6688,
+          0.0,
+          -0.1813
+        ],
+        "max": [
+          0.6625,
+          0.0631,
+          0.1813
+        ],
+        "tamanho": [
+          1.3313,
+          0.0631,
+          0.3625
+        ]
+      },
+      "nos": "prego_0..1"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_moinho_r01.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "prompt": "canto montado do moinho com a moenda e o barril aprovado"
+    }
+  ]
+}

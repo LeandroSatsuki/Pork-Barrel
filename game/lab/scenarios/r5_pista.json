@@ -1,0 +1,50 @@
+{
+ "description": "r5: pega a pista secreta do contrato, guarda no bolso (E), toca o sino e passa o laudo.",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "pista"
+  },
+  {
+   "goto": "perto:pista",
+   "timeout": 8
+  },
+  {
+   "aim": "pista",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "press": "interact",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.2
+  },
+  {
+   "log": "sino"
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 8.0
+  },
+  {
+   "press": "confirmar",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

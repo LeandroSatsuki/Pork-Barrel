@@ -1,0 +1,402 @@
+{
+  "pedido": "trocar os placeholders do cenario — 'agora a gente tem que mexer nos placeholders' (dono, 23/11)",
+  "lote": "lote 2 (guardar + carroca)",
+  "estado": "proposta (ainda nao vista pelo dono)",
+  "estilo": "A Pintado Quente: A3 nos objetos de guardar e na carroca, A3c (cenario) na estante e no painel",
+  "keep": [
+    "estilo A3",
+    "kit r04b",
+    "barril",
+    "bigorna"
+  ],
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "custo": "0 (local)",
+  "criado_em": "2026-11-23",
+  "lista": "LISTA.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_estante.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: estante de madeira de forja (1,2 x 1,8 x 0,4 m), 4 prateleiras, fundo de tabuas verticais, cantoneiras de ferro; 19 lugares com a silhueta do objeto pintada no fundo e a pegada na prateleira",
+      "job": "local",
+      "glb": "take01_estante.glb",
+      "textura": "take01_estante_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/estante.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.62,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.62,
+          1.8,
+          0.42
+        ],
+        "tamanho": [
+          1.24,
+          1.8,
+          0.42
+        ]
+      },
+      "asset_forge": "estante_guardar",
+      "variante": null
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_painel_ferramentas.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: painel de tabuas (1,6 x 0,9 m) com moldura, 2 pregos por lugar e a silhueta pintada de cada ferramenta (tenaz, serrote, lima em 2 fileiras)",
+      "job": "local",
+      "glb": "take02_painel_ferramentas.glb",
+      "textura": "take02_painel_ferramentas_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/painel_ferramentas.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.65,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.65,
+          0.8,
+          0.1
+        ],
+        "tamanho": [
+          1.3,
+          0.8,
+          0.1
+        ]
+      },
+      "asset_forge": "painel_ferramentas",
+      "variante": null
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_livro_azul.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: livro em pe (6 x 26 x 19 cm), lombada com 2 nervuras douradas e etiqueta, cantos dourados; capa azul",
+      "job": "local",
+      "glb": "take03_livro_azul.glb",
+      "textura": "take03_livro_azul_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/livro_azul.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0335,
+          0.0,
+          -0.095
+        ],
+        "max": [
+          0.0335,
+          0.26,
+          0.099
+        ],
+        "tamanho": [
+          0.067,
+          0.26,
+          0.194
+        ]
+      },
+      "asset_forge": "livro_guardar",
+      "variante": "azul"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_livro_vermelho.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: o mesmo livro, capa vermelha",
+      "job": "local",
+      "glb": "take04_livro_vermelho.glb",
+      "textura": "take04_livro_vermelho_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/livro_vermelho.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0335,
+          0.0,
+          -0.095
+        ],
+        "max": [
+          0.0335,
+          0.26,
+          0.099
+        ],
+        "tamanho": [
+          0.067,
+          0.26,
+          0.194
+        ]
+      },
+      "asset_forge": "livro_guardar",
+      "variante": "vermelho"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_livro_verde.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: o mesmo livro, capa verde",
+      "job": "local",
+      "glb": "take05_livro_verde.glb",
+      "textura": "take05_livro_verde_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/livro_verde.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0335,
+          0.0,
+          -0.095
+        ],
+        "max": [
+          0.0335,
+          0.26,
+          0.099
+        ],
+        "tamanho": [
+          0.067,
+          0.26,
+          0.194
+        ]
+      },
+      "asset_forge": "livro_guardar",
+      "variante": "verde"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_tenaz.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: tenaz de ferro (34 cm) com bracos cruzados no rebite e pegas de couro",
+      "job": "local",
+      "glb": "take06_tenaz.glb",
+      "textura": "take06_tenaz_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/tenaz.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.1745,
+          0.0,
+          -0.0508
+        ],
+        "max": [
+          0.1722,
+          0.026,
+          0.0508
+        ],
+        "tamanho": [
+          0.3467,
+          0.026,
+          0.1016
+        ]
+      },
+      "asset_forge": "tenaz",
+      "variante": null
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_lima.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: lima (30 cm): lamina com dentes cruzados pintados, virola de ferro e cabo de madeira octogonal",
+      "job": "local",
+      "glb": "take07_lima.glb",
+      "textura": "take07_lima_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/lima.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.15,
+          0.0015,
+          -0.0185
+        ],
+        "max": [
+          0.15,
+          0.0385,
+          0.0185
+        ],
+        "tamanho": [
+          0.3,
+          0.037,
+          0.037
+        ]
+      },
+      "asset_forge": "lima",
+      "variante": null
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_serrote.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: serrote pequeno (34 cm): lamina com dentes, cabo de madeira com furo e 2 rebites de latao",
+      "job": "local",
+      "glb": "take08_serrote.glb",
+      "textura": "take08_serrote_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/serrote.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.174,
+          0.0,
+          -0.042
+        ],
+        "max": [
+          0.17,
+          0.024,
+          0.046
+        ],
+        "tamanho": [
+          0.344,
+          0.024,
+          0.088
+        ]
+      },
+      "asset_forge": "serrote",
+      "variante": null
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_panela.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: panela de ferro (24 cm + cabo, 12 cm de altura), fundo escuro, punho de couro",
+      "job": "local",
+      "glb": "take09_panela.glb",
+      "textura": "take09_panela_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/panela.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.1183,
+          0.0,
+          -0.1183
+        ],
+        "max": [
+          0.1183,
+          0.1339,
+          0.2231
+        ],
+        "tamanho": [
+          0.2365,
+          0.1339,
+          0.3414
+        ]
+      },
+      "asset_forge": "panela_ferro",
+      "variante": null
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_caldeirao.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: caldeirao de cobre (31 x 17 cm) com 3 pes e orelhas de ferro, fundo escuro",
+      "job": "local",
+      "glb": "take10_caldeirao.glb",
+      "textura": "take10_caldeirao_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/caldeirao.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.158,
+          0.0,
+          -0.138
+        ],
+        "max": [
+          0.158,
+          0.17,
+          0.138
+        ],
+        "tamanho": [
+          0.316,
+          0.17,
+          0.276
+        ]
+      },
+      "asset_forge": "caldeirao",
+      "variante": null
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_pote_barro.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: pote de barro (18 x 22 cm) com pano amarrado na boca e faixa pintada",
+      "job": "local",
+      "glb": "take11_pote_barro.glb",
+      "textura": "take11_pote_barro_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/pote_barro.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0856,
+          0.0,
+          -0.09
+        ],
+        "max": [
+          0.0856,
+          0.216,
+          0.09
+        ],
+        "tamanho": [
+          0.1712,
+          0.216,
+          0.18
+        ]
+      },
+      "asset_forge": "pote_barro",
+      "variante": null
+    },
+    {
+      "id": "take12",
+      "arquivo": "take12_pote_vidrado.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: pote vidrado verde-agua (18 x 23 cm), pe de barro cru com escorrido, tampa de madeira",
+      "job": "local",
+      "glb": "take12_pote_vidrado.glb",
+      "textura": "take12_pote_vidrado_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/pote_vidrado.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.0813,
+          0.0,
+          -0.0813
+        ],
+        "max": [
+          0.0813,
+          0.226,
+          0.0813
+        ],
+        "tamanho": [
+          0.1626,
+          0.226,
+          0.1626
+        ]
+      },
+      "asset_forge": "pote_vidrado",
+      "variante": null
+    },
+    {
+      "id": "take13",
+      "arquivo": "take13_carroca.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote2: carroca de mao da Pork Barrel Assurance (1,8 x 2,0 m): 2 rodas de 6 raios com aro de ferro, varais com apoio, brasao (escudo com porco e barril, P e B) na tampa traseira",
+      "job": "local",
+      "glb": "take13_carroca.glb",
+      "textura": "take13_carroca_textura.png",
+      "glb_no_jogo": "game/assets/modelos/guardar/carroca.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.95,
+          -0.0025,
+          -1.4509
+        ],
+        "max": [
+          0.95,
+          0.96,
+          0.51
+        ],
+        "tamanho": [
+          1.9,
+          0.9625,
+          1.9609
+        ]
+      },
+      "asset_forge": "carroca_pb",
+      "variante": null
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote2.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "todas as pecas em escala com o barril aprovado e a montagem nos nos de lugar",
+      "job": "local"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Fica parado o contrato inteiro (provas que crescem, últimos 30 s, corvo, fim pelo relógio). Usa com --fixed-fps para rodar rápido.",
+  "steps": [
+    {"wait": 1.0},
+    {"press": "cha", "hold": 0.8},
+    {"wait": 200.0}
+  ]
+}

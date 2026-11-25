@@ -1,0 +1,477 @@
+{
+  "pedido": "Cenario 2, o Moinho ('Pode comecar', D037): celeiro (M) e exterior com a roda d'agua (G), fundo do moinho; mais claro e poeirento de farinha que a forja, luz de manha",
+  "lote": "lote 6 (moinho: celeiro, exterior, fundo)",
+  "estado": "proposta (ainda nao vista pelo dono)",
+  "estilo": "A Pintado Quente, cenario A3c com po de farinha; fundo A3m (bruma clara da manha)",
+  "keep": [
+    "estilo A3",
+    "kit r04b",
+    "barril",
+    "bigorna",
+    "carroca (lote 2)",
+    "quintal (lote 3)",
+    "fundo (lote 5)"
+  ],
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "custo": "0 (local)",
+  "criado_em": "2026-11-24",
+  "lista": "LISTA.md",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_sacos_baixa.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: pilha baixa de sacos de farinha (5 sacos, 2 camadas), modular",
+      "job": "local",
+      "glb": "take01_sacos_baixa.glb",
+      "textura": "take01_sacos_baixa_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/sacos_baixa.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.6452,
+          0.0091,
+          -0.3345
+        ],
+        "max": [
+          0.659,
+          0.4609,
+          0.5221
+        ],
+        "tamanho": [
+          1.3041,
+          0.4517,
+          0.8566
+        ]
+      },
+      "asset_forge": "mo_sacos_baixa",
+      "variante": null
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_sacos_alta.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: pilha alta de sacos de farinha (12 sacos, 4 camadas), modular",
+      "job": "local",
+      "glb": "take02_sacos_alta.glb",
+      "textura": "take02_sacos_alta_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/sacos_alta.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.9735,
+          0.0091,
+          -0.3137
+        ],
+        "max": [
+          0.9774,
+          0.9209,
+          0.6139
+        ],
+        "tamanho": [
+          1.9509,
+          0.9117,
+          0.9276
+        ]
+      },
+      "asset_forge": "mo_sacos_alta",
+      "variante": null
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_feno.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: fardo de feno 1,0 x 0,46 x 0,48 m com 2 amarras, empilhavel",
+      "job": "local",
+      "glb": "take03_feno.glb",
+      "textura": "take03_feno_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/feno.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          -0.006,
+          -0.246
+        ],
+        "max": [
+          0.5,
+          0.466,
+          0.246
+        ],
+        "tamanho": [
+          1.0,
+          0.472,
+          0.492
+        ]
+      },
+      "asset_forge": "mo_feno",
+      "variante": null
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_carrinho_grao.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: carrinho de mao com monte de grao, roda na frente (+X)",
+      "job": "local",
+      "glb": "take04_carrinho_grao.glb",
+      "textura": "take04_carrinho_grao_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/carrinho_grao.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.8557,
+          -0.0013,
+          -0.38
+        ],
+        "max": [
+          0.68,
+          0.72,
+          0.38
+        ],
+        "tamanho": [
+          1.5357,
+          0.7213,
+          0.76
+        ]
+      },
+      "asset_forge": "mo_carrinho_grao",
+      "variante": null
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_escada_mezanino.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: escada de degraus para o mezanino (so visual): 1 m de largura, sobe 2,6 m em 3 m, para -Z",
+      "job": "local",
+      "glb": "take05_escada_mezanino.glb",
+      "textura": "take05_escada_mezanino_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/escada_mezanino.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.54,
+          -0.0907,
+          -1.5786
+        ],
+        "max": [
+          0.54,
+          3.5191,
+          1.5786
+        ],
+        "tamanho": [
+          1.08,
+          3.6098,
+          3.1572
+        ]
+      },
+      "asset_forge": "mo_escada_mezanino",
+      "variante": null
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_forcado.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: forcado de 4 dentes, 1,56 m, em pe",
+      "job": "local",
+      "glb": "take06_forcado.glb",
+      "textura": "take06_forcado_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/forcado.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.105,
+          0.0,
+          -0.0156
+        ],
+        "max": [
+          0.105,
+          1.5608,
+          0.036
+        ],
+        "tamanho": [
+          0.21,
+          1.5608,
+          0.0516
+        ]
+      },
+      "asset_forge": "mo_forcado",
+      "variante": null
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_barril_agua.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: barril de agua aberto com concha, 0,62 x 0,8 m",
+      "job": "local",
+      "glb": "take07_barril_agua.glb",
+      "textura": "take07_barril_agua_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/celeiro/barril_agua.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.3138,
+          0.0,
+          -0.33
+        ],
+        "max": [
+          0.3138,
+          0.78,
+          0.34
+        ],
+        "tamanho": [
+          0.6277,
+          0.78,
+          0.67
+        ]
+      },
+      "asset_forge": "mo_barril_agua",
+      "variante": null
+    },
+    {
+      "id": "take08",
+      "arquivo": "take08_roda_agua.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: roda d'agua de 4 m, 16 pas, 8 raios por lado; no 'eixo' na origem (face da parede), gira em Z",
+      "job": "local",
+      "glb": "take08_roda_agua.glb",
+      "textura": "take08_roda_agua_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/exterior/roda_agua.glb",
+      "dimensoes_m": {
+        "min": [
+          -2.09,
+          -2.09,
+          0.0
+        ],
+        "max": [
+          2.09,
+          2.09,
+          1.45
+        ],
+        "tamanho": [
+          4.18,
+          4.18,
+          1.45
+        ]
+      },
+      "asset_forge": "mo_roda_agua",
+      "variante": null
+    },
+    {
+      "id": "take09",
+      "arquivo": "take09_margem_riacho_4m.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: margem do riacho, modulo de 4 m em X: leito de pedra, taludes de terra com capim e pedras; canal de 2 m",
+      "job": "local",
+      "glb": "take09_margem_riacho_4m.glb",
+      "textura": "take09_margem_riacho_4m_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/exterior/margem_riacho_4m.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.67,
+          -2.15
+        ],
+        "max": [
+          4.0,
+          0.076,
+          2.15
+        ],
+        "tamanho": [
+          4.0,
+          0.746,
+          4.3
+        ]
+      },
+      "asset_forge": "mo_margem",
+      "variante": null
+    },
+    {
+      "id": "take10",
+      "arquivo": "take10_ponte.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: ponte de tabuas 3,2 x 1,4 m com corrimao, sobre o canal",
+      "job": "local",
+      "glb": "take10_ponte.glb",
+      "textura": "take10_ponte_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/exterior/ponte.glb",
+      "dimensoes_m": {
+        "min": [
+          -1.6,
+          0.0,
+          -0.73
+        ],
+        "max": [
+          1.6,
+          1.07,
+          0.73
+        ],
+        "tamanho": [
+          3.2,
+          1.07,
+          1.46
+        ]
+      },
+      "asset_forge": "mo_ponte",
+      "variante": null
+    },
+    {
+      "id": "take11",
+      "arquivo": "take11_caminho_terra.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: caminho de terra 2 x 2 m (trilha em Z, sulcos, farinha caida), 32 px/m, tileavel em Z",
+      "job": "local",
+      "glb": "take11_caminho_terra.glb",
+      "textura": "take11_caminho_terra_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/exterior/caminho_terra.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "tamanho": [
+          2.0,
+          0.1,
+          2.0
+        ]
+      },
+      "asset_forge": "mo_caminho",
+      "variante": null
+    },
+    {
+      "id": "take12",
+      "arquivo": "take12_carroca_grao.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: carroca do moleiro (a mesma da PB, sem brasao) carregada de sacos",
+      "job": "local",
+      "glb": "take12_carroca_grao.glb",
+      "textura": "take12_carroca_grao_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/exterior/carroca_grao.glb",
+      "dimensoes_m": {
+        "min": [
+          -0.95,
+          -0.0025,
+          -1.4509
+        ],
+        "max": [
+          0.95,
+          0.96,
+          0.51
+        ],
+        "tamanho": [
+          1.9,
+          0.9625,
+          1.9609
+        ]
+      },
+      "asset_forge": "mo_carroca_grao",
+      "variante": null
+    },
+    {
+      "id": "take13",
+      "arquivo": "take13_trigal.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: trigal em cartoes 2 x 2 m (5 fileiras, 0,95 m, alpha), tileavel em X",
+      "job": "local",
+      "glb": "take13_trigal.glb",
+      "textura": "take13_trigal_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/fundo/trigal.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "max": [
+          2.0,
+          0.95,
+          1.86
+        ],
+        "tamanho": [
+          2.0,
+          0.95,
+          1.72
+        ]
+      },
+      "asset_forge": "mo_trigal",
+      "variante": null
+    },
+    {
+      "id": "take14",
+      "arquivo": "take14_trigal_verde.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: o mesmo trigal ainda verde",
+      "job": "local",
+      "glb": "take14_trigal_verde.glb",
+      "textura": "take14_trigal_verde_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/fundo/trigal_verde.glb",
+      "dimensoes_m": {
+        "min": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "max": [
+          2.0,
+          0.95,
+          1.86
+        ],
+        "tamanho": [
+          2.0,
+          0.95,
+          1.72
+        ]
+      },
+      "asset_forge": "mo_trigal",
+      "variante": "trigo_verde"
+    },
+    {
+      "id": "take15",
+      "arquivo": "take15_morro_vila.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "lote6: morro com a vila ao longe (10 casas, igreja com agulha), 92 m de diametro, modelado a 1/4 (4 px/m)",
+      "job": "local",
+      "glb": "take15_morro_vila.glb",
+      "textura": "take15_morro_vila_textura.png",
+      "glb_no_jogo": "game/assets/modelos/moinho/fundo/morro_vila.glb",
+      "dimensoes_m": {
+        "min": [
+          -45.6571,
+          0.0,
+          -45.6571
+        ],
+        "max": [
+          45.6571,
+          22.5,
+          45.6571
+        ],
+        "tamanho": [
+          91.3142,
+          22.5,
+          91.3142
+        ]
+      },
+      "asset_forge": "mo_morro_vila",
+      "variante": null
+    },
+    {
+      "id": "ceu_manha",
+      "arquivo": "ceu_manha.png",
+      "modelo": "script lote6",
+      "prompt": "ceu de manha, equiretangular 512 x 256",
+      "job": "local"
+    },
+    {
+      "id": "agua_quadros",
+      "arquivo": "agua_quadros.png",
+      "modelo": "script lote6",
+      "prompt": "agua do riacho em 3 quadros para animar por UV",
+      "job": "local"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_lote6.png",
+      "modelo": "Noct AssetForge 3D",
+      "prompt": "celeiro montado; exterior com a roda, o riacho e a carroca; vista na altura do olho",
+      "job": "local"
+    }
+  ]
+}

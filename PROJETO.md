@@ -1,0 +1,55 @@
+# Pork Barrel (jam) — antes "Frame & Deny"
+
+Fase atual: **2 Greybox** (aguardando o dono jogar) · Estado geral: em andamento · Iniciado em: 2026-11-22
+
+## Briefing (fase 0)
+| Campo | Valor |
+|---|---|
+| Ideia / tema da jam | Corretor de seguros medieval nega sinistros cômicos apagando provas; roguelite de limpeza com árvore incremental. Tema da jam: livre |
+| Prazo (entrega) | 18/12/2026 23:59 PT (19/12 04:59 BRT) |
+| Engine e linguagem | Godot 4.6 (tools/godot) · GDScript · export Web single-thread, sem PWA |
+| Pasta de assets | projetos/frame-and-deny-jam/game/assets |
+| Unidade (1 un = ?) | 1 un = 1 m (a confirmar no FEEL.md) |
+| Escopo | prototype / vertical_slice / small_complete |
+| Estilo de arte / referências | 3D facetado com texturas de pixel grande e sombreado pintado (referencias/dono/01–07), Delver; menus em pixel art como contratos. Estilo NOVO na Noct AssetForge (nada reaproveitado) |
+| Plataforma de entrega | OpenGame (navegador desktop, mouse + teclado, responde a redimensionar) |
+| Time | solo (regra da jam) |
+| Orçamento de geração paga | R$ 100 |
+| O que pode ser gerado por IA | Noct AssetForge 3D primeiro (sem custo); Rodin (Hyper3D) quando a Forge não der conta; Blender MCP para ajustes; ElevenLabs para voz/som |
+| Orçamento de performance | ex.: 60 fps em <máquina>, build < 200 MB |
+| Inspirações (só mecânica e números) | Goblin Cleanup, Quest Cleaners (MagmaDev), R.E.P.O., PowerWash, Lethal Company (cota), Balatro (cláusulas) |
+
+## Portões
+| Fase | Portão | Status | Data | Observação |
+|---|---|---|---|---|
+| 0 | Briefing completo + originalidade | | | |
+| 1 | GDD + crítica + FEEL.md | passou | 2026-11-22 | conceito assinado (D017); crítica r1; CR-01 e CR-02 |
+| 2 | Divertido sem arte? | AJUSTA (o dono jogou) | 2026-11-22 | verbo e entendimento: sim; decisão e tensão: não ("está muito fácil"); volta ao designer com ações próprias por tipo de prova (BRIEF, Depois de jogar) |
+| 3 | Briefing de assets ≥ verificado-agente | | | |
+| 4 | Zero placeholders, tudo verificado-no-jogo | | | |
+| 5 | QA APPROVED + Definição de Pronto | | | |
+| 6 | Aceito pelo dono + post-mortem | | | |
+
+## Entregáveis
+Estados: proposta → implementado → verificado-agente → verificado-no-jogo → aceito (ver `processes/estados-de-aceite.md`).
+
+| ID | Entregável | Tipo | Estado | Evidência | Atualizado |
+|---|---|---|---|---|---|
+| G01 | Greybox jogável (GDD §2–§10: título → escritório → local → laudo → cláusula → fim da semana → árvore) | código | verificado-agente | `evidencias/greybox/` (capturas, logs `contrato_p_seed*.log`, feel_*.md) | 2026-11-22 |
+| G02 | Cenário de entrada que joga um contrato (`game/lab/scenarios/contrato_p.json`, cópia em `tools/godot-lab/scenarios/frame_and_deny_contrato_p.json`) | ferramenta | verificado-agente | `evidencias/greybox/contrato_p_run.log` | 2026-11-22 |
+| G03 | Export Web de teste (single-thread, sem PWA, sem extensões) em `game/build/web` (37 MB, wasm 36 MB, pck 0,4 MB) | build | implementado (não aberto em navegador) | `game/export_presets.cfg` | 2026-11-22 |
+
+## Decisões
+| Data | Decisão | Motivo | Quem |
+|---|---|---|---|
+| 2026-11-22 | Recomeço do zero; do jogo antigo só o nome. Antigos em reserva/ (frame-and-deny-v1; frame-and-deny-proto marcado RESERVA-NAO-USAR) | pedido do dono | dono |
+| 2026-11-22 | Godot Web, teto R$ 100, Noct com estilo novo, Rodin conectado | intake | dono |
+
+## Arquivos do projeto
+- `GDD.md`: design (game-designer)
+- `FEEL.md`: contrato numérico de movimento, câmera e combate
+- `design.md`: direção de arte e briefing de assets (game-art-director)
+- `custo.md`: registro de custo
+- `handoffs/`: um arquivo por sessão
+- `qa_report.md`: relatório de QA
+- `POST-MORTEM.md`: ao final

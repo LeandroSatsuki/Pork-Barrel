@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrato do dia</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .rotulo-var { position: absolute; left: 6px; bottom: 5px; z-index: 40; font: 16px var(--f-display); color: var(--ouro-1); text-shadow: var(--sombra-texto); pointer-events: none; }
+  .tx { position: absolute; color: var(--tinta); white-space: nowrap; }
+  .d { font-family: var(--f-display); }
+  .claro { color: var(--papel); text-shadow: var(--sombra-texto); }
+  .num { font: 24px/1 var(--f-display); color: var(--tinta); }
+  .clicavel { cursor: pointer; }
+  .slot { position: absolute; width: 36px; height: 36px; }
+  .slot canvas { position: absolute; left: 2px; top: 2px; }
+  .slot .qt { position: absolute; right: -3px; bottom: -4px; font: 14px/1 var(--f-display); color: var(--creme); background: var(--k-contorno); padding: 0 2px 1px; }
+  .slot.fora canvas { opacity: 1; }
+  .slot:hover { transform: translateY(-1px); }
+
+  /* selo */
+  .selo { position: absolute; width: 36px; height: 36px; cursor: pointer; }
+  .selo canvas { position: absolute; left: 0; top: 0; }
+  .selo .brilho { position: absolute; inset: -3px; border: 1px solid var(--ouro-1); opacity: 0; }
+  .selo:hover .brilho { animation: piscar .5s steps(2) infinite; }
+  @keyframes piscar { 50% { opacity: 1; } }
+  .selo .meia { transition: none; }
+  .selo:not(.quebrou) { animation: respira 1.6s steps(1) infinite; }
+  @keyframes respira { 0%, 70% { transform: translateY(0); } 80% { transform: translateY(-1px); } 90% { transform: translateY(0); } }
+  .selo.quebrou .e { animation: caiE .7s cubic-bezier(.3,.0,.8,.6) forwards; }
+  .selo.quebrou .d2 { animation: caiD .7s cubic-bezier(.3,.0,.8,.6) forwards; }
+  @keyframes caiE { 0% { transform: translate(0,0); } 20% { transform: translate(-4px,-3px); } 100% { transform: translate(-14px,40px); opacity: 0; } }
+  @keyframes caiD { 0% { transform: translate(0,0); } 20% { transform: translate(4px,-4px); } 100% { transform: translate(16px,44px); opacity: 0; } }
+  .lasca { position: absolute; width: 2px; height: 2px; background: var(--cera-2); }
+  .tremor { animation: tremor .12s steps(2) 2; }
+  @keyframes tremor { 0%, 100% { transform: var(--s); } 50% { transform: var(--s) translate(1px, -1px); } }
+  .ida { position: absolute; inset: 0; background: var(--k-contorno); opacity: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; font: 30px var(--f-display); color: var(--papel); }
+  .ida.on { animation: ida 1.6s steps(6) forwards; }
+  @keyframes ida { 0% { opacity: 0; } 30% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+  .quadro { position: absolute; cursor: pointer; }
+  .quadro:hover { filter: brightness(1.15); }
+</style></head>
+<body>
+<div class="revisao">
+  <button id="bLado">lado a lado</button><button id="bA">A</button><button id="bB">B</button>
+    <button id="bLang">PT / EN</button>
+</div>
+<script src="pixel.js"></script>
+<script>
+const S = {
+  semana: ['SEMANA 1', 'WEEK 1'],
+  dias: [['Seg', 'Qua', 'Sex'], ['Mon', 'Wed', 'Fri']],
+  cota: ['Cota', 'Quota'],
+  evento: ['SLIME', 'SLIME'],
+  motivo: ['“Veio só tomar água.”', '“It only came for a drink.”'],
+  nome: ['Mestre Ulrich', 'Master Ulrich'],
+  oficio: ['ferreiro', 'blacksmith'],
+  quadro: ['Quadro', 'Board'],
+  indo: ['A Forja...', 'The Forge...'],
+  d_retrato: ['<b>Mestre Ulrich</b>Ferreiro. Terceiro sinistro do ano.', '<b>Master Ulrich</b>Blacksmith. Third claim this year.'],
+  d_esfregar: ['<b>Esfregar ×5</b>Poças de gosma no chão e na parede.', '<b>Scrub ×5</b>Goo puddles on the floor and walls.'],
+  d_consertar: ['<b>Consertar ×1</b>Prateleira derretida. 4 pregos.', '<b>Repair ×1</b>Melted shelf. 4 nails.'],
+  d_guardar: ['<b>Guardar ×3</b>Potes que o slime espalhou.', '<b>Put away ×3</b>Jars the slime knocked over.'],
+  d_queimar: ['<b>Queimar</b>Nada para queimar hoje.', '<b>Burn</b>Nothing to burn today.'],
+  d_levar: ['<b>Levar ×1</b>Ovo de slime. Segure até a carroça.', '<b>Carry ×1</b>Slime egg. Hold it to the cart.'],
+  d_valor: ['<b>Valor pedido</b>O que você apagar sai daqui e vai para o seu bolso.', '<b>Claim</b>Whatever you erase comes off this and into your pocket.'],
+  d_tempo: ['<b>Tempo</b>1 minuto e 40 segundos no local.', '<b>Time</b>1 minute 40 seconds on site.'],
+  d_sala: ['<b>Tamanho P</b>A forja: 1 sala.', '<b>Size S</b>The forge: 1 room.'],
+  d_selo: ['<b>Quebrar o selo</b>Aceitar e ir para o local.', '<b>Break the seal</b>Accept and go to the site.'],
+  d_quadro: ['<b>Quadro do escritório</b>Gastar as economias.', '<b>Office board</b>Spend your savings.'],
+  d_cota: ['<b>Cota da semana</b>Comissão somada / meta.', '<b>Week quota</b>Commission so far / target.'],
+  tam: ['P', 'S'],
+};
+const ACOES = [
+  { id: 'esfregar', n: 5 }, { id: 'consertar', n: 1 }, { id: 'guardar', n: 3 }, { id: 'queimar', n: 0 }, { id: 'levar', n: 1 },
+];
+
+// ---------- fundo: a mesa do escritório (proposta) sobre a captura atual ----------
+function mesa() {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 360; c.className = 'camada';
+  const g = c.getContext('2d'); const f = (col, x, y, w = 1, h = 1) => { g.fillStyle = PAL[col] || col; g.fillRect(x, y, w, h); };
+  // parede de tábuas escuras
+  f('k', 0, 0, 640, 60);
+  for (let x = 0; x < 640; x += 40) { f('p', x, 0, 1, 58); f('K', x + 1, 0, 1, 58); }
+  f('K', 0, 56, 640, 2); f('D', 0, 58, 640, 2);
+  // tampo: tábuas horizontais de 20 px, emendas desencontradas, veio em aglomerados
+  const R = rnd(11);
+  f('O', 0, 60, 640, 1); f('o', 0, 60, 640, 1);
+  for (let y = 61, i = 0; y < 360; y += 20, i++) {
+    f('D', 0, y, 640, 20);
+    f('O', 0, y, 640, 1);
+    f('p', 0, y + 18, 640, 1); f('K', 0, y + 19, 640, 1);
+    const off = (i * 157) % 213;
+    for (let x = off; x < 640; x += 213) { f('K', x, y, 1, 19); f('O', x + 1, y + 1, 1, 17); }
+    for (let k = 0; k < 18; k++) {
+      const gx = Math.floor(R() * 620), gy = y + 3 + Math.floor(R() * 13), L = 6 + Math.floor(R() * 22);
+      f('p', gx, gy, L, 1); if (R() < .5) f('p', gx + 3, gy + 1, Math.max(2, L - 8), 1);
+      if (R() < .35) f('O', gx + 2, gy - 1, 4, 1);
+    }
+  }
+  return c;
+}
+
+function quadroMini() {
+  const c = document.createElement('canvas'); c.width = 52; c.height = 40;
+  const g = c.getContext('2d'); const f = (col, x, y, w = 1, h = 1) => { g.fillStyle = PAL[col]; g.fillRect(x, y, w, h); };
+  f('K', 0, 0, 52, 34); f('o', 1, 1, 50, 2); f('O', 1, 3, 2, 30); f('D', 49, 3, 2, 30); f('D', 1, 31, 50, 2); f('O', 1, 1, 2, 2);
+  f('c', 3, 3, 46, 28);
+  const R = rnd(5); for (let k = 0; k < 26; k++) { const x = 4 + Math.floor(R() * 42), y = 4 + Math.floor(R() * 25); f(R() < .6 ? 'C' : 'E', x, y, 2, 1); }
+  // papéis pregados e barbante
+  const papeis = [[7, 6], [22, 15], [36, 6], [8, 20]];
+  papeis.forEach(([x, y]) => { f('K', x - 1, y - 1, 10, 10); f('P', x, y, 8, 8); f('Q', x + 6, y + 1, 2, 7); f('W', x, y, 7, 1); });
+  linhaPx(g, 11, 7, 26, 16, PAL.X); linhaPx(g, 26, 16, 40, 7, PAL.X); linhaPx(g, 11, 7, 12, 21, PAL.X);
+  papeis.forEach(([x, y]) => { f('K', x + 2, y - 1, 4, 3); f('r', x + 3, y - 1, 2, 2); });
+  // plaquinha de latão
+  f('K', 12, 33, 28, 7); f('y', 13, 34, 26, 2); f('Y', 13, 36, 26, 2); f('G', 13, 38, 26, 1);
+  return c;
+}
+
+function el(tag, cls, css, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; }
+function px(x) { return x + 'px'; }
+function pos(e, x, y) { e.style.left = px(x); e.style.top = px(y); return e; }
+function tx(parent, x, y, txt, css = {}) { const e = el('div', 'tx', css, parent); pos(e, x, y); e.innerHTML = txt; return e; }
+
+// ---------- elementos comuns da mesa ----------
+function moveisDaMesa(palco) {
+  // calendário da semana (canto superior esquerdo, sobre a parede)
+  const cal = papel(118, 40, { seed: 3, manchas: false }); cal.className = 'camada'; Object.assign(cal.style, { left: '8px', top: '8px', width: '118px', height: '40px' });
+  palco.appendChild(cal);
+  tx(palco, 15, 11, T(S.semana), { font: '16px/1 var(--f-display)' });
+  const dias = T(S.dias), tams = ['P', 'M', 'G'];
+  dias.forEach((d, i) => {
+    const b = el('div', 'tx', { font: '10px/1 var(--f-texto)', padding: '2px 3px', border: '1px solid var(--k-contorno)', background: i === 0 ? 'var(--ouro-1)' : 'var(--papel-2)', color: 'var(--tinta)' }, palco);
+    pos(b, 15 + i * 36, 29); b.textContent = d + ' ' + (window.LANG ? ['S', 'M', 'L'][i] : tams[i]);
+  });
+  // cota
+  const cota = tx(palco, 78, 11, '0/747', { font: '16px/1 var(--f-display)', color: 'var(--tinta-fraca)' });
+  cota.dataset.dica = T(S.d_cota);
+  // economias (canto direito do tampo)
+  const ec = el('div', 'tx', {}, palco); pos(ec, 556, 336); ec.dataset.dica = window.LANG ? '<b>Savings</b>Spend them on the board.' : '<b>Economias</b>Gaste no quadro.';
+  const m = spriteCanvas('moeda16'); m.style.position = 'absolute'; m.style.left = '0'; m.style.top = '1px'; ec.appendChild(m);
+  const v = el('span', 'claro', { position: 'absolute', left: '18px', top: '-1px', font: '20px/1 var(--f-display)', color: 'var(--ouro-1)' }, ec); v.textContent = '520';
+  // quadro na parede
+  const q = quadroMini(); const qb = el('div', 'quadro', { width: '52px', height: '40px' }, palco); pos(qb, 578, 8); qb.appendChild(q);
+  qb.dataset.dica = T(S.d_quadro); qb.onclick = () => location.href = 'arvore.html' + location.search;
+}
+
+function slotAcao(palco, a, x, y, opt = {}) {
+  const s = el('div', 'slot' + (a.n ? '' : ' fora'), {}, palco); pos(s, x, y);
+  const c = a.n ? spriteCanvas(a.id) : spriteCanvas(a.id, { silhueta: ['#c9a878', '#e2c898'] });
+  s.appendChild(c);
+  if (a.n > 1) { const q = el('div', 'qt', {}, s); q.textContent = '×' + a.n; }
+  s.dataset.dica = T(S['d_' + a.id]);
+  return s;
+}
+
+function seloEm(palco, x, y) {
+  const s = el('div', 'selo', {}, palco); pos(s, x, y); s.dataset.dica = T(S.d_selo);
+  el('div', 'brilho', {}, s);
+  const e = spriteCanvas('selo'), d = spriteCanvas('selo');
+  e.classList.add('meia', 'e'); d.classList.add('meia', 'd2');
+  e.style.clipPath = 'polygon(0 0, 52% 0, 44% 40%, 55% 62%, 46% 100%, 0 100%)';
+  d.style.clipPath = 'polygon(52% 0, 100% 0, 100% 100%, 46% 100%, 55% 62%, 44% 40%)';
+  s.append(e, d);
+  s.onclick = () => {
+    if (s.classList.contains('quebrou')) return;
+    palco.style.setProperty('--s', palco.style.transform); palco.classList.add('tremor');
+    setTimeout(() => palco.classList.remove('tremor'), 300);
+    s.classList.add('quebrou');
+    for (let k = 0; k < 8; k++) {
+      const l = el('div', 'lasca', {}, palco); const lx = x + 14 + (k % 4) * 3, ly = y + 12 + Math.floor(k / 4) * 6; pos(l, lx, ly);
+      const dx = (k % 2 ? 1 : -1) * (6 + k * 3), dy = -10 - (k % 3) * 6;
+      l.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx * 1.6}px,${dy + 50}px)`, opacity: 0 }], { duration: 700, easing: 'steps(10)', fill: 'forwards' });
+      setTimeout(() => l.remove(), 800);
+    }
+    const ida = palco.querySelector('.ida'); setTimeout(() => ida.classList.add('on'), 380);
+    setTimeout(() => { s.classList.remove('quebrou'); ida.classList.remove('on'); }, 2100);
+  };
+  return s;
+}
+
+function stat(palco, sprite, x, y, valor, dica, tam = 24) {
+  const w = el('div', 'tx', {}, palco); pos(w, x, y); w.dataset.dica = dica;
+  const ic = spriteCanvas(sprite); ic.style.position = 'absolute'; ic.style.left = '0'; ic.style.top = '2px'; w.appendChild(ic);
+  const n = el('span', 'num', { position: 'absolute', left: '18px', top: '-2px', fontSize: tam + 'px' }, w); n.textContent = valor;
+  return w;
+}
+
+function retratoEm(palco, x, y, moldura = true) {
+  const w = el('div', 'tx', {}, palco); pos(w, x, y); w.dataset.dica = T(S.d_retrato);
+  if (moldura) {
+    const fr = document.createElement('canvas'); fr.width = 70; fr.height = 70; const g = fr.getContext('2d');
+    const f = (col, x, y, ww = 1, hh = 1) => { g.fillStyle = PAL[col]; g.fillRect(x, y, ww, hh); };
+    f('K', 0, 0, 70, 70); f('Q', 1, 1, 68, 68); f('R', 2, 2, 66, 66); f('p', 3, 3, 64, 64); f('k', 3, 3, 64, 1);
+    fr.style.position = 'absolute'; w.appendChild(fr);
+  }
+  const r = spriteCanvas('retrato'); r.style.position = 'absolute'; r.style.left = moldura ? '3px' : '0'; r.style.top = moldura ? '3px' : '0';
+  w.appendChild(r);
+  return w;
+}
+
+// ---------- VARIAÇÃO A: pergaminho em pé, centralizado ----------
+function variacaoA(palco) {
+  const X = 196, Y = 40, W = 248, H = 278;
+  const p = papel(W, H, { seed: 21 }); p.className = 'camada'; Object.assign(p.style, { left: px(X), top: px(Y), width: px(W), height: px(H) }); palco.appendChild(p);
+  const r1 = rolo(W + 16), r2 = rolo(W + 16);
+  [r1, r2].forEach((r, i) => { r.className = 'camada'; Object.assign(r.style, { left: px(X - 8), top: px(i ? Y + H - 5 : Y - 5), width: px(W + 16), height: '10px' }); palco.appendChild(r); });
+
+  // linha 1: acontecimento + motivo bobo
+  const ic = spriteCanvas('mancha16'); ic.style.position = 'absolute'; pos(ic, X + 14, Y + 15); palco.appendChild(ic);
+  tx(palco, X + 34, Y + 10, T(S.evento), { font: '30px/1 var(--f-display)', color: 'var(--tinta)' });
+  tx(palco, X + 14, Y + 39, T(S.motivo), { font: '12px/1 var(--f-texto)', color: 'var(--tinta-fraca)' });
+
+  // retrato e nome
+  retratoEm(palco, X + 14, Y + 58);
+  tx(palco, X + 92, Y + 62, T(S.nome), { font: '20px/1 var(--f-display)' });
+  tx(palco, X + 92, Y + 80, T(S.oficio), { font: '10px/1 var(--f-texto)', color: 'var(--tinta-fraca)' });
+  // números ao lado do retrato: valor em destaque; tempo e sala embaixo
+  stat(palco, 'moeda16', X + 92, Y + 96, '276', T(S.d_valor), 30);
+  stat(palco, 'relogio16', X + 92, Y + 124, '1:40', T(S.d_tempo), 20);
+  stat(palco, 'sala16', X + 160, Y + 124, T(S.tam), T(S.d_sala), 20);
+
+  // divisor pixel
+  const dv = document.createElement('canvas'); dv.width = W - 28; dv.height = 3; const dg = dv.getContext('2d');
+  for (let x = 0; x < W - 28; x += 4) { dg.fillStyle = PAL.R; dg.fillRect(x, 1, 2, 1); }
+  dv.className = 'camada'; Object.assign(dv.style, { left: px(X + 14), top: px(Y + 146), width: px(W - 28), height: '3px' }); palco.appendChild(dv);
+
+  // ações: as 5 sempre no mesmo lugar; a que o acontecimento não pede fica em relevo apagado
+  ACOES.forEach((a, i) => slotAcao(palco, a, X + 18 + i * 44, Y + 158));
+  // assine aqui + selo com fita (trazidos da B)
+  el('div', '', { position: 'absolute', left: px(X + 18), top: px(Y + H - 24), width: '140px', height: '1px', background: PAL.R }, palco);
+  tx(palco, X + 18, Y + H - 37, '×', { font: '16px/1 var(--f-display)', color: 'var(--tinta-fraca)' });
+  fitaEm(palco, X + W - 52, Y + H - 30);
+  seloEm(palco, X + W - 65, Y + H - 58);
+  const tacha = spriteCanvas('pino'); tacha.style.position = 'absolute'; pos(tacha, X + 14 + 31, Y + 55); palco.appendChild(tacha);
+}
+function fitaEm(palco, x, y) {
+  const fita = document.createElement('canvas'); fita.width = 10; fita.height = 34; const fg2 = fita.getContext('2d');
+  const ff = (col, a, b, w = 1, h = 1) => { fg2.fillStyle = PAL[col]; fg2.fillRect(a, b, w, h); };
+  ff('K', 0, 0, 10, 30); ff('X', 1, 0, 8, 29); ff('r', 1, 0, 3, 29); ff('x', 7, 0, 2, 29); ff('K', 0, 30, 4, 4); ff('K', 6, 30, 4, 4); ff('X', 1, 29, 2, 4); ff('X', 7, 29, 2, 4);
+  fita.className = 'camada'; Object.assign(fita.style, { left: px(x), top: px(y), width: '10px', height: '34px' }); palco.appendChild(fita);
+}
+
+// ---------- VARIAÇÃO B: ficha deitada, retrato preso com clipe, selo na borda ----------
+function variacaoB(palco) {
+  const X = 112, Y = 98, W = 408, H = 170;
+  const sh = el('div', '', { position: 'absolute', left: px(X + 4), top: px(Y + 4), width: px(W), height: px(H), background: PAL.K, opacity: .55 }, palco);
+  const p = papel(W, H, { seed: 9, dobra: true }); p.className = 'camada'; Object.assign(p.style, { left: px(X), top: px(Y), width: px(W), height: px(H) }); palco.appendChild(p);
+  // faixa de cabeçalho
+  const fx = document.createElement('canvas'); fx.width = W - 2; fx.height = 30; const fg = fx.getContext('2d');
+  fg.fillStyle = PAL.Q; fg.fillRect(0, 0, W - 2, 30); fg.fillStyle = PAL.R; fg.fillRect(0, 29, W - 2, 1);
+  fx.className = 'camada'; Object.assign(fx.style, { left: px(X + 1), top: px(Y + 1), width: px(W - 2), height: '30px' }); palco.appendChild(fx);
+  const ic = spriteCanvas('mancha16'); ic.style.position = 'absolute'; pos(ic, X + 94, Y + 8); palco.appendChild(ic);
+  tx(palco, X + 114, Y + 3, T(S.evento), { font: '30px/1 var(--f-display)' });
+  tx(palco, X + 188, Y + 11, T(S.motivo), { font: '12px/1 var(--f-texto)', color: 'var(--tinta-fraca)' });
+
+  // retrato preso com clipe, saindo pelo topo da ficha
+  retratoEm(palco, X + 10, Y - 26);
+  const clip = document.createElement('canvas'); clip.width = 8; clip.height = 18; const cg = clip.getContext('2d');
+  const cf = (col, x, y, w = 1, h = 1) => { cg.fillStyle = PAL[col]; cg.fillRect(x, y, w, h); };
+  cf('K', 0, 0, 8, 18); cf('i', 1, 1, 6, 16); cf('K', 3, 3, 2, 11); cf('I', 6, 1, 1, 16);
+  clip.className = 'camada'; Object.assign(clip.style, { left: px(X + 20), top: px(Y - 32), width: '8px', height: '18px' }); palco.appendChild(clip);
+  tx(palco, X + 10, Y + 50, T(S.nome), { font: '20px/1 var(--f-display)', color: 'var(--tinta)' });
+  tx(palco, X + 10, Y + 68, T(S.oficio), { font: '10px/1 var(--f-texto)', color: 'var(--tinta-fraca)' });
+
+  // só as ações pedidas
+  const pedidas = ACOES.filter(a => a.n);
+  pedidas.forEach((a, i) => slotAcao(palco, a, X + 124 + i * 44, Y + 52));
+
+  // números em coluna à direita, em caixas
+  const caixas = [['moeda16', '276', S.d_valor], ['relogio16', '1:40', S.d_tempo], ['sala16', T(S.tam), S.d_sala]];
+  caixas.forEach(([sp, v, d], i) => {
+    const bx = X + 306, by = Y + 36 + i * 30;
+    el('div', '', { position: 'absolute', left: px(bx), top: px(by), width: '84px', height: '26px', border: '1px solid ' + PAL.R, background: PAL.P }, palco);
+    stat(palco, sp, bx + 6, by + 3, v, T(d), 24);
+  });
+  // assine aqui + selo na borda direita, com fita
+  const fita = document.createElement('canvas'); fita.width = 10; fita.height = 34; const fg2 = fita.getContext('2d');
+  const ff = (col, x, y, w = 1, h = 1) => { fg2.fillStyle = PAL[col]; fg2.fillRect(x, y, w, h); };
+  ff('K', 0, 0, 10, 30); ff('X', 1, 0, 8, 29); ff('r', 1, 0, 3, 29); ff('x', 7, 0, 2, 29); ff('K', 0, 30, 4, 4); ff('K', 6, 30, 4, 4); ff('X', 1, 29, 2, 4); ff('X', 7, 29, 2, 4);
+  fita.className = 'camada'; Object.assign(fita.style, { left: px(X + W - 36), top: px(Y + H - 22), width: '10px', height: '34px' }); palco.appendChild(fita);
+  el('div', '', { position: 'absolute', left: px(X + 96), top: px(Y + H - 20), width: '190px', height: '1px', background: PAL.R }, palco);
+  tx(palco, X + 96, Y + H - 32, 'x', { font: '12px/1 var(--f-texto)', color: 'var(--tinta-fraca)' });
+  seloEm(palco, X + W - 49, Y + H - 40);
+}
+
+// ---------- montagem ----------
+const modo = params.get('v') || 'a';
+function montaPalco(v) {
+  const palco = el('div', 'palco', {}, document.body);
+  const fundo = el('img', 'camada px', {}, palco); fundo.src = 'fundo/local_forja_sem_hud.png';
+  el('div', 'camada', { background: PAL.K, opacity: .66 }, palco);
+  moveisDaMesa(palco);
+  (v === 'a' ? variacaoA : variacaoB)(palco);
+  const ida = el('div', 'ida', {}, palco); ida.textContent = T(S.indo);
+  const r = el('div', 'rotulo-var', {}, palco); r.textContent = v === 'a' ? 'A · pergaminho' : 'B · ficha';
+  ligarDica(palco);
+  return palco;
+}
+let palcos = [];
+if (modo === 'lado') {
+  palcos = [{ el: montaPalco('a'), x: 0, y: 0 }, { el: montaPalco('b'), x: 640, y: 0 }];
+  encaixar(palcos, 1280, 360);
+} else {
+  palcos = [{ el: montaPalco(modo), x: 0, y: 0 }];
+  encaixar(palcos, 640, 360);
+}
+document.fonts.ready.then(() => document.body.dataset.pronto = 1);
+
+// barra de revisão
+const go = q => { const u = new URLSearchParams(location.search); for (const [k, v] of Object.entries(q)) v === null ? u.delete(k) : u.set(k, v); location.search = u.toString(); };
+bLado.onclick = () => go({ v: 'lado' }); bA.onclick = () => go({ v: null }); bB.onclick = () => go({ v: 'b' });
+bLang.onclick = () => go({ lang: window.LANG ? null : 'en' });
+({ lado: bLado, a: bA, b: bB })[modo]?.classList.add('on');
+</script>
+</body></html>

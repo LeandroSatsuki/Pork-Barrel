@@ -1,0 +1,22 @@
+{
+ "description": "r12: Lupa — aperta F (destaca), espera e tenta de novo na recarga",
+ "steps": [
+  {
+   "wait": 0.6
+  },
+  {
+   "press": "lupa",
+   "hold": 0.1
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "press": "lupa",
+   "hold": 0.1
+  },
+  {
+   "wait": 2.5
+  }
+ ]
+}

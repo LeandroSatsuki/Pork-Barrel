@@ -1,0 +1,198 @@
+{
+  "pedido": "provas r03: versoes consertadas (_ok) dos 7 danos do lote 1, mesmo pivo e encaixe, para trocar no lugar",
+  "palavras_do_dono": "\"as coisas que estao quebradas, quando a gente conserta elas deveriam voltar ao normal, nao?\"",
+  "jogo": "Pork Barrel",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-23",
+  "takes": [
+    {
+      "id": "take01",
+      "arquivo": "take01_prateleira_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "prateleira_ok.glb",
+      "prompt": "versao consertada de prateleira_derretida: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          0.0375,
+          -0.16
+        ],
+        "max": [
+          0.45,
+          0.2325,
+          0.16
+        ],
+        "tamanho": [
+          0.9,
+          0.195,
+          0.32
+        ]
+      },
+      "quebrada": "prateleira_derretida"
+    },
+    {
+      "id": "take02",
+      "arquivo": "take02_porta_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "porta_ok.glb",
+      "prompt": "versao consertada de porta_chamuscada: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.04
+        ],
+        "max": [
+          0.45,
+          1.8,
+          0.0662
+        ],
+        "tamanho": [
+          0.9,
+          1.8,
+          0.1062
+        ]
+      },
+      "quebrada": "porta_chamuscada"
+    },
+    {
+      "id": "take03",
+      "arquivo": "take03_gaveta_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "gaveta_ok.glb",
+      "prompt": "versao consertada de gaveta_arrombada: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.35,
+          0.0,
+          -0.225
+        ],
+        "max": [
+          0.35,
+          0.51,
+          0.2406
+        ],
+        "tamanho": [
+          0.7,
+          0.51,
+          0.4656
+        ]
+      },
+      "quebrada": "gaveta_arrombada"
+    },
+    {
+      "id": "take04",
+      "arquivo": "take04_cofre_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cofre_ok.glb",
+      "prompt": "versao consertada de cofre_arrombado: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.275,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.275,
+          0.61,
+          0.3031
+        ],
+        "tamanho": [
+          0.55,
+          0.61,
+          0.5531
+        ]
+      },
+      "quebrada": "cofre_arrombado"
+    },
+    {
+      "id": "take05",
+      "arquivo": "take05_mesa_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "mesa_ok.glb",
+      "prompt": "versao consertada de mesa_achatada: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.5,
+          0.0188,
+          -0.3
+        ],
+        "max": [
+          0.5,
+          0.46,
+          0.3
+        ],
+        "tamanho": [
+          1.0,
+          0.4412,
+          0.6
+        ]
+      },
+      "quebrada": "mesa_achatada"
+    },
+    {
+      "id": "take06",
+      "arquivo": "take06_cadeira_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "cadeira_ok.glb",
+      "prompt": "versao consertada de cadeira_quebrada: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.225,
+          0.0173,
+          -0.2344
+        ],
+        "max": [
+          0.225,
+          0.901,
+          0.225
+        ],
+        "tamanho": [
+          0.45,
+          0.8837,
+          0.4594
+        ]
+      },
+      "quebrada": "cadeira_quebrada"
+    },
+    {
+      "id": "take07",
+      "arquivo": "take07_goteira_ok.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "glb": "goteira_ok.glb",
+      "prompt": "versao consertada de goteira: mesmo pivo, mesma pegada e mesmos nos prego_N; 2 pregos novos brilhando",
+      "dimensoes_m": {
+        "min": [
+          -0.2,
+          -0.05,
+          -0.2
+        ],
+        "max": [
+          0.2,
+          -0.0,
+          0.2
+        ],
+        "tamanho": [
+          0.4,
+          0.05,
+          0.4
+        ]
+      },
+      "quebrada": "goteira"
+    },
+    {
+      "id": "comparativo",
+      "arquivo": "comparativo_consertados.png",
+      "modelo": "Noct AssetForge 3D",
+      "job": "local",
+      "prompt": "7 pares quebrada x consertada"
+    }
+  ]
+}

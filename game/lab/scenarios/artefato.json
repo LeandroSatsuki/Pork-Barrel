@@ -1,0 +1,62 @@
+{
+ "description": "Leva o artefato (pesado) até a carroça lá fora: pega, mira a porta, anda até a soleira de fora e solta. (controles de 22/11: 1º clique pega, 2º arremessa para a mira, direito larga)",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "goto": "perto:artefato",
+   "timeout": 8
+  },
+  {
+   "aim": "artefato",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "aim": [
+    0.0,
+    1.0,
+    6.0
+   ],
+   "frames": 8
+  },
+  {
+   "goto": [
+    0.0,
+    2.4
+   ],
+   "timeout": 8
+  },
+  {
+   "goto": [
+    0.0,
+    3.6
+   ],
+   "timeout": 8
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "button": "right",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.5
+  },
+  {
+   "press": "interact",
+   "hold": 0.8
+  },
+  {
+   "wait": 4.0
+  }
+ ]
+}

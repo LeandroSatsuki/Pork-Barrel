@@ -1,0 +1,33 @@
+{
+  "pedido": "lote 4 r02: passe so na mao_bart (luva em punho segurando um cabo, dedos com volume e dobras, costura, polegar por cima do indicador, punho da camisa com dobra; sombreado A3 limpo em 128 px/m)",
+  "palavras_do_dono": "\"continue fazendo os placeholders, substituindo os placeholders que ta faltando\"",
+  "modelo": "Noct AssetForge 3D (procedural)",
+  "criado_em": "2026-11-23",
+  "takes": [
+    {
+      "id": "antes_depois",
+      "arquivo": "antes_depois_mao_bart.png",
+      "job": "local",
+      "modelo": "Noct AssetForge 3D",
+      "glb": "game/assets/modelos/mao/mao_bart.glb",
+      "nos": "pegada (origem, cabo no eixo Y)",
+      "dimensoes_m": {
+        "min": [
+          -0.0832,
+          -0.0772,
+          -0.0741
+        ],
+        "max": [
+          0.0826,
+          0.0837,
+          0.2319
+        ],
+        "tamanho": [
+          0.1659,
+          0.1609,
+          0.306
+        ]
+      }
+    }
+  ]
+}

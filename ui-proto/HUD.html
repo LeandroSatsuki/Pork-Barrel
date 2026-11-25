@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUD no local</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .tag { position: absolute; }
+  .tag > canvas.fundo { position: absolute; left: 0; top: 0; }
+  .rot { position: absolute; font: 10px/1 var(--f-texto); color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 1px; }
+  .num { position: absolute; font: 30px/1 var(--f-display); color: var(--tinta); }
+  .relogio .num { font-size: 40px; width: 100%; text-align: center; top: 0; left: 0; }
+  .relogio.urgente .num { color: var(--cera-2); }
+  .relogio.tic { animation: tic .2s steps(1); }
+  @keyframes tic { 0% { transform: translateY(2px); } 50% { transform: translateY(-1px); } 100% { transform: none; } }
+  .pedido .num { color: var(--cera-2); }
+  .voa { position: absolute; z-index: 20; pointer-events: none; font: 20px/1 var(--f-display); text-shadow: 1px 1px 0 var(--k-contorno), -1px 0 0 var(--k-contorno), 0 -1px 0 var(--k-contorno); }
+  .mira { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .dica-ctx { position: absolute; display: flex; align-items: center; gap: 4px; padding: 2px 6px 3px 3px; background: var(--papel); border: 1px solid var(--k-contorno);
+    box-shadow: 1px 1px 0 var(--k-ameixa); font: 12px/1 var(--f-texto); color: var(--tinta); white-space: nowrap; }
+  .dica-ctx canvas { flex: none; }
+  .sino { position: absolute; font: 10px/1 var(--f-texto); color: var(--papel); text-shadow: var(--sombra-texto); opacity: .8; }
+  .sino b { font-weight: 400; display: inline-block; padding: 0 3px; background: var(--papel); color: var(--tinta); border: 1px solid var(--k-contorno); margin-right: 3px; }
+</style></head>
+<body>
+<div class="revisao">
+  <button id="bFecha">fechar prova</button><button id="b30">últimos 30 s</button><button id="bAlvo">mira no alvo</button><button id="bDica">dica</button><button id="bFundo">outra captura</button><button id="bLang">PT / EN</button>
+</div>
+<script src="pixel.js"></script>
+<script>
+const S = {
+  pedido: ['Pedido', 'Claim'], parte: ['Sua parte', 'Your cut'],
+  dica: ['Segure e esfregue', 'Hold and scrub'], sino: ['tocar o sino', 'ring the bell'],
+  alvo: ['esfregar', 'scrub'],
+};
+function el(tag, cls, css, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (parent) parent.appendChild(e); return e; }
+const px = v => v + 'px';
+function pos(e, x, y) { e.style.left = px(x); e.style.top = px(y); return e; }
+
+const palco = el('div', 'palco', {}, document.body);
+const fundo = el('img', 'camada px', {}, palco);
+let fundoI = params.get('f') === '1' ? 1 : 0;
+const FUNDOS = ['fundo/local_poca_sem_hud.png', 'fundo/local_forja_sem_hud.png'];
+fundo.src = FUNDOS[fundoI];
+
+function tag(x, y, w, h, cls, seed) {
+  const t = el('div', 'tag ' + cls, { width: px(w), height: px(h) }, palco); pos(t, x, y);
+  const p = papel(w, h, { seed, manchas: true }); p.className = 'fundo'; p.style.width = px(w); p.style.height = px(h); t.appendChild(p);
+  return t;
+}
+// relógio: papel no topo, número grande (D011: tempo claro, sem ampulheta)
+const rel = tag(276, 4, 88, 38, 'relogio', 3);
+const relN = el('div', 'num', {}, rel);
+// pedido (canto esquerdo) e sua parte (canto direito)
+const ped = tag(6, 4, 78, 40, 'pedido', 5);
+el('div', 'rot', { left: '6px', top: '5px' }, ped).textContent = T(S.pedido);
+const pedN = el('div', 'num', { left: '6px', top: '13px' }, ped);
+const par = tag(556, 4, 78, 40, 'parte', 7);
+el('div', 'rot', { right: '6px', top: '5px' }, par).textContent = T(S.parte);
+const mo = spriteCanvas('moeda16'); mo.style.position = 'absolute'; pos(mo, 6, 20); par.appendChild(mo);
+const parN = el('div', 'num', { right: '6px', top: '13px' }, par);
+pedN.dataset.dica = LANG ? '<b>Claim</b>What the policyholder still wants. Drops as you erase evidence.' : '<b>Pedido</b>O que o segurado ainda quer. Cai a cada prova apagada.';
+par.dataset.dica = LANG ? '<b>Your cut</b>Every erased piece of evidence lands here.' : '<b>Sua parte</b>Cada prova apagada cai aqui.';
+
+// mira: cantoneiras de pixel; no alvo, abre e mostra o verbo
+const mira = document.createElement('canvas'); mira.width = 40; mira.height = 40; mira.className = 'mira'; mira.style.width = mira.style.height = '40px';
+pos(mira, 300, 160); palco.appendChild(mira);
+const gm = mira.getContext('2d');
+function desenhaMira(alvo, fase = 0) {
+  gm.clearRect(0, 0, 40, 40);
+  const f = (col, x, y, w = 1, h = 1) => { gm.fillStyle = PAL[col]; gm.fillRect(x, y, w, h); };
+  if (!alvo) { // ponto de 3x3 com contorno
+    f('K', 18, 18, 5, 5); f('W', 19, 19, 3, 3); return;
+  }
+  const a = fase ? 10 : 11; // pulsa 1 px
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    const cx = 20 + sx * a, cy = 20 + sy * a;
+    const hx = sx < 0 ? cx : cx - 4, vy = sy < 0 ? cy : cy - 4;
+    f('K', hx - 1, cy - 1, 7, 4); f('K', cx - 1, vy - 1, 4, 7);
+    f('W', hx, cy, 5, 2); f('W', cx, vy, 2, 5);
+  }
+  f('K', 19, 19, 3, 3); f('W', 20, 20, 1, 1);
+}
+// ícone do verbo junto da mira
+const verbo = spriteCanvas('esfregar16'); verbo.style.position = 'absolute'; pos(verbo, 334, 188); palco.appendChild(verbo);
+const verboT = el('div', 'sino', { fontSize: '10px', opacity: 1 }, palco); pos(verboT, 350, 193); verboT.textContent = T(S.alvo);
+// dica contextual (só no 1º contrato): breve, com o ícone do mouse
+const dica = el('div', 'dica-ctx', {}, palco); dica.appendChild(spriteCanvas('mouse16'));
+dica.appendChild(document.createTextNode(T(S.dica)));
+pos(dica, 0, 222);
+// sino, discreto
+const sino = el('div', 'sino', {}, palco); sino.innerHTML = '<b>E</b>' + T(S.sino); pos(sino, 6, 344);
+
+// ---------- estado e animação ----------
+let st = { t: 99, pedido: 264, parte: 12, alvo: true, dica: true };
+function render() {
+  const m = Math.floor(st.t / 60), s = String(st.t % 60).padStart(2, '0');
+  relN.textContent = `${m}:${s}`;
+  rel.classList.toggle('urgente', st.t <= 30);
+  pedN.textContent = st.pedido; parN.textContent = st.parte;
+  desenhaMira(st.alvo, fase);
+  verbo.style.display = st.alvo ? '' : 'none'; verboT.style.display = 'none';
+  dica.style.display = st.dica && st.alvo ? '' : 'none';
+  dica.style.left = px(320 - Math.round(dica.offsetWidth / 2));
+  bAlvo.classList.toggle('on', st.alvo); bDica.classList.toggle('on', st.dica);
+}
+let fase = 0;
+setInterval(() => { fase ^= 1; desenhaMira(st.alvo, fase); }, 250);
+if (!params.has('parado')) setInterval(() => {
+  if (st.t > 0) st.t--;
+  if (st.t <= 30) { rel.classList.remove('tic'); void rel.offsetWidth; rel.classList.add('tic'); }
+  render();
+}, 1000);
+
+function fecharProva(v = 18) {
+  st.pedido -= v; st.parte += v; render();
+  const s1 = el('div', 'voa', { color: 'var(--cera-1)' }, palco); s1.textContent = '−' + v; pos(s1, 60, 30);
+  s1.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(0,18px)', opacity: 0 }], { duration: 700, easing: 'steps(7)', fill: 'forwards' });
+  setTimeout(() => s1.remove(), 720);
+  for (let k = 0; k < 4; k++) {
+    const m = spriteCanvas('moeda16'); m.style.position = 'absolute'; m.style.zIndex = 20; palco.appendChild(m); pos(m, 312, 172);
+    m.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${120 + k * 10}px, ${-80 - k * 6}px)` }, { transform: 'translate(250px, -148px)' }], { duration: 420, delay: k * 50, easing: 'steps(8)', fill: 'forwards' });
+    setTimeout(() => m.remove(), 420 + k * 50);
+  }
+  const s2 = el('div', 'voa', { color: 'var(--ouro-1)' }, palco); s2.textContent = '+' + v; pos(s2, 590, 46);
+  s2.animate([{ transform: 'translate(0,6px)', opacity: 0 }, { transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(0,-6px)', opacity: 0 }], { duration: 800, delay: 380, easing: 'steps(8)', fill: 'forwards' });
+  setTimeout(() => s2.remove(), 1200);
+}
+
+encaixar([{ el: palco, x: 0, y: 0 }], 640, 360);
+ligarDica(palco);
+if (params.has('t')) st.t = +params.get('t');
+if (params.has('semalvo')) st.alvo = false;
+document.fonts.ready.then(() => { render(); document.body.dataset.pronto = 1; });
+palco.addEventListener('click', () => fecharProva());
+
+bFecha.onclick = () => fecharProva();
+b30.onclick = () => { st.t = 30; render(); };
+bAlvo.onclick = () => { st.alvo = !st.alvo; render(); };
+bDica.onclick = () => { st.dica = !st.dica; render(); };
+bFundo.onclick = () => { fundoI ^= 1; fundo.src = FUNDOS[fundoI]; };
+const go = q => { const u = new URLSearchParams(location.search); for (const [k, v] of Object.entries(q)) v === null ? u.delete(k) : u.set(k, v); location.search = u.toString(); };
+bLang.onclick = () => go({ lang: window.LANG ? null : 'en' });
+</script>
+</body></html>

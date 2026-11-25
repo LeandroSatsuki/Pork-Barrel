@@ -1,0 +1,645 @@
+class_name Hud
+extends CanvasLayer
+## HUD do local (GDD §10, FEEL §3–§4). UI r1 (D020): porte do HUD.html — relógio num papel no topo,
+## "Pedido" à esquerda e "Sua parte" à direita em papéis, mira de cantoneiras com o ícone do verbo,
+## dica contextual em papel com o ícone do mouse, "E tocar o sino" discreto. Mais: cursor do esfregão,
+## anel do conserto, barra do fole, pausa (ESC) e debug (F3).
+
+var local: Node
+var relogio: Label
+var pedido: Label
+var bolsa: Label
+var _bolsa_box: Control
+var verbo: Label
+var mira: Control
+var debug: Label
+var aviso: Label
+var pausa: Control
+var _efeitos: Control
+var _bolsa_mostra := 0.0
+var _bolsa_alvo := 0
+var _pedido_mostra := 0.0
+var _pulso := 0.0
+var _seg_ant := -1
+var _primeira_moeda := false
+var _sem_mouse := 0.0
+var _painel_antes := false
+## Só pausa por "perdeu o mouse" se ele chegou a ser capturado de verdade.
+## No navegador o pointer lock é assíncrono e pode falhar (Chrome recusa por ~1 s depois do ESC);
+## pausar nesse caso prendia o jogador num laço de pausa (relato do dono, 22/11).
+var _tinha_captura := false
+var _captura_t := 0.0
+var _dica_sino: Control
+var _dica: Label
+var _dica_box: Control
+var _verbo_ic: TextureRect
+var _rel_box: Control
+var _fase_mira := 0
+var _t_mira := 0.0
+const VERBO_ICONE := {"v_esfregar": "esfregar16", "v_martelar": "prego16", "v_endireitar": "prego16", "v_pegar": "cacos16",
+	"v_guardar": "livro16", "v_queimar": "chama16", "v_bombear": "chama16", "v_carregar": "carro16", "v_pesado": "carro16",
+	"v_esconder": "mancha16", "v_bolso": "bolso16"}
+var _pistas: Label
+var dica_texto := ""              # dica de onboarding (o local decide)
+var dica_pos := Vector3.ZERO
+var dica_fornalha := false        # ícone pulsando sobre a boca da fornalha
+var _inicio: Control              # cartão "Clique para começar"
+
+
+func _ready() -> void:
+	layer = 10
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("debug_ui")
+	var raiz := Control.new()
+	raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(raiz)
+	# palco 640x360 centrado: as peças ficam nas coordenadas do HUD.html
+	var pc := UI.palco(raiz)
+	_rel_box = UI.img("papel_relogio", Vector2(276, 4), pc)
+	_rel_box.pivot_offset = Vector2(44, 19)
+	relogio = UI.txt("2:30", "Display40", Vector2(0, -10), _rel_box)
+	relogio.size = Vector2(88, 40)
+	relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var ped := UI.img("papel_pedido", Vector2(6, 4), pc)
+	UI.txt(Txt.t("pedido_t").to_upper(), "Texto10Fraco", Vector2(6, 3), ped)
+	pedido = UI.txt("0", "Display30Cera", Vector2(6, 8), ped)
+	# r5: contador de pistas (pontos de narrativa), pequeno, sob o pedido
+	_pistas = UI.txt("", "Claro10", Vector2(8, 46), pc)
+	atualizar_pistas()
+	_bolsa_box = UI.img("papel_parte", Vector2(556, 4), pc)
+	_bolsa_box.pivot_offset = Vector2(39, 20)
+	var cap := UI.txt(Txt.t("parte_t").to_upper(), "Texto10Fraco", Vector2(0, 3), _bolsa_box)
+	cap.size = Vector2(72, 12)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UI.img("moeda16", Vector2(6, 20), _bolsa_box)
+	bolsa = UI.txt("0", "Display30", Vector2(0, 8), _bolsa_box)
+	bolsa.size = Vector2(72, 30)
+	bolsa.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	mira = Control.new()
+	mira.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mira.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mira.draw.connect(_desenhar_mira)
+	raiz.add_child(mira)
+	_verbo_ic = TextureRect.new()
+	_verbo_ic.set_anchors_preset(Control.PRESET_CENTER)
+	_verbo_ic.offset_left = 14
+	_verbo_ic.offset_top = 8
+	_verbo_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_verbo_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	raiz.add_child(_verbo_ic)
+	verbo = UI.label("", 10, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	verbo.visible = false   # o protótipo mostra só o ícone; o nome do verbo fica para a dica
+	verbo.set_anchors_preset(Control.PRESET_CENTER)
+	verbo.offset_left = -80
+	verbo.offset_right = 80
+	verbo.offset_top = 12
+	verbo.offset_bottom = 28
+	verbo.add_theme_color_override("font_outline_color", Color.BLACK)
+	verbo.add_theme_constant_override("outline_size", 4)
+	raiz.add_child(verbo)
+	aviso = UI.label("", 14, UI.OURO, HORIZONTAL_ALIGNMENT_CENTER)
+	aviso.set_anchors_preset(Control.PRESET_CENTER)
+	aviso.offset_left = -150
+	aviso.offset_right = 150
+	aviso.offset_top = -70
+	aviso.offset_bottom = -50
+	aviso.add_theme_color_override("font_outline_color", Color.BLACK)
+	aviso.add_theme_constant_override("outline_size", 4)
+	raiz.add_child(aviso)
+	# "E tocar o sino", discreto, no canto de baixo
+	var sh := HBoxContainer.new()
+	sh.add_theme_constant_override("separation", 3)
+	sh.position = Vector2(6, 341)
+	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tecla := PanelContainer.new()
+	tecla.theme_type_variation = "Preco"
+	tecla.add_child(UI.txt("E", "Texto10"))
+	sh.add_child(tecla)
+	sh.add_child(UI.txt(Txt.t("sino_curto"), "Claro10"))
+	sh.modulate.a = 0.8
+	sh.visible = false
+	pc.add_child(sh)
+	_dica_sino = sh
+	# dica contextual: papel com o ícone do mouse, logo abaixo da mira
+	var db := PanelContainer.new()
+	db.theme_type_variation = "Dica"
+	db.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var dh := HBoxContainer.new()
+	dh.add_theme_constant_override("separation", 4)
+	dh.add_child(UI.img("mouse16"))
+	_dica = UI.txt("", "Texto12")
+	dh.add_child(_dica)
+	db.add_child(dh)
+	db.visible = false
+	pc.add_child(db)
+	_dica_box = db
+	_efeitos = Control.new()
+	_efeitos.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_efeitos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(_efeitos)
+	debug = UI.label("", 9, Color(0.6, 1, 0.6))
+	debug.position = Vector2(10, 60)
+	debug.visible = false
+	raiz.add_child(debug)
+	_montar_pausa()
+	_aquecer_glifos()
+	_montar_inicio()
+
+
+func _montar_inicio() -> void:
+	_inicio = ColorRect.new()
+	(_inicio as ColorRect).color = UI.cor("contorno") * Color(1, 1, 1, 0.66)
+	_inicio.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_inicio)
+	var cc := UI.centro(_inicio)
+	var v := VBoxContainer.new()
+	cc.add_child(v)
+	# r4: o capítulo (nome vem de res://dados/capitulos.json)
+	var cap := UI.txt(Jogo.capitulo_txt(), "Claro20Ouro")
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(cap)
+	var com := UI.txt(Txt.t("comecar"), "Claro30")
+	com.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(com)
+	var c: Dictionary = local.c
+	v.add_child(UI.label("%s · %s %d · %s" % [Txt.t("sin_" + str(c["sinistro"])), Txt.t("pedido"), c["pedido"], UI.mmss(c["tempo"])], 12, UI.PAPEL, HORIZONTAL_ALIGNMENT_CENTER))
+	_inicio.visible = not local.iniciado
+
+
+var _estilos := {}
+
+
+func _moeda_estilo(r: int) -> StyleBoxFlat:
+	if _estilos.has(r):
+		return _estilos[r]
+	_estilos[r] = _moeda_estilo_novo(r)
+	return _estilos[r]
+
+
+## Glifos dos números flutuantes rasterizados no carregamento (fonte com contorno, tamanhos 14 e 16).
+func _aquecer_glifos() -> void:
+	for tam in [14, 16]:
+		var l := UI.label("0123456789-+♪" + Txt.t("perfeito") + Txt.t("puf"), tam, Color(1, 1, 1, 0.01))
+		l.add_theme_color_override("font_outline_color", Color.BLACK)
+		l.add_theme_constant_override("outline_size", 4)
+		l.position = Vector2(2, 2)  # na tela (glifo só rasteriza ao desenhar), quase invisível
+		add_child(l)
+		get_tree().create_timer(0.3).timeout.connect(l.queue_free)
+
+
+func _moeda_estilo_novo(r: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = UI.OURO
+	s.border_color = Color(0.6, 0.4, 0.05)
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(r)
+	return s
+
+
+func atualizar_pistas() -> void:
+	if _pistas == null:
+		return
+	_pistas.text = Txt.t("pistas_hud", Jogo.pistas.size())
+	_pistas.visible = bool(Feel.FEEL.get("pistas_na_fase", false)) and (Jogo.pistas.size() > 0 or str(local.c.get("pista", "")) != "")
+
+
+func alternar_debug() -> void:
+	debug.visible = not debug.visible
+
+
+## r12 (Balde): quantos restos estão no balde (fora o da mão).
+var _balde_l: Label
+
+
+func balde(n: int) -> void:
+	if _balde_l == null:
+		var p := UI.papel9(Rect2(8, 300, 92, 20), "papel9", self)
+		UI.img("balde", Vector2(-4, -12), p)
+		_balde_l = UI.txt("", "Display16", Vector2(22, -2), p)
+	_balde_l.get_parent().visible = n > 0
+	_balde_l.text = Txt.t("balde_n", [n + 1, Feel.i("balde_cap")])
+
+
+func iniciar(pedido_ini: int) -> void:
+	_pedido_mostra = pedido_ini
+	pedido.text = str(pedido_ini)
+	bolsa.text = "0"
+
+
+func _process(delta: float) -> void:
+	if local == null:
+		return
+	var real := delta / maxf(Engine.time_scale, 0.0001)
+	# relógio
+	var t: float = local.tempo
+	relogio.text = UI.mmss(t)
+	var final: bool = t <= Feel.f("alerta_final") and not local.acabou
+	if final:
+		_pulso += real
+		var s := 1.0 + 0.12 * maxf(0.0, cos(_pulso * TAU))   # 1 Hz
+		_rel_box.scale = Vector2.ONE if s < 1.06 else Vector2(1, 1)
+		_rel_box.position.y = 4.0 + (2.0 if s > 1.1 else 0.0)   # tique de 2 px (escala inteira)
+		relogio.add_theme_color_override("font_color", UI.cor("cera_2"))
+		var seg := int(ceil(t))
+		if seg != _seg_ant and not get_tree().paused:
+			_seg_ant = seg
+			Som.tocar("tique")
+	else:
+		_rel_box.position.y = 4.0
+		relogio.add_theme_color_override("font_color", UI.cor("frio_2") if local.cha_rest > 0.0 else UI.cor("tinta"))
+	# verbo sob a mira
+	var j: Jogador = local.jog
+	var vb := ""
+	if j.estado == "esfregando":
+		vb = "v_esfregar"
+	elif j.alvo != null and is_instance_valid(j.alvo):
+		vb = str(j.alvo.verbo())
+	verbo.text = Txt.t(vb) if vb != "" else ""
+	_verbo_ic.texture = UI.spr(VERBO_ICONE.get(vb, "esfregar16")) if vb != "" and j.estado != "esfregando" else null
+	_t_mira += real
+	if _t_mira > 0.25:
+		_t_mira = 0.0
+		_fase_mira ^= 1
+	mira.queue_redraw()
+	_inicio.visible = not local.iniciado
+	_dica_sino.visible = local.iniciado and not local.acabou and (final or local.pedido_atual <= local.pedido_inicial * 0.5)
+	_dica_box.visible = dica_texto != "" and not local.acabou
+	if _dica_box.visible:
+		_dica.text = dica_texto
+		_dica_box.reset_size()
+		_dica_box.position = Vector2(320 - int(_dica_box.size.x / 2), 222)
+	# F1 (LabTune): o painel de ajuste precisa do mouse solto, sem cair na pausa
+	var tune := get_node_or_null("/root/LabTune")
+	var painel_aberto: bool = tune != null and tune.get("_panel") != null and (tune.get("_panel") as Control).visible
+	if painel_aberto != _painel_antes:
+		_painel_antes = painel_aberto
+		if Jogo.lab.is_empty() and not local.acabou and not pausa.visible:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if painel_aberto else Input.MOUSE_MODE_CAPTURED
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_captura_t += real
+		if _captura_t > 1.0:
+			_tinha_captura = true
+	else:
+		_captura_t = 0.0
+	if painel_aberto:
+		_sem_mouse = 0.0
+	elif _tinha_captura and Jogo.lab.is_empty() and local.iniciado and not local.acabou and not pausa.visible and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_sem_mouse += real
+		if _sem_mouse > 0.4:
+			pausar("perdeu_mouse")
+	else:
+		_sem_mouse = 0.0
+	if debug.visible:
+		debug.text = "FPS %d\nestado %s\nvel %.2f m/s\npos %s\nprovas %d\nseed %d\narremessos %d entalados %d\nt %.1f" % [
+			Engine.get_frames_per_second(), j.estado, Vector2(j.velocity.x, j.velocity.z).length(),
+			str(j.global_position.snapped(Vector3.ONE * 0.01)), local.provas.size(), local.c["seed"],
+			local.arremessos, local.entalados, local.t_local]
+
+
+func _desenhar_mira() -> void:
+	var j: Jogador = local.jog
+	var c := mira.size * 0.5
+	if j.estado == "esfregando" or j.estado == "travado":
+		return   # r12a: esfregando, quem aparece é o esfregão 3D na mancha (nada de cursor 2D)
+	# r3: anel de precisão sobre o prego da vez
+	if is_instance_valid(j.alvo) and j.alvo is Dano and not (j.alvo as Dano).fechada:
+		var dn := j.alvo as Dano
+		var pp := tela(dn.prego_mundo())
+		var ralvo := Feel.f("anel_ralvo")
+		if dn.prego_torto():
+			mira.draw_line(pp + Vector2(-7, -7), pp + Vector2(7, 7), Color(1, 0.3, 0.25), 2.5)
+			mira.draw_line(pp + Vector2(-7, 7), pp + Vector2(7, -7), Color(1, 0.3, 0.25), 2.5)
+		else:
+			var T := Feel.f("anel_t")
+			var f := clampf(dn.anel_t / T, 0.0, 1.0)
+			var r_anel := lerpf(Feel.f("anel_r0"), ralvo, f)
+			var dt := absf(dn.anel_t - T)
+			var cor_a := Color(1, 1, 1, 0.85)
+			if dt <= Feel.f("anel_perfeito"):
+				cor_a = UI.OURO
+			elif dt <= Feel.f("anel_bom"):
+				cor_a = Color(0.5, 1.0, 0.5)
+			mira.draw_arc(pp, ralvo, 0, TAU, 24, Color(1, 1, 1, 0.5), 1.5)
+			mira.draw_arc(pp, r_anel, 0, TAU, 32, cor_a, 2.5)
+		mira.draw_string(mira.get_theme_default_font(), pp + Vector2(-10, 22), dn.pregos_txt(), HORIZONTAL_ALIGNMENT_CENTER, 20, 9, Color(1, 1, 1, 0.8))
+	# r3: barra de queima sobre a boca da fornalha
+	if local.queimando != null and is_instance_valid(local.queimando):
+		# abaixo da boca (a dica fica em cima)
+		var b2 := tela(local._boca_fogo) + Vector2(-42, 22)
+		mira.draw_rect(Rect2(b2, Vector2(84, 10)), Color(0, 0, 0, 0.75))
+		mira.draw_rect(Rect2(b2 + Vector2(2, 2), Vector2(80 * local.queimando.queima, 6)), Color(1.0, 0.5, 0.1))
+		var parado: bool = local.t_local - local._ult_bomba > Feel.f("fole_pausa")
+		mira.draw_rect(Rect2(b2, Vector2(84, 10)), Color(1, 0.3, 0.2) if parado else Color(1, 0.8, 0.4), false, 1.5)
+	_desenhar_destino()
+	if dica_fornalha:
+		var b := tela(local.sala.boca)
+		var pul := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 2.0)
+		var co := Color(1.0, 0.6, 0.2)
+		mira.draw_arc(b, 12.0 + 6.0 * pul, 0, TAU, 24, co, 2.0)
+		mira.draw_line(b + Vector2(0, -36 - 4 * pul), b + Vector2(0, -20), co, 2.0)
+		mira.draw_line(b + Vector2(-6, -26), b + Vector2(0, -20), co, 2.0)
+		mira.draw_line(b + Vector2(6, -26), b + Vector2(0, -20), co, 2.0)
+	var k := UI.cor("contorno")
+	var w := UI.cor("creme")
+	var o := (c - Vector2(20, 20)).floor()
+	if j.alvo == null:
+		mira.draw_rect(Rect2(o + Vector2(18, 18), Vector2(5, 5)), k)
+		mira.draw_rect(Rect2(o + Vector2(19, 19), Vector2(3, 3)), w)
+	else:
+		var a := 10 if _fase_mira else 11   # pulsa 1 px
+		for sxy: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			var cx := 20 + sxy.x * a
+			var cy := 20 + sxy.y * a
+			var hx := cx if sxy.x < 0 else cx - 4
+			var vy := cy if sxy.y < 0 else cy - 4
+			mira.draw_rect(Rect2(o + Vector2(hx - 1, cy - 1), Vector2(7, 4)), k)
+			mira.draw_rect(Rect2(o + Vector2(cx - 1, vy - 1), Vector2(4, 7)), k)
+			mira.draw_rect(Rect2(o + Vector2(hx, cy), Vector2(5, 2)), w)
+			mira.draw_rect(Rect2(o + Vector2(cx, vy), Vector2(2, 5)), w)
+		mira.draw_rect(Rect2(o + Vector2(19, 19), Vector2(3, 3)), k)
+		mira.draw_rect(Rect2(o + Vector2(20, 20), Vector2(1, 1)), w)
+	var p := j.progresso_sino()
+	if p > 0.0:
+		mira.draw_arc(c, 14, -PI / 2, -PI / 2 + TAU * minf(p, 1.0), 24, UI.OURO, 3.0)
+	var pc := j.progresso_cha()
+	if pc > 0.0:
+		mira.draw_arc(c, 18, -PI / 2, -PI / 2 + TAU * minf(pc, 1.0), 24, Color(0.6, 0.85, 1.0), 2.0)
+
+
+## r4 (guardar): seta para o lugar do objeto na mão. Na tela: seta que quica sobre o lugar, com o ícone
+## da classe; fora da tela ou atrás: seta na borda apontando para lá.
+const ICONE_CLASSE := {"livro": "livro16", "ferramenta": "prego16", "panela": "chama16", "pote": "livro16"}
+
+
+func _desenhar_destino() -> void:
+	var dest: Vector3 = local.slot_destino()
+	if dest == Vector3.INF:
+		return
+	var cam: Camera3D = local.jog.cam
+	var tam := mira.size
+	var ouro := UI.cor("ouro_1")
+	var k := UI.cor("contorno")
+	var ic := UI.spr(ICONE_CLASSE.get(local.classe_segurada(), "livro16"))
+	var quica := 3.0 * absf(sin(Time.get_ticks_msec() / 1000.0 * TAU * 1.5))
+	var atras := cam.is_position_behind(dest)
+	var p := cam.unproject_position(dest)
+	var margem := 26.0
+	var dentro := not atras and p.x > margem and p.x < tam.x - margem and p.y > margem and p.y < tam.y - margem
+	if dentro:
+		var topo := (p + Vector2(0, -22 - quica)).round()
+		mira.draw_colored_polygon(PackedVector2Array([topo + Vector2(-6, 0), topo + Vector2(6, 0), topo + Vector2(0, 8)]), k)
+		mira.draw_colored_polygon(PackedVector2Array([topo + Vector2(-4, 1), topo + Vector2(4, 1), topo + Vector2(0, 6)]), ouro)
+		mira.draw_texture(ic, (topo + Vector2(-8, -18)).round())
+		mira.draw_arc(p.round(), 9.0 + quica, 0, TAU, 20, ouro, 1.5)
+		return
+	var c := tam / 2
+	var dirv := (p - c)
+	if atras:
+		dirv = -dirv
+	if dirv.length() < 1.0:
+		dirv = Vector2(0, -1)
+	dirv = dirv.normalized()
+	# ponto na borda (retângulo com margem)
+	var ex := (tam.x / 2 - margem) / maxf(absf(dirv.x), 0.001)
+	var ey := (tam.y / 2 - margem) / maxf(absf(dirv.y), 0.001)
+	var bp := (c + dirv * minf(ex, ey)).round()
+	var n := Vector2(-dirv.y, dirv.x)
+	var ponta := bp + dirv * (16 + quica)
+	mira.draw_colored_polygon(PackedVector2Array([ponta, bp + n * 12, bp - n * 12]), k)
+	mira.draw_colored_polygon(PackedVector2Array([ponta - dirv * 3, bp + n * 8 + dirv * 2, bp - n * 8 + dirv * 2]), ouro)
+	# ícone da classe num papel atrás da seta
+	var pi := (bp - dirv * 18 - Vector2(10, 10)).round()
+	mira.draw_rect(Rect2(pi, Vector2(20, 20)), k)
+	mira.draw_rect(Rect2(pi + Vector2.ONE, Vector2(18, 18)), UI.cor("papel"))
+	mira.draw_texture(ic, pi + Vector2(2, 2))
+
+
+# ---------- moedas e números ----------
+
+func tela(p: Vector3) -> Vector2:
+	var cam: Camera3D = local.jog.cam
+	if cam.is_position_behind(p):
+		return mira.size * 0.5
+	return cam.unproject_position(p)
+
+
+## Prova fechada: "-NN" sobe do lugar, o pedido diminui com tique, 3–8 moedas voam em arco até a bolsa.
+func ganho(pos: Vector3, valor: int, novo_pedido: int, nova_bolsa: int, cor_txt := Color(1.0, 0.45, 0.4), prefixo := "-") -> void:
+	if Jogo.lab.has("dbg-sem-hud"):
+		return
+	var p := tela(pos)
+	texto(p, "%s%d" % [prefixo, valor], cor_txt)
+	_tween_pedido(novo_pedido)
+	var n := clampi(3 + valor / 8, 3, 8)
+	_bolsa_alvo = nova_bolsa
+	var fim := _bolsa_box.position + Vector2(8, 13)
+	var origem := p
+	if prefixo == "-":
+		origem = pedido.get_global_rect().get_center()  # o valor sai do pedido e vai para a sua parte
+	for k in n:
+		var m := UI.img("moeda16")
+		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ini := origem + Vector2(randf_range(-10, 10), randf_range(-6, 6))
+		m.position = ini
+		_efeitos.add_child(m)
+		var ctrl := (ini + fim) * 0.5 + Vector2(randf_range(-40, 40), 70.0 if prefixo == "-" else -90.0)
+		var tw := create_tween()
+		tw.tween_interval(k * Feel.f("moedas_escalona"))
+		tw.tween_method(_arco.bind(m, ini, ctrl, fim), 0.0, 1.0, Feel.f("moedas_voo")).set_ease(Tween.EASE_IN)
+		tw.tween_callback(_moeda_chegou.bind(m))
+
+
+func _arco(t: float, m: Control, ini: Vector2, ctrl: Vector2, fim: Vector2) -> void:
+	m.position = ini.lerp(ctrl, t).lerp(ctrl.lerp(fim, t), t)
+
+
+func _set_bolsa(v: float) -> void:
+	_bolsa_mostra = v
+	bolsa.text = str(maxi(0, int(round(v))))  # a sua parte nunca mostra negativo
+
+
+func _set_pedido(v: float) -> void:
+	_pedido_mostra = v
+	pedido.text = str(maxi(0, int(round(v))))
+
+
+func _moeda_chegou(m: Control) -> void:
+	m.queue_free()
+	Som.moeda()
+	if not _primeira_moeda:
+		_primeira_moeda = true
+		print("LAB primeira_moeda_na_bolsa t=%.2f" % local.t_local)
+	var s := Feel.f("bolsa_pulo")
+	var tw := create_tween()
+	tw.tween_property(_bolsa_box, "scale", Vector2(s, s), Feel.f("bolsa_pulo_t") * 0.3)
+	tw.tween_property(_bolsa_box, "scale", Vector2.ONE, Feel.f("bolsa_pulo_t") * 0.7)
+	var tb := create_tween()
+	tb.tween_method(_set_bolsa, _bolsa_mostra, float(_bolsa_alvo), Feel.f("bolsa_conta"))
+
+
+## O segurado aumentou o pedido (prova que cresce) e a bolsa encolhe.
+func perda(pos: Vector3, valor: int, novo_pedido: int, nova_bolsa: int) -> void:
+	texto(tela(pos), "+%d" % valor, Color(1.0, 0.2, 0.2))
+	_tween_pedido(novo_pedido)
+	_bolsa_alvo = nova_bolsa
+	var tb := create_tween()
+	tb.tween_method(_set_bolsa, _bolsa_mostra, float(nova_bolsa), Feel.f("bolsa_conta"))
+	bolsa.add_theme_color_override("font_color", UI.cor("cera_2"))
+	var tc := create_tween()
+	tc.tween_interval(0.4)
+	tc.tween_callback(bolsa.remove_theme_color_override.bind("font_color"))
+
+
+func _tween_pedido(alvo: int) -> void:
+	Som.tocar("tique_pedido")
+	var tw := create_tween()
+	tw.tween_method(_set_pedido, _pedido_mostra, float(alvo), 0.3)
+
+
+func texto(p: Vector2, s: String, cor: Color, tam := 16) -> void:
+	# número que voa: display com contorno de 1 px (HUD.html .voa)
+	var l := UI.txt(s, "Voa20Cera" if tam >= 16 else "Voa16Claro")
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_color", cor)
+	l.size = Vector2(80, 20)
+	l.position = p - Vector2(40, 10)
+	_efeitos.add_child(l)
+	var tw := create_tween()
+	tw.tween_property(l, "position:y", l.position.y - 34.0, 0.8).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.8).set_delay(0.35)
+	tw.tween_callback(l.queue_free)
+
+
+func texto_mundo(pos: Vector3, s: String, cor: Color) -> void:
+	texto(tela(pos), s, cor, 14)
+
+
+func avisar(s: String, cor := UI.OURO, dur := 1.2) -> void:
+	aviso.text = s
+	aviso.add_theme_color_override("font_color", cor)
+	aviso.modulate.a = 1.0
+	var tw := create_tween()
+	tw.tween_interval(dur)
+	tw.tween_property(aviso, "modulate:a", 0.0, 0.3)
+
+
+# ---------- pausa ----------
+
+func _montar_pausa() -> void:
+	pausa = ColorRect.new()
+	(pausa as ColorRect).color = Color(0, 0, 0, 0.6)
+	pausa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pausa.visible = false
+	pausa.gui_input.connect(_clique_pausa)
+	add_child(pausa)
+	var cc := UI.centro(pausa)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	cc.add_child(v)
+	v.add_child(UI.label(Txt.t("pausa"), 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UI.label(Txt.t("pausa_dica"), 11, UI.CINZA, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(_slider(Txt.t("fov"), 70.0, 100.0, 1.0, Feel.f("fov"), _set_fov))
+	v.add_child(_slider(Txt.t("sens"), 0.03, 0.4, 0.01, Feel.f("sens"), _set_sens))
+	v.add_child(_slider(Txt.t("volume"), 0.0, 1.0, 0.05, Jogo.volume, Jogo.set_volume))
+	var cb := CheckButton.new()
+	cb.text = Txt.t("balanco")
+	cb.button_pressed = Jogo.balanco
+	cb.toggled.connect(func(on: bool) -> void: Jogo.balanco = on)
+	v.add_child(cb)
+	# r4: modo ajuda (dicas de contexto sempre)
+	var aj := CheckButton.new()
+	aj.text = Txt.t("modo_ajuda")
+	aj.button_pressed = Jogo.modo_ajuda
+	aj.toggled.connect(func(on: bool) -> void:
+		Jogo.modo_ajuda = on
+		local.dicas = on or Jogo.run_contratos == 0)
+	v.add_child(aj)
+	var cont := UI.botao(Txt.t("continuar"), _despausar, 14)
+	v.add_child(cont)
+	v.add_child(UI.botao(Txt.t("sair_titulo"), _sair, 11))
+
+
+func _set_fov(x: float) -> void:
+	Feel.FEEL["fov"] = x
+	Jogo.fov = x
+	local.jog.cam.fov = x
+
+
+func _set_sens(x: float) -> void:
+	Feel.FEEL["sens"] = x
+	Jogo.sens = x
+
+
+func _sair() -> void:
+	Jogo.salvar()
+	Jogo.ir("titulo")
+
+
+func _slider(nome: String, a: float, b: float, passo: float, v: float, cb: Callable) -> Control:
+	var h := HBoxContainer.new()
+	var l := UI.label(nome, 11)
+	l.custom_minimum_size = Vector2(130, 0)
+	h.add_child(l)
+	var s := HSlider.new()
+	s.min_value = a
+	s.max_value = b
+	s.step = passo
+	s.value = v
+	s.custom_minimum_size = Vector2(140, 16)
+	s.value_changed.connect(cb)
+	h.add_child(s)
+	return h
+
+
+func _clique_pausa(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
+		_despausar()
+
+
+func pausar(motivo: String = "?") -> void:
+	if local.acabou:
+		return
+	pausa.visible = true
+	_tinha_captura = false
+	_captura_t = 0.0
+	_sem_mouse = 0.0
+	get_tree().paused = true
+	print("PAUSA on t=%.2f motivo=%s cap=%.2f" % [local.t_local, motivo, _captura_t])
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Som.chiado(0.0)
+
+
+func _despausar() -> void:
+	pausa.visible = false
+	get_tree().paused = false
+	print("PAUSA off t=%.2f" % local.t_local)
+	Jogo.salvar()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _input(event: InputEvent) -> void:
+	if local == null or local.acabou:
+		return
+	if not local.iniciado:
+		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+			# o pointer lock do navegador exige um gesto: o clique captura e o relógio começa
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			_inicio.visible = false
+			local.comecar()
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("pausa"):
+		if pausa.visible:
+			_despausar()
+		else:
+			pausar("tecla")
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("restart"):
+		get_viewport().set_input_as_handled()
+		Jogo.ir("local")
+	elif not pausa.visible and event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and Jogo.lab.is_empty():
+		# clique recaptura o mouse (a 1ª entrada no navegador precisa de um gesto)
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()

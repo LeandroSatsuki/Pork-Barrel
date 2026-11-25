@@ -1,0 +1,5 @@
+{"description": "r19: o robô pega um resto pequeno, sobe a escada pela rota vertical, joga na tremonha e desce para a estufa",
+ "steps": [{"wait": 0.6},
+  {"goto": "perto:resto", "timeout": 8}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.2},
+  {"log": "subir"}, {"goto": "perto:tremonha", "timeout": 10}, {"aim": "tremonha", "frames": 10}, {"wait": 0.2}, {"button": "left", "hold": 0.05}, {"wait": 1.5},
+  {"log": "descer"}, {"goto": [-1.6, -6.4], "timeout": 12}, {"wait": 0.3}]}

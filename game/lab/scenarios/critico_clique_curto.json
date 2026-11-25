@@ -1,0 +1,41 @@
+{
+ "description": "Critico: clique curto (sem segurar) num resto e clique direito na fornalha. (controles de 22/11: 1º clique pega, 2º arremessa para a mira, direito larga)",
+ "steps": [
+  {
+   "wait": 0.5
+  },
+  {
+   "log": "clique curto no resto"
+  },
+  {
+   "goto": "perto:resto",
+   "timeout": 6
+  },
+  {
+   "aim": "resto",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.1
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "goto": "perto:fornalha",
+   "timeout": 6
+  },
+  {
+   "aim": "fornalha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": 0.05
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

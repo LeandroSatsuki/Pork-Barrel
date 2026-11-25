@@ -1,0 +1,42 @@
+{
+  "estado": "redonda",
+  "perguntas": [
+    {
+      "id": "Q1",
+      "texto": "Crítica r1: qual é o centro do jogo? (a) reenquadrar é o núcleo: o álibi só cola se não sobrar prova que o contradiga, e isso cria ordem de ação e descoberta [recomendo]; (b) limpar é o núcleo e o álibi é bônus.",
+      "de": "agente",
+      "em": "2026-11-22 13:53",
+      "resposta": "O núcleo é acabar com as provas: \"seja limpando, seja escondendo, seja consertando uma coisa que está quebrada\". Pediu variedade de mecânicas de limpeza para não ficar parado no mesmo núcleo. O agente recomenda fundir o reenquadrar em Esconder + Desculpa boba (conceito-r2 §4).",
+      "respondida_em": "2026-11-22T14:23:45",
+      "respondida_por": "dono (no chat, gravado pelo agente)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "comentarios": [
+    {
+      "de": "dono (no chat, gravado pelo agente)",
+      "em": "2026-11-22T14:28:21",
+      "texto": "\"Sim, siga\" (aprovou a árvore do escritório r1 e a fusão do reenquadrar em Esconder + Desculpa boba)",
+      "lida_pelo_agente": true
+    }
+  ],
+  "criada_por": "agente",
+  "criada_em": "2026-11-22T16:50:16.146Z",
+  "nome": "Esconder e desculpa boba (fusão proposta do reenquadrar)",
+  "resumo": "Proposta: o reenquadrar deixa de ser um puzzle à parte. Vira dois verbos da árvore: Esconder (tapete, móvel por cima, barril) e Desculpa boba no laudo (\"a gosma verde? sopa de ervilha\"; \"foi o gato\").",
+  "ordem": [
+    "Algumas provas-chave têm um álibi possível no local (vela, garrafa, gato)",
+    "Levar o álibi até a prova-chave e soltar: carimbo pequeno \"CLÁUSULA 7b\"",
+    "O laudo final mostra a nova causa com uma piada"
+  ],
+  "outro_lado": [
+    "Cada sinistro tem 1–2 álibis (dragão → vela; gigante → cupim; slime → vazamento do vizinho)"
+  ],
+  "ferramentas": [
+    "Usa a mão de carregar; nenhum verbo novo"
+  ],
+  "o_que_da_errado": [
+    "Se vira puzzle obscuro, ninguém acha: o álibi brilha quando está perto da prova-chave",
+    "Se resolve tudo sozinho, limpar perde sentido: o álibi cobre só a prova-chave"
+  ]
+}

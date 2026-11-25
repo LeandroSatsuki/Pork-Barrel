@@ -1,0 +1,6 @@
+{"description": "r20: mede o atalho — galeria → laboratório pela espiral, guarda o livro-selo, de novo galeria → laboratório (agora pela escadinha)",
+ "steps": [{"wait": 0.8},
+  {"log": "antes: galeria"}, {"goto": [-2.2, 1.8, 2.4], "timeout": 20}, {"log": "antes: sobe"}, {"goto": [-1.2, -2.0, 4.0], "timeout": 20},
+  {"log": "selo"}, {"goto": "perto:selo", "timeout": 25}, {"aim": "selo", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.3},
+  {"goto": "perto:slot", "timeout": 20}, {"aim": "slot", "frames": 8}, {"wait": 0.5}, {"button": "left", "hold": 0.05}, {"wait": 1.5},
+  {"log": "depois: galeria"}, {"goto": [-2.2, 1.8, 2.4], "timeout": 20}, {"log": "depois: sobe"}, {"goto": [-1.2, -2.0, 4.0], "timeout": 20}]}
