@@ -1,0 +1,6 @@
+r30feb_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 9, "entregue": true, "quebrou": false, "encerrar": ["sino", "58.58", "41.4", "0"], "laudo": ["672", "471", "0"]}
+r30feb_limpa_dragao_M {"erros": 0, "falhas_rota": 1, "rotas": 15, "entregue": true, "quebrou": false, "encerrar": ["sino", "97.47", "42.5", "0"], "laudo": ["712", "567", "0"]}
+r30feb_limpa_roubo_P {"erros": 0, "falhas_rota": 0, "rotas": 5, "entregue": true, "quebrou": false, "encerrar": ["sino", "67.63", "32.4", "0"], "laudo": ["603", "417", "0"]}
+r30feb_limpa_roubo_M {"erros": 0, "falhas_rota": 2, "rotas": 17, "entregue": true, "quebrou": false, "encerrar": ["sino", "109.68", "30.3", "0"], "laudo": ["594", "419", "0"]}
+r30feb_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 8, "entregue": true, "quebrou": false, "encerrar": ["sino", "65.35", "34.7", "0"], "laudo": ["537", "372", "0"]}
+r30feb_limpa_slime_M {"erros": 0, "falhas_rota": 0, "rotas": 12, "entregue": true, "quebrou": false, "encerrar": ["sino", "85.17", "54.8", "1"], "laudo": ["854", "573", "12"]}

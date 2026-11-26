@@ -39,7 +39,7 @@ func setup(dados: Dictionary, loc: Node, cor: Color) -> void:
 	var n: Vector3 = d.get("normal", Vector3.UP)
 	collision_layer = 1 | 2 if tipo == "dano" else 2
 	collision_mask = 0
-	match str(d["nome"]):
+	match str(d.get("nome_base", d["nome"])):   # r32: o dano trocado (estrado, banca...) mantém o jeito do de origem
 		"p_dano_prateleira":
 			_base_rot = Vector3(0, rad_to_deg(atan2(n.x, n.z)), 0)
 			_torto = Vector3(0, 0, 28)
@@ -65,6 +65,14 @@ func setup(dados: Dictionary, loc: Node, cor: Color) -> void:
 			_torto = Vector3(0, 18, 10)
 		"p_dano_cadeira":
 			_torto = Vector3(16, 0, -12)
+		"p_dano_tocha", "p_dano_quadro", "p_dano_aparador", "p_dano_relogio", "p_dano_retrato":   # r31b: os da Mansão também olham para fora da parede
+			_base_rot = Vector3(0, rad_to_deg(atan2(n.x, n.z)), 0)   # r24: consertos vivos; o estado estragado vem da arte
+		"p_dano_armario":
+			pass
+	if str(d.get("sup", "chao")) not in ["chao", "teto"] and _base_rot == Vector3.ZERO and n.length() > 0.5 and absf(n.y) < 0.5:
+		_base_rot = Vector3(0, rad_to_deg(atan2(n.x, n.z)), 0)   # r32 (D073): todo dano de parede olha para fora dela (a lanterna saía torta)
+	if d.has("rot_y"):
+		_base_rot.y = float(d["rot_y"])   # r23 (D046): o dano encostado olha para fora do suporte
 	_mesh = MeshInstance3D.new()
 	var cs := CollisionShape3D.new()
 	if tipo == "goteira":
@@ -111,6 +119,13 @@ func _modelo(cam: String, tam: Vector3) -> void:
 	var inst: Node3D = (load(cam) as PackedScene).instantiate()
 	_mesh.add_child(inst)
 	inst.position = Vector3(0, tam.y * 0.5 if tipo == "goteira" else -tam.y * 0.5, 0)
+	# r32 (arte r4 do Porto): um GLB com os 2 estados como nós irmãos (estado_estragado / estado_consertado).
+	# O estrago já está desenhado: a peça não entorta nem amassa; consertada, troca de estado (sem *_ok.glb)
+	_estados = inst if inst.find_child("estado_estragado", true, false) != null else null
+	if _estados:
+		_mostrar_estado(false)
+		_torto = Vector3.ZERO
+		_amasso = 1.0
 	for c: Node in inst.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
 		for i in mi.mesh.get_surface_count():
@@ -135,6 +150,7 @@ func _modelo(cam: String, tam: Vector3) -> void:
 		var no: Node3D = nos[k]
 		for mi2: Node in no.find_children("*", "MeshInstance3D", true, false):
 			(mi2 as MeshInstance3D).material_override = _mat_prego
+			mi2.set_meta("sem_casca", true)   # r31: prego da arte (nó prego_N): sem contorno
 		_pregos.append({"no": no, "feito": false, "torto": false, "pos0": no.position, "modelo": true})
 	# extras: pregos nossos entre dois nós vizinhos (posição no espaço da peça)
 	var malha := CylinderMesh.new()
@@ -148,6 +164,7 @@ func _modelo(cam: String, tam: Vector3) -> void:
 		var p := MeshInstance3D.new()
 		p.mesh = malha
 		p.material_override = _mat_prego
+		p.set_meta("sem_casca", true)   # r31: o contorno é da peça, não dos pregos
 		p.position = a.lerp(b, 0.5)
 		p.rotation_degrees = Vector3(90, 0, 0) if str(d.get("face", "topo")) == "frente" else Vector3.ZERO
 		_mesh.add_child(p)
@@ -157,8 +174,28 @@ func _modelo(cam: String, tam: Vector3) -> void:
 		_criar_pregos(n_quer, str(d.get("face", "topo")), tam)
 
 
+var _estados: Node3D = null   # r32: o GLB de 2 estados (arte r4 do Porto), se o modelo for assim
+
+
+func _mostrar_estado(consertado: bool) -> void:
+	var e := _estados.find_child("estado_estragado", true, false) as Node3D
+	var c := _estados.find_child("estado_consertado", true, false) as Node3D
+	if e:
+		e.visible = not consertado
+	if c:
+		c.visible = consertado
+
+
 ## D035: consertado, a peça quebrada vira a versão inteira (*_ok.glb, mesmo pivô) com um "puf".
 func _trocar_por_ok() -> void:
+	if _estados:
+		_mostrar_estado(true)
+		rotation_degrees = _base_rot
+		_mesh.scale = Vector3.ONE
+		if local != null and local.has_method("puf_em"):
+			local.puf_em(global_position)
+		Jogo.log_lab("LAB consertado %s -> estado_consertado" % str(d.get("modelo", "")).get_file())
+		return
 	var cam := str(d.get("modelo", ""))
 	if cam == "" or not cam.ends_with(".glb"):
 		return
@@ -220,6 +257,7 @@ func _criar_pregos(n: int, face: String, tam: Vector3) -> void:
 		var p := MeshInstance3D.new()
 		p.mesh = malha
 		p.material_override = _mat_prego
+		p.set_meta("sem_casca", true)   # r31: o contorno é da peça, não dos pregos
 		match face:
 			"frente":
 				p.position = Vector3(x, lerpf(-0.3, 0.3, fmod(f * 1.7, 1.0)) * tam.y, tam.z * 0.5 + 0.03)
@@ -270,8 +308,18 @@ func pregos_txt() -> String:
 	return "%d/%d" % [_atual, _pregos.size()]
 
 
+var _contorno_ant := -1
+var _cascas: Array = []
+
+
 func _process(delta: float) -> void:
 	_t += delta
+	var ct := 1 if _destaque else 0
+	if ct != _contorno_ant:
+		_contorno_ant = ct
+		if _cascas.is_empty():
+			_cascas = Contorno.cascas(self)
+		Contorno.mostrar(_cascas, _destaque)   # r30: borda dupla na peça mirada
 	var e := 0.25
 	if _destaque or _brilho:
 		e = 0.25 + 1.0 * (0.5 + 0.5 * sin(_t * TAU * Feel.f("pulso_hz")))
@@ -330,8 +378,10 @@ func bater(agora: float) -> Dictionary:
 	var r := "perfeito" if dt <= _janela("anel_perfeito") else "bom"
 	if r == "perfeito":
 		perfeitos += 1
-		# r12 (Martelo Pesado): a martelada perfeita prega também o próximo prego
-		if local.tem_no("martelo_pesado") and _atual + 1 < _pregos.size():
+	# r12 (Martelo Pesado) -> r25 (loja): martelo nível 1 prega 2 na martelada perfeita; nível 2, também na boa
+	var desde := str(local.nv("martelo_nv", "martelo"))
+	if (desde == "perfeito" and r == "perfeito") or desde == "bom":
+		if _atual + 1 < _pregos.size():
 			var pr2: Dictionary = _pregos[_atual + 1]
 			pr2["feito"] = true
 			if pr2.get("modelo", false):

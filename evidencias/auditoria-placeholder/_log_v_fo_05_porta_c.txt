@@ -1,0 +1,41 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1760 frac=0.64 cota=1126
+LabProbe: ativo | eventos=0 | passos=7 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=641 provas=35 tempo=180 cenario=forja segurado=ulrich
+CONTAGEM {"brasa":4,"dano":7,"guardar":8,"mancha":8,"queimar":2,"resto":6} pregos=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3]
+LAB artefato inicial (1.611305, 0.13, -1.527113) sala=oficina
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=35 pedido=641 tempo=180 seed=2
+TELA local t=4.43 quadro=0
+LAB aquecimento ok t=0.77
+LAB prova_fechada tipo=dano nome=p_dano_mesa valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=34 quadro=8
+LAB primeira_moeda t=0.87
+LAB consertado mesa_achatada -> mesa_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_cadeira valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=33 quadro=8
+LAB consertado cadeira_quebrada -> cadeira_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_gaveta valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=32 quadro=8
+LAB consertado gaveta_arrombada -> gaveta_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_cofre valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=31 quadro=8
+LAB consertado cofre_arrombado -> cofre_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_degrau valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=30 quadro=8
+LAB prova_fechada tipo=dano nome=p_dano_porta valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=29 quadro=8
+LAB consertado porta_chamuscada -> porta_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_prateleira valor=30 extra=0 dur=0.00 t=0.87 modo=primo restantes=28 quadro=8
+LAB consertado prateleira_derretida -> prateleira_ok.glb
+LAB primeira_moeda_na_bolsa t=1.27
+LAB passo: mira0 t=2.32
+LAB puf t=2.47 p_resto_dragao de=(-2.187101, 0.475001, 1.361437) para=(-1.170605, 0.35, 1.01654)
+LabProbe: 7 passos concluídos em 2.63 s
+LabProbe: concluído em 3.15 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_v_fo_05_porta_c\f.png
+32 frames at 10 FPS (movie length: 00:00:03:02), recorded in 00:00:10 (30% of real-time speed).
+CPU render time: 0.79 seconds (average: 24.80 ms/frame)
+GPU render time: 0.70 seconds (average: 21.80 ms/frame)
+Encoding time: 1.64 seconds (average: 51.24 ms/frame)
+--------------------------------------------------------------------------------

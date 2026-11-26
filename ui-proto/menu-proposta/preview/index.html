@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pork Barrel — Main Menu Reinterpretation (Pixel Art)</title>
+<style>
+  @font-face {
+    font-family: 'PressStart2P';
+    src: url('./PressStart2P-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #120a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'PressStart2P', monospace;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+  }
+
+  /* Integer 2x scaled stage: 640x360 logical -> 1280x720 crisp display */
+  .viewport {
+    width: 640px;
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform: scale(var(--scale, 2));
+    transform-origin: center center;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.75);
+  }
+
+  .pixel {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .desk-bg {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 360px;
+  }
+
+  /* Contract scroll assembly positioned cleanly at center-left (x=114, y=28)
+     so the moonlit Gothic window frames the left and Baron's portrait & desk breathe on the right */
+  .scroll-wrap {
+    position: absolute;
+    left: 114px;
+    top: 28px;
+    width: 272px;
+    height: 304px;
+    overflow: hidden;
+    transition: none;
+  }
+
+  .scroll-paper {
+    left: 0;
+    top: 0;
+    width: 272px;
+    height: 304px;
+  }
+
+  .roller-top {
+    left: 102px;
+    top: 19px;
+    width: 296px;
+    height: 18px;
+    z-index: 10;
+  }
+
+  .roller-bot {
+    left: 102px;
+    top: 322px;
+    width: 296px;
+    height: 18px;
+    z-index: 10;
+  }
+
+  /* Sleek Corporate Gold Crest centered cleanly inside top letterhead */
+  .crest {
+    left: 226px;
+    top: 10px;
+    width: 48px;
+    height: 48px;
+    z-index: 15;
+    filter: drop-shadow(0 1px 0 #733a22);
+  }
+
+  /* Content inside the contract */
+  .scroll-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 272px;
+    height: 304px;
+    z-index: 5;
+  }
+
+  .company-line {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 44px;
+    text-align: center;
+    font-size: 8px;
+    line-height: 8px;
+    color: #7a5548;
+    letter-spacing: 0px;
+  }
+
+  .game-title {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 66px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 18px;
+    color: #3a2232;
+    text-shadow: 1px 1px 0 #fff3d6, 2px 2px 0 #d9b783;
+    letter-spacing: 1px;
+  }
+
+  /* Cocky tilted DENIED stamp straddling the bottom-left boilerplate without touching any title or button */
+  .stamp-box {
+    position: absolute;
+    left: 134px;
+    top: 288px;
+    width: 92px;
+    height: 28px;
+    z-index: 18;
+    transform: rotate(-8deg);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stamp-box img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 92px;
+    height: 28px;
+  }
+
+  .stamp-text {
+    position: relative;
+    z-index: 2;
+    font-size: 8px;
+    line-height: 8px;
+    color: #c43a3c;
+    letter-spacing: 2px;
+    margin-top: 1px;
+  }
+
+  /* Menu button list */
+  .menu-list {
+    position: absolute;
+    left: 28px;
+    top: 118px;
+    width: 216px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .menu-btn {
+    position: relative;
+    width: 216px;
+    height: 24px;
+    background: url('../assets/menu_button.png') 0 0 no-repeat;
+    background-size: 432px 24px;
+    image-rendering: pixelated;
+    border: none;
+    cursor: pointer;
+    font-family: 'PressStart2P', monospace;
+    font-size: 8px;
+    line-height: 24px;
+    color: #3a2232;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .menu-btn:hover,
+  .menu-btn.is-active {
+    background-position: -216px 0;
+    color: #24152a;
+    transform: translateY(-1px);
+  }
+
+  .menu-btn.primary {
+    color: #7e2238;
+  }
+
+  .menu-btn.primary:hover,
+  .menu-btn.primary.is-active {
+    color: #24152a;
+  }
+
+  .info-line {
+    font-size: 8px;
+    line-height: 14px;
+    color: #7a5548;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .credits-body {
+    font-size: 7px;
+    line-height: 13px;
+    color: #3a2232;
+    text-align: center;
+    padding: 4px 6px 10px;
+  }
+
+  /* Wax seal on bottom-right signature corner */
+  .wax-seal {
+    left: 216px;
+    top: 258px;
+    width: 32px;
+    height: 36px;
+    z-index: 8;
+  }
+
+  /* Subtle claim form code top-left inside contract (strict 8px grid) */
+  .form-code {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 8px;
+    color: #b48660;
+  }
+
+  .form-date {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 8px;
+    color: #b48660;
+  }
+</style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <img class="pixel desk-bg" src="../assets/office_bg.png" alt="" />
+
+    <img class="pixel roller-top" id="rollerTop" src="../assets/scroll_roller.png" alt="" />
+    <img class="pixel roller-bot" id="rollerBot" src="../assets/scroll_roller.png" alt="" />
+    <img class="pixel crest" id="crest" src="../assets/pork_barrel_crest.png" alt="" />
+
+    <div class="scroll-wrap" id="scrollWrap">
+      <img class="pixel scroll-paper" src="../assets/contract_scroll.png" alt="" />
+      <div class="scroll-content" id="scrollContent">
+        <div class="form-code" id="formCode">NO.404</div>
+        <div class="form-date">1399</div>
+        <div class="company-line">PORK BARREL ASSURANCE</div>
+        <div class="game-title">PORK BARREL</div>
+
+        <div class="menu-list" id="menuList"></div>
+
+        <img class="pixel wax-seal" src="../assets/wax_seal.png" alt="" />
+      </div>
+    </div>
+
+    <div class="stamp-box" id="stampBox">
+      <img class="pixel" src="../assets/denied_stamp.png" alt="" />
+      <span class="stamp-text" id="stampText">DENIED</span>
+    </div>
+  </div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang') === 'pt' ? 1 : 0;
+  let helpMode = true;
+  let headBob = true;
+  let page = 'main';
+  let busy = false;
+
+  const TXT = {
+    slogan: ['YOUR CLAIM IS IN GOOD HOOVES', 'SEU PEDIDO ESTA EM BOAS PATAS'],
+    stamp: ['DENIED', 'NEGADO'],
+    play: ['PLAY', 'JOGAR'],
+    options: ['OPTIONS', 'OPCOES'],
+    langBtn: ['LANG: ENGLISH', 'IDIOMA: PORTUGUES'],
+    helpOn: ['HELP MODE: ON', 'MODO AJUDA: ON'],
+    helpOff: ['HELP MODE: OFF', 'MODO AJUDA: OFF'],
+    credits: ['CREDITS', 'CREDITOS'],
+    startWeek: ['SIGN CONTRACT', 'ASSINAR CONTRATO'],
+    back: ['BACK', 'VOLTAR'],
+    balance: ['BALANCE: 0 CROWNS', 'SALDO: 0 COROAS'],
+    chapter: ['CH.1 - THE FORGE', 'CAP.1 - A FORJA'],
+    bobOn: ['HEAD BOB: ON', 'BALANCO: LIGADO'],
+    bobOff: ['HEAD BOB: OFF', 'BALANCO: DESLIGADO'],
+    creditsBody: [
+      'PORK BARREL ASSURANCE\nOPENGAME JAM #1\n\nBARON HOGSWORTH\nAPPROVES THIS DENIAL.',
+      'PORK BARREL ASSURANCE\nOPENGAME JAM #1\n\nBARAO TORRESMO\nAPROVA ESTA NEGATIVA.'
+    ],
+  };
+
+  function t(k) { return TXT[k][lang]; }
+
+  function updateScale() {
+    const sx = Math.floor(window.innerWidth / 640);
+    const sy = Math.floor(window.innerHeight / 360);
+    const s = Math.max(1, Math.min(sx, sy));
+    document.documentElement.style.setProperty('--scale', String(s));
+  }
+  window.addEventListener('resize', updateScale);
+  updateScale();
+
+  function renderPage() {
+    document.getElementById('stampText').textContent = t('stamp');
+    const list = document.getElementById('menuList');
+    list.innerHTML = '';
+
+    const addBtn = (label, onClick, opts = {}) => {
+      const b = document.createElement('button');
+      b.className = 'menu-btn' + (opts.primary ? ' primary' : '') + (opts.active ? ' is-active' : '');
+      b.textContent = label;
+      b.onmouseenter = () => {
+        list.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('is-active'));
+        b.classList.add('is-active');
+      };
+      b.onclick = () => { if (!busy) onClick(); };
+      list.appendChild(b);
+    };
+
+    const addInfo = (label) => {
+      const d = document.createElement('div');
+      d.className = 'info-line';
+      d.textContent = label;
+      list.appendChild(d);
+    };
+
+    if (page === 'main') {
+      addBtn(t('play'), () => goPage('play'), { primary: true, active: true });
+      addBtn(t('options'), () => goPage('options'));
+      addBtn(t('langBtn'), () => { lang = 1 - lang; renderPage(); });
+      addBtn(helpMode ? t('helpOn') : t('helpOff'), () => { helpMode = !helpMode; renderPage(); });
+      addBtn(t('credits'), () => goPage('credits'));
+    } else if (page === 'play') {
+      addInfo(t('balance'));
+      addInfo(t('chapter'));
+      addBtn(t('startWeek'), () => goPage('main'), { primary: true, active: true });
+      addBtn(t('back'), () => goPage('main'));
+    } else if (page === 'options') {
+      addBtn(headBob ? t('bobOn') : t('bobOff'), () => { headBob = !headBob; renderPage(); });
+      addBtn(t('back'), () => goPage('main'));
+    } else if (page === 'credits') {
+      const c = document.createElement('div');
+      c.className = 'credits-body';
+      c.style.whiteSpace = 'pre-line';
+      c.textContent = t('creditsBody');
+      list.appendChild(c);
+      addBtn(t('back'), () => goPage('main'));
+    }
+  }
+
+  /* Stepped pixel-art scroll roll-close / roll-open animation (matches titulo.gd) */
+  function goPage(nextPage) {
+    busy = true;
+    const wrap = document.getElementById('scrollWrap');
+    const rTop = document.getElementById('rollerTop');
+    const rBot = document.getElementById('rollerBot');
+    const crest = document.getElementById('crest');
+    const stamp = document.getElementById('stampBox');
+    const midY = 171;
+    let step = 0;
+
+    const closeInt = setInterval(() => {
+      step++;
+      const f = step / 6;
+      const topY = Math.round(19 + (midY - 19) * f);
+      const botY = Math.round(322 + (midY - 322) * f);
+      rTop.style.top = topY + 'px';
+      rBot.style.top = botY + 'px';
+      wrap.style.top = Math.round(28 + (midY + 9 - 28) * f) + 'px';
+      wrap.style.height = Math.round(304 * (1 - f)) + 'px';
+      crest.style.opacity = f > 0.3 ? '0' : '1';
+      stamp.style.opacity = f > 0.2 ? '0' : '1';
+
+      if (step >= 6) {
+        clearInterval(closeInt);
+        page = nextPage;
+        renderPage();
+        let openStep = 0;
+        const openInt = setInterval(() => {
+          openStep++;
+          const g = openStep / 6;
+          rTop.style.top = Math.round(midY + (19 - midY) * g) + 'px';
+          rBot.style.top = Math.round(midY + (322 - midY) * g) + 'px';
+          wrap.style.top = Math.round(midY + 9 + (28 - (midY + 9)) * g) + 'px';
+          wrap.style.height = Math.round(304 * g) + 'px';
+          crest.style.opacity = g > 0.7 ? '1' : '0';
+          stamp.style.opacity = g > 0.8 ? '1' : '0';
+          if (openStep >= 6) {
+            clearInterval(openInt);
+            busy = false;
+          }
+        }, 30);
+      }
+    }, 30);
+  }
+
+  renderPage();
+</script>
+</body>
+</html>

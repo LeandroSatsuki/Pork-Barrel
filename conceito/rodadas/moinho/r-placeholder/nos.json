@@ -1,0 +1,46 @@
+{
+ "arco_canal": {
+  "triangulos": 132,
+  "nos": {}
+ },
+ "casca_2x3": {
+  "triangulos": 84,
+  "nos": {}
+ },
+ "casca_alta": {
+  "triangulos": 108,
+  "nos": {}
+ },
+ "empena_moinho": {
+  "triangulos": 132,
+  "nos": {}
+ },
+ "escada_fecho": {
+  "triangulos": 164,
+  "nos": {}
+ },
+ "guarda_corpo": {
+  "triangulos": 168,
+  "nos": {}
+ },
+ "mezanino": {
+  "triangulos": 248,
+  "nos": {}
+ },
+ "sobre_janela": {
+  "triangulos": 60,
+  "nos": {}
+ },
+ "telhado_2m": {
+  "triangulos": 168,
+  "nos": {}
+ },
+ "telhado_celeiro": {
+  "triangulos": 204,
+  "nos": {}
+ },
+ "tremonha": {
+  "triangulos": 348,
+  "nos": {}
+ }
+}

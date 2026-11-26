@@ -47,6 +47,7 @@ var boca_frente := Vector3(0, 0, 1)   # r21: para onde a boca do atanor olha
 var _escadinha_col: Array = []
 var atalho_aberto := false     # r20: a estante-selo girou (escadinha galeria → laboratório)
 var _estante_selo: Node3D
+const TETO_LAB_EMISSAO := 0.08   # r36: o teto do laboratório visto de baixo (sem omni nova)
 var _estante_selo_col: StaticBody3D
 var calha_boca := Vector3.INF  # r20: boca da calha (terraço, só desce; barra quem carrega o artefato)
 var calha_saida := Vector3.INF
@@ -55,6 +56,8 @@ var ponteiro: MeshInstance3D          # r18: o canal tem barreira só para o jog
 var _porta_dx := 0.0
 var slots: Dictionary = {}       # SLOTS com a estante e o painel no lugar do tamanho
 var _tem_deposito := false
+var porto: PortoSala = null   # r28: o Porto (maré, água, régua)
+var mansao: MansaoSala = null   # r29: a Mansão (porta de onda, quadro de campainhas)
 var fogos_extra: Array = []   # r12 (Fole de Bolso): chamas onde também dá para queimar
 
 
@@ -94,8 +97,16 @@ func montar(cenario: Dictionary = {}) -> void:
 				_torre()
 			"fora_torre":
 				_fora_torre()
+			"patio_torre":
+				_patio_torre()
 			"nenhuma":
 				pass
+			"porto":
+				porto = PortoSala.new()   # r28 (CR-07): o greybox do Porto (P e M)
+				porto.montar(self)
+			"mansao":
+				mansao = MansaoSala.new()   # r29 (CR-08): o greybox da Mansão (P e M)
+				mansao.montar(self)
 			"terreiro_moinho", "margem_moinho":
 				_area_externa(sid)
 			"moenda_greybox":
@@ -166,7 +177,7 @@ static func arte_guardar() -> bool:
 ## Quantos lugares a classe tem (estante e painel da Noct: 10 livros, 3 panelas, 6 potes, 6 ferramentas).
 static func n_lugares(cl: String) -> int:
 	if arte_guardar():
-		return {"livro": 10, "panela": 3, "pote": 6, "ferramenta": 6}.get(cl, 0)
+		return {"livro": 10, "panela": 3, "pote": 6, "ferramenta": 6, "prata": 4, "bengala": 3, "pasta": 4}.get(cl, 0)
 	return (SLOTS.get(cl, []) as Array).size()
 
 
@@ -198,6 +209,7 @@ func _estante_arte(eo: Vector3) -> void:
 ## Painel da Noct: pivô na borda de baixo, centro da face de trás, base a 0,90 m, na parede norte (frente +Z).
 func _painel_arte(po: Vector3) -> void:
 	var p := _arte("painel")
+	p.name = "painel_guardar"   # r24: o armário de ferramentas quebrado da Forja o substitui
 	add_child(p)
 	p.position = Vector3(1.85, 0.9, -3.0) + po
 	_ler_lugares(p, ["ferramenta"])
@@ -241,8 +253,21 @@ func _process(delta: float) -> void:
 		_engrenagem.rotation.z = _roda.rotation.z   # o mesmo eixo: a engrenagem de dentro gira junto
 	for m: StandardMaterial3D in _agua_mats:
 		m.uv1_offset.x = float(int(_t / 0.2) % 3) / 3.0   # 3 quadros, um a cada 0,2 s
+	for rf: Array in _reflexos:
+		# r26: o reflexo tremula e desliza pouco, no passo da água (0,2 s), em degraus de 2 cm
+		var q: MeshInstance3D = rf[0]
+		var fase: float = rf[2] + float(int(_t / 0.2))
+		(rf[1] as StandardMaterial3D).emission_energy_multiplier = 0.4 * (0.7 + 0.3 * sin(fase * 1.3))
+		q.scale.x = 0.8 + 0.2 * absf(sin(fase * 0.9))
 	if fogo:
 		fogo.light_energy = 3.4 * (0.9 + 0.08 * sin(_t * 11.0) + 0.05 * sin(_t * 23.0 + 1.3))
+
+
+const CEU_TORRE := "res://assets/modelos/torre/ceu_estrelas.png"
+# r26 (D054, rodada 1): água do canal mais viva (cor e brilho) e reflexos de sol na parede
+const AGUA_COR := Color("#3a7e88")
+const AGUA_BRILHO := Color("#68b4b8")
+var _reflexos: Array = []
 
 
 func _ambiente() -> void:
@@ -280,6 +305,10 @@ func _ambiente() -> void:
 			env.fog_light_color = Color(float(nc[0]), float(nc[1]), float(nc[2]))   # r17: bruma clara da manhã
 			env.ambient_light_color = Color(0.62, 0.66, 0.74)
 			env.ambient_light_energy = 0.55
+			if str(cen.get("id", "")) == "moinho":
+				# r26 (D054, rodada 1 de arte): ambiente mais baixo e mais frio; a luz vem com direção (sol em feixes)
+				env.ambient_light_color = Color(0.78, 0.84, 1.0)
+				env.ambient_light_energy = 0.35
 		env.fog_sky_affect = 0.0
 		if Jogo.lab.has("sem-nevoa"):
 			env.fog_enabled = false
@@ -287,13 +316,23 @@ func _ambiente() -> void:
 	elif str(cen.get("luz", "")) == "noite":
 		# r20 (Torre): noite limpa, lua fria (~7.500 K), índigo; poucas luzes reais, velas emissivas, glow
 		var skyn := Sky.new()
-		var smn := ProceduralSkyMaterial.new()
-		smn.sky_top_color = Color(0.03, 0.04, 0.12)
-		smn.sky_horizon_color = Color(0.14, 0.12, 0.3)
-		smn.ground_horizon_color = Color(0.08, 0.07, 0.16)
-		smn.ground_bottom_color = Color(0.02, 0.02, 0.05)
-		smn.sun_angle_max = 6.0
-		skyn.sky_material = smn
+		if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(CEU_TORRE) and not Jogo.lab.has("ceu-cor"):
+			# r26 (D054, rodada 1): o céu de estrelas em pixel art (panorama, nearest), a ~0,6 de energia para a
+			# nebulosa não clarear no tonemap; o ambiente continua em cor (o céu não ilumina)
+			var pst := PanoramaSkyMaterial.new()
+			pst.panorama = load(CEU_TORRE)
+			pst.filter = false
+			skyn.sky_material = pst
+			env.background_energy_multiplier = 0.6
+			env.fog_sky_affect = 0.0
+		else:
+			var smn := ProceduralSkyMaterial.new()
+			smn.sky_top_color = Color(0.03, 0.04, 0.12)
+			smn.sky_horizon_color = Color(0.14, 0.12, 0.3)
+			smn.ground_horizon_color = Color(0.08, 0.07, 0.16)
+			smn.ground_bottom_color = Color(0.02, 0.02, 0.05)
+			smn.sun_angle_max = 6.0
+			skyn.sky_material = smn
 		env.background_mode = Environment.BG_SKY
 		env.sky = skyn
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -303,6 +342,61 @@ func _ambiente() -> void:
 		env.fog_density = 0.02
 		env.glow_intensity = 0.9
 		env.glow_bloom = 0.12
+	elif str(cen.get("luz", "")) == "gala":
+		# r29 (Mansão): noite de gala; o fogo da lareira e o ouro das velas sobre verde-garrafa e madeira nobre
+		var skg := Sky.new()
+		var ceu_g := "res://assets/modelos/mansao/ceu_noite_mansao.png"
+		if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(ceu_g) and not Jogo.lab.has("ceu-cor"):
+			# r34 (M1): o céu de gala da arte (lua, mata e ciprestes em silhueta, brilho da cidade), nearest, ~0,6
+			var pg := PanoramaSkyMaterial.new()
+			pg.panorama = load(ceu_g)
+			pg.filter = false
+			skg.sky_material = pg
+			env.background_energy_multiplier = 0.6
+			env.fog_sky_affect = 0.0
+		else:
+			var smg := ProceduralSkyMaterial.new()
+			smg.sky_top_color = Color(0.03, 0.04, 0.1)
+			smg.sky_horizon_color = Color(0.12, 0.12, 0.22)
+			smg.ground_horizon_color = Color(0.08, 0.08, 0.12)
+			smg.ground_bottom_color = Color(0.02, 0.02, 0.04)
+			skg.sky_material = smg
+		env.background_mode = Environment.BG_SKY
+		env.sky = skg
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.5, 0.44, 0.4)
+		env.ambient_light_energy = 0.5
+		env.fog_density = 0.01
+		env.glow_intensity = 0.7
+	elif str(cen.get("luz", "")) == "verao":
+		# r28 (Porto, D066): dia de verão ao meio-dia: céu azul limpo, ambiente claro e levemente azulado, quase sem névoa.
+		# O glow fica baixo e com limiar alto (a cal e o mar claro estouravam no tonemap).
+		var skp := Sky.new()
+		var ceu_p := "res://assets/modelos/porto/fundo/ceu_porto.png"
+		var smp: Material = ProceduralSkyMaterial.new()
+		if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(ceu_p):
+			var pp := PanoramaSkyMaterial.new()   # r28: panorama de meio-dia da arte (o mar cai em −Z sem girar)
+			pp.panorama = load(ceu_p)
+			pp.filter = false
+			smp = pp
+		else:
+			smp.sky_top_color = Color(0.26, 0.52, 0.86)
+			smp.sky_horizon_color = Color(0.72, 0.86, 0.95)
+			smp.ground_horizon_color = Color(0.62, 0.8, 0.82)
+			smp.ground_bottom_color = Color(0.2, 0.5, 0.55)
+			smp.sun_angle_max = 8.0
+		skp.sky_material = smp
+		env.background_mode = Environment.BG_SKY
+		env.sky = skp
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.9, 0.92, 0.97)   # levemente azulado (menos: a cal saía azul)
+		env.ambient_light_energy = 0.42
+		env.fog_light_color = Color(0.78, 0.88, 0.95)
+		env.fog_density = 0.003
+		env.fog_sky_affect = 0.2
+		env.glow_intensity = 0.25
+		env.glow_hdr_threshold = 1.4
+		env.tonemap_exposure = 0.85   # r29: o piso de cal do cais estourava no branco (a textura some)
 	elif str(cen.get("luz", "")) == "fim_de_tarde":
 		# r8 (G): céu nublado de fim de tarde, frio; a tocha do quintal é o quente
 		var sky := Sky.new()
@@ -318,6 +412,19 @@ func _ambiente() -> void:
 		env.fog_light_color = Color(0.32, 0.32, 0.42)
 		env.fog_density = 0.035
 		env.fog_sky_affect = 0.4
+	if str(cen.get("ceu_fora", "")) == "fim_de_tarde" and str(cen.get("luz", "")) == "":
+		# r36: Forja P/M: o céu de fim de tarde do G lá fora, sem mexer na luz de dentro (ambiente e névoa do r34)
+		var skf := Sky.new()
+		var smf := ProceduralSkyMaterial.new()
+		smf.sky_top_color = Color(0.20, 0.24, 0.36)
+		smf.sky_horizon_color = Color(0.52, 0.46, 0.50)
+		smf.ground_horizon_color = Color(0.30, 0.26, 0.28)
+		smf.ground_bottom_color = Color(0.10, 0.09, 0.10)
+		smf.sun_angle_max = 20.0
+		skf.sky_material = smf
+		env.background_mode = Environment.BG_SKY
+		env.sky = skf
+		env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -394,24 +501,36 @@ func _sala_kit() -> void:
 			_peca(nome, Vector3(xi, 0, zi), 0)
 	var i := 0
 	for x0 in [-3.0, -1.0, 1.0]:
-		_rodape(_peca(["parede_2x3", "parede_2x3_b", "parede_2x3_c"][i % 3], Vector3(x0, 0, -3.3), 0))
+		_kit_parede((_peca(["parede_2x3", "parede_2x3_b", "parede_2x3_c"][i % 3], Vector3(x0, 0, -3.3), 0)))
 		i += 1
 	for z0 in [-1.0, 1.0, 3.0]:
-		_rodape(_peca("parede_janela_2x3" if z0 == 1.0 else ("parede_2x3_c" if z0 == -1.0 else "parede_2x3_b"), Vector3(-3.3, 0, z0), 90))
+		var pw := _peca("parede_janela_2x3" if z0 == 1.0 else ("parede_2x3_c" if z0 == -1.0 else "parede_2x3_b"), Vector3(-3.3, 0, z0), 90)
+		_rodape(pw)
+		_casca(pw, false, z0 == 1.0)   # r36: a casca da janela tem o vão da janelinha do kit
 	for z0 in [-3.0, -1.0, 1.0]:
 		if z0 == 1.0 and _tem_deposito:
 			# r8 (M/G): passagem para o depósito (vão em z 1,525–2,5), sem folha de porta
 			_rodape(_peca("parede_porta_2x3", Vector3(3.3, 0, z0), -90), true)
 			continue
-		_rodape(_peca(["parede_2x3_c", "parede_2x3", "parede_2x3_b"][int(z0 + 3.0) / 2], Vector3(3.3, 0, z0), -90))
+		_kit_parede((_peca(["parede_2x3_c", "parede_2x3", "parede_2x3_b"][int(z0 + 3.0) / 2], Vector3(3.3, 0, z0), -90)))
 	for x0 in [3.0, 1.0, -1.0]:
 		if x0 == 1.0 + _porta_dx:
 			var pp := _peca("parede_porta_2x3", Vector3(x0, 0, 3.3), 180)
 			_rodape(pp, true)
+			_casca(pp, true)
 			var porta := _peca("porta", Vector3(0.525, 0, 0.0875), 0, pp)
 			porta.rotation_degrees.y = 100.0  # aberta para fora
 		else:
-			_rodape(_peca("parede_2x3", Vector3(x0, 0, 3.3), 180))
+			_kit_parede((_peca("parede_2x3", Vector3(x0, 0, 3.3), 180)))
+	# r34 (F1, arte placeholder): o telhado de 2 águas da oficina e, no M/G, a meia-água do depósito
+	if _casca_arte() and str(cen.get("id", "")) == "forja":
+		var tof := _glb(DIR_MODELOS + "oficina_fora/telhado_oficina.glb")
+		add_child(tof)
+		tof.position = Vector3(0, 3.0, 0)
+		if _tem_deposito and ResourceLoader.exists(DIR_MODELOS + "oficina_fora/telhado_deposito.glb"):
+			var tdp := _glb(DIR_MODELOS + "oficina_fora/telhado_deposito.glb")
+			add_child(tdp)
+			tdp.position = Vector3(3.3, 3.0, 1.0)
 	for xi in [-3.0, -1.0, 1.0]:
 		for zi in [-3.0, -1.0, 1.0]:
 			_peca("teto_2x2", Vector3(xi, 3.0, zi), 0)
@@ -437,6 +556,43 @@ func _sala_kit() -> void:
 	add_child(jan)
 	jan.position = Vector3(-3.6, 1.9, 0.0)
 	jan.look_at(Vector3(-0.6, 0.0, 0.9))
+
+
+## r34 (F1, arte placeholder): a casca de fora da parede do kit da Forja (reboco, enxaimel, embasamento), no mesmo
+## transform da peça de dentro (ela fica atrás, de z local −0,10 a 0, virada para fora).
+func _casca_arte() -> bool:
+	if not bool(Feel.FEEL.get("arte_noct", false)):
+		return false
+	match str(cen.get("id", "")):
+		"forja":
+			return ResourceLoader.exists(DIR_MODELOS + "oficina_fora/parede_fora_2x3.glb")
+		"moinho":   # r36: a casca do Moinho (moinho/r2/casca_2x3), mesmo contrato da Forja
+			return ResourceLoader.exists(DIR_MODELOS + "moinho/r2/casca_2x3.glb")
+	return false
+
+
+func _kit_parede(peca: Node3D) -> void:
+	_rodape(peca)
+	_casca(peca)
+
+
+func _casca(peca: Node3D, porta := false, janela := false) -> void:
+	if peca == null or not _casca_arte():
+		return
+	if str(cen.get("id", "")) == "moinho":
+		# r36: o Moinho não tem casca de porta nem de janela (taparia a veneziana): ali fica o módulo do kit
+		if porta or janela:
+			return
+		var cm := _glb(DIR_MODELOS + "moinho/r2/casca_2x3.glb")
+		peca.get_parent().add_child(cm)
+		cm.transform = peca.transform
+		return
+	var nome := "parede_fora_porta_2x3" if porta else "parede_fora_2x3"
+	if janela and ResourceLoader.exists(DIR_MODELOS + "oficina_fora/parede_fora_janela_2x3.glb"):
+		nome = "parede_fora_janela_2x3"
+	var c := _glb(DIR_MODELOS + "oficina_fora/" + nome + ".glb")
+	peca.get_parent().add_child(c)
+	c.transform = peca.transform
 
 
 func _modelos(sem: Array = []) -> void:
@@ -600,11 +756,22 @@ func _deposito(sid := "deposito") -> void:
 	sol.scale = Vector3(0.15, 1, 0.5)
 	var nomes := ["parede_2x3_b", "parede_2x3_c", "parede_2x3"]
 	for k in 2:
-		_rodape(_peca(nomes[k % 3], Vector3(x0 + k * 2.0, 0, z0 - 0.3), 0))            # norte
+		_kit_parede(_peca(nomes[k % 3], Vector3(x0 + k * 2.0, 0, z0 - 0.3), 0))            # norte
 		var jp: Dictionary = (cen["salas"][sid] as Dictionary).get("janela_parede", {})
 		var nome_l: String = "parede_janela_2x3" if (k == 1 and str(jp.get("lado", "")) == "leste") else nomes[(k + 1) % 3]
-		_rodape(_peca(nome_l, Vector3(x0 + 4.3, 0, z0 + k * 2.0), -90))     # leste (r15: com janela para a rua)
-		_rodape(_peca(nomes[(k + 2) % 3], Vector3(x0 + 2.0 + k * 2.0, 0, z0 + 4.3), 180)) # sul
+		var pl := _peca(nome_l, Vector3(x0 + 4.3, 0, z0 + k * 2.0), -90)     # leste (r15: com janela para a rua)
+		_rodape(pl)
+		_casca(pl, false, nome_l == "parede_janela_2x3")   # r36: a casca não tapa a janela
+		_kit_parede(_peca(nomes[(k + 2) % 3], Vector3(x0 + 2.0 + k * 2.0, 0, z0 + 4.3), 180)) # sul
+	# r35 (B4, Moinho M): o celeiro ganha a meia-água do depósito da Forja (a mesma planta de 4 x 4 m encostada).
+	# r36: a meia-água própria do celeiro (moinho/r2/telhado_celeiro), com os 2 oitões; a da Forja só sem ela
+	var tc_arq := DIR_MODELOS + "moinho/r2/telhado_celeiro.glb"
+	if not ResourceLoader.exists(tc_arq):
+		tc_arq = DIR_MODELOS + "oficina_fora/telhado_deposito.glb"
+	if sid == "celeiro" and bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(tc_arq):
+		var tc := _glb(tc_arq)
+		add_child(tc)
+		tc.position = Vector3(x0, 3.0, z0 + 2.0)
 	for c: Vector3 in [Vector3(x0 + 4.0 - 0.3125, 0, z0 - 0.0375), Vector3(x0 + 4.0 - 0.3125, 0, z0 + 4.0 - 0.3125),
 			Vector3(x0 - 0.0375, 0, z0 - 0.0375), Vector3(x0 - 0.0375, 0, z0 + 4.0 - 0.3125)]:
 		_peca("canto", c, 0)
@@ -934,14 +1101,19 @@ func _casa_da_roda() -> void:
 		var jan := int(zw) == -3 or int(zw) == 3
 		if jan:
 			_peca("parede_janela_2x3", Vector3(-3.3, 0, zw), 90)
-			_caixa_visivel(Vector3(0.3, 1.2, 2.0), Vector3(-3.15, 3.6, zw - 1.0), Color(0.42, 0.3, 0.2), false)
+			if _r2_existe("sobre_janela"):
+				_r2("sobre_janela", Vector3(-3.15, 3.0, zw - 1.0), 90)   # r34 (arte placeholder): o pano sobre a veneziana
+			else:
+				_caixa_visivel(Vector3(0.3, 1.2, 2.0), Vector3(-3.15, 3.6, zw - 1.0), Color(0.42, 0.3, 0.2), false)
 		else:
 			_parede_alta("parede_alta", Vector3(-3.3, 0, zw), 90, alta, false)
 		zw += 2.0
 	zw = z0
 	while zw < z1 - 0.01:                  # leste (painel z..z+2)
 		var vao := absf(zw - 1.0) < 0.01 and _tem_deposito
-		_parede_alta("parede_alta_porta" if vao else "parede_alta", Vector3(3.3, 0, zw), -90, alta, vao)
+		# r28 (lote 2): a parede caiada no trecho do leste onde bate o sol (3 módulos seguidos)
+		var cal := not vao and zw in [-7.0, -5.0, -3.0] and _r2_existe("parede_alta_cal")
+		_parede_alta("parede_alta_porta" if vao else ("parede_alta_cal" if cal else "parede_alta"), Vector3(3.3, 0, zw), -90, alta, vao)
 		zw += 2.0
 	if alta:
 		for cx: float in [-3.0, 3.0]:
@@ -955,9 +1127,28 @@ func _casa_da_roda() -> void:
 		while zt < z1 - 0.01:
 			_peca("teto_2x2", Vector3(xi, teto_y, zt), 0)
 			zt += 2.0
-	# lintéis dos arcos do canal
-	_caixa_visivel(Vector3(2.0, teto_y - 1.0, 0.3), Vector3(0, 1.0 + (teto_y - 1.0) * 0.5, z0 - 0.15), PEDRA.darkened(0.2), false)
-	_caixa_visivel(Vector3(2.0, teto_y - 1.0, 0.3), Vector3(0, 1.0 + (teto_y - 1.0) * 0.5, z1 + 0.15), PEDRA.darkened(0.2), false)
+	# lintéis dos arcos do canal. r33 (O1/O3): eram placas de pedra lisas (cinza-azuladas por fora e por dentro); com
+	# a arte, o módulo de parede alta encurtado em cima do arco, uma face para dentro e outra para fora
+	if alta and _r2_existe("arco_canal"):
+		# r34 (O1, arte placeholder): o arco de tábua sobre o canal (frente e fundos), no lugar dos lintéis
+		_r2("arco_canal", Vector3(0, 0, z0 - 0.15), 0)
+		_r2("arco_canal", Vector3(0, 0, z1 + 0.15), 0)
+	elif alta:
+		var esc := (teto_y - 1.0) / 4.2
+		for li: Array in [[Vector3(-1.0, 1.0, z0 - 0.3), 0.0], [Vector3(1.0, 1.0, z0 - 0.3), 180.0],
+				[Vector3(1.0, 1.0, z1 + 0.3), 180.0], [Vector3(-1.0, 1.0, z1 + 0.3), 0.0]]:
+			var ln := _r2("parede_alta", li[0], float(li[1]))
+			ln.scale.y = esc
+	else:
+		_caixa_visivel(Vector3(2.0, teto_y - 1.0, 0.3), Vector3(0, 1.0 + (teto_y - 1.0) * 0.5, z0 - 0.15), PEDRA.darkened(0.2), false)
+		_caixa_visivel(Vector3(2.0, teto_y - 1.0, 0.3), Vector3(0, 1.0 + (teto_y - 1.0) * 0.5, z1 + 0.15), PEDRA.darkened(0.2), false)
+	# r34 (O1/O5, arte placeholder): a casa ganha telhado de telha (6 módulos de 2,1 m) e as 2 empenas
+	if alta and _r2_existe("telhado_2m"):
+		for kt in 6:
+			_r2("telhado_2m", Vector3(0, teto_y, z0 - 0.3 + 2.1 * kt), 0)
+		if _r2_existe("empena_moinho"):
+			_r2("empena_moinho", Vector3(0, teto_y, z0 - 0.15), 0)
+			_r2("empena_moinho", Vector3(0, teto_y, z1 + 0.15), 0)
 	# colisões: chão das margens, paredes, teto
 	caixa_colisao(Vector3(2.3, 0.2, r.size.y + 0.6), Vector3(-2.15, -0.1, r.get_center().y))
 	caixa_colisao(Vector3(2.3, 0.2, r.size.y + 0.6), Vector3(2.15, -0.1, r.get_center().y))
@@ -995,7 +1186,9 @@ func _casa_da_roda() -> void:
 	_mezanino(sl["mezanino"])
 	_estufa(sl["estufa"])
 	_props_sala("moenda")
+	_lote2_moinho(sl)
 	_riacho_fora(z0)
+	_fundo_moinho(z0, z1)
 	# luz: lampiões quentes ao longo do salão e o sol da manhã pelas janelas oeste
 	for zl: float in [1.0, -3.0, -7.0]:
 		var o := OmniLight3D.new()
@@ -1004,6 +1197,16 @@ func _casa_da_roda() -> void:
 		o.omni_range = 5.5
 		o.position = Vector3(0, 3.2, zl)
 		add_child(o)
+	# r26 (D054, rodada 1): sol da manhã com direção, entrando em feixes pelas venezianas do oeste (as paredes e o
+	# teto fazem a sombra; só as frestas deixam passar), e os reflexos da água na parede leste
+	var sol_m := DirectionalLight3D.new()
+	sol_m.name = "sol_feixes"
+	sol_m.light_color = Color(1.0, 0.9, 0.74)
+	sol_m.light_energy = 1.2
+	sol_m.shadow_enabled = true
+	sol_m.rotation_degrees = Vector3(-32, -90, 0)   # do oeste para o leste, descendo
+	add_child(sol_m)
+	_reflexos_agua([-5.0, -1.2, 1.6])
 	for zj: float in [-4.0, 2.0]:
 		var jan := SpotLight3D.new()
 		jan.light_color = Color(1.0, 0.86, 0.62)
@@ -1014,6 +1217,80 @@ func _casa_da_roda() -> void:
 		add_child(jan)
 		jan.position = Vector3(-3.6, 1.9, zj)
 		jan.look_at(Vector3(-0.8, 0.0, zj + 0.6))
+
+
+## r28 (identidade visual, rodada 2): sacos, cortina azul, bandeirolas e polia na Casa da Roda.
+func _lote2_moinho(sl: Dictionary) -> void:
+	if _r2_existe("sacos_pilha"):
+		var sc := _r2("sacos_pilha", Vector3(2.92, 0, -7.6), -90)   # contra a parede leste do fundo, ao lado da moenda
+		sc.name = "sacos_pilha"
+		caixa_colisao(Vector3(0.44, 0.78, 2.35), Vector3(2.92 - 0.0, 0.39, -7.6))
+	if _r2_existe("cortina_azul") and (cen["salas"] as Dictionary).has("celeiro"):
+		var ct := _r2("cortina_azul", Vector3(3.36, 0, 2.0), 90)   # no vão da porta do celeiro, 5 cm para dentro
+		ct.name = "cortina_azul"
+	if _r2_existe("bandeirolas"):
+		for zb: float in [-2.0, -6.0]:
+			_r2("bandeirolas", Vector3(0.0, 3.85, zb), 0)   # embaixo das vigas do teto
+	if _r2_existe("polia_corrente"):
+		var mz: Dictionary = sl.get("mezanino", {})
+		var mo: Array = mz.get("mo", [2.3, -5.6])
+		_r2("polia_corrente", Vector3(float(mo[0]) - 0.9, 4.15, float(mo[1])), 0)   # pendurada na viga, ao lado da mó
+
+
+## r28 (identidade visual, rodada 2): velas na parede do térreo (emissivo, 1 omni só), estandarte e tapete do poço, ânfora.
+func _lote2_torre() -> void:
+	if not _tem_peca("vela_parede") and not ResourceLoader.exists(DIR_TORRE + "vela_parede.glb"):
+		return
+	var cor := Color("#ffb83a")
+	var k := 0
+	for th: float in ([] if Jogo.lab.has("sem-velas") else [30.0, 150.0, 210.0, 270.0, 330.0]):
+		var p := _pol(4.42, th, 1.5)
+		var v := _glb(DIR_TORRE + "vela_parede.glb")
+		add_child(v)
+		v.position = p
+		var d := -Vector3(p.x, 0, p.z).normalized()
+		v.rotation.y = atan2(d.x, d.z)   # a frente +Z olha o eixo da torre
+		for nm: String in ([] if Jogo.lab.has("sem-chama") else ["chama_0", "chama_1", "chama_2"]):
+			var ch := v.find_child(nm, true, false)
+			if ch is MeshInstance3D:
+				var m := StandardMaterial3D.new()
+				m.albedo_color = cor
+				m.emission_enabled = true
+				m.emission = cor
+				m.emission_energy_multiplier = 2.0
+				(ch as MeshInstance3D).set_surface_override_material(0, m)   # (material_override dava erro no renderizador dummy)
+		if k == 3:   # uma omni só no andar, no candelabro mais central (θ 270, de frente para a porta)
+			var o := OmniLight3D.new()
+			o.light_color = cor
+			o.light_energy = 0.6
+			o.omni_range = 2.5
+			o.shadow_enabled = false
+			o.position = p + d * 0.4 + Vector3(0, 0.4, 0)
+			add_child(o)
+		k += 1
+	if ResourceLoader.exists(DIR_TORRE + "estandarte.glb") and not Jogo.lab.has("sem-estandarte"):
+		var es := _glb(DIR_TORRE + "estandarte.glb")
+		add_child(es)
+		es.position = _pol(4.4, 270.0, 7.8)   # na parede, θ 270 (no vão do poço atrapalharia a subida dos restos)
+		var de := -Vector3(es.position.x, 0, es.position.z).normalized()
+		es.rotation.y = atan2(de.x, de.z)
+	if ResourceLoader.exists(DIR_TORRE + "tapete_poco.glb") and not Jogo.lab.has("sem-tapete"):
+		var tp := _glb(DIR_TORRE + "tapete_poco.glb")
+		add_child(tp)
+		tp.position = Vector3(0, 0.004, 0)
+	if ResourceLoader.exists(DIR_TORRE + "anfora.glb") and not Jogo.lab.has("sem-anfora"):
+		var an := _glb(DIR_TORRE + "anfora.glb")
+		add_child(an)
+		an.position = _pol(4.05, 200.0, 0.0)
+		var cs := CollisionShape3D.new()
+		var cy := CylinderShape3D.new()
+		cy.radius = 0.24
+		cy.height = 0.7
+		cs.shape = cy
+		var sb := StaticBody3D.new()
+		sb.add_child(cs)
+		add_child(sb)
+		sb.position = an.position + Vector3(0, 0.35, 0)
 
 
 func _r2_existe(nome: String) -> bool:
@@ -1031,7 +1308,11 @@ func _r2(nome: String, pos: Vector3, rot_y: float) -> Node3D:
 ## Painel de parede alta (r2) ou, sem a arte, duas fiadas do kit.
 func _parede_alta(nome: String, pos: Vector3, rot_y: float, alta: bool, porta_p: bool) -> Node3D:
 	if alta:
-		return _r2(nome, pos, rot_y)
+		var pa := _r2(nome, pos, rot_y)
+		# r36: a casca de fora (base de pedra, tábua clara) nas paredes altas lisas; nunca na de porta
+		if nome in ["parede_alta", "parede_alta_cal"] and _r2_existe("casca_alta"):
+			_r2("casca_alta", pos, rot_y)
+		return pa
 	var n := _peca("parede_porta_2x3" if porta_p else "parede_2x3", pos, rot_y)
 	_peca("parede_2x3_b", pos + Vector3(0, 3.0, 0), rot_y)
 	return n
@@ -1092,6 +1373,64 @@ func _canal_dentro(z0: float, z1: float, tabuas: Array) -> void:
 			_caixa_visivel(Vector3(2.2, 0.06, 1.2), Vector3(0, 0.03, float(t)), MADEIRA, false)   # tábua (andável)
 
 
+## r26 (D054): a textura da água recolorida pela ordem de valor: o tom mais escuro (o corpo) vira #3a7e88 e o
+## mais claro (o brilho) #68b4b8; os do meio, no caminho entre os dois. Os 3 quadros da animação continuam.
+var _agua_tex: Texture2D = null
+
+
+func _agua_viva(t: Texture2D) -> Texture2D:
+	if _agua_tex != null:
+		return _agua_tex
+	var img := t.get_image()
+	if img == null:
+		return t
+	img = img.duplicate()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var cores := {}
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			cores[c.to_html(false)] = c.get_luminance()
+	var ordem: Array = cores.keys()
+	ordem.sort_custom(func(a: String, b: String) -> bool: return float(cores[a]) < float(cores[b]))
+	var mapa := {}
+	for i in ordem.size():
+		var k := float(i) / maxf(1.0, ordem.size() - 1.0)
+		mapa[ordem[i]] = AGUA_COR.lerp(AGUA_BRILHO, k)
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			var n: Color = mapa[c.to_html(false)]
+			img.set_pixel(x, y, Color(n.r, n.g, n.b, c.a))
+	_agua_tex = ImageTexture.create_from_image(img)
+	return _agua_tex
+
+
+## r26: 2–3 reflexos de sol da água na parede leste da Casa da Roda (quad emissivo fraco, ~0,4, animado).
+func _reflexos_agua(zs: Array) -> void:
+	for i in zs.size():
+		var q := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.6, 0.08)
+		q.mesh = qm
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(AGUA_BRILHO, 0.25)
+		m.emission_enabled = true
+		m.emission = AGUA_BRILHO
+		m.emission_energy_multiplier = 0.4
+		q.material_override = m
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.position = Vector3(3.12, 1.3 + 0.25 * (i % 2), float(zs[i]))   # rente à face interna da parede leste (x ≈ 3,14)
+		q.rotation_degrees.y = -90.0   # olha para o oeste (para dentro)
+		q.name = "reflexo_agua_%d" % i
+		add_child(q)
+		_reflexos.append([q, m, float(i) * 1.7])
+
+
 ## Plano de água de largura x comprimento (o comprimento corre em Z) com a textura animada do lote 6.
 func _agua(centro: Vector3, tam: Vector2) -> void:
 	var agua := MeshInstance3D.new()
@@ -1101,7 +1440,7 @@ func _agua(centro: Vector3, tam: Vector2) -> void:
 	var ma := StandardMaterial3D.new()
 	var tex := DIR_MODELOS + "moinho/exterior/agua_quadros.png"
 	if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(tex):
-		ma.albedo_texture = load(tex)
+		ma.albedo_texture = _agua_viva(load(tex))
 		ma.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 		ma.texture_repeat = true
 		ma.uv1_scale = Vector3(tam.x / 2.0 / 3.0, tam.y / 3.0, 1.0)
@@ -1170,7 +1509,10 @@ func _mezanino(mz: Dictionary) -> void:
 	for k in n:
 		var f := (k + 0.5) / n
 		_caixa_visivel(Vector3(e1.x - e0.x, 0.06, run / n + 0.02), Vector3((e0.x + e1.x) * 0.5, y * (k + 1) / n - 0.03, lerpf(e0.y, e1.y, f)), MADEIRA.lightened(0.05), false)
-	_caixa_visivel(Vector3(0.08, y, run), Vector3(e0.x - 0.04, y * 0.5, (e0.y + e1.y) * 0.5), MADEIRA.darkened(0.3), _r2_existe("escada_moinho") == false)   # lateral: não se passa por baixo
+	if _r2_existe("escada_fecho") and _r2_existe("escada_moinho"):
+		_r2("escada_fecho", Vector3(e0.x - 0.04, 0, e1.y), 0)   # r34 (O4): o fecho da escada da arte (a colisão fica)
+	else:
+		_caixa_visivel(Vector3(0.08, y, run), Vector3(e0.x - 0.04, y * 0.5, (e0.y + e1.y) * 0.5), MADEIRA.darkened(0.3), _r2_existe("escada_moinho") == false)   # lateral: não se passa por baixo
 	if _r2_existe("escada_moinho"):
 		caixa_colisao(Vector3(0.08, y, run), Vector3(e0.x - 0.04, y * 0.5, (e0.y + e1.y) * 0.5))
 	# mó e tremonha
@@ -1198,7 +1540,7 @@ func _mezanino(mz: Dictionary) -> void:
 			var tr := _glb(dp + "tremonha.glb")
 			add_child(tr)
 			tr.position = pm + Vector3(0, 1.26, 0)
-			tr.scale = Vector3.ONE * 0.6
+			tr.scale = Vector3.ONE * 0.8   # r34: a tremonha refeita lê melhor em 0,8 (a arte a fez para 1,0)
 	else:
 		_caixa_visivel(Vector3(1.2, 1.26, 1.2), pm + Vector3(0, 0.63, 0), PEDRA, false)
 		_caixa_visivel(Vector3(0.6, 0.8, 0.6), pm + Vector3(0, 1.66, 0), MADEIRA, false)
@@ -1337,7 +1679,7 @@ func _area_externa(sid: String) -> void:
 			_caixa_visivel(Vector3(comp, 0.08, 0.04) if ao_x else Vector3(0.04, 0.08, comp), Vector3(m.x, 0.8, m.y), MADEIRA, false)
 	_props_sala(sid)
 	_mato(sl.get("mato", {}), sid)
-	if sid == "terreiro":
+	if sid == "terreiro" and get_node_or_null("sol_feixes") == null:   # r26: o sol da casa já ilumina fora
 		var sol := DirectionalLight3D.new()
 		sol.light_color = Color(1.0, 0.93, 0.82)
 		sol.light_energy = 0.9
@@ -1400,12 +1742,16 @@ func _arco(r: float, a: float, b: float, y: float, h: float, cor: Color, espessu
 		var sb := caixa_colisao(Vector3(comp, h, espessura), c, -rad_to_deg(atan2(p1.z - p0.z, p1.x - p0.x)))
 		var mi := MeshInstance3D.new()
 		var bm := BoxMesh.new()
-		bm.size = Vector3(comp, h, espessura)
+		# r23 (crítica D3, z-fighting): a malha não passa da corda (a colisão segue 5 cm mais longa); segmentos alternados
+		# sobem 4 mm, para o tampo e a base da cunha de encontro não disputarem profundidade com o vizinho
+		var alt := 0.004 * float(k % 2)
+		bm.size = Vector3(p0.distance_to(p1), h, espessura)
 		mi.mesh = bm
 		var m := StandardMaterial3D.new()
 		m.albedo_color = cor
 		mi.material_override = m
 		mi.transform = sb.transform
+		mi.position.y += alt   # tampo e base do segmento ímpar 4 mm acima (base e tampo das cunhas não ficam coplanares)
 		add_child(mi)
 
 
@@ -1468,6 +1814,16 @@ func _espiral(e: Dictionary) -> void:
 			var pi := _pol(r - larg * 0.5 - 0.05, meio, c.y + 0.5)
 			var sbg := caixa_colisao(Vector3(0.08, 1.0, p0.distance_to(p1) + 0.05), pi, -rad_to_deg(atan2(p1.z - p0.z, p1.x - p0.x)) + 90.0)
 			sbg.collision_layer = 16
+			# r23 (D047): a mureta de dentro da espiral passa a aparecer (antes só existia a colisão, e parecia faltar parede)
+			if _arte_t and e.has("modulo") and _tem_peca(str((e["modulo"] as Dictionary)["nome"]) + "_mureta"):
+				continue   # r23: o módulo com mureta da arte já mostra o lado de dentro
+			var mg := MeshInstance3D.new()
+			var bmg := BoxMesh.new()
+			bmg.size = Vector3(0.12, 1.0, p0.distance_to(p1) + 0.05)
+			mg.mesh = bmg
+			mg.material_override = mmx_cor(PEDRA_T.lightened(0.05))
+			mg.transform = sbg.transform
+			add_child(mg)
 		# a escada não guarda provas: o resto parado nela volta ao pé (Resto.lugar_valido)
 	# patamar de chegada: 0,5 m plano no fim, um pouco acima do piso de cima (sem degrau na emenda)
 	if not bool(e.get("patamar_fim", false)):
@@ -1496,6 +1852,21 @@ func _esconder_malhas(i0: int, i1: int) -> void:
 		var c := get_child(k)
 		if c is MeshInstance3D:
 			(c as MeshInstance3D).visible = false
+
+
+## r23: malha de greybox no mesmo lugar de uma colisão (parede invisível não).
+func _malha_de(sb: Node3D, tam: Vector3, cor: Color) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = tam
+	mi.mesh = bm
+	mi.material_override = mmx_cor(cor)
+	mi.transform = sb.transform
+	add_child(mi)
+
+
+func _tem_peca(nome: String) -> bool:
+	return _arte_t and ResourceLoader.exists(DIR_TORRE + nome + ".glb")
 
 
 func _peca_torre(nome: String, pos: Vector3, rot_graus: float, escala := Vector3.ONE) -> Node3D:
@@ -1556,6 +1927,7 @@ func _torre() -> void:
 	_esconder_malhas(i_chao, get_child_count())
 	_poeira_poco(topo + 4.0)
 	# galeria (2,4 m): faixa interna r 2,6..3,5 de θ 0 a 175, guarda-corpo do lado do poço
+	var i_gal := get_child_count()
 	_laje(2.4, MADEIRA_T, func(x: float, z: float) -> bool:
 		var r := Vector2(x, z).length()
 		var t := fposmod(rad_to_deg(atan2(z, x)), 360.0)
@@ -1563,14 +1935,19 @@ func _torre() -> void:
 		return r >= 1.7 and r <= r_fora and (t >= 354.0 or t <= 182.0))
 	_arco(1.65, -6.0, 144.0, 2.4, 1.0, MADEIRA_T.lightened(0.1))
 	_arco(3.5, 12.0, 166.0, 2.4, 1.0, MADEIRA_T)   # borda de fora (o ar sobre o térreo e a espiral)
+	if _arte_t and _tem_peca("laje_galeria"):
+		_esconder_malhas(i_gal, get_child_count())   # r23: a laje de pedra da arte (com as muretas) cobre o greybox
 	for ta: float in [10.5, 184.5]:   # r21: fim dos patamares da galeria (do lado de fora, o ar)
 		var a0 := _pol(3.5, ta, 2.4)
 		var a1 := _pol(4.45, ta, 2.4)
-		caixa_colisao(Vector3(0.1, 1.0, a0.distance_to(a1)), (a0 + a1) * 0.5 + Vector3(0, 0.5, 0), -ta + 90.0)
+		var sbt := caixa_colisao(Vector3(0.1, 1.0, a0.distance_to(a1)), (a0 + a1) * 0.5 + Vector3(0, 0.5, 0), -ta + 90.0)
+		_malha_de(sbt, Vector3(0.12, 1.0, a0.distance_to(a1)), PEDRA_T.lightened(0.05))   # r23 (D6): sem parede invisível
 	var g0 := _pol(1.7, -6.0, 2.4)
 	var g1 := _pol(3.5, -6.0, 2.4)
-	caixa_colisao(Vector3(0.1, 1.0, g0.distance_to(g1)), (g0 + g1) * 0.5 + Vector3(0, 0.5, 0), 96.0)   # r21: girada no raio (antes ficava em pé ao longo de z)
+	var sbg0 := caixa_colisao(Vector3(0.1, 1.0, g0.distance_to(g1)), (g0 + g1) * 0.5 + Vector3(0, 0.5, 0), 96.0)   # r21: girada no raio (antes ficava em pé ao longo de z)
+	_malha_de(sbg0, Vector3(0.12, 1.0, g0.distance_to(g1)), MADEIRA_T.lightened(0.1))
 	# laboratório (4 m): metade norte, com o vão do poço e o vão da 1ª espiral
+	var i_lab := get_child_count()
 	_laje(4.0, PEDRA_T.darkened(0.15), func(x: float, z: float) -> bool:
 		var r := Vector2(x, z).length()
 		var t := fposmod(rad_to_deg(atan2(z, x)), 360.0)
@@ -1582,14 +1959,20 @@ func _torre() -> void:
 	_arco(1.47, 186.0, 207.0, 4.0, 1.0, MADEIRA_T)
 	for bx: Array in [[-2.975, 0.55], [-1.475, 0.25], [2.275, 1.85]]:   # (o vão da escadinha e o da espiral ficam abertos)   # borda reta do laboratório (o oeste para antes da faixa da espiral)
 		caixa_colisao(Vector3(float(bx[1]), 1.0, 0.1), Vector3(float(bx[0]), 4.5, -0.4))
-		_caixa_visivel(Vector3(float(bx[1]), 0.08, 0.1), Vector3(float(bx[0]), 5.0, -0.4), MADEIRA_T, false)
+		_caixa_visivel(Vector3(float(bx[1]), 1.0, 0.12), Vector3(float(bx[0]), 4.5, -0.4), PEDRA_T.lightened(0.05), false)   # r23 (D6): mureta de pedra, não régua solta
 	_arco(3.2, 182.0, 231.0, 4.0, 1.0, MADEIRA_T)   # r21: bordas do vão das espirais (o patamar 235..245 e as pontas das rampas ficam abertos)
 	_arco(3.2, 246.5, 352.0, 4.0, 1.0, MADEIRA_T)
+	if _arte_t and _tem_peca("laje_laboratorio"):
+		_esconder_malhas(i_lab, get_child_count())   # r23: laje, muretas e borda reta vêm da arte
 	for e: Dictionary in cen["espirais"]:
 		if not bool(e.get("so_g", false)):
 			_espiral(e)
 	# o barril (o tesouro do roubo mora em cima dele), no térreo, sob o laboratório
-	_modelos(["fornalha", "bigorna"])
+	if _tem_peca("bau_ferro"):
+		_modelos(["fornalha", "bigorna", "barril"])
+		_peca_torre("bau_ferro", MODELOS["barril"][0], MODELOS["barril"][1])   # r23 (D046): baú de ferro no lugar do barril
+	else:
+		_modelos(["fornalha", "bigorna"])
 	var sbb := StaticBody3D.new()
 	var csb := CollisionShape3D.new()
 	var cib := CylinderShape3D.new()
@@ -1663,17 +2046,29 @@ func _torre() -> void:
 					var bmr := BoxMesh.new()
 					bmr.size = bsr.size
 					mr.mesh = bmr
+					mr.set_meta("escadinha", true)
 					var mmr := StandardMaterial3D.new()
 					mmr.albedo_color = MADEIRA_T.lightened(0.2)
 					mr.material_override = mmr
 					mr.transform = sbr.transform
 					add_child(mr)
+				if _tem_peca("escadinha_atalho_arco"):
+					# r23c: a escadinha em arco da arte (pivô no eixo, piso da galeria); a rampa de greybox some
+					for mr_k: Node in get_children():
+						if mr_k is MeshInstance3D and mr_k.has_meta("escadinha"):
+							(mr_k as MeshInstance3D).visible = false
+					_peca_torre("escadinha_atalho_arco", Vector3(0, 2.4, 0), 0.0)
 				# a estante que gira: tampa o pé da escadinha até o livro-selo ser guardado
 				var pe := _pol(2.0, 146.0, 2.4)
 				_estante_selo = Node3D.new()
 				_estante_selo.position = pe
 				add_child(_estante_selo)
 				var est := MeshInstance3D.new()
+				var giro := _arte_t and ResourceLoader.exists(DIR_TORRE + "estante_selo_giro.glb")
+				if giro:
+					# r36 (D1): a estante de duas faces da arte (nicho vazado em y 1,20–1,50 para o livro-selo)
+					_estante_selo.add_child(_glb(DIR_TORRE + "estante_selo_giro.glb"))
+					est.visible = false
 				var be := BoxMesh.new()
 				be.size = Vector3(0.3, 1.9, 0.7)
 				est.mesh = be
@@ -1694,6 +2089,16 @@ func _torre() -> void:
 				selo.material_override = msel
 				selo.position = Vector3(0, 1.4, 0)
 				_estante_selo.add_child(selo)
+				if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(DIR_MODELOS + "guardar/livro_vermelho.glb"):
+					# r35 (D2): o selo era um bloco violeta chapado (cor de teste): um livro da arte, de lombada para fora,
+					# com um brilho violeta leve (é o que gira a estante)
+					selo.visible = false
+					var lv := _glb(DIR_MODELOS + "guardar/livro_vermelho.glb")
+					_estante_selo.add_child(lv)
+					lv.position = Vector3(0, 1.28, 0)
+					lv.scale = Vector3.ONE * 1.3
+					for mlv: Node in lv.find_children("*", "MeshInstance3D", true, false):
+						_emissivo_leve(mlv as MeshInstance3D, 0.25)   # r36: a 0,5 o livro lavava para rosa-branco no nicho
 				_estante_selo.rotation_degrees.y = 90.0 - 147.0
 				_estante_selo_col = caixa_colisao(Vector3(0.3, 1.9, 0.7), pe + Vector3(0, 0.95, 0), 90.0 - 147.0)
 	# 2ª espiral, terraço e jardim (G)
@@ -1704,7 +2109,15 @@ func _torre() -> void:
 		_terraco()
 	if _arte_t:
 		_torre_arte(g, at, para_centro)
-	if not g:
+		_lote2_torre()
+	if not g and _arte_t and ResourceLoader.exists(DIR_TORRE + "teto_laboratorio.glb"):
+		# r36 (D3): a abóbada de nervuras do laboratório no P/M; a caixa vira só colisão
+		var tl := _peca_torre("teto_laboratorio", Vector3(0, topo, 0), 0.0)
+		tl.set_meta("sem_deco", true)   # as nervuras são malhas pequenas: no deco_dump viravam colunas do chão ao teto
+		for mtl: Node in tl.find_children("*", "MeshInstance3D", true, false):
+			_emissivo_leve(mtl as MeshInstance3D, float(Jogo.lab.get("teto-emissao", TETO_LAB_EMISSAO)))
+		caixa_colisao(Vector3(9.8, 0.3, 9.8), Vector3(0, topo + 0.15, 0))
+	elif not g:
 		_caixa_visivel(Vector3(9.8, 0.3, 9.8), Vector3(0, topo + 0.15, 0), PEDRA_T.darkened(0.3))   # teto
 	_luz_noite(g)
 
@@ -1728,6 +2141,10 @@ func _poeira_poco(altura: float) -> void:
 	mpm.albedo_color = Color(0.75, 0.85, 1.0)
 	mpm.emission_enabled = true
 	mpm.emission = Color(0.6, 0.75, 1.0)
+	mpm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mpm.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	mpm.distance_fade_min_distance = 1.2
+	mpm.distance_fade_max_distance = 2.5
 	qm.material = mpm
 	pp.mesh = qm
 	pp.position = Vector3(0, 0.3, 0)
@@ -1747,8 +2164,16 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 				nome = "parede_curva_janela"
 			_peca_torre(nome, Vector3(0, 4.0 * lvl, 0), -t0)
 	# chão do térreo em setores (topo em 0) e o poço (boca a 0,9 m)
-	for k in 12:
-		_peca_torre("piso_setor", Vector3.ZERO, -30.0 * k)
+	if _tem_peca("piso_terreo"):
+		_peca_torre("piso_terreo", Vector3.ZERO, 0.0)   # r23: piso inteiro, sem as linhas das cunhas
+	else:
+		for k in 12:
+			_peca_torre("piso_setor", Vector3.ZERO, -30.0 * k)
+	for nome_l: String in ["laje_galeria", "laje_laboratorio"]:
+		if _tem_peca(nome_l):
+			_peca_torre(nome_l, Vector3.ZERO, 0.0)   # r23: as lajes vêm no lugar (coordenadas do mundo)
+	if g and _tem_peca("laje_terraco"):
+		_peca_torre("laje_terraco", Vector3.ZERO, 0.0)
 	_peca_torre("poco", Vector3.ZERO, 0.0)
 	# atanor: a boca olha ao longo do anel do laboratório
 	_peca_torre("atanor", at, rad_to_deg(atan2(frente.x, frente.z)))
@@ -1763,7 +2188,14 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 		for i in int(md["n"]):
 			var th := float(md["t"]) + sent * 22.5 * i
 			var y := float(md["y"]) + float(md["sobe"]) * i
-			_peca_torre(str(md["nome"]), Vector3(0, y, 0), -th, Vector3(1, 1, sent))
+			var nome_m := str(md["nome"]) + ("_mureta" if _tem_peca(str(md["nome"]) + "_mureta") else "")
+			_peca_torre(nome_m, Vector3(0, y, 0), -th, Vector3(1, 1, sent))
+			if float(md["y"]) < 0.1 and _tem_peca("escada_enchimento"):
+				# r23: o trecho que sai do térreo fecha o vão até o chão (blocos de 0,8 m embaixo de cada módulo)
+				var yb := y - 0.8
+				while yb > -0.79:
+					_peca_torre("escada_enchimento", Vector3(0, yb, 0), -th, Vector3(1, 1, sent))
+					yb -= 0.8
 	if g:
 		var tel := _glb(DIR_TORRE + "meshy/telescopio.glb")
 		add_child(tel)
@@ -1776,13 +2208,15 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 			var fx: Array = ct["faixa"]
 			for q: float in [0.3, 0.7]:
 				var tq := lerpf(float(fx[0]), float(fx[1]), q)
-				_peca_torre(str(plantas[j % plantas.size()]), _pol(4.05, tq, 8.0), -tq)
+				var pl := _peca_torre(str(plantas[j % plantas.size()]), jardim_xf * _pol(4.05, tq, 8.0), -tq)   # r23: no pátio, se o jardim desceu
+				pl.rotation.y += jardim_xf.basis.get_euler().y
 				j += 1
 
 
 ## Terraço (8 m): parapeito, telescópio, boca do poço, calha de descida e o Relógio de Flores (4 canteiros).
 func _terraco() -> void:
 	var y := 8.0
+	var i_ter := get_child_count()
 	_laje(y, PEDRA_T.darkened(0.25), func(x: float, z: float) -> bool:
 		var r := Vector2(x, z).length()
 		var t := fposmod(rad_to_deg(atan2(z, x)), 360.0)
@@ -1792,13 +2226,17 @@ func _terraco() -> void:
 	_arco(1.35, 0.0, 360.0, y, 0.9, PEDRA_T.lightened(0.2), 0.2)
 	_arco(R_TORRE + 0.05, 0.0, 360.0, y, 1.0, PEDRA_T)
 	_arco(3.2, 154.0, 206.0, y, 1.0, MADEIRA_T)   # borda do vão da 2ª espiral
-	_caixa_visivel(Vector3(0.25, 1.3, 0.25), Vector3(1.6, y + 0.65, -0.95), LATAO, false)   # telescópio (sem colisão: o anel de dentro fica livre)
-	_caixa_visivel(Vector3(0.22, 0.22, 1.3), Vector3(1.6, y + 1.45, -0.55), LATAO.lightened(0.2), false)
+	if _arte_t and _tem_peca("laje_terraco"):
+		_esconder_malhas(i_ter, get_child_count())
+	if not _arte_t:   # r23 (D5): com o telescópio do Meshy, as caixas de greybox somem (antes ficavam as duas)
+		_caixa_visivel(Vector3(0.25, 1.3, 0.25), Vector3(1.6, y + 0.65, -0.95), LATAO, false)   # telescópio (sem colisão: o anel de dentro fica livre)
+		_caixa_visivel(Vector3(0.22, 0.22, 1.3), Vector3(1.6, y + 1.45, -0.55), LATAO.lightened(0.2), false)
 	# calha (só desce): boca no anel de dentro, oeste; sai lá embaixo, ao lado da porta
 	calha_boca = Vector3(-1.8, y, 0.0)
 	calha_saida = Vector3(0.9, 0.0, 5.8)
 	_caixa_visivel(Vector3(0.9, 0.05, 0.9), calha_boca + Vector3(0, 0.03, 0), Color(0.15, 0.12, 0.3), false)
 	_caixa_visivel(Vector3(1.0, 0.6, 0.08), calha_boca + Vector3(0, 0.3, -0.5), LATAO.darkened(0.3), false)
+	var i_jardim := get_child_count()   # r23 (D048): o jardim é montado aqui e depois descido para o pátio
 	# jardim: corredor de chegada da espiral em θ 0; divisórias em 90/180/270; sebe de dentro em r 2,25 com 4 passagens
 	var sebe_cor := Color(0.16, 0.36, 0.26)
 	for t: float in [56.0, 236.0, 326.0]:
@@ -1849,27 +2287,39 @@ func _terraco() -> void:
 		for j in 5:
 			var tj := lerpf(float(fx[0]) + 10.0, float(fx[1]) - 10.0, (j + 0.5) / 5.0)
 			var rj := 3.0 + 0.9 * float(j % 2)
-			var fl := MeshInstance3D.new()
-			var bf := BoxMesh.new()
-			bf.size = Vector3(0.22, 0.05, 0.22)
-			fl.mesh = bf
-			var mfl := StandardMaterial3D.new()
-			var cfl := Color(0.95, 0.3, 0.85) if j % 2 == 0 else Color(0.3, 0.95, 0.95)
-			mfl.albedo_color = cfl
-			mfl.emission_enabled = true
-			mfl.emission = cfl
-			mfl.emission_energy_multiplier = 1.2
-			fl.material_override = mfl
-			fl.position = _pol(rj, tj, y + 0.45)
-			add_child(fl)
-			var caule := MeshInstance3D.new()
-			var bc := BoxMesh.new()
-			bc.size = Vector3(0.04, 0.45, 0.04)
-			caule.mesh = bc
-			caule.material_override = mmx_cor(Color(0.2, 0.5, 0.3))
-			caule.position = _pol(rj, tj, y + 0.22)
-			add_child(caule)
-			flores.append(fl)
+			var nome_fl := "jardim/flor_magenta" if j % 2 == 0 else "jardim/flor_ciano"
+			if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(DIR_TORRE + nome_fl + ".glb"):
+				# r34 (T3, arte placeholder): a flor da arte (caule, folhas, corola); o nó "petalas" é o que fecha
+				var fg := _glb(DIR_TORRE + nome_fl + ".glb")
+				add_child(fg)
+				fg.position = _pol(rj, tj, y)
+				fg.rotation.y = float(j) * 1.7
+				var pt := fg.find_child("petalas", true, false) as Node3D
+				for mi_f: Node in fg.find_children("*", "MeshInstance3D", true, false):
+					_emissivo_leve(mi_f as MeshInstance3D, 0.6)   # de longe o canteiro acordado ainda lê
+				flores.append(pt if pt else fg)
+			else:
+				var fl := MeshInstance3D.new()
+				var bf := BoxMesh.new()
+				bf.size = Vector3(0.22, 0.05, 0.22)
+				fl.mesh = bf
+				var mfl := StandardMaterial3D.new()
+				var cfl := Color(0.95, 0.3, 0.85) if j % 2 == 0 else Color(0.3, 0.95, 0.95)
+				mfl.albedo_color = cfl
+				mfl.emission_enabled = true
+				mfl.emission = cfl
+				mfl.emission_energy_multiplier = 1.2
+				fl.material_override = mfl
+				fl.position = _pol(rj, tj, y + 0.45)
+				add_child(fl)
+				var caule := MeshInstance3D.new()
+				var bc := BoxMesh.new()
+				bc.size = Vector3(0.04, 0.45, 0.04)
+				caule.mesh = bc
+				caule.material_override = mmx_cor(Color(0.2, 0.5, 0.3))
+				caule.position = _pol(rj, tj, y + 0.22)
+				add_child(caule)
+				flores.append(fl)
 			var folha := MeshInstance3D.new()
 			var bfo := BoxMesh.new()
 			bfo.size = Vector3(0.9, 0.5, 0.9)
@@ -1915,10 +2365,118 @@ func _terraco() -> void:
 	mv.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mv.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	mv.albedo_color = Color(0.85, 1.0, 0.5)
+	mv.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mv.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA   # r23 (D7): perto da câmera o vaga-lume some (antes virava um bloco de 60 px)
+	mv.distance_fade_min_distance = 1.2
+	mv.distance_fade_max_distance = 2.5
 	qv.material = mv
 	vl.mesh = qv
 	vl.position = Vector3(0, y + 1.0, 0)
 	add_child(vl)
+	_mover_jardim(i_jardim)
+	_observatorio(y)
+
+
+## r23 (D048): o Relógio de Flores desce para o pátio murado ao pé da torre. O jardim é o mesmo (montado em volta
+## do poço, a 8 m); um pivô o leva para o centro do pátio e o gira (o corredor de chegada olha para a porta).
+var jardim_xf := Transform3D.IDENTITY
+var jardim_centro := Vector3.ZERO
+
+
+func _mover_jardim(i0: int) -> void:
+	var jd: Dictionary = cen.get("jardim", {})
+	if jd.is_empty():
+		jardim_centro = Vector3(0, 8.0, 0)
+		return
+	var nos: Array = []
+	for k in range(i0, get_child_count()):
+		nos.append(get_child(k))
+	var piv := Node3D.new()
+	piv.name = "jardim"
+	add_child(piv)
+	piv.position = Cenario.v3(jd["pivo"])
+	piv.rotation_degrees.y = -float(jd["rot"])
+	for n: Node in nos:
+		n.reparent(piv, false)
+	jardim_xf = piv.transform
+	jardim_centro = jardim_xf * Vector3(0, 8.0, 0)
+	if _tem_peca("patio_canteiros") and _tem_peca("patio_sebes"):
+		# r23: canteiros e sebes da arte (modelados em volta do centro, no referencial do jardim); o greybox das sebes some
+		for k in range(piv.get_child_count()):
+			var c := piv.get_child(k)
+			if c is MeshInstance3D and (c as MeshInstance3D).material_override is StandardMaterial3D:
+				var cor := ((c as MeshInstance3D).material_override as StandardMaterial3D).albedo_color
+				if cor.is_equal_approx(Color(0.16, 0.36, 0.26)):
+					(c as MeshInstance3D).visible = false
+		for nome_j: String in ["patio_canteiros", "patio_sebes"]:
+			var pj := _glb(DIR_TORRE + nome_j + ".glb")
+			piv.add_child(pj)
+			pj.position = Vector3(0, 8.0, 0)
+		if _tem_peca("relogio_sol"):
+			var rs := _glb(DIR_TORRE + "relogio_sol.glb")
+			piv.add_child(rs)
+			rs.position = Vector3(0, 8.0, 0)
+			if ponteiro:
+				ponteiro.position.y = 8.16
+		if _tem_peca("patio_sebe_portao"):
+			for ct: Dictionary in canteiros:
+				var sv: MeshInstance3D = ct["sebe_vis"]
+				sv.mesh = null
+				var po := _glb(DIR_TORRE + "patio_sebe_portao.glb")
+				sv.add_child(po)
+				po.position = Vector3(0, -0.575, 0)
+	for ct: Dictionary in canteiros:
+		ct["passagem"] = jardim_xf * (ct["passagem"] as Vector3)
+
+
+## r23 (D048): o alto da torre vira o Observatório (greybox): telescópio, mesa de cartas estelares, astrolábio.
+func _observatorio(y: float) -> void:
+	var mesa := _pol(3.0, 30.0, y)
+	caixa_colisao(Vector3(1.2, 0.8, 0.7), mesa + Vector3(0, 0.4, 0), -30.0 + 90.0)
+	var ast := _pol(2.9, 300.0, y)
+	caixa_colisao(Vector3(0.5, 1.2, 0.5), ast + Vector3(0, 0.6, 0))
+	if _tem_peca("mesa_cartas") and _tem_peca("astrolabio"):
+		# r23 (D048): o Observatório da arte: mesa de cartas, suporte de lentes e astrolábio
+		_peca_torre("mesa_cartas", mesa, -30.0 + 90.0)
+		_peca_torre("astrolabio", ast + Vector3(0, 0.6, 0), 0.0)
+		if _tem_peca("suporte_lentes"):
+			_peca_torre("suporte_lentes", _pol(3.0, 60.0, y), -60.0 + 90.0)
+		var pe_a := MeshInstance3D.new()
+		var bp := BoxMesh.new()
+		bp.size = Vector3(0.4, 0.6, 0.4)
+		pe_a.mesh = bp
+		pe_a.material_override = mmx_cor(PEDRA_T.lightened(0.1))
+		pe_a.position = ast + Vector3(0, 0.3, 0)
+		add_child(pe_a)
+		return
+	_caixa_visivel(Vector3(1.2, 0.05, 0.7), mesa + Vector3(0, 0.8, 0), Color(0.18, 0.2, 0.42), false)   # tampo de cartas (azul-noite)
+	_caixa_visivel(Vector3(1.1, 0.75, 0.6), mesa + Vector3(0, 0.38, 0), MADEIRA_T.darkened(0.2), false)
+	_caixa_visivel(Vector3(0.12, 0.9, 0.12), ast + Vector3(0, 0.45, 0), LATAO.darkened(0.2), false)
+	for k in 3:
+		var aro := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.26
+		tm.outer_radius = 0.3
+		aro.mesh = tm
+		aro.material_override = mmx_cor(LATAO)
+		aro.position = ast + Vector3(0, 1.05, 0)
+		aro.rotation_degrees = Vector3(90.0 * float(k == 1), 60.0 * k, 90.0 * float(k == 2))
+		add_child(aro)
+
+
+## r34: emissivo leve com a própria textura (a flor do jardim da Torre lê de longe à noite).
+func _emissivo_leve(mi: MeshInstance3D, energia: float) -> void:
+	if mi == null or mi.mesh == null:
+		return
+	for i in mi.mesh.get_surface_count():
+		var mat := mi.mesh.surface_get_material(i)
+		if mat is StandardMaterial3D:
+			var c := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+			c.emission_enabled = true
+			c.emission = Color(1, 1, 1)
+			c.emission_texture = c.albedo_texture
+			c.emission_energy_multiplier = energia
+			mi.set_surface_override_material(i, c)
 
 
 func mmx_cor(c: Color) -> StandardMaterial3D:
@@ -1935,7 +2493,7 @@ func canteiro_sebe(k: int, fechada: bool) -> void:
 	(ct["sebe"] as StaticBody3D).collision_layer = 1 if fechada else 0
 	var sv: Node3D = ct["sebe_vis"]
 	var tw := create_tween()
-	tw.tween_property(sv, "position:y", 8.0 + 0.575 if fechada else 8.0 - 0.6, 0.6)
+	tw.tween_property(sv, "position:y", 8.0 + 0.575 if fechada else 8.0 - 0.6, 0.6)   # (local ao pivô do jardim)
 
 
 func canteiro_folhas(k: int, fechada: bool) -> void:
@@ -1943,16 +2501,16 @@ func canteiro_folhas(k: int, fechada: bool) -> void:
 
 
 func canteiro_aviso(k: int, on: bool) -> void:
-	for fl: MeshInstance3D in canteiros[k]["flores"]:
+	for fl: Node3D in canteiros[k]["flores"]:
 		var tw := create_tween()
-		tw.tween_property(fl, "scale", Vector3(0.3, 1.0, 0.3) if on else Vector3.ONE, 0.5)
+		tw.tween_property(fl, "scale", Vector3(0.35, 1.0, 0.35) if on else Vector3.ONE, 0.5)
 	if on:
 		var sn: AudioStreamPlayer3D = canteiros[k]["sino"]
 		if sn.stream:
 			sn.play()
 	if ponteiro:
 		ponteiro.rotation.y = -deg_to_rad(float(canteiros[k]["ang"]))
-		ponteiro.position = Vector3(0, 8.03, 0) + _pol(1.75, float(canteiros[k]["ang"]))
+		ponteiro.position = Vector3(0, ponteiro.position.y, 0) + _pol(1.75, float(canteiros[k]["ang"]))
 		(ponteiro.material_override as StandardMaterial3D).emission_energy_multiplier = 2.5 if on else 0.2
 
 
@@ -1969,8 +2527,64 @@ func abrir_atalho() -> void:
 		sb.collision_layer = 32
 
 
+## r23 (D048): o pátio-jardim murado ao pé da torre (greybox): chão de terra e pedra, muro de 2,2 m.
+func _patio_torre() -> void:
+	var r: Rect2 = cen["salas"]["patio"]["rect"]
+	var c := r.get_center()
+	var i_pc := get_child_count()
+	_caixa_visivel(Vector3(r.size.x, 0.2, r.size.y), Vector3(c.x, -0.1, c.y), Color(0.24, 0.2, 0.16))   # terra
+	_arte_t = _arte_torre_ok()
+	if _tem_peca("patio_chao"):
+		_esconder_malhas(i_pc, get_child_count())
+		_peca_torre("patio_chao", Vector3.ZERO, 0.0)
+	var muro := PEDRA_T.darkened(0.2)
+	var i_mu := get_child_count()
+	_caixa_visivel(Vector3(0.3, 2.2, r.size.y), Vector3(r.position.x - 0.15, 1.1, c.y), muro)
+	_caixa_visivel(Vector3(0.3, 2.2, r.size.y), Vector3(r.end.x + 0.15, 1.1, c.y), muro)
+	_caixa_visivel(Vector3(r.size.x + 0.6, 2.2, 0.3), Vector3(c.x, 1.1, r.end.y + 0.15), muro)
+	for lado: float in [-1.0, 1.0]:   # a frente encosta na torre; a porta da biblioteca abre aqui
+		var x0 := 0.75 * lado
+		var x1 := r.end.x * lado if lado > 0 else r.position.x
+		_caixa_visivel(Vector3(absf(x1 - x0), 2.2, 0.3), Vector3((x0 + x1) * 0.5, 1.1, r.position.y - 0.15), muro)
+	if _tem_peca("muro_patio_2m"):
+		# r34 (T2, arte placeholder): o muro de cantaria com hera nas 5 caixas (a colisão continua a delas)
+		_esconder_malhas(i_mu, get_child_count())
+		for k in 6:
+			_peca_torre("muro_patio_2m", Vector3(r.position.x - 0.15, 0, 5.75 + 1.9 * k), 90.0, Vector3(0.95, 1, 1))
+			_peca_torre("muro_patio_2m", Vector3(r.end.x + 0.15, 0, 5.75 + 1.9 * k), -90.0, Vector3(0.95, 1, 1))
+		for k2 in 5:
+			_peca_torre("muro_patio_2m", Vector3(-4.4 + 2.2 * k2, 0, r.end.y + 0.15), 0.0, Vector3(1.1, 1, 1))
+		for xf: float in [-4.09, -1.86, 1.86, 4.09]:
+			_peca_torre("muro_patio_2m", Vector3(xf, 0, r.position.y - 0.15), 180.0, Vector3(1.11, 1, 1))
+	var campo := MeshInstance3D.new()
+	var pc := PlaneMesh.new()
+	pc.size = Vector2(80, 80)
+	campo.mesh = pc
+	campo.material_override = mmx_cor(Color(0.08, 0.1, 0.14))
+	campo.position = Vector3(0, -0.15, 0)
+	add_child(campo)
+	_fundo_torre(campo)
+
+
 func _fora_torre() -> void:
+	var i_fl := get_child_count()
 	_caixa_visivel(Vector3(5.0, 0.2, 5.0), Vector3(0, -0.1, 6.8), Color(0.2, 0.22, 0.26))
+	if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(DIR_MODELOS + "torre/fundo/chao_noite.png"):
+		# r35 (D4): a laje lisa sob a carroça vira o mesmo chão de relva e pedra do campo, 1 cm acima
+		_esconder_malhas(i_fl, get_child_count())
+		var lj := MeshInstance3D.new()
+		var pj := PlaneMesh.new()
+		pj.size = Vector2(5.0, 5.0)
+		lj.mesh = pj
+		var mj := StandardMaterial3D.new()
+		mj.albedo_texture = load(DIR_MODELOS + "torre/fundo/chao_noite.png")
+		mj.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		mj.texture_repeat = true
+		mj.uv1_scale = Vector3(5.0 / 8.0, 5.0 / 8.0, 1)
+		mj.roughness = 1.0
+		lj.material_override = mj
+		lj.position = Vector3(0, 0.005, 6.8)
+		add_child(lj)
 	caixa_colisao(Vector3(0.2, 3.0, 5.0), Vector3(-2.5, 1.5, 6.8))
 	caixa_colisao(Vector3(0.2, 3.0, 5.0), Vector3(2.5, 1.5, 6.8))
 	caixa_colisao(Vector3(5.0, 3.0, 0.2), Vector3(0, 1.5, 9.3))
@@ -1981,6 +2595,92 @@ func _fora_torre() -> void:
 	campo.material_override = mmx_cor(Color(0.08, 0.1, 0.14))
 	campo.position = Vector3(0, -0.15, 0)
 	add_child(campo)
+	_fundo_torre(campo)
+
+
+## r34 (D071, arte placeholder): o chão de relva e pedra de noite e o anel de cartões (floresta, penhasco, serra).
+func _fundo_torre(campo: MeshInstance3D) -> void:
+	if not bool(Feel.FEEL.get("arte_noct", false)):
+		return
+	var dirf := DIR_MODELOS + "torre/fundo/"
+	if ResourceLoader.exists(dirf + "chao_noite.png"):
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = load(dirf + "chao_noite.png")
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		m.texture_repeat = true
+		m.uv1_scale = Vector3(10, 10, 1)
+		m.roughness = 1.0
+		campo.material_override = m
+	_anel_cartoes(dirf + "floresta_noite.png", 64.0, 16.0, 42.0, 0.0, 5, Vector2.ZERO)
+	_anel_cartoes(dirf + "penhasco_noite.png", 128.0, 40.0, 90.0, -4.0, 6, Vector2.ZERO)
+	_anel_cartoes(dirf + "serra_noite.png", 512.0, 96.0, 320.0, -10.0, 5, Vector2.ZERO)
+
+
+## r34 (D071, arte placeholder): o horizonte do Moinho em cartões (trigal, arvoredo, colinas) e o rio que continua
+## o riacho deitado além das margens.
+func _fundo_moinho(z0: float, z1: float) -> void:
+	if not bool(Feel.FEEL.get("arte_noct", false)):
+		return
+	var dirf := DIR_MODELOS + "moinho/fundo/"
+	var cc := Vector2(0, (z0 + z1) * 0.5)
+	_anel_cartoes(dirf + "campo_trigal.png", 32.0, 3.0, 24.0, 0.0, 6, cc)
+	_anel_cartoes(dirf + "arvoredo.png", 64.0, 12.0, 50.0, 0.0, 6, cc)
+	_anel_cartoes(dirf + "colinas_longe.png", 256.0, 48.0, 140.0, -6.0, 5, cc)
+	var ter: Dictionary = (cen["salas"] as Dictionary).get("terreiro", {})
+	var ri: Dictionary = ter.get("riacho", {})
+	if ri.is_empty() or not ResourceLoader.exists(dirf + "rio_longe.png"):
+		return
+	var zr := float(ri.get("z", 4.3))
+	var xr: Array = ri.get("x", [-16, 16])
+	for lado: float in [-1.0, 1.0]:
+		var mi := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(64, 8)
+		mi.mesh = pm
+		var m := StandardMaterial3D.new()
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold = 0.5
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		m.albedo_texture = load(dirf + "rio_longe.png")
+		m.roughness = 0.6
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var xb := float(xr[1]) if lado > 0 else float(xr[0])
+		mi.position = Vector3(xb + lado * 32.0, 0.01, zr)
+		if lado < 0:
+			mi.rotation.y = PI
+		mi.name = "rio_longe"
+		add_child(mi)
+
+
+## r34 (D071): um anel de n cartões (sem luz, recorte de alpha, nearest) de largura w e altura h, a "dist" metros do
+## centro, virados para dentro, com a base em y0; o U começa em outro ponto em cada cartão para não repetir.
+func _anel_cartoes(cam: String, w: float, h: float, dist: float, y0: float, n: int, centro: Vector2) -> void:
+	if not ResourceLoader.exists(cam):
+		return
+	var tex: Texture2D = load(cam)
+	for k in n:
+		var ang := TAU * float(k) / float(n)
+		var mi := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(w, h)
+		q.center_offset = Vector3(0, h * 0.5, 0)
+		mi.mesh = q
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold = 0.5
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.texture_repeat = true
+		m.uv1_offset = Vector3(0.37 * k, 0, 0)
+		m.albedo_texture = tex
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.name = "cartao_" + cam.get_file().get_basename()
+		add_child(mi)
+		# a corda do polígono regular fica a "dist" do centro; o cartão cobre a corda (w ≥ 2·dist·tan(π/n) idealmente)
+		mi.position = Vector3(centro.x + sin(ang) * dist, y0, centro.y + cos(ang) * dist)
+		mi.rotation.y = ang + PI   # a frente (+Z do quad) para o centro
 
 
 ## Noite: lua fria, poucas luzes reais (atanor, 1 por andar), velas emissivas.

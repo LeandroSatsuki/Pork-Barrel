@@ -1,4 +1,5 @@
 {
+ "dificuldade": 1.9,
  "_sobre": "Cenário A Torre do Mago (r20, conceito/torre-r2.md). A coluna: andares redondos em volta de um poço (ralo em qualquer andar, só leva restos); atanor no laboratório (4 m); galeria a 2,4 m pelo 1º trecho da espiral; M: livro-selo gira a estante da galeria e abre a escadinha até o laboratório; G: terraço a 8 m com o Relógio de Flores e a calha de descida (barra quem carrega o artefato). Andares de cima ficam em coordenadas virtuais no gerador (x + 100 por andar, 'virtual_dx'), e voltam para a altura certa no fim da geração.",
  "id": "torre",
  "kit": "res://assets/modelos/kit",
@@ -455,9 +456,13 @@
     "perto_telescopio": [
      201.4,
      0.4
+    ],
+    "perto_mesa_cartas": [
+     202.6,
+     1.5
     ]
    },
-   "canteiros": true
+   "canteiros": false
   },
   "fora": {
    "montagem": "fora_torre",
@@ -473,12 +478,52 @@
    "obst": [],
    "paredes": {},
    "marcos": {}
+  },
+  "patio": {
+   "montagem": "patio_torre",
+   "nome": "l_patio_jardim",
+   "ret": [
+    -5.2,
+    4.8,
+    5.2,
+    16.2
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      3.8,
+      6.1
+     ],
+     1.2
+    ]
+   ],
+   "paredes": {},
+   "marcos": {
+    "perto_relogio": [
+     0.0,
+     11.0
+    ]
+   }
   }
  },
  "portas": [
   {
    "a": "biblioteca",
    "b": "fora",
+   "pos": [
+    0.0,
+    4.5
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "a": "biblioteca",
+   "b": "patio",
    "pos": [
     0.0,
     4.5
@@ -512,26 +557,26 @@
   }
  },
  "densidade": {
-  "_sobre": "r20 (regra 5): a coluna custa subida. r21b (o dono: \"Aliviar o G\"): o G perde fogo, guardar e manchas",
+  "_sobre": "r20 (regra 5): a coluna custa subida. r21b (o dono: \"Aliviar o G\"): o G perde fogo, guardar e manchas; r35: recalibrada para o robo voltar a 70-85% do relogio; r35b: com o guardar da Torre fechavel (pote), o robo passava do relogio: menos guardar, mancha P e fogo; r36: G mais leve (dragao 99,8% e slime no relogio)",
   "mancha": [
-   0.55,
-   0.5,
-   0.3
+   0.45,
+   0.42,
+   0.15
   ],
   "resto": [
    0.6,
-   0.55,
-   0.4
+   0.48,
+   0.22
   ],
   "guardar": [
-   0.6,
-   0.55,
-   0.35
+   0.4,
+   0.4,
+   0.15
   ],
   "queimar": [
-   1.0,
-   1.0,
-   0.5
+   0.8,
+   0.8,
+   0.3
   ]
  },
  "ambiente": [
@@ -609,7 +654,7 @@
     0.2,
     0.75
    ],
-   "sala": "terraco"
+   "sala": "patio"
   },
   {
    "tipo": "guardar_selo",
@@ -633,12 +678,75 @@
     0.2,
     0.5
    ]
+  },
+  {
+   "tipo": "guardar",
+   "classe": "livro",
+   "nome": "p_guardar_carta",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "sala": "terraco",
+   "cor": [
+    0.2,
+    0.25,
+    0.6
+   ],
+   "modelo": "carta_estelar",
+   "tam_modelo": [
+    0.5,
+    0.08,
+    0.19
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "classe": "pote",
+   "nome": "p_guardar_lente",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "sala": "terraco",
+   "cor": [
+    0.6,
+    0.8,
+    0.9
+   ],
+   "modelo": "lente",
+   "tam_modelo": [
+    0.29,
+    0.03,
+    0.18
+   ]
+  },
+  {
+   "tipo": "mancha",
+   "nome": "p_mancha_poeira_estrela",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "tam": [
+    0.7,
+    0.6
+   ],
+   "sala": "terraco",
+   "cor": [
+    0.75,
+    0.8,
+    1.0
+   ]
   }
  ],
  "pecas": {
   "carroca": "res://assets/modelos/guardar/carroca.glb",
-  "estante": "res://assets/modelos/guardar/estante.glb",
-  "painel": "res://assets/modelos/guardar/painel_ferramentas.glb"
+  "estante": "res://assets/modelos/torre/estante_torre.glb",
+  "painel": "res://assets/modelos/torre/painel_torre.glb"
  },
  "tamanhos": {
   "P": {
@@ -1177,12 +1285,12 @@
     "biblioteca",
     "laboratorio",
     "terraco",
-    "fora"
+    "patio"
    ],
    "carroca": [
+    3.8,
     0.0,
-    0.0,
-    7.0
+    6.1
    ],
    "mobilia": "torre",
    "trilha_roubo": [
@@ -1613,5 +1721,405 @@
   -0.521,
   0.4,
   2.954
- ]
+ ],
+ "ancoras": {
+  "mesa": [
+   {
+    "pos": [
+     -1.131,
+     0.225,
+     1.131
+    ],
+    "rot": -45.0,
+    "suporte": [
+     -0.898,
+     0.225,
+     0.898
+    ]
+   },
+   {
+    "pos": [
+     -1.131,
+     0.225,
+     -1.131
+    ],
+    "rot": -135.0,
+    "suporte": [
+     -0.898,
+     0.225,
+     -0.898
+    ]
+   }
+  ],
+  "cadeira": [
+   {
+    "parede": [
+     4.327,
+     1.16
+    ],
+    "normal": [
+     -0.966,
+     -0.259
+    ]
+   },
+   {
+    "parede": [
+     3.432,
+     2.88
+    ],
+    "normal": [
+     -0.766,
+     -0.643
+    ]
+   },
+   {
+    "parede": [
+     2.24,
+     3.88
+    ],
+    "normal": [
+     -0.5,
+     -0.866
+    ]
+   },
+   {
+    "parede": [
+     -4.21,
+     -1.532
+    ],
+    "normal": [
+     0.94,
+     0.342
+    ]
+   },
+   {
+    "parede": [
+     -3.168,
+     -3.168
+    ],
+    "normal": [
+     0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     -1.532,
+     -4.21
+    ],
+    "normal": [
+     0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     1.532,
+     -4.21
+    ],
+    "normal": [
+     -0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     3.168,
+     -3.168
+    ],
+    "normal": [
+     -0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     4.21,
+     -1.532
+    ],
+    "normal": [
+     -0.94,
+     0.342
+    ]
+   }
+  ],
+  "gaveta": [
+   {
+    "parede": [
+     4.327,
+     1.16
+    ],
+    "normal": [
+     -0.966,
+     -0.259
+    ]
+   },
+   {
+    "parede": [
+     3.432,
+     2.88
+    ],
+    "normal": [
+     -0.766,
+     -0.643
+    ]
+   },
+   {
+    "parede": [
+     2.24,
+     3.88
+    ],
+    "normal": [
+     -0.5,
+     -0.866
+    ]
+   },
+   {
+    "parede": [
+     -4.21,
+     -1.532
+    ],
+    "normal": [
+     0.94,
+     0.342
+    ]
+   },
+   {
+    "parede": [
+     -3.168,
+     -3.168
+    ],
+    "normal": [
+     0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     -1.532,
+     -4.21
+    ],
+    "normal": [
+     0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     1.532,
+     -4.21
+    ],
+    "normal": [
+     -0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     3.168,
+     -3.168
+    ],
+    "normal": [
+     -0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     4.21,
+     -1.532
+    ],
+    "normal": [
+     -0.94,
+     0.342
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "parede": [
+     4.327,
+     1.16
+    ],
+    "normal": [
+     -0.966,
+     -0.259
+    ]
+   },
+   {
+    "parede": [
+     3.432,
+     2.88
+    ],
+    "normal": [
+     -0.766,
+     -0.643
+    ]
+   },
+   {
+    "parede": [
+     2.24,
+     3.88
+    ],
+    "normal": [
+     -0.5,
+     -0.866
+    ]
+   },
+   {
+    "parede": [
+     -4.21,
+     -1.532
+    ],
+    "normal": [
+     0.94,
+     0.342
+    ]
+   },
+   {
+    "parede": [
+     -3.168,
+     -3.168
+    ],
+    "normal": [
+     0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     -1.532,
+     -4.21
+    ],
+    "normal": [
+     0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     1.532,
+     -4.21
+    ],
+    "normal": [
+     -0.342,
+     0.94
+    ]
+   },
+   {
+    "parede": [
+     3.168,
+     -3.168
+    ],
+    "normal": [
+     -0.707,
+     0.707
+    ]
+   },
+   {
+    "parede": [
+     4.21,
+     -1.532
+    ],
+    "normal": [
+     -0.94,
+     0.342
+    ]
+   }
+  ],
+  "degrau": [
+   {
+    "pos": [
+     -1.864,
+     0.1,
+     2.662
+    ],
+    "rot": -35.0,
+    "suporte": [
+     -2.036,
+     0.1,
+     2.908
+    ]
+   }
+  ]
+ },
+ "trocar_danos": {
+  "p_dano_mesa": {
+   "nome": "p_dano_aro",
+   "cor": [
+    0.62,
+    0.5,
+    0.26
+   ],
+   "modelo": "res://assets/modelos/torre/dano_aro.glb"
+  },
+  "p_dano_cadeira": {
+   "nome": "p_dano_grade",
+   "cor": [
+    0.32,
+    0.33,
+    0.36
+   ],
+   "modelo": "res://assets/modelos/torre/dano_grade.glb"
+  },
+  "p_dano_gaveta": {
+   "nome": "p_dano_bau",
+   "cor": [
+    0.32,
+    0.33,
+    0.36
+   ],
+   "modelo": "res://assets/modelos/torre/dano_bau.glb"
+  },
+  "p_dano_cofre": {
+   "nome": "p_dano_cofre_ferro",
+   "cor": [
+    0.32,
+    0.33,
+    0.36
+   ],
+   "modelo": "manter"
+  },
+  "p_dano_porta": {
+   "nome": "p_dano_dobradica",
+   "cor": [
+    0.32,
+    0.33,
+    0.36
+   ],
+   "modelo": "res://assets/modelos/torre/dano_dobradica.glb"
+  },
+  "p_dano_prateleira": {
+   "nome": "p_dano_suporte_latao",
+   "cor": [
+    0.62,
+    0.5,
+    0.26
+   ],
+   "modelo": "res://assets/modelos/torre/dano_suporte_latao.glb"
+  },
+  "p_dano_degrau": {
+   "nome": "p_dano_degrau_pedra",
+   "cor": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "modelo": "res://assets/modelos/torre/dano_degrau_pedra.glb"
+  }
+ },
+ "_sobre_ancoras": "r23 (D046): danos presos a suporte (parede curva, parapeito do poço, pé da escada); na Torre não entra madeira: pedra, latão, ferro",
+ "jardim": {
+  "pivo": [
+   0.0,
+   -8.0,
+   11.0
+  ],
+  "rot": 124.0,
+  "_sobre": "r23 (D048): o jardim montado em volta do poço a 8 m é levado para o pátio (centro (0, 11)) e girado 124° (o corredor olha para a porta)"
+ },
+ "trocar_classe": {
+  "ferramenta": "pote"
+ },
+ "_sobre_trocar_classe": "r35: a Torre nao tem lugar de ferramenta; a ferramenta do kit vira pote (frasco do laboratorio)"
 }

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pork Barrel — Cena 1 em Manga (Onboarding)</title>
+<style>
+  @font-face {
+    font-family: 'PressStart2P';
+    src: url('./PressStart2P-Regular.ttf') format('truetype');
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #120a14;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 16px;
+    font-family: 'PressStart2P', monospace;
+    -webkit-font-smoothing: none;
+  }
+
+  .manga-page {
+    width: 900px;
+    background: #f0dcae;
+    border: 6px solid #120a14;
+    padding: 18px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+    position: relative;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #120a14;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .page-title {
+    font-size: 16px;
+    color: #120a14;
+    letter-spacing: 1px;
+  }
+
+  .page-sub {
+    font-size: 9px;
+    color: #7e2238;
+  }
+
+  .lang-toggle {
+    font-family: 'PressStart2P', monospace;
+    font-size: 9px;
+    background: #120a14;
+    color: #ffe27a;
+    border: 2px solid #c43a3c;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .panel {
+    border: 5px solid #120a14;
+    background: #24152a;
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+  }
+
+  .panel.wide {
+    grid-column: 1 / span 2;
+  }
+
+  /* Halftone manga texture */
+  .halftone {
+    background-image: radial-gradient(#3f2540 1.5px, transparent 1.5px);
+    background-size: 6px 6px;
+  }
+
+  .speedlines {
+    background: repeating-conic-gradient(from 0deg at 50% 50%, #4a1426 0deg 6deg, #120a14 6deg 12deg);
+  }
+
+  .pixel {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .bubble {
+    position: absolute;
+    background: #fff3d6;
+    border: 3px solid #120a14;
+    padding: 10px 12px;
+    font-size: 10px;
+    line-height: 1.65;
+    color: #120a14;
+    z-index: 10;
+    box-shadow: 4px 4px 0 #120a14;
+  }
+
+  .bubble.shout {
+    background: #ffe27a;
+    border: 4px solid #120a14;
+    color: #120a14;
+    font-size: 11px;
+  }
+
+  .bubble.thought {
+    background: #120a14;
+    color: #f0dcae;
+    border: 3px dashed #c43a3c;
+    box-shadow: none;
+  }
+
+  .bubble.junior {
+    background: #fff3d6;
+    border: 3px solid #7a5548;
+    font-size: 9px;
+    color: #3a2232;
+  }
+
+  .caption {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #120a14;
+    color: #ffe27a;
+    font-size: 8px;
+    padding: 5px 8px;
+    z-index: 12;
+  }
+
+  .sfx {
+    position: absolute;
+    font-size: 24px;
+    color: #f26c4c;
+    text-shadow: 3px 3px 0 #120a14, -2px -2px 0 #120a14, 2px -2px 0 #120a14, -2px 2px 0 #120a14;
+    z-index: 15;
+    letter-spacing: 2px;
+  }
+
+  .jojo-aura {
+    position: absolute;
+    font-size: 14px;
+    color: #c43a3c;
+    text-shadow: 2px 2px 0 #120a14;
+    z-index: 14;
+    letter-spacing: 3px;
+  }
+
+  /* Panel 1: Rocco entering */
+  .p1 {
+    height: 255px;
+    background: linear-gradient(180deg, #351f38 0%, #120a14 100%);
+  }
+
+  .p1-rocco {
+    position: absolute;
+    left: 18px;
+    bottom: 0;
+    width: 184px;
+    height: 184px;
+    border-right: 3px solid #120a14;
+  }
+
+  /* Panel 2: Baron menacing close-up (cropped cleanly from approved Ref 3B v2) */
+  .p2 {
+    height: 255px;
+    background: #120a14;
+  }
+
+  .p2-art {
+    position: absolute;
+    inset: 0;
+    background-image: url('./baron_ref3b_v2.jpg');
+    background-size: 195% auto;
+    background-position: 10% 8%;
+    image-rendering: pixelated;
+    filter: contrast(1.08);
+  }
+
+  /* Panel 3: IMPACT — Hoof slamming DENIED stamp (cleanly masked so no menu buttons show) */
+  .p3 {
+    height: 270px;
+  }
+
+  .p3-art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 66%;
+    height: 100%;
+    background-image: url('./baron_ref3b_v2.jpg');
+    background-size: 165% auto;
+    background-position: 16% 74%;
+    image-rendering: pixelated;
+    filter: contrast(1.1);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+  }
+
+  .denied-overlay {
+    position: absolute;
+    right: 34px;
+    bottom: 24px;
+    border: 5px solid #c43a3c;
+    background: rgba(240, 220, 174, 0.92);
+    color: #c43a3c;
+    font-size: 22px;
+    padding: 10px 18px;
+    transform: rotate(-9deg);
+    z-index: 16;
+    box-shadow: 5px 5px 0 #120a14;
+    letter-spacing: 2px;
+  }
+
+  /* Panel 4A & 4B: Aggretsuko Split (Polite Mask vs Internal JoJo Rage) */
+  .p4a {
+    height: 250px;
+    background: #d9b783;
+  }
+
+  .p4a-rocco {
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    width: 192px;
+    height: 192px;
+  }
+
+  .p4b {
+    height: 250px;
+  }
+
+  .p4b-rocco {
+    position: absolute;
+    left: 16px;
+    bottom: 0;
+    width: 196px;
+    height: 196px;
+  }
+
+  /* Panel 5: Clincher + Junior CSI setup */
+  .p5 {
+    height: 215px;
+    background: #120a14;
+  }
+
+  .p5-art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    background-image: url('./baron_ref3b_v2.jpg');
+    background-size: 165% auto;
+    background-position: 14% 26%;
+    image-rendering: pixelated;
+    opacity: 0.85;
+  }
+
+  .p5-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, #120a14 14%, #24152a 100%);
+  }
+
+  .page-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: #3a2232;
+  }
+</style>
+</head>
+<body>
+  <div class="manga-page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">PORK BARREL — PROLOGO: DIA 1</div>
+        <div class="page-sub" id="hdrSub">HUMOR ACIDO CORPORATIVO · ESTILO JOJO x AGGRETSUKO</div>
+      </div>
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">PT / EN</button>
+    </div>
+
+    <div class="grid">
+      <!-- PANEL 1 -->
+      <div class="panel p1 halftone">
+        <div class="caption" id="cap1">08:01 — PORK BARREL ASSURANCE</div>
+        <img class="pixel p1-rocco" src="../assets/rocco_polite.png" alt="Rocco" />
+        <div class="bubble" id="b1" style="top: 46px; right: 14px; width: 215px;">
+          Ola! Vim pela vaga de Perito Junior...
+        </div>
+      </div>
+
+      <!-- PANEL 2 -->
+      <div class="panel p2">
+        <div class="p2-art"></div>
+        <div class="jojo-aura" style="top: 12px; right: 14px;">MENACING</div>
+        <div class="bubble" id="b2" style="bottom: 14px; left: 14px; right: 14px;">
+          Vendemos paz. Protecao. E acima de tudo...
+        </div>
+      </div>
+
+      <!-- PANEL 3 (WIDE IMPACT) -->
+      <div class="panel wide p3 speedlines">
+        <div class="p3-art"></div>
+        <div class="sfx" id="sfx3" style="top: 18px; left: 26px; transform: rotate(-6deg);">CARIMBADO!!</div>
+        <div class="bubble shout" id="b3" style="top: 24px; right: 26px; width: 340px;">
+          ...NUNCA PAGAMOS UM TOSTAO!
+        </div>
+        <div class="denied-overlay" id="stamp3">NEGADO!!</div>
+      </div>
+
+      <!-- PANEL 4A (AGGRETSUKO MASK) -->
+      <div class="panel p4a halftone">
+        <div class="caption" id="cap4a">POR FORA (CLT EDUCADO)</div>
+        <img class="pixel p4a-rocco" src="../assets/rocco_polite.png" alt="Rocco educado" />
+        <div class="bubble" id="b4a" style="top: 48px; left: 14px; width: 200px;">
+          Isso... isso e legal, senhor?
+        </div>
+      </div>
+
+      <!-- PANEL 4B (AGGRETSUKO x JOJO INTERNAL RAGE) -->
+      <div class="panel p4b speedlines">
+        <div class="caption" id="cap4b" style="background:#c43a3c; color:#fff3d6;">POR DENTRO</div>
+        <img class="pixel p4b-rocco" src="../assets/rocco_jojo_rage.png" alt="Rocco furia interna" />
+        <div class="bubble thought" id="b4b" style="top: 52px; right: 14px; width: 205px;">
+          (Tomara que o aluguel nao suba este mes...)
+        </div>
+      </div>
+
+      <!-- PANEL 5 (WIDE CLINCHER + JUNIOR CSI SETUP) -->
+      <div class="panel wide p5">
+        <div class="p5-art" style="width: 48%; background-position: 10% 14%; background-size: 185% auto;"></div>
+        <div class="p5-right halftone" style="width: 56%;"></div>
+        <div class="bubble" id="b5a" style="top: 18px; right: 20px; width: 420px;">
+          Esta registrado. Limpa a forja. Sem cota, voce e "reestruturado".
+        </div>
+        <div class="bubble junior" id="b5b" style="bottom: 18px; right: 20px; width: 390px;">
+          JUNINHO (ao fundo): Cafezinho, chefe! Amo crescer aqui dentro!
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>PORK BARREL ASSURANCE · CENA 1 (PROPOSTA)</span>
+      <span>PAG. 01</span>
+    </div>
+  </div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang') === 'en' ? 0 : 1; // PT default for review
+
+  const T = {
+    hdrSub: ['ACID CORPORATE COMEDY · JOJO x AGGRETSUKO STYLE', 'HUMOR ACIDO CORPORATIVO · ESTILO JOJO x AGGRETSUKO'],
+    cap1: ['08:01 — PORK BARREL ASSURANCE', '08:01 — PORK BARREL ASSURANCE'],
+    b1: ['Hi! I am here for the Junior Adjuster role...', 'Ola! Vim pela vaga de Perito Junior...'],
+    b2: ['We sell peace. Security. And above all...', 'Vendemos paz. Protecao. E acima de tudo...'],
+    sfx3: ['STAMP!!', 'CARIMBADO!!'],
+    b3: ['...WE NEVER PAY A SINGLE CROWN!', '...NUNCA PAGAMOS UM TOSTAO!'],
+    stamp3: ['DENIED!!', 'NEGADO!!'],
+    cap4a: ['OUTSIDE (POLITE SMILE)', 'POR FORA (CLT EDUCADO)'],
+    b4a: ['Is... is that legal, sir?', 'Isso... isso e legal, senhor?'],
+    cap4b: ['INSIDE', 'POR DENTRO'],
+    b4b: ['(Please let rent stay cheap this month...)', '(Tomara que o aluguel nao suba este mes...)'],
+    b5a: ['It is notarized. Scrub the forge. Miss quota and you are "restructured".', 'Esta registrado. Limpa a forja. Sem cota, voce e "reestruturado".'],
+    b5b: ['JUNIOR (background): Fresh coffee, boss! Love growing in here!', 'JUNINHO (ao fundo): Cafezinho, chefe! Amo crescer aqui dentro!'],
+  };
+
+  function applyLang() {
+    for (const k of Object.keys(T)) {
+      const el = document.getElementById(k);
+      if (el) el.textContent = T[k][lang];
+    }
+  }
+  function toggleLang() { lang = 1 - lang; applyLang(); }
+  applyLang();
+</script>
+</body>
+</html>

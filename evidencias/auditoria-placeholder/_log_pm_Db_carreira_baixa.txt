@@ -1,0 +1,30 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r31b
+COTA semana=1 soma_pedidos=1481 frac=0.64 cota=948
+LabProbe: ativo | eventos=0 | passos=27 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=530 provas=16 tempo=140 cenario=porto segurado=ulrich
+CONTAGEM {"brasa":1,"dano":5,"guardar":2,"mancha":3,"queimar":2,"resto":3} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 0, 0, 0]
+LAB artefato inicial (8.819256, 0.13, -1.19022) sala=cais
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=16 pedido=530 tempo=140 seed=2
+TELA local t=2.51 quadro=0
+LAB mare virou baixa t=0.07 nivel=-1.54
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LabProbe: 27 passos concluídos em 7.10 s
+LabProbe: concluído em 7.62 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_pm_Db_carreira_baixa\f.png
+77 frames at 10 FPS (movie length: 00:00:07:07), recorded in 00:00:07 (100% of real-time speed).
+CPU render time: 0.78 seconds (average: 10.19 ms/frame)
+GPU render time: 0.54 seconds (average: 7.06 ms/frame)
+Encoding time: 2.27 seconds (average: 29.46 ms/frame)
+--------------------------------------------------------------------------------

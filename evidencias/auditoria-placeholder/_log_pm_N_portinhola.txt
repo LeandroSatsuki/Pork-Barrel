@@ -1,0 +1,31 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r31b
+COTA semana=1 soma_pedidos=1728 frac=0.64 cota=1106
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=530 provas=16 tempo=140 cenario=porto segurado=ulrich
+CONTAGEM {"brasa":1,"dano":5,"guardar":2,"mancha":3,"queimar":2,"resto":3} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 0, 0, 0]
+LAB artefato inicial (8.819256, 0.13, -1.19022) sala=cais
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=16 pedido=530 tempo=140 seed=2
+TELA local t=2.65 quadro=0
+LAB aquecimento ok t=0.77
+LAB mira=dano t=1.38 pos=(-8.3, 0.0, 1.2) yaw=158.9 pitch=-20.0
+LAB passo: mira0 t=2.32
+LAB mira=nada t=2.38 pos=(-8.3, 0.0, 1.2) yaw=274.2 pitch=-37.2
+LAB mira=queimar t=2.48 pos=(-8.3, 0.0, 1.2) yaw=331.9 pitch=-45.7
+LAB passo: mira1 t=3.43
+LAB mira=nada t=3.48 pos=(-8.3, 0.0, 1.2) yaw=365.4 pitch=-24.7
+LAB passo: mira2 t=4.55
+LabProbe: 17 passos concluídos em 4.87 s
+LabProbe: concluído em 5.38 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_pm_N_portinhola\f.png
+54 frames at 10 FPS (movie length: 00:00:05:04), recorded in 00:00:05 (100% of real-time speed).
+CPU render time: 0.44 seconds (average: 8.20 ms/frame)
+GPU render time: 0.38 seconds (average: 7.08 ms/frame)
+Encoding time: 1.39 seconds (average: 25.68 ms/frame)
+--------------------------------------------------------------------------------

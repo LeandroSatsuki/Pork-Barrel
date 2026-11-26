@@ -9,6 +9,8 @@ var jog: Jogador
 var hud: Hud
 var provas: Array = []           # Mancha | Resto | Dano ainda abertos (fora artefato e tapete)
 var restos_vivos: Array = []     # Resto (inclui artefato e tapete)
+var mare: PortoMare = null       # r28: o Porto (maré e devolução ao remetente)
+var onda: MansaoOnda = null      # r29: a Mansão (ralos da casa e ondas)
 var artefato: Resto
 var tapete: Resto
 var tempo := 0.0
@@ -285,12 +287,26 @@ func _ready() -> void:
 	_mat_espuma = StandardMaterial3D.new()
 	_mat_espuma.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_mat_espuma.albedo_color = Color(0.9, 0.95, 1.0)
-	for d: Dictionary in c["provas"]:
+	# r24: o armário quebrado nasce antes da guarda (os lugares de ferramenta passam a ser as prateleiras dele)
+	var ordem: Array = (c["provas"] as Array).filter(func(x: Dictionary) -> bool: return str(x["nome"]) in ["p_dano_armario", "p_dano_aparador"])
+	ordem.append_array((c["provas"] as Array).filter(func(x: Dictionary) -> bool: return not str(x["nome"]) in ["p_dano_armario", "p_dano_aparador"]))
+	for d: Dictionary in ordem:
 		_criar(d.duplicate())
+	_grudar_todos()
 	var ad: Dictionary = c["artefato"]
 	artefato = _criar_resto(ad.duplicate(), ad.get("cor", Gerador.COR_ARTEFATO), "artefato")
 	if str(ad.get("dono_id", "")) != "":
 		_etiqueta_dono(artefato)
+	if sala.mansao != null:
+		onda = MansaoOnda.new()   # r29 (CR-08): a casa e as ondas da Mansão
+		onda.name = "Onda"
+		onda.local = self
+		add_child(onda)
+	if sala.porto != null:
+		mare = PortoMare.new()   # r28 (CR-07): a maré do Porto
+		mare.name = "Mare"
+		mare.local = self
+		add_child(mare)
 	if Jogo.lab.has("provas"):
 		for d: Dictionary in c["provas"]:
 			print("PROVA %s %s sup=%s pos=%s tam=%s" % [d["tipo"], d["nome"], d.get("sup", ""), d["pos"], d.get("tam", "")])
@@ -313,6 +329,12 @@ func _ready() -> void:
 						Jogo.log_lab("LAB primo consertou %s" % p.d["nome"])
 						fechar(p, "primo"))
 				break
+	if Jogo.lab.has("consertar-tudo"):
+		# lab r32b (capturas): conserta todo dano 0,8 s depois de entrar (o estado consertado da arte)
+		get_tree().create_timer(float(Jogo.lab.get("consertar-tudo", "0.8")) if str(Jogo.lab.get("consertar-tudo", "")).is_valid_float() else 0.8).timeout.connect(func() -> void:
+			for p: Node in provas.duplicate():
+				if p is Dano and (p as Dano).tipo == "dano" and not p.fechada:
+					fechar(p, "primo"))
 	if Jogo.lab.has("encaixar-tudo"):
 		# lab r9 (capturas): põe cada objeto de guardar no seu lugar
 		get_tree().create_timer(0.8).timeout.connect(func() -> void:
@@ -339,6 +361,8 @@ func _ready() -> void:
 	add_child(jog)
 	if sala.barreira:
 		jog.floor_max_angle = deg_to_rad(55.0)   # r18: escada de moinho (sobe 1,8 m em 1,5 m)
+	if sala.porto != null or sala.mansao != null:
+		jog.collision_mask = 1 | 16 | 32   # r28: guarda-corpos e estacas do Porto seguram o jogador, não os restos; r29: escadaria
 	if not sala.pocos.is_empty():
 		jog.floor_max_angle = deg_to_rad(55.0)   # r20: espiral e escadinha
 		jog.collision_mask = 1 | 16 | 32
@@ -346,6 +370,10 @@ func _ready() -> void:
 	hud = Hud.new()
 	hud.local = self
 	add_child(hud)
+	if Passeio.ativo():
+		var pz := Passeio.new()   # r34b (D074): passeio do dono, sem relógio nem laudo
+		pz.local = self
+		add_child(pz)
 	_criar_pool_particulas()
 	_aquecer()
 	tempo = float(c["tempo"])
@@ -367,7 +395,7 @@ func _ready() -> void:
 		c["sinistro"], c["tamanho"], provas.size(), pedido_inicial, int(tempo), c["seed"]])
 	if Jogo.lab.has("listar-provas"):   # lab r16: onde caiu cada prova
 		for d: Dictionary in c["provas"]:
-			Jogo.log_lab("LAB prova %s %s sup=%s pos=%s tam=%s" % [d["tipo"], d["nome"], d.get("sup", ""), d["pos"], d.get("tam", "")])
+			Jogo.log_lab("LAB prova %s %s sup=%s pos=%s tam=%s modelo=%s" % [d["tipo"], d["nome"], d.get("sup", ""), d["pos"], d.get("tam", ""), str(d.get("modelo", "")).get_file()])
 
 
 ## O tapete nasce enrolado perto da porta, num lugar sem mancha embaixo.
@@ -441,6 +469,18 @@ func _base_decal(d: Dictionary) -> Image:
 	if _cache_gosma.has(chave):
 		return _cache_gosma[chave]
 	var img: Image = null
+	if cam.ends_with(".png"):
+		# r32 (arte r4 do Porto): decalque solto em PNG (vinho, maresia), já com alpha
+		var tx := load(cam) as Texture2D
+		if tx:
+			img = tx.get_image()
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			if (img.get_width() > img.get_height()) != (t.x > t.y) and absf(t.x - t.y) > 0.05:
+				img.rotate_90(CLOCKWISE)
+		_cache_gosma[chave] = img
+		return img
 	var ps: PackedScene = load(cam)
 	if ps != null:
 		var inst: Node = ps.instantiate()
@@ -468,8 +508,48 @@ func _base_decal(d: Dictionary) -> Image:
 	return img
 
 
+## r27 (D060): o que o turno fez, por verbo, para as metas do Coach Max.
+func verbos() -> Dictionary:
+	var v := {"manchas": 0, "restos": 0, "pregos": 0, "guardados": 0, "queimados": 0, "artefatos": 0, "consertos": 0}
+	for f: Dictionary in fechadas:
+		match str(f["tipo"]):
+			"mancha", "brasa":
+				v["manchas"] += 1
+			"resto":
+				v["restos"] += 1
+			"guardar":
+				v["guardados"] += 1
+			"queimar":
+				v["queimados"] += 1
+			"dano", "goteira":
+				v["pregos"] += int(f.get("pregos", 0))
+				if bool(f.get("vivo", false)):
+					v["consertos"] += 1
+	if artefato_entregue and not artefato_quebrado:
+		v["artefatos"] = 1
+	return v
+
+
 func tem_no(n: String) -> bool:
+	# r25 (D058): os nós do antigo ramo Almoxarifado agora são ferramentas da loja (e da maleta)
+	match n:
+		"balde", "carrinho":
+			return Jogo.leva(n)
+		"esfregao3":
+			return Jogo.nivel("esfregao") >= 1
+		"martelo_pesado":
+			return Jogo.nivel("martelo") >= 1
+		"fole_bolso":
+			return Jogo.nivel("fole") >= 2
+		"balde_sem_fundo":
+			return false
 	return Jogo.tem(n)
+
+
+## r25: valor da ferramenta no nível dela (tabela loja em Feel, ex.: "balde_cap_nv").
+func nv(chave: String, f: String) -> Variant:
+	var tab: Array = Feel.FEEL[chave]
+	return tab[clampi(Jogo.nivel(f), 0, tab.size() - 1)]
 
 
 func tem_clausula(x: String) -> bool:
@@ -502,31 +582,177 @@ func _criar(d: Dictionary) -> Node:
 		"guardar":
 			var g := _criar_resto(d, Color(float(d["cor"][0]), float(d["cor"][1]), float(d["cor"][2])) if d.has("cor") else Gerador.COR_GUARDAR[str(d["classe"])], "guardar")
 			provas.append(g)
-			_novo_slot(str(d["classe"]), d["tam"], str(d.get("forma_lugar", d["classe"])))
+			_novo_slot(str(d["classe"]), d.get("tam_pe", d["tam"]), str(d.get("forma_lugar", d["classe"])))
 			return g
 		"queimar":
-			var q := _criar_resto(d, Gerador.COR_QUEIMAR, "queimar")
+			# r32 (D073): sem o magenta de vez; a cor do JSON do cenário (a estopa do Porto) ou a do kit
+			var q := _criar_resto(d, Color(float(d["cor"][0]), float(d["cor"][1]), float(d["cor"][2])) if d.has("cor") else Gerador.COR_QUEIMAR, "queimar")
 			provas.append(q)
 			return q
 		"dano", "goteira":
 			var dn := Dano.new()
-			dn.setup(d, self, Gerador.COR_GOTEIRA if d["tipo"] == "goteira" else Gerador.COR_DANO)
+			var cor_d: Color = Gerador.COR_GOTEIRA if d["tipo"] == "goteira" else Gerador.COR_DANO
+			if d.has("cor"):
+				cor_d = Color(float(d["cor"][0]), float(d["cor"][1]), float(d["cor"][2]))   # r23 (D046): latão, ferro, pedra na Torre
+			dn.setup(d, self, cor_d)
 			add_child(dn)
 			provas.append(dn)
+			if CONSERTO_ARTE.has(str(d["nome"])):
+				_conserto_vivo(dn)
 			if d["tipo"] == "goteira":
 				_goteira = dn
 			return dn
 	return null
 
 
+# ---------- r24 (D049): consertos vivos ----------
+const CONSERTO_ARTE := {"p_dano_tocha": "tocha_parede", "p_dano_armario": "armario_ferramentas", "p_dano_quadro": "quadro", "p_dano_grade_varanda": "res://assets/modelos/porto/grade_varanda.glb", "p_dano_lampiao": "res://assets/modelos/porto/lampiao_parede.glb", "p_dano_bote": "res://assets/modelos/porto/bote.glb",
+	"p_dano_relogio": "res://assets/modelos/mansao/relogio_pendulo.glb", "p_dano_aparador": "res://assets/modelos/mansao/aparador_cristaleira.glb", "p_dano_retrato": "res://assets/modelos/mansao/retrato_barao.glb"}
+var _armario: Dano = null
+var _aparador: Dano = null      # r30 (Mansão): conserto que destrava o guardar da prata
+var _aparador_ok := true
+var _armario_ok := true
+var _aviso_armario := -9.0
+
+
+## A peça do cenário estragada: a arte (2 estados) entra no lugar da caixa do dano. Tocha volta a acender,
+## armário destrava o guardar de ferramenta, quadro volta ao lugar.
+func _conserto_vivo(dn: Dano) -> void:
+	var nome := str(dn.d["nome"])
+	var arq: String = CONSERTO_ARTE[nome]
+	var cam := arq if arq.begins_with("res://") else "res://assets/modelos/consertos/%s.glb" % arq
+	var tam: Vector3 = dn.d["tam"]
+	if ResourceLoader.exists(cam):
+		var inst: Node3D = (load(cam) as PackedScene).instantiate()
+		dn.add_child(inst)
+		match nome:
+			"p_dano_tocha":
+				inst.position = Vector3(0, 0.1 - tam.y * 0.5, -tam.z * 0.5 - 0.02)
+			"p_dano_quadro":
+				inst.position = Vector3(0, tam.y * 0.5, -tam.z * 0.5 - 0.02)
+			"p_dano_armario":
+				inst.position = Vector3(0, -tam.y * 0.5, -tam.z * 0.5)
+			"p_dano_grade_varanda":
+				inst.position = Vector3(0.05, -tam.y * 0.5, 0)   # r28: pivô no eixo da parede (o do vão)
+			"p_dano_lampiao":
+				inst.position = Vector3(0, -tam.y * 0.5, -tam.z * 0.5)
+			"p_dano_aparador":
+				inst.position = Vector3(0, -tam.y * 0.5, -tam.z * 0.5)   # r30: em pé no chão, costas na parede
+			"p_dano_relogio":
+				inst.position = Vector3(0, -dn.global_position.y, -tam.z * 0.5)   # r30: o relógio fica no chão (a caixa flutuava)
+			"p_dano_retrato":
+				inst.position = Vector3(0, tam.y * 0.5, -tam.z * 0.5)   # r30: pendurado pelo prego (pivô no alto)
+			"p_dano_bote":
+				inst.position = Vector3(0, -tam.y * 0.5, 0)
+				inst.rotation_degrees.x = -11.3   # sobre a rampa da carreira
+		_estado_conserto(inst, false)
+		dn.set_meta("conserto_arte", inst)
+		for c: Node in dn.get_children():
+			if c is MeshInstance3D and c.get_parent() == dn:
+				(c as MeshInstance3D).mesh = null   # a caixa de greybox some (os pregos, filhos dela, continuam à vista)
+	if nome == "p_dano_aparador":
+		# r30: os 4 lugares da prata só existem no aparador consertado; até lá, a prata não entra (como o armário)
+		_aparador = dn
+		_aparador_ok = false
+		var inst_p: Variant = dn.get_meta("conserto_arte", null)
+		var lugp: Array = []
+		if inst_p is Node3D:
+			for k in range(1, 5):
+				var nop := (inst_p as Node3D).find_child("lugar_prata_%d" % k, true, false)
+				if nop is Node3D:
+					var nz := (inst_p as Node3D).global_basis.z
+					lugp.append({"xf": (nop as Node3D).global_transform, "forma": "*", "base": true, "normal": Vector3(nz.x, 0, nz.z).normalized()})
+		sala.slots["prata"] = lugp
+	if nome == "p_dano_armario":
+		_armario = dn
+		_armario_ok = false
+		var inst_a: Variant = dn.get_meta("conserto_arte", null)
+		if inst_a is Node3D:
+			# os 6 lugares de ferramenta do armário consertado viram os lugares da guarda (qualquer ferramenta, forma "*")
+			var lug: Array = []
+			for k in range(1, 7):
+				var no := (inst_a as Node3D).find_child("lugar_ferramenta_%d" % k, true, false)
+				if no is Node3D:
+					lug.append({"xf": (no as Node3D).global_transform, "forma": "*", "base": true})
+			if lug.size() == 6:
+				sala.slots["ferramenta"] = lug
+		var pg := sala.get_node_or_null("painel_guardar")
+		if pg:
+			pg.visible = false
+		Jogo.log_lab("LAB conserto armario trava o guardar de ferramenta t=%.2f" % t_local)
+
+
+func _estado_conserto(inst: Node3D, consertado: bool) -> void:
+	var e := inst.find_child("estado_estragado", true, false)
+	var c := inst.find_child("estado_consertado", true, false)
+	if e:
+		(e as Node3D).visible = not consertado
+	if c:
+		(c as Node3D).visible = consertado
+	# r32b (arte r5): o lampião tem um nó "chama" no lugar do consertado: aceso só consertado (sem luz omni nova)
+	var ch1 := inst.find_child("chama", true, false)
+	if ch1 is Node3D:
+		(ch1 as Node3D).visible = consertado
+		for mi1: Node in (ch1.find_children("*", "MeshInstance3D", true, false) + ([ch1] if ch1 is MeshInstance3D else [])):
+			var m1 := StandardMaterial3D.new()
+			m1.albedo_color = Color(1.0, 0.78, 0.35)
+			m1.emission_enabled = true
+			m1.emission = m1.albedo_color
+			m1.emission_energy_multiplier = 2.5
+			(mi1 as MeshInstance3D).material_override = m1
+	if consertado:
+		for k in 3:
+			var ch := inst.find_child("chama_%d" % k, true, false)
+			if ch is MeshInstance3D:
+				var mi := ch as MeshInstance3D
+				var m := StandardMaterial3D.new()
+				m.albedo_color = [Color(1.0, 0.95, 0.7), Color(1.0, 0.65, 0.2), Color(1.0, 0.4, 0.1)][k]
+				m.emission_enabled = true
+				m.emission = m.albedo_color
+				m.emission_energy_multiplier = 3.0 - k * 0.6   # D049: chama emissiva, sem luz omni nova
+				mi.material_override = m
+
+
+func _consertou(dn: Dano) -> void:
+	var inst: Variant = dn.get_meta("conserto_arte", null)
+	if inst is Node3D:
+		_estado_conserto(inst as Node3D, true)
+	var nome := str(dn.d["nome"])
+	Jogo.log_lab("LAB conserto vivo %s t=%.2f" % [nome, t_local])
+	if dn == _aparador:
+		_aparador_ok = true   # r30: as portas fecham e as prateleiras da prata aparecem
+		dn.collision_layer = 16   # r31b: a prata entra nas prateleiras (o objeto na mão batia na caixa); o jogador continua barrado
+		Som.tocar("clique", 0.9)
+	if dn == _armario:
+		_armario_ok = true
+		dn.collision_layer = 0   # as portas abrem: a ferramenta entra nas prateleiras
+		Som.tocar("clique", 0.9)
+
+
+## Guardar ferramenta com o armário quebrado: aviso "conserte antes" e o armário treme.
+func _armario_trava(r: Resto) -> bool:
+	if _armario_ok or _armario == null or r.classe != "ferramenta":
+		return false
+	if t_local - _aviso_armario > 1.2:
+		_aviso_armario = t_local
+		hud.avisar(Txt.t("conserte_antes"), Color(1, 0.6, 0.3), 1.2)
+		var p0 := _armario.position
+		var tw := create_tween()
+		for k in 4:
+			tw.tween_property(_armario, "position", p0 + _armario.global_basis.x * (0.03 if k % 2 == 0 else -0.03), 0.05)
+		tw.tween_property(_armario, "position", p0, 0.05)
+		Jogo.log_lab("LAB guardar bloqueado: conserte o armario antes t=%.2f" % t_local)
+	return true
+
+
 ## Contorno vazio (silhueta translúcida) no próximo lugar livre da classe, na estante ou no painel.
 func _novo_slot(classe: String, tam: Vector3, forma := "") -> void:
 	# r9: o próximo lugar ainda não reservado da classe (no painel, o da mesma forma pintada)
 	var lug: Dictionary = {}
-	for l: Dictionary in sala.slots[classe]:
+	for l: Dictionary in sala.slots.get(classe, []):
 		if l.get("reservado", false):
 			continue
-		if classe == "ferramenta" and Sala.arte_guardar() and str(l["forma"]) != forma:
+		if classe == "ferramenta" and Sala.arte_guardar() and str(l["forma"]) != forma and str(l["forma"]) != "*":
 			continue
 		lug = l
 		break
@@ -536,7 +762,7 @@ func _novo_slot(classe: String, tam: Vector3, forma := "") -> void:
 	var xf: Transform3D = lug["xf"]
 	var pos: Vector3 = xf.origin + (xf.basis.y.normalized() * tam.y * 0.5 if bool(lug["base"]) else Vector3.ZERO)
 	var mi := MeshInstance3D.new()
-	if Gerador.FORMA_GUARDAR[classe][0] == "cilindro":
+	if Gerador.FORMA_GUARDAR[classe][0] == "cilindro" and classe != "bengala":
 		var cm := CylinderMesh.new()
 		cm.top_radius = tam.x * 0.5
 		cm.bottom_radius = tam.x * 0.45
@@ -557,7 +783,9 @@ func _novo_slot(classe: String, tam: Vector3, forma := "") -> void:
 	if Sala.arte_guardar():
 		# o lugar já está pintado na madeira: o realce só aparece (suave) quando você segura um objeto da classe
 		mi.scale = Vector3.ONE * 1.25
-	_slots.append({"classe": classe, "forma": forma, "pos": pos, "livre": true, "no": mi, "mat": m, "rot": mi.rotation})
+	_slots.append({"classe": classe, "forma": forma, "pos": pos, "livre": true, "no": mi, "mat": m, "rot": mi.rotation, "normal": lug.get("normal", null)})
+	if Jogo.lab.has("listar-provas"):
+		Jogo.log_lab("LAB slot %s pos=%s" % [classe, pos])
 
 
 # ---------- r5: pista secreta (narrativa-r1 §3.3) ----------
@@ -598,6 +826,9 @@ func _etiqueta_dono(r: Resto) -> void:
 	l.position = Vector3(0, float((r.d["tam"] as Vector3).y) * 0.5 + 0.14, 0)
 	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	r.add_child(l)
+	var en := r.find_child("etiqueta", true, false) as Node3D   # r31b: o artefato da Mansão traz o nó da etiqueta
+	if en:
+		l.global_position = en.global_position + Vector3(0, 0.12, 0)
 	Jogo.log_lab("LAB artefato_dono %s" % str(r.d["dono_id"]))
 
 
@@ -696,6 +927,63 @@ func _queimar_pista(r: Resto) -> void:
 	Jogo.log_lab("LAB pista queimada %s t=%.2f" % [r.classe, t_local])
 
 
+# ---------- r30 (CR-06): Grudado ----------
+var arrancados := 0
+var grude_esfregados := 0
+
+
+## Liga cada objeto grudado à poça dele (gerador: "grudado" no objeto, "grude_de" na poça).
+func _grudar_todos() -> void:
+	var pocas := {}
+	for p: Node in provas:
+		if p is Mancha and (p.d as Dictionary).has("grude_de"):
+			pocas[int(p.d["grude_de"])] = p
+	for p: Node in provas:
+		if p is Resto and (p.d as Dictionary).has("grudado") and pocas.has(int(p.d["grudado"])):
+			(p as Resto).grudar(pocas[int(p.d["grudado"])])
+
+
+## Arrancou: a poça rasga em 2 pedaços (restos) de metade do valor cada; o pedido não muda.
+func arrancar(r: Resto, t_segurou: float) -> void:
+	var m: Node = r.poca
+	r.soltar_grude()
+	arrancados += 1
+	Som.tocar("estalo", _rng.randf_range(0.95, 1.1))
+	_particulas(r.global_position, Gerador.COR_RESTO["slime"], 12, 2.2)
+	if m == null or not is_instance_valid(m) or not provas.has(m):
+		return
+	provas.erase(m)
+	m.fechada = true
+	pedido_atual -= int(m.valor)
+	(m as Mancha).sumir()
+	var pcs: Array = r.d.get("pedacos", [])
+	var v1 := int(m.valor) / 2
+	var vals := [v1, int(m.valor) - v1]
+	for k in pcs.size():
+		var dp := {"tipo": "resto", "nome": "p_resto_grude", "forma": "gosma", "pos": pcs[k], "tam": Vector3(0.247, 0.0375, 0.197),
+			"sup": "chao", "rot": _rng.randf_range(0.0, TAU), "valor": int(vals[mini(k, 1)]), "id": 300 + fechadas.size() * 4 + k}
+		var pr := _criar_resto(dp, Gerador.COR_RESTO["slime"], "resto")
+		pr.global_position = r.global_position + Vector3(0, 0.15, 0)
+		var alvo_p: Vector3 = pcs[k]
+		var dxz := Vector3(alvo_p.x - r.global_position.x, 0, alvo_p.z - r.global_position.z)
+		pr.linear_velocity = dxz / 0.45 + Vector3.UP * 2.2   # espirra e cai a 0,4–0,8 m (~0,45 s de voo)
+		provas.append(pr)
+		pedido_atual += int(vals[mini(k, 1)])
+		if _final:
+			pr.brilhar(true)
+	Jogo.log_lab("LAB arrancou %s segurou=%.2f t=%.2f pedacos=%d" % [r.d["nome"], t_segurou, t_local, pcs.size()])
+
+
+## Política do robô (lab --lab-grude=esfregar|arrancar|auto): auto arranca com o balde na maleta ou perto do ralo.
+func _lab_grude_arranca(r: Resto) -> bool:
+	var pol := str(Jogo.lab.get("grude", "auto"))
+	if pol == "esfregar":
+		return false
+	if pol == "arrancar":
+		return true
+	return tem_no("balde") or r.global_position.distance_to(sala.boca) < Feel.f("grude_auto_ralo")
+
+
 func _criar_resto(d: Dictionary, cor: Color, tp: String) -> Resto:
 	var r := Resto.new()
 	r.setup(d, self, cor, tp)
@@ -715,7 +1003,7 @@ func _physics_process(delta: float) -> void:
 	t_local += delta
 	if cha_rest > 0.0:
 		cha_rest -= delta
-	else:
+	elif not Passeio.ativo():   # r34b: no passeio o relógio não anda
 		tempo -= delta
 	if tempo <= 0.0:
 		tempo = 0.0
@@ -752,6 +1040,10 @@ func _restos(_delta: float) -> void:
 		if not is_instance_valid(r) or r.engolido:
 			continue
 		var p := r.global_position
+		if mare != null and mare.caiu(r):
+			continue   # r28: na água ou na lama do Porto (leva, deixa na lama ou devolve ao remetente)
+		if onda != null and onda.caiu(r):
+			continue   # r29: a pia corrida ou a boca do monta-pratos da Mansão
 		if not sala.canais.is_empty() and not r.segurado and not r.no_fogo and p.y < 0.15:
 			# r18: na água ou parado na borda de pedra (a borda é inclinada para o canal: escorrega)
 			var qa := ponto_canal(p)
@@ -782,6 +1074,9 @@ func _restos(_delta: float) -> void:
 				_tapete(r)
 			continue
 		if r.segurado:
+			continue
+		if mare != null:
+			_restos_porto(r, p)
 			continue
 		if not sala.canais.is_empty():
 			_restos_moinho(r, p)
@@ -822,6 +1117,19 @@ func _restos(_delta: float) -> void:
 # ---------- r18 (D038): o Moinho r2 — ralo em linha (o canal), tremonha, estufa ----------
 var _tremonha_trava := 0.0       # até quando a tremonha está entalada (t_local)
 var _no_canal: Array = []        # [{r, canal, s (distância ao longo), fim}]
+
+
+## r28: no Porto o ralo é o mar (PortoMare.caiu); aqui só o breu (queimar), com a ajuda de mira para a boca.
+func _restos_porto(r: Resto, p: Vector3) -> void:
+	if r.tipo != "queimar" or queimando != null:
+		return
+	var para := sala.boca - p
+	if para.length() < Feel.f("ralo_raio") or (r.voando > 0.0 and para.length() < 1.3 and r.linear_velocity.dot(para) > 0.0):
+		_boca_fogo = sala.boca   # a caldeira é aberta: o que voa para a boca, de perto, entra (não passa reto para o mar)
+		_entrar_fogo(r)
+	elif r.voando > 0.0 and r.linear_velocity.length() > 1.0 and para.length() < 6.0 \
+			and rad_to_deg(r.linear_velocity.angle_to(para)) <= Feel.f("ralo_cone"):
+		r.linear_velocity = para.normalized() * maxf(r.linear_velocity.length(), 4.0)
 
 
 ## Ponto do canal mais perto de p (xz): {p: Vector3 na água, d: distância xz, c: índice do canal, s: distância ao longo}.
@@ -1072,12 +1380,13 @@ func _restos_torre(r: Resto, p: Vector3) -> void:
 			var alvo := ph.normalized() * maxf(vh.length(), 3.0)
 			r.linear_velocity = Vector3(alvo.x, r.linear_velocity.y, alvo.z)
 	# jardim: objeto largado numa passagem vai com "puf" para o anel de dentro
-	if not sala.canteiros.is_empty() and r.parado_t > 0.4 and p.y > 7.5:
+	var jc := sala.jardim_centro   # r23: o jardim pode estar no pátio
+	if not sala.canteiros.is_empty() and r.parado_t > 0.4 and absf(p.y - jc.y) < 0.6:
 		for ct: Dictionary in sala.canteiros:
 			var ps: Vector3 = ct["passagem"]
 			if Vector2(p.x - ps.x, p.z - ps.z).length() < 0.6:
-				var dirp := Vector2(ps.x, ps.z).normalized()
-				r.global_position = Vector3(dirp.x * 1.75, 8.35, dirp.y * 1.75)
+				var dirp := Vector2(ps.x - jc.x, ps.z - jc.z).normalized()
+				r.global_position = Vector3(jc.x + dirp.x * 1.75, jc.y + 0.35, jc.z + dirp.y * 1.75)
 				r.linear_velocity = Vector3.ZERO
 				_particulas(r.global_position, Color(0.8, 0.8, 0.8), 10, 1.4)
 				Som.tocar("puf")
@@ -1251,8 +1560,9 @@ func _teste_lab(nome: String) -> void:
 			await get_tree().create_timer(espera).timeout
 			var sebe: StaticBody3D = (sala.canteiros[k] as Dictionary)["sebe"]
 			var esperou := sebe.collision_layer == 0 and _rel_sebe_pendente == k
-			var dir := Vector2(ps.x, ps.z).normalized()
-			jog.global_position = Vector3(dir.x * 1.55, 8.1, dir.y * 1.55)
+			var jc2 := sala.jardim_centro
+			var dir := Vector2(ps.x - jc2.x, ps.z - jc2.z).normalized()
+			jog.global_position = Vector3(jc2.x + dir.x * 1.55, jc2.y + 0.1, jc2.z + dir.y * 1.55)
 			await get_tree().create_timer(0.8).timeout
 			var fechou := sebe.collision_layer == 1
 			print("TESTE torre_sebe_jogador_parado %s esperou=%s fechou_depois=%s canteiro=%d" % ["OK" if esperou and fechou else "FALHOU", esperou, fechou, k])
@@ -1266,7 +1576,7 @@ func _teste_lab(nome: String) -> void:
 					alvo = pr as Dano
 					break
 			if alvo == null:
-				var d2 := {"tipo": "dano", "nome": "p_dano_vaso", "pos": Vector3(0, 8.25, 0) + (sala.canteiros[k2] as Dictionary)["passagem"] * 0 + Sala._pol(3.3, float((sala.canteiros[k2] as Dictionary)["ang"]), 8.25),
+				var d2 := {"tipo": "dano", "nome": "p_dano_vaso", "pos": sala.jardim_xf * Sala._pol(3.3, float((sala.canteiros[k2] as Dictionary)["ang"]), 8.25),
 					"tam": Vector3(0.5, 0.5, 0.5), "normal": Vector3.UP, "sup": "chao", "face": "topo", "pregos": 4, "valor": 20, "canteiro": k2}
 				alvo = Dano.new()
 				add_child(alvo)
@@ -1281,12 +1591,381 @@ func _teste_lab(nome: String) -> void:
 			await get_tree().create_timer(ciclo2).timeout
 			var depois := alvo.pregos_txt()
 			print("TESTE torre_canteiro_pregos_meio %s antes=%s meio=%s dormiu=%s depois=%s acordou_visivel=%s" % ["OK" if dormindo and depois == meio and meio != antes and alvo.visible else "FALHOU", antes, meio, dormindo, depois, alvo.visible])
+		"zfight":
+			# r23 (crítica D3): coleta os triângulos da cena para a auditoria godot-z-fighting
+			var Zf: GDScript = load("res://lab/zfight_export.gd")
+			var saida := str(Jogo.lab.get("zfight-out", "user://zfight.json"))
+			var err: int = Zf.write_scene(self, AABB(Vector3(-6, -1, -6), Vector3(12, 11, 23)), saida)
+			print("TESTE zfight coletado=%s em %s" % [err == OK, saida])
+		"danos_ancorados":
+			# r23 (D046): em 3 cenários × P/M/G × 12 sementes, todo dano tem suporte e fica a no máximo 0,3 m dele
+			var piores := {}
+			var falhas := 0
+			var total := 0
+			var nomes := {}
+			for cid: String in ["forja", "moinho", "torre"]:
+				for dia in 3:
+					for sd in range(1, 13):
+						var cc: Dictionary = Gerador.gerar_seed(sd * 7919, dia, [], cid)
+						for pd: Dictionary in cc["provas"]:
+							if str(pd["tipo"]) != "dano" and str(pd["tipo"]) != "goteira":
+								continue
+							total += 1
+							nomes[str(pd["nome"])] = true
+							if not pd.has("suporte"):
+								falhas += 1
+								print("DANO sem suporte %s %s %s" % [cid, pd["nome"], pd["pos"]])
+								continue
+							var tm: Vector3 = pd["tam"]
+							var b := Basis.from_euler(Vector3(0, deg_to_rad(float(pd.get("rot_y", 0.0))), 0))
+							if pd.has("normal") and str(pd.get("sup", "chao")) != "chao" and str(pd.get("sup", "")) != "teto":
+								var nn: Vector3 = pd["normal"]
+								b = Basis.from_euler(Vector3(0, atan2(nn.x, nn.z), 0))
+							var loc: Vector3 = b.inverse() * ((pd["suporte"] as Vector3) - (pd["pos"] as Vector3))
+							var cl := Vector3(clampf(loc.x, -tm.x * 0.5, tm.x * 0.5), clampf(loc.y, -tm.y * 0.5, tm.y * 0.5), clampf(loc.z, -tm.z * 0.5, tm.z * 0.5))
+							var dist := loc.distance_to(cl)
+							var k := cid + "/" + str(pd["nome"])
+							piores[k] = maxf(float(piores.get(k, 0.0)), dist)
+							if dist > 0.3:
+								falhas += 1
+			for k: String in piores.keys():
+				print("DANO pior %s %.3f m" % [k, piores[k]])
+			print("TESTE danos_ancorados %s danos=%d falhas=%d" % ["OK" if falhas == 0 else "FALHOU", total, falhas])
+		"consertos_vitrine":
+			# r24: para as capturas, antes e depois de cada conserto vivo (a câmera de frente para a peça)
+			for nome_v: String in ["p_dano_tocha", "p_dano_armario", "p_dano_quadro"]:
+				var dv: Dano = null
+				for pr: Node in provas:
+					if pr is Dano and str((pr as Dano).d["nome"]) == nome_v:
+						dv = pr
+				if dv == null:
+					continue
+				var fr := dv.global_basis.z.normalized()
+				var alvo_v := dv.global_position
+				jog.global_position = Vector3(alvo_v.x, 0.05, alvo_v.z) + Vector3(fr.x, 0, fr.z).normalized() * 1.9
+				jog.yaw = atan2(fr.x, fr.z)
+				jog.pitch = deg_to_rad(-8.0 if nome_v != "p_dano_armario" else -12.0)
+				jog.rotation.y = jog.yaw
+				jog.cam.rotation.x = jog.pitch
+				await get_tree().create_timer(0.8).timeout
+				print("VITRINE antes %s t=%.2f quadro=%d" % [nome_v, t_local, Engine.get_frames_drawn()])
+				await get_tree().create_timer(0.4).timeout
+				fechar(dv, "martelo")
+				await get_tree().create_timer(0.8).timeout
+				print("VITRINE depois %s t=%.2f quadro=%d" % [nome_v, t_local, Engine.get_frames_drawn()])
+				await get_tree().create_timer(0.4).timeout
+		"mansao_porta_sem_interacao":
+			# r29: a porta de onda não é prova nem tem verbo (sem cordão); a mira nela não acha alvo
+			var po: Node = sala.mansao.porta_onda if sala.mansao else null
+			var ok := po != null and not provas.has(po) and not (po is Resto or po is Dano or po is Mancha)
+			var cordao := find_child("*cordao*", true, false) == null
+			jog.global_position = Vector3(-3.2, 3.0, -2.35)
+			jog.rotation.y = deg_to_rad(90.0)
+			jog.cam.rotation.x = 0.0
+			await get_tree().create_timer(0.3).timeout
+			jog._mirar()
+			var sem_alvo: bool = jog.alvo == null
+			print("TESTE mansao_porta_sem_interacao %s porta_e_prova=%s sem_cordao=%s mira_sem_alvo=%s" % ["OK" if ok and cordao and sem_alvo else "FALHOU",
+				po != null and provas.has(po), cordao, sem_alvo])
+		"mansao_onda":
+			# r29: a porta de onda abre por progresso (o térreo sem prova) e, sem isso, pelo teto (85 s); o aviso dura 3 s
+			if onda == null or onda.ondas.is_empty():
+				print("TESTE mansao_onda FALHOU sem onda (rode no M)")
+				return
+			var fechada := not onda.aberta(2) and (sala.mansao.porta_onda.collision_layer & 1) != 0
+			for p: Node in provas.duplicate():
+				if onda.ala_de(p) in ["salao", "cozinha"]:
+					fechar(p, "ralo")
+			await get_tree().create_timer(Feel.f("relogio_aviso") + 0.6).timeout
+			var abriu := onda.aberta(2) and sala.mansao.porta_onda.collision_layer == 0
+			print("TESTE mansao_onda %s fechada_antes=%s abriu_por_progresso=%s em=%.1fs teto=%s faltam_cima=%d" % ["OK" if fechada and abriu and not onda.stats["teto"] else "FALHOU",
+				fechada, abriu, float(onda.stats["abriu_t"]), onda.stats["teto"], onda.faltam_abertas()])
+		"grudado":
+			# r30 (CR-06): arrancar troca a poça por 2 pedaços sem mudar o pedido; a poça esfregada solta o objeto;
+			# os pedaços caem em chão livre (a 0,4–0,8 m) e o soltar antes do tempo devolve o objeto à poça
+			var gs: Array = provas.filter(func(x: Node) -> bool: return x is Resto and (x as Resto).grudado)
+			var falhas: Array = []
+			if gs.size() < 2:
+				falhas.append("menos de 2 grudados (%d)" % gs.size())
+			else:
+				var a: Resto = gs[0]
+				var b: Resto = gs[1]
+				var y0 := a.global_position.y
+				a.esticar(1.0, 0.5)
+				a.voltar_grude(0.3)
+				await get_tree().create_timer(0.4).timeout
+				if absf(a.global_position.y - y0) > 0.01 or not a.grudado:
+					falhas.append("soltar cedo nao devolveu (dy=%.3f)" % (a.global_position.y - y0))
+				var ped := pedido_atual
+				var n0 := provas.size()
+				arrancar(a, 0.6)
+				if pedido_atual != ped:
+					falhas.append("pedido mudou %d -> %d" % [ped, pedido_atual])
+				if provas.size() != n0 + 1:
+					falhas.append("provas %d -> %d (esperado +1)" % [n0, provas.size()])
+				if a.grudado or a.freeze:
+					falhas.append("arrancado continua preso")
+				await get_tree().create_timer(1.2).timeout
+				for pr: Node in provas:
+					if pr is Resto and str(pr.d["nome"]) == "p_resto_grude":
+						var dxz := Vector2(pr.global_position.x - a.d["pos"].x, pr.global_position.z - a.d["pos"].z).length()
+						if dxz < 0.2 or dxz > 1.2 or absf(pr.global_position.y - float(a.d["pos"].y) + 0.3) > 0.2:
+							falhas.append("pedaco fora (d=%.2f y=%.2f)" % [dxz, pr.global_position.y])
+				fechar(b.poca, "esfregar")
+				if b.grudado or b.freeze:
+					falhas.append("poca esfregada nao soltou")
+			print("TESTE grudado %s %s" % ["OK" if falhas.is_empty() else "FALHOU", ", ".join(falhas)])
+			get_tree().quit()
+		"mansao_ralos":
+			# r29: a pia leva o resto (e devolve o que não é resto à beira de quem jogou); a lareira queima; o fogão não aceita
+			var r := _criar_resto({"pos": Vector3(-9.6, 1.0, 0.25), "tam": Vector3(0.25, 0.06, 0.22), "forma": "caixa", "rot": 0.0, "valor": 5, "nome": "p_resto_louca"}, Color.WHITE, "resto")
+			var g := _criar_resto({"pos": Vector3(-7.0, 1.0, 0.25), "tam": Vector3(0.3, 0.1, 0.2), "forma": "caixa", "rot": 0.0, "valor": 5, "nome": "p_queimar_pano"}, Color.WHITE, "queimar")
+			g.set_meta("saiu_de", Vector3(-7.0, 0, 1.4))
+			await get_tree().create_timer(2.0).timeout
+			var levou := r.engolido
+			var voltou := not g.engolido and Vector2(g.global_position.x - -7.0, g.global_position.z - 1.4).length() < 1.0
+			print("TESTE mansao_ralos %s pia_levou_resto=%s pano_voltou_a_beira=%s (%s)" % ["OK" if levou and voltou else "FALHOU", levou, voltou, g.global_position])
+		"porto_virada_exata":
+			# r28: resto que toca o baixio 0,5 s antes e 0,5 s depois de cada virada: antes da baixa leva, depois
+			# fica na lama; antes da cheia fica na lama, depois leva (10 de 10)
+			if mare == null:
+				print("TESTE porto_virada_exata FALHOU sem mare")
+				return
+			var certos := 0
+			var casos := [[19.5, true], [20.5, false], [39.5, false], [40.5, true], [59.5, true], [60.5, false], [79.5, false], [80.5, true], [99.5, true], [100.5, false]]
+			for cs: Array in casos:
+				mare.t_forcado = float(cs[0])
+				var r := _criar_resto({"pos": Vector3(-6.0, -0.88, -7.5), "tam": Vector3(0.25, 0.06, 0.22), "forma": "caixa", "rot": 0.0,
+					"valor": 5, "nome": "p_resto_dragao"}, Color.WHITE, "resto")
+				r.freeze = true
+				r.parado_t = 1.0
+				r.global_position = Vector3(-6.0, -0.88, -7.5)
+				mare.caiu(r)
+				var levou := r.engolido
+				if levou == bool(cs[1]):
+					certos += 1
+				Jogo.log_lab("LAB virada t=%.1f cheia=%s levou=%s" % [float(cs[0]), mare.cheia(), levou])
+			mare.t_forcado = -1.0
+			print("TESTE porto_virada_exata %s certos=%d/10" % ["OK" if certos == 10 else "FALHOU", certos])
+		"porto_devolucao_8":
+			# r28: 8 restos na lama (baixa) voltam aos pontos de devolução na virada; nenhum fica numa passagem (porta)
+			mare.t_forcado = 25.0
+			await get_tree().create_timer(0.1).timeout   # a maré vê a baixa antes (a virada é detectada no _process)
+			var rs: Array = []
+			for k in 8:
+				var px: float = [-9.5, -8.5, -7.5, -6.5, -5.5, -4.5, -3.5, -2.6][k]   # baixio oeste (fora da carreira)
+				var r := _criar_resto({"pos": Vector3(px, -0.88, -6.5), "tam": Vector3(0.25, 0.06, 0.22), "forma": "caixa", "rot": 0.0,
+					"valor": 5, "nome": "p_resto_dragao"}, Color.WHITE, "resto")
+				r.set_meta("saiu_de", Vector3(px, 0, -2.5))
+				r.global_position = Vector3(px, -0.88, -6.5)
+				r.parado_t = 1.0
+				mare.caiu(r)
+				rs.append(r)
+			var na_lama := mare.lama.size()
+			mare.t_forcado = 40.1   # virou cheia
+			await get_tree().create_timer(Feel.f("devolucao_t") + 0.6).timeout
+			var ok := na_lama == 8
+			var em_porta := 0
+			for r: Resto in rs:
+				var p := r.global_position
+				var perto_ponto := false
+				for d: Array in Cenario.atual.get("devolucao", []):
+					if Vector2(p.x - float(d[0]), p.z - float(d[1])).length() < 1.0:
+						perto_ponto = true
+				for po: Dictionary in Cenario.atual["portas"]:
+					if Vector2(p.x, p.z).distance_to(po["pos"]) < 0.8:
+						em_porta += 1
+				ok = ok and perto_ponto and r.visible
+			ok = ok and em_porta == 0
+			mare.t_forcado = -1.0
+			print("TESTE porto_devolucao_8 %s na_lama=%d devolvidos=%d em_porta=%d" % ["OK" if ok else "FALHOU", na_lama, mare.stats["devolveu"], em_porta])
+		"porto_mar_nao_e_correio":
+			# r28 (veto da crítica): jogar no mar nunca encurta caminho. Objeto de fogo e de guardar jogados de 6 pontos
+			# da borda voltam ao ponto mais perto de onde saíram (≤ 2,5 m); o de fogo volta molhado (o dobro de bombadas);
+			# o salvado quebra e volta ao mesmo ponto.
+			var origens := [Vector3(-7.5, 0, -4.5), Vector3(-4.2, 0, -4.5), Vector3(0.0, -0.5, -6.0), Vector3(1.6, 0, -3.3)]
+			if (Cenario.atual["salas"] as Dictionary).has("cais"):
+				origens.append_array([Vector3(4.0, 0, -2.6), Vector3(16.0, 0, -2.6)])
+			var ok := true
+			var pior := 0.0
+			var molhou := true
+			var estante: Vector3 = sala.estante_frente * 0.0 + Vector3(1.6, 0, 1.4)
+			for o: Vector3 in origens:
+				for tp: String in ["queimar", "guardar"]:
+					var r := _criar_resto({"pos": o + Vector3(0, 0.5, 0), "tam": Vector3(0.3, 0.1, 0.2), "forma": "caixa", "rot": 0.0,
+						"valor": 10, "nome": "p_queimar_estopa" if tp == "queimar" else "p_guardar_pote", "classe": "pote"}, Color.WHITE, tp)
+					r.set_meta("saiu_de", o)
+					r.global_position = Vector3(o.x, -0.9, -8.0)
+					mare.caiu(r)
+					await get_tree().create_timer(Feel.f("devolucao_t") + 0.3).timeout
+					# encurtou o caminho até o destino (a caldeira ou a estante)?
+					var dest: Vector3 = sala.boca if tp == "queimar" else estante
+					var ganho := Vector2(o.x - dest.x, o.z - dest.z).length() - Vector2(r.global_position.x - dest.x, r.global_position.z - dest.z).length()
+					pior = maxf(pior, ganho)
+					# o atalho a pé nunca paga a espera: ganho / velocidade de andar < tempo de devolução (3 s) + pegar de novo
+					ok = ok and ganho / Feel.f("andar") < Feel.f("devolucao_t")
+					if tp == "queimar":
+						molhou = molhou and r.has_meta("molhado") and mare.mult_fogo(r) >= 2.0
+			ok = ok and molhou
+			var art_ok := true
+			if artefato != null and is_instance_valid(artefato):
+				var o2 := Vector3(-6.0, 0, -4.4)
+				artefato.set_meta("saiu_de", o2)
+				artefato.global_position = Vector3(-6.0, -0.9, -8.0)
+				mare.caiu(artefato)
+				await get_tree().process_frame
+				var cacos := restos_vivos.filter(func(x: Node) -> bool: return x is Resto and (x as Resto).tipo == "caco")
+				var pp: Vector3 = mare.pos_ponto(mare.ponto_de(artefato), 0)
+				for cc: Resto in cacos:
+					art_ok = art_ok and Vector2(cc.global_position.x - pp.x, cc.global_position.z - pp.z).length() <= 1.0
+				Jogo.log_lab("LAB salvado voltou a %.2f m de onde saiu" % Vector2(pp.x - o2.x, pp.z - o2.z).length())
+				art_ok = art_ok and artefato_quebrado and not cacos.is_empty()
+			print("TESTE porto_mar_nao_e_correio %s objetos=%d maior_atalho=%.2fm molhado_dobro=%s salvado_quebrou_e_voltou=%s" % [
+				"OK" if ok and art_ok else "FALHOU", origens.size() * 2, pior, molhou, art_ok])
+			print("  (maior atalho a pé %.2f m = %.2f s, contra %.1f s de devolução)" % [pior, pior / Feel.f("andar"), Feel.f("devolucao_t")])
+		"porto_grade_varanda":
+			# r28 (M): a grade emperrada fecha o vão (colisão); consertada, abre (o robô volta a usar a varanda)
+			var gr: Dano = null
+			for pr: Node in provas:
+				if pr is Dano and str((pr as Dano).d["nome"]) == "p_dano_grade_varanda":
+					gr = pr
+			if gr == null:
+				print("TESTE porto_grade_varanda FALHOU sem grade (rode no M)")
+				return
+			var fechada := not mare.grade_aberta and (gr.collision_layer & 1) != 0
+			mare.t_forcado = 25.0
+			var antes: Vector3 = mare.alvo_robo(Vector3(-6, 0, 0))["pe"]
+			fechar(gr, "martelo")
+			await get_tree().create_timer(0.8).timeout
+			var depois: Vector3 = mare.alvo_robo(Vector3(-6, 0, 0))["pe"]
+			mare.t_forcado = -1.0
+			var ok := fechada and mare.grade_aberta and gr.collision_layer == 0 and absf(depois.z - -4.45) < 0.01 and absf(antes.z - -4.45) > 0.5
+			print("TESTE porto_grade_varanda %s fechada_antes=%s aberta_depois=%s alvo_baixa_antes=%s depois=%s" % ["OK" if ok else "FALHOU",
+				fechada, mare.grade_aberta, antes, depois])
+		"porto_fogo_preco":
+			# r28: o breu sempre aceso; na cheia o dobro de bombadas; molhado, o dobro (0 s de espera)
+			var r := _criar_resto({"pos": Vector3(0, 0.5, 0), "tam": Vector3(0.3, 0.1, 0.2), "forma": "caixa", "rot": 0.0, "valor": 10,
+				"nome": "p_queimar_estopa"}, Color.WHITE, "queimar")
+			mare.t_forcado = 5.0
+			var m_cheia := mare.mult_fogo(r)
+			mare.t_forcado = 25.0
+			var m_baixa := mare.mult_fogo(r)
+			r.set_meta("molhado", true)
+			var m_molhado := mare.mult_fogo(r)
+			mare.t_forcado = -1.0
+			var ok := m_cheia == 2.0 and m_baixa == 1.0 and m_molhado == 2.0
+			print("TESTE porto_fogo_preco %s cheia=%.0fx baixa=%.0fx molhado_na_baixa=%.0fx bombadas_base=%d" % ["OK" if ok else "FALHOU",
+				m_cheia, m_baixa, m_molhado, Feel.i("queimar_bombadas")])
+		"maleta":
+			# r25 (D058): o opcional que não foi na maleta não existe no local. Com --lab-ferr e --lab-maleta:
+			# compara o que o local tem com o que a maleta leva e tenta guardar um 2º resto no balde.
+			var rs: Array = provas.filter(func(x: Node) -> bool: return x is Resto and (x as Resto).tipo == "resto" and not (x as Resto).segurado)
+			if rs.size() < 2:
+				print("TESTE maleta FALHOU restos=%d" % rs.size())
+				return
+			var r1: Resto = rs[0]
+			var r2: Resto = rs[1]
+			r1.pegar()
+			jog.segurado = r1
+			jog._trocar_alvo(r2)
+			jog._clique()
+			var no_balde: int = jog.balde.size()
+			var lb := Jogo.leva("balde")
+			var lc := Jogo.leva("carrinho")
+			var ok_b := (no_balde == 1) == lb and (jog._balde_vm != null) == lb and tem_no("balde") == lb
+			var ok_c := tem_no("carrinho") == lc
+			print("TESTE maleta %s maleta=%s balde_comprado=%s leva_balde=%s no_balde=%d balde_vm=%s leva_carrinho=%s" % [
+				"OK" if ok_b and ok_c else "FALHOU", ",".join(Jogo.maleta), Jogo.nivel("balde") >= 0, lb, no_balde, jog._balde_vm != null, lc])
+		"conserto_tocha_acende":
+			# r24: a tocha apagada, consertada, mostra o estado aceso com a chama emissiva
+			var toc: Dano = null
+			for pr: Node in provas:
+				if pr is Dano and str((pr as Dano).d["nome"]) == "p_dano_tocha":
+					toc = pr
+			if toc == null:
+				print("TESTE conserto_tocha_acende FALHOU sem tocha")
+				return
+			var inst_t: Node3D = toc.get_meta("conserto_arte", null)
+			var antes_e := inst_t != null and (inst_t.find_child("estado_estragado", true, false) as Node3D).visible
+			fechar(toc, "martelo")
+			await get_tree().process_frame
+			var depois_c := inst_t != null and (inst_t.find_child("estado_consertado", true, false) as Node3D).visible
+			var ch := inst_t.find_child("chama_0", true, false) as MeshInstance3D if inst_t else null
+			var emite := ch != null and ch.material_override is StandardMaterial3D and (ch.material_override as StandardMaterial3D).emission_enabled
+			print("TESTE conserto_tocha_acende %s apagada_antes=%s acesa_depois=%s chama_emissiva=%s" % ["OK" if antes_e and depois_c and emite else "FALHOU", antes_e, depois_c, emite])
+		"conserto_destrava_guardar":
+			# r24: ferramenta no armário quebrado é recusada com aviso; consertado, entra
+			if _armario == null:
+				print("TESTE conserto_destrava_guardar FALHOU sem armario")
+				return
+			var fer: Resto = null
+			for pr: Node in provas:
+				if pr is Resto and (pr as Resto).classe == "ferramenta":
+					fer = pr
+			var sl: Dictionary = {}
+			for s2: Dictionary in _slots:
+				if s2["classe"] == "ferramenta" and s2["livre"] and _forma_ok(s2, fer):
+					sl = s2
+					break
+			if fer == null or sl.is_empty():
+				print("TESTE conserto_destrava_guardar FALHOU sem ferramenta ou lugar")
+				return
+			fer.freeze = true
+			fer.global_position = sl["pos"]
+			_checar_slot(fer)
+			var recusou: bool = bool(sl["livre"]) and not fer.engolido
+			fechar(_armario, "martelo")
+			await get_tree().process_frame
+			fer.global_position = sl["pos"]
+			_checar_slot(fer)
+			var aceitou: bool = not bool(sl["livre"]) and fer.engolido
+			print("TESTE conserto_destrava_guardar %s recusou_quebrado=%s aceitou_consertado=%s" % ["OK" if recusou and aceitou else "FALHOU", recusou, aceitou])
+		"pulo":
+			# r23 (D045): altura e tempo no ar do pulo parado; depois sobe num caixote de 0,45 m e sai do outro lado
+			var y0 := jog.global_position.y
+			var ymax := y0
+			Input.action_press("jump")
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			Input.action_release("jump")
+			var t_ar := 0.0
+			var saiu := false
+			for k in 120:
+				await get_tree().physics_frame
+				var dt := get_physics_process_delta_time()
+				ymax = maxf(ymax, jog.global_position.y)
+				if jog.global_position.y > y0 + 0.01:
+					saiu = true
+					t_ar += dt
+				elif saiu and jog.is_on_floor():
+					break
+			print("TESTE pulo_altura %s altura=%.3f tempo_no_ar=%.3f" % ["OK" if absf(ymax - y0 - Feel.f("pulo_altura")) < 0.06 else "FALHOU", ymax - y0, t_ar])
+			# caixote: 0,45 m de altura, 0,8 m à frente; anda para a frente, pula, fica em cima e desce do outro lado
+			var fr := Vector3(-sin(jog.yaw), 0, -cos(jog.yaw))
+			var cx := jog.global_position + fr * 1.1
+			sala.caixa_colisao(Vector3(0.8, 0.45, 0.8), Vector3(cx.x, 0.225, cx.z), -jog.yaw * 180.0 / PI)
+			var ym := 0.0
+			Input.action_press("move_forward")
+			await get_tree().create_timer(0.15).timeout
+			Input.action_press("jump")
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			Input.action_release("jump")
+			var em_cima := false
+			for k in 150:
+				await get_tree().physics_frame
+				ym = maxf(ym, jog.global_position.y)
+				if jog.is_on_floor() and jog.global_position.y > 0.4:
+					em_cima = true
+			Input.action_release("move_forward")
+			var passou := (jog.global_position - cx).dot(fr) > 0.6 and jog.global_position.y < 0.1
+			print("TESTE pulo_caixote %s subiu=%s passou=%s y_max=%.2f" % ["OK" if em_cima and passou else "FALHOU", em_cima, passou, ym])
 		"artefato_jogado":
 			# r21d: segurado e jogado contra a parede a 6 m/s: solto, vale a regra de antes (componente normal) e quebra
 			if artefato == null or not is_instance_valid(artefato):
 				print("TESTE %s FALHOU sem artefato" % nome)
 				return
-			var tj := deg_to_rad(20.0)
+			var tj := deg_to_rad(2.0)   # longe dos danos presos à parede
 			jog.global_position = Vector3(2.6 * cos(tj), 0.05, 2.6 * sin(tj))
 			jog.yaw = atan2(-cos(tj), -sin(tj))
 			artefato.freeze = false
@@ -1327,8 +2006,8 @@ func _teste_lab(nome: String) -> void:
 				artefato.linear_velocity = tg * 3.4 + nr * 0.6
 			else:
 				# de frente na parede a 4,5 m/s
-				artefato.global_position = Sala._pol(3.2, 20.0, 0.6)
-				artefato.linear_velocity = Vector3(cos(deg_to_rad(20.0)), 0, sin(deg_to_rad(20.0))) * 4.5
+				artefato.global_position = Sala._pol(3.2, 2.0, 0.6)   # r23: θ 2°, longe dos danos presos à parede (15° e 340°)
+				artefato.linear_velocity = Vector3(cos(deg_to_rad(2.0)), 0, sin(deg_to_rad(2.0))) * 4.5
 			await get_tree().create_timer(1.5).timeout
 			var quebrou := artefato_quebrado
 			var esperado := nome == "torre_artefato_frente"
@@ -1355,7 +2034,8 @@ func _fechar(p: Node, modo: String, extra := 0) -> void:
 	else:
 		extra_perfeito += extra
 	var dur := t_local - float(p.t_inicio) if float(p.t_inicio) >= 0.0 else 0.0
-	fechadas.append({"tipo": p.tipo, "nome": p.d["nome"], "valor": p.valor, "dur": dur, "t": t_local, "modo": modo, "extra": extra})
+	fechadas.append({"tipo": p.tipo, "nome": p.d["nome"], "valor": p.valor, "dur": dur, "t": t_local, "modo": modo, "extra": extra,
+		"pregos": int(p.d.get("pregos", 0)) if p is Dano else 0, "vivo": p is Dano and (p.has_meta("conserto_arte") or p == _armario or str(p.d["nome"]) in PORTO_VIVOS)})
 	if bool((p.d as Dictionary).get("selo", false)):
 		sala.abrir_atalho()   # r20: a estante da galeria gira à vista e abre a escadinha
 		Jogo.log_lab("LAB atalho abriu t=%.2f" % t_local)
@@ -1369,10 +2049,17 @@ func _fechar(p: Node, modo: String, extra := 0) -> void:
 	if p is Mancha:
 		Som.tocar("ding")
 		(p as Mancha).sumir()
+		if p.has_meta("grude_obj") and is_instance_valid(p.get_meta("grude_obj")):
+			grude_esfregados += 1
+			(p.get_meta("grude_obj") as Resto).soltar_grude()   # r30: a poça fechou; o objeto solta
 		_particulas(pos, Color(1, 1, 0.7), 14, 2.0)
 		Som.chiado(0.0)
 	elif p is Dano:
 		(p as Dano).sumir()
+		if p.has_meta("conserto_arte") or p == _armario:
+			_consertou(p as Dano)
+		if mare != null and str(p.d["nome"]) == "p_dano_grade_varanda":
+			mare.abrir_grade(p as Node3D)   # r28: a grade consertada abre a varanda de carga
 		if extra > 0:
 			hud.avisar(Txt.t("perfeito"))
 			Som.tocar("ding", 1.25)
@@ -1428,6 +2115,17 @@ func _entregar(r: Resto) -> void:
 ## Encaixe magnético só no contorno certo (classe igual, livre, a até Feel.guardar_ima).
 func _checar_slot(r: Resto) -> void:
 	for s: Dictionary in _slots:
+		if s["classe"] == "ferramenta" and r.classe == "ferramenta" and r.global_position.distance_to(s["pos"]) <= Feel.f("guardar_ima") * 2.0:
+			if not _armario_ok and _armario != null:
+				if jog.segurado == r:
+					_armario_trava(r)   # o aviso só com a ferramenta na mão (uma largada perto do armário não fica avisando)
+				return
+		if s["classe"] == "prata" and r.classe == "prata" and not _aparador_ok and _aparador != null 				and r.global_position.distance_to(s["pos"]) <= Feel.f("guardar_ima") * 2.0:
+			if jog.segurado == r and t_local - _aviso_armario > 1.2:
+				_aviso_armario = t_local
+				hud.avisar(Txt.t("conserte_antes"), Color(1, 0.6, 0.3), 1.2)
+				Jogo.log_lab("LAB guardar bloqueado: conserte o aparador antes t=%.2f" % t_local)
+			return
 		if not s["livre"] or s["classe"] != r.classe or not _forma_ok(s, r):
 			continue
 		if r.global_position.distance_to(s["pos"]) <= Feel.f("guardar_ima"):
@@ -1438,6 +2136,7 @@ func _checar_slot(r: Resto) -> void:
 			r.freeze = true
 			r.collision_layer = 0
 			restos_vivos.erase(r)
+			r.endireitar()   # r34: o livro que estava deitado entra em pé
 			var tw := create_tween()
 			tw.tween_property(r, "global_position", s["pos"], 0.08)
 			tw.parallel().tween_property(r, "rotation", s["rot"], 0.08)
@@ -1526,7 +2225,9 @@ func bombear() -> void:
 		return
 	var r := queimando
 	_ult_bomba = t_local
-	var bomb := Feel.f("queimar_bombadas") * (Feel.f("fole_bolso_mult") if tem_no("fole_bolso") else 1.0)   # r12: Fole de Bolso
+	var bomb := Feel.f("queimar_bombadas") * float(nv("fole_nv", "fole"))   # r25: fole melhorado (loja)
+	if mare != null:
+		bomb *= mare.mult_fogo(r)   # r28: na cheia o breu está abafado (o dobro); molhado, o dobro
 	r.queima = minf(1.0, r.queima + 1.0 / maxf(bomb - (Feel.f("bonus_fole") if bonus == "fole_rapido" else 0.0), 1.0))
 	Som.tocar("puf", 1.7 + 0.3 * r.queima, -4.0)
 	_particulas(_boca_fogo + Vector3(0, 0.15, 0.05), Color(1.0, 0.55, 0.15), 6, 2.0)
@@ -1987,7 +2688,7 @@ func _onboarding() -> void:
 # ---------- fim ----------
 
 func encerrar(motivo: String) -> void:
-	if acabou:
+	if acabou or Passeio.ativo():   # r34b: no passeio não há fim de contrato nem laudo
 		return
 	acabou = true
 	Som.chiado(0.0)
@@ -2101,6 +2802,8 @@ func _ligacoes_lab(a0: int, a1: int, de := Vector2.INF, ate := Vector2.INF) -> A
 					continue   # escorregador: só desce
 				if str(l.get("requer", "")) == "atalho" and not sala.atalho_aberto:
 					continue   # r20: a escadinha só existe depois que a estante-selo gira
+				if str(l.get("requer", "")) == "onda2" and not (onda != null and onda.aberta(2)):
+					continue   # r29: o andar de cima da Mansão só depois da onda 2
 				if str(l.get("tipo", "")) == "calha" and jog.segurado != null and jog.segurado.tipo == "artefato":
 					continue   # r21b: a calha barra quem carrega o artefato; o robô desce pela espiral
 				var de_l: Array = l["de"] if sentido == 1 else l["para"]
@@ -2415,24 +3118,78 @@ func _lab_canteiro_evitar(k: int, de: Vector3, alvo: Vector3) -> bool:
 	return int(t1 / ciclo) % sala.canteiros.size() == k
 
 
+const PORTO_VIVOS := ["p_dano_grade_varanda", "p_dano_lampiao", "p_dano_bote"]   # r28: consertos vivos do Porto
+
+
 func _lab_candidato(p: Node, n: String, de: Vector3) -> bool:
 	if p is Resto and ((p as Resto).segurado or (p as Resto).no_fogo or (p as Resto).engolido):
 		return false
+	if onda != null and not onda.ala_aberta(onda.ala_de(p)):
+		return false   # r29: a ala ainda está em festa (a porta de onda fechada)
+	if p is Resto and (p as Resto).has_meta("devolvendo"):
+		return false
+	if p is Resto and mare != null and ((p as Resto).has_meta("lama") or mare.devolvendo.has(p) \
+			or (p as Resto).voando > 0.0 or mare.no_mar((p as Resto).global_position)):
+		return false   # r28: na lama (volta na cheia), a caminho do ponto de devolução, ou ainda voando para o mar
 	if not (p.tipo == n or (n == "brasa" and str(p.d.get("tipo", "")) == "brasa")):   # r19: a brasa é uma Mancha (tipo "mancha")
 		return false
+	# r30 (CR-06): o robô segue a política do grude: ou esfrega a poça (e espera o objeto soltar) ou arranca
+	if p is Mancha and p.has_meta("grude_obj") and is_instance_valid(p.get_meta("grude_obj")) 			and _lab_grude_arranca(p.get_meta("grude_obj") as Resto):
+		return false
+	if p is Resto and (p as Resto).grudado and not _lab_grude_arranca(p as Resto):
+		return false
+	if p is Resto and jog.balde.has(p):
+		return false   # r30: já está no balde
 	if p is Dano and (p as Dano).fechada:
 		return false
 	var dd: Dictionary = p.get("d") if p.get("d") is Dictionary else {}
+	if bool(dd.get("sob", false)) and _coberta(p):
+		return false   # r25: mancha por baixo de um resto: primeiro tira o resto
 	return not _lab_canteiro_evitar(int(dd.get("canteiro", -1)), de, p.pos_mundo())
+
+
+## r25: a mancha "sob" ainda tem um resto em cima (a menos de 0,45 m no chão)?
+func _coberta(m: Node) -> bool:
+	var mp: Vector3 = m.pos_mundo()
+	for r: Node in provas:
+		if r is Resto and (r as Resto).tipo in ["resto", "guardar", "queimar"] and not ((r as Resto).segurado or (r as Resto).no_fogo 				or (r as Resto).engolido or (r as Resto).fechada):
+			var rp := (r as Resto).global_position
+			if Vector2(rp.x - mp.x, rp.z - mp.z).length() < 0.45 and absf(rp.y - mp.y) < 1.0:
+				return true
+	return false
 
 
 ## r21: o LabProbe pergunta se ainda há tarefa desse tipo que valha agora (o passo "se_tem" pula o bloco se não).
 func lab_tem(n: String) -> bool:
+	if n == "fogo_aceso":
+		return queimando != null and is_instance_valid(queimando)   # r28: ainda há prova no fogo (o breu pede o dobro)
+	if n == "esfregando":
+		return jog.estado == "esfregando"
+	if n == "arrancar":
+		return jog.alvo is Resto and (jog.alvo as Resto).grudado   # r30: mirando um grudado (a política já escolheu arrancar)
+	if n == "mao_vazia":
+		return jog.segurado == null
+	if n == "segurando_guardar":
+		return jog.segurado != null and jog.segurado.tipo == "guardar"   # r31: não encaixou de 1,25 m; chega mais perto
+	if n == "balde_cabe":
+		return tem_no("balde") and jog.segurado != null and jog.segurado.tipo == "resto" 			and jog.balde.size() + 1 < int(nv("balde_cap_nv", "balde")) and _tem_candidato("resto", jog.global_position)   # r29: mancha alta (parede) ainda aberta depois da 1ª passada do robô
+	if n == "onda_fechada":
+		return onda != null and not onda.todas_abertas()   # r29: o robô espera a porta de onda antes da repassada
 	var de := jog.global_position
 	var rep := n.begins_with("rep:")
 	if rep:
 		n = n.substr(4)
+		if onda != null:
+			# r29: a repassada da Mansão é o andar de cima, depois que a onda abre
+			for p: Node in provas:
+				if _lab_candidato(p, n, de):
+					return true
+			return false
 		if sala.canteiros.is_empty():
+			# r25: sem jardim, a repassada só volta para a mancha que estava por baixo de um resto
+			for p: Node in provas:
+				if _lab_candidato(p, n, de) and bool((p.get("d") as Dictionary).get("sob", false)):
+					return true
 			return false
 		if tempo < 50.0:
 			return false   # r22: com menos de 50 s, o robô não começa outra viagem ao jardim (um jogador tocaria o sino)
@@ -2440,6 +3197,13 @@ func lab_tem(n: String) -> bool:
 		if _lab_candidato(p, n, de):
 			if rep and int((p.get("d") as Dictionary).get("canteiro", -1)) < 0:
 				continue   # a repassada é só para o que ficou nos canteiros
+			return true
+	return false
+
+
+func _tem_candidato(n: String, de: Vector3) -> bool:
+	for p: Node in provas:
+		if _lab_candidato(p, n, de):
 			return true
 	return false
 
@@ -2455,6 +3219,15 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 			alvo = sala.boca
 			normal = Vector3(0, 0, 1)
 			var seg_f: Resto = jog.segurado
+			if onda != null and not (seg_f != null and seg_f.tipo == "queimar"):
+				var am: Dictionary = onda.alvo_robo(de)   # r29: a lareira, a pia ou a boca do monta-pratos
+				return am["pe"] if perto else am["mira"]
+			if mare != null and (not (seg_f != null and seg_f.tipo == "queimar") or Jogo.lab.has("tudo-mar")):
+				# r28: o mar; na cheia a borda mais perto, na baixa a varanda (grade aberta) ou o pé da carreira
+				var ar: Dictionary = mare.alvo_robo(de)
+				return ar["pe"] if perto else ar["mira"]
+			if mare != null and perto:
+				return sala.boca + Vector3(-0.95, -0.25, 0.0)   # r28: de pé na carreira, a oeste da caldeira
 			if not sala.pocos.is_empty() and not (seg_f != null and seg_f.tipo == "queimar"):
 				# r20: o parapeito do poço no andar do robô; ele para a 1,9 m do centro
 				var fy0 := _y_andar(de.y)
@@ -2503,13 +3276,18 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 		"fogo":
 			alvo = sala.boca + Vector3(0, -0.05, 0.05)
 			normal = Vector3(0, 0, 1)
-		"slot":
+		"slot", "slot_perto":
+			if mare != null and Jogo.lab.has("tudo-mar"):
+				var ar_s: Dictionary = mare.alvo_robo(de)   # r29: o robô que joga tudo no mar
+				return ar_s["pe"] if perto else ar_s["mira"]
 			# contorno livre da classe do objeto na mão
 			var seg: Resto = jog.segurado
 			for s: Dictionary in _slots:
 				if s["livre"] and seg != null and s["classe"] == seg.classe and _forma_ok(s, seg):
 					alvo = s["pos"]
 					normal = sala.estante_frente if s["classe"] != "ferramenta" else Vector3(0, 0, 1)
+					if s.get("normal") != null:
+						normal = s["normal"]   # r31b: lugar de uma peça da arte (aparador, bengaleiro, estante de pastas): a frente dela
 					break
 		_:
 			var md := 1e9
@@ -2521,10 +3299,25 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 					if dd < md:
 						md = dd
 						achou = p
+	if achou != null and mare != null and achou is Dano and perto:
+		# r28: a grade se conserta do lado do armazém; o bote, do lado leste (o oeste encosta no guarda-corpo)
+		match str((achou as Dano).d["nome"]):
+			"p_dano_grade_varanda":
+				var pg: Vector3 = achou.pos_mundo()
+				return Vector3(pg.x, 0.0, -1.7)   # de frente para o meio da grade (de lado, a mira raspava a parede)
+			"p_dano_bote":
+				var pb: Vector3 = achou.pos_mundo()
+				return Vector3(pb.x + 1.35, Cenario.chao_y(Cenario.atual, pb.x + 1.35, pb.z), pb.z)
 	if achou != null:
 		alvo = achou.pos_mundo()
+		if achou is Resto and (achou as Resto).grudado and not perto:
+			alvo += Vector3(0, float((achou.d["tam"] as Vector3).y) * 0.3, 0)   # r30: mira no corpo do grudado, longe da borda da poça
 		if achou is Mancha:
 			normal = (achou as Mancha).global_basis.z
+			if achou.has_meta("grude_obj") and not perto:
+				# r30: a poça de grude se mira pela borda (no meio está o objeto, que arrancaria)
+				var bd := Vector3(de.x - alvo.x, 0, de.z - alvo.z)
+				alvo += (bd.normalized() if bd.length() > 0.05 else Vector3(0, 0, 1)) * (Feel.f("grude_poca") * 0.5 - 0.03)
 		elif achou is Dano:
 			normal = (achou as Dano).d.get("normal", Vector3.UP)
 	if not perto:
@@ -2549,9 +3342,14 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 			for ang: float in angs:
 				var q := alvo + base.rotated(Vector3.UP, ang) * dd
 				if _chao_livre_lab(Vector2(q.x, q.z), alvo.y):
-					q.y = _y_andar(alvo.y)
+					if normal.y < -0.5:
+						q.y = 0.0   # r23: prova no teto (goteira): o robô fica de pé no chão, não no andar da altura do teto
+					elif not sala.pocos.is_empty():
+						q.y = _y_andar(alvo.y)   # r21b, só na Torre (no Moinho a goteira do teto apontava o mezanino)
 					return q
 		var qf := alvo + base * dist
+		if normal.y < -0.5:
+			qf.y = 0.0
 		if not sala.pocos.is_empty() and Vector2(qf.x, qf.z).length() < 1.8:
 			var rq2 := Vector2(qf.x, qf.z)
 			rq2 = (rq2.normalized() if rq2.length() > 0.05 else Vector2(0, 1)) * 1.85   # r21: nunca dentro do parapeito do poço
@@ -2559,13 +3357,23 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 		if not sala.canais.is_empty() and absf(qf.x) < 1.35 and qf.z > -9.0 and qf.z < 3.0:
 			qf.x = 1.35 if alvo.x >= 0.0 else -1.35   # r18: nunca dentro do canal; fica na margem da prova
 		return qf
-	if n == "slot":
+	if n == "slot" or n == "slot_perto":
 		# de pé na frente do contorno: o objeto (1,4 m à frente do olho) chega a ele
-		var dist_slot := 0.65 if not sala.pocos.is_empty() else 1.25   # r20: a galeria é estreita
+		var dist_slot := 0.65 if not sala.pocos.is_empty() else (0.85 if n == "slot_perto" else 1.25)   # r20: a galeria é estreita
 		var ps := Vector3(alvo.x, 0, alvo.z) + Vector3(normal.x, 0, normal.z).normalized() * dist_slot
 		ps.y = _y_andar(alvo.y, Vector2(ps.x, ps.z))   # r20: o andar de onde se alcança o lugar (a galeria, não o laboratório)
 		return ps
 	var fora := 1.1 if n != "fornalha" else 2.4
-	var pfo := Vector3(alvo.x, 0, alvo.z) + Vector3(normal.x, 0, normal.z).normalized() * fora
+	var nh := Vector3(normal.x, 0, normal.z).normalized()
+	var pfo := Vector3(alvo.x, 0, alvo.z) + nh * fora
+	if n != "fornalha" and not _chao_livre_lab(Vector2(pfo.x, pfo.z), alvo.y):
+		# r30: prova de parede atrás de um móvel (o barril da Forja): anda ao longo da parede até achar chão livre
+		var tg := nh.cross(Vector3.UP)
+		for desl: float in [0.5, -0.5, 0.9, -0.9, 1.3, -1.3]:
+			for fd: float in [1.1, 0.8, 1.4]:
+				var q := Vector3(alvo.x, 0, alvo.z) + nh * fd + tg * desl
+				if _chao_livre_lab(Vector2(q.x, q.z), alvo.y):
+					q.y = _y_andar(alvo.y, Vector2(q.x, q.z))
+					return q
 	pfo.y = _y_andar(alvo.y, Vector2(pfo.x, pfo.z))
 	return pfo

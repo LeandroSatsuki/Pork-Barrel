@@ -1,0 +1,11 @@
+arco_canal             132 tri  
+casca_2x3               84 tri  
+casca_alta             108 tri  
+empena_moinho          132 tri  
+escada_fecho           164 tri  
+guarda_corpo           168 tri  
+mezanino               248 tri  
+sobre_janela            60 tri  
+telhado_2m             168 tri  
+telhado_celeiro        204 tri  
+tremonha               348 tri  

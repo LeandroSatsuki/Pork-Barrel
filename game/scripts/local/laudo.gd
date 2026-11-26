@@ -15,6 +15,8 @@ const ICONE := {"mancha": "mancha16", "brasa": "chama16", "dano": "prego16", "go
 
 var local: Node
 var sobrou := 0.0
+var _horas := 0         # r27: banco de horas do turno (sobra com laudo limpo)
+var _horas_metas := 0   # r27: fatia das metas do Coach
 var res := {}
 
 var _raiz: Control
@@ -64,6 +66,21 @@ func _ready() -> void:
 	_raiz.add_child(DicaHover.new())
 
 
+## r27 (Amarração A): a sobra do turno vira horas no banco, só com o laudo limpo (>= pressa_min_limpo), com teto.
+static func horas_do_turno(sobrou_s: float, limpo_frac: float, bonus: String) -> int:
+	if limpo_frac < Feel.f("pressa_min_limpo"):
+		return 0
+	var h: float = floor(sobrou_s) * Feel.f("horas_por_s")
+	if bonus == "pressa_50":
+		h *= 1.0 + Feel.f("bonus_pressa")
+	return mini(int(floor(h)), Feel.i("horas_teto"))
+
+
+## r27: valor da empresa na tela (a comissão é 10% dele: o que cai no bolso é o valor interno).
+static func emp(v: int) -> int:
+	return v * Jogo.EMPRESA_X
+
+
 func _calcular() -> void:
 	var rest: Array = local.provas.duplicate()
 	rest.sort_custom(func(a: Node, b: Node) -> bool: return int(a.valor) > int(b.valor))
@@ -90,7 +107,7 @@ func _calcular() -> void:
 			tipo = "coberto"
 		else:
 			pago += val
-		_provas.append([ICONE.get(str(p.tipo), "mancha16"), Txt.t(p.d["nome"]), lugar, val, tipo])
+		_provas.append([ICONE.get(str(p.tipo), "mancha16"), Txt.t(p.d["nome"]), lugar, emp(val), tipo])
 	# r3: todo erro aparece com a causa escrita
 	var e: Dictionary = local.erros
 	if dobro:
@@ -102,39 +119,47 @@ func _calcular() -> void:
 	for nm: String in e["caiu_fogo"]:
 		_erros.append(["chama16", Txt.t("e_caiu_fogo", nm), "", "−"])
 	for q: Array in e["quebrou"]:
-		_erros.append(["cacos16", Txt.t("e_quebrou", [q[0], q[1]]), "", "−50%"])
+		_erros.append(["cacos16", Txt.t("e_quebrou", [q[0], q[1]]), "", "−50%"])   # r27: o texto diz "desconto em folha"
 	if local.artefato_entregue:
 		_queixa = Txt.t("queixa_" + str(local.c["sinistro"]))
-	var pressa := int(round(floor(sobrou) * Feel.f("pressa_por_s")))
+	# r27: a pressa não paga coroas; a sobra do turno com laudo limpo vai para o Banco de Horas
+	var pressa := 0
 	var limpo_frac := 1.0 - float(pago) / maxf(float(local.pedido_inicial), 1.0)
-	if limpo_frac < Feel.f("pressa_min_limpo"):
-		pressa = 0
-	if local.bonus == "pressa_50":
-		pressa = int(round(pressa * (1.0 + Feel.f("bonus_pressa"))))
-	_totais.append([Txt.t("pedido_inicial"), str(local.pedido_inicial), "ok"])
-	_totais.append([Txt.t("pago"), ("−%d" % pago) if pago > 0 else "0", "neg" if pago > 0 else "ok"])
+	_horas = horas_do_turno(sobrou, limpo_frac, str(local.bonus))
+	var verbos: Dictionary = local.verbos()
+	var mt := Jogo.calcular_metas(verbos)
+	_horas_metas = int(mt["horas"])
+	if Jogo.lab.has("laudo-horas"):
+		# lab r27 (captura): --lab-laudo-horas=turno,metas mostra a linha do banco com valores de exemplo
+		var hv := str(Jogo.lab["laudo-horas"]).split(",")
+		_horas = int(hv[0])
+		_horas_metas = int(hv[1]) if hv.size() > 1 else 0
+	# os valores da empresa aparecem ×10; a comissão (10%) é o valor interno de sempre
+	_totais.append([Txt.t("pedido_inicial"), str(emp(local.pedido_inicial)), "ok"])
+	_totais.append([Txt.t("pago"), ("−%d" % emp(pago)) if pago > 0 else "0", "neg" if pago > 0 else "ok"])
 	if local.artefato_entregue:
 		var did := str(local.c["artefato"].get("dono_id", ""))
 		var nome_a := Txt.t(local.c["artefato"]["nome"]).capitalize()
 		if did != "":
 			nome_a = Narrativa.t((Narrativa.d().get("artefatos_dono", {}) as Dictionary).get(did, {}).get("nome", did))
-		_totais.append([nome_a + (" (×½)" if local.artefato_quebrado else ""), "+%d" % local.extra_artefato, "pos"])
+		_totais.append([Txt.t("salvado", nome_a) + (Txt.t("salvado_folha") if local.artefato_quebrado else ""), "+%d" % emp(local.extra_artefato), "pos"])
 	if local.extra_perfeito > 0:
-		_totais.append([Txt.t("perfeitos"), "+%d" % local.extra_perfeito, "pos"])
+		_totais.append([Txt.t("perfeitos"), "+%d" % emp(local.extra_perfeito), "pos"])
 	if local.extra_tapete != 0:
-		_totais.append([Txt.t("sob_tapete"), "%d" % local.extra_tapete, "neg"])
-	if pressa > 0:
-		_totais.append([Txt.t("pressa", int(floor(sobrou))), "+%d" % pressa, "pos"])
+		_totais.append([Txt.t("sob_tapete"), "%d" % emp(local.extra_tapete), "neg"])
 	var comissao: int = maxi(0, int(local.pedido_inicial) - pago + int(local.extra_artefato) + int(local.extra_perfeito) + int(local.extra_tapete) + pressa)
+	comissao = int(round(comissao * Jogo.comissao_pct() / 10.0))   # r31 (D067): 11% e 12% do Plano de Carreira
 	_tipo_carimbo = "negado" if pago == 0 else "parcial"
 	if Jogo.tem("carimbo_ouro") and rest.is_empty():
 		# r12 (Carimbo de Ouro): laudo limpo dobra a comissão; o carimbo é dourado
 		var a_mais := int(round(comissao * (Feel.f("carimbo_ouro_mult") - 1.0)))
-		_totais.append([Txt.t("carimbo_ouro"), "+%d" % a_mais, "pos"])
+		_totais.append([Txt.t("carimbo_ouro"), "+%d" % emp(a_mais), "pos"])
 		comissao += a_mais
 		_ouro = true
 	res = {"comissao": comissao, "pago": pago, "restantes": rest.size(), "pressa": pressa, "artefato": local.extra_artefato,
-		"perfeito": local.extra_perfeito, "gato": gato != null, "coberto": coberto != null}
+		"perfeito": local.extra_perfeito, "gato": gato != null, "coberto": coberto != null,
+		"horas": _horas, "verbos": verbos}
+	Jogo.log_lab("LAB horas turno=%d metas=%d sobrou=%.1f limpo=%.2f verbos=%s" % [_horas, _horas_metas, sobrou, limpo_frac, JSON.stringify(verbos)])
 	Jogo.log_lab("LAB laudo comissao=%d pedido=%d pago=%d restantes=%d artefato=%d perfeito=%d pressa=%d" % [
 		comissao, local.pedido_inicial, pago, rest.size(), local.extra_artefato, local.extra_perfeito, pressa])
 
@@ -147,6 +172,7 @@ func _montar() -> void:
 	emp.size = Vector2(W - 56, 12)
 	var t := UI.txt(Txt.t("laudo"), "Display30", Vector2(X, Y + 8), _palco)
 	t.size = Vector2(W, 30)
+	UI.caber_em(t, W - 56)   # r23c: o título cabe no papel, sem passar pelo brasão
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var sin := Txt.t("sin_" + str(local.c["sinistro"]))
 	var seg := Narrativa.seg_nome(local.c)
@@ -186,13 +212,13 @@ func _montar() -> void:
 	_y_tot = y
 	for tt: Array in _totais.slice(0, 5):
 		var r := Control.new()
-		r.position = Vector2(X + W / 2 - 14, y)
-		r.size = Vector2(W / 2, 18)
+		r.position = Vector2(X + 14, y)   # r27: linha inteira (valores ×10 têm 4–5 dígitos)
+		r.size = Vector2(W - 28, 18)
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_palco.add_child(r)
 		UI.txt(str(tt[0]), "Texto12", Vector2(0, 1), r)
 		var n := UI.txt(str(tt[1]), {"neg": "Display20Cera", "pos": "Display20Ouro"}.get(tt[2], "Display20"), Vector2(0, -5), r)
-		n.size = Vector2(W / 2, 20)
+		n.size = Vector2(W - 28, 20)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		r.visible = false
 		_seq.append(r)
@@ -202,7 +228,11 @@ func _montar() -> void:
 	com.size = Vector2(W - 28, 32)
 	com.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(com)
-	UI.txt(Txt.t("comissao"), "Display30", Vector2(0, -6), com)
+	UI.txt(Txt.t("comissao", [Jogo.comissao_pct()]), "Display20", Vector2(0, -2), com)   # r27: 16 px (o rótulo ganhou o "10%")
+	# r27: o banco de horas aparece no laudo (nunca no HUD): sobra do turno + metas do Coach
+	var hb := UI.txt(Txt.t("banco_laudo", [_horas, _horas_metas]), "Texto12", Vector2(0, 20), com)
+	hb.name = "BancoHoras"
+	hb.add_theme_color_override("font_color", UI.cor("frio_2"))
 	_com_n = UI.txt("0", "Display40", Vector2(0, -14), com)
 	_com_n.size = Vector2(W - 28, 40)
 	_com_n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -240,7 +270,7 @@ func _linha(p: Array, y: int) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 4)
 	h.position = Vector2(20, -1)
-	h.size = Vector2(W - 28 - 20 - 36, 16)
+	h.size = Vector2(W - 28 - 20 - 68, 16)   # r27: o valor da empresa tem 4 dígitos (×10)
 	h.clip_contents = true
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.add_child(h)

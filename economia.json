@@ -1,81 +1,26 @@
 {
- "jogo": "Pork Barrel (Frame & Deny): árvore r2 (D034)",
- "descricao": "1 run = 1 contrato (3 por semana: P, M, G). ganho_base = média das comissões do robô limpa-tudo (r10/r11: P ~420, M ~500, G ~550 -> 490). O robô limpa quase tudo: é o 'rapido' (habilidade 1,0). O mediano (0,55) tira ~270 por contrato, ~800 por semana, como a estimativa do arvore-r2.md (600-900). Os efeitos dos nós em ganho são hipóteses (+2% a +10%); recalibrar com playtest.",
+ "jogo": "Pork Barrel r25: árvore com Lábia + Escritório (12 nós) e loja de ferramentas (5 ferramentas, 2 melhorias diretas; balde e carrinho se compram); pedido × dificuldade do cenário",
+ "descricao": "Custos do feel.gd r25 (loja_*). Áreas: comissão do robô r24 × dificuldade (forja 1,0; moinho 1,45; torre 1,9): Forja 1,0, Moinho 1,04, Torre 1,05. Efeitos das ferramentas: hipóteses no mesmo padrão dos nós (+1% a +4%); recalibrar com playtest.",
  "ganho_base": 490,
  "variacao": 0.25,
  "areas": [
   {
    "id": "forja",
    "ganho": 1.0
+  },
+  {
+   "id": "moinho",
+   "ganho": 1.044
+  },
+  {
+   "id": "torre",
+   "ganho": 1.045
   }
  ],
  "upgrades": [
   {
-   "id": "balde",
-   "custo": 120,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.04
-   }
-  },
-  {
-   "id": "esfregao3",
-   "custo": 250,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.06
-   },
-   "requer": [
-    "balde"
-   ]
-  },
-  {
-   "id": "carrinho",
-   "custo": 400,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.03
-   },
-   "requer": [
-    "esfregao3"
-   ]
-  },
-  {
-   "id": "martelo_pesado",
-   "custo": 550,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.04
-   },
-   "requer": [
-    "carrinho"
-   ]
-  },
-  {
-   "id": "fole_bolso",
-   "custo": 700,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.03
-   },
-   "requer": [
-    "martelo_pesado"
-   ]
-  },
-  {
-   "id": "balde_sem_fundo",
-   "custo": 1000,
-   "max": 1,
-   "efeito": {
-    "ganho": 1.04
-   },
-   "requer": [
-    "fole_bolso"
-   ]
-  },
-  {
    "id": "lupa",
-   "custo": 150,
+   "custo": 200,
    "max": 1,
    "efeito": {
     "ganho": 1.02
@@ -138,7 +83,7 @@
   },
   {
    "id": "cafe",
-   "custo": 100,
+   "custo": 150,
    "max": 1,
    "efeito": {
     "ganho": 1.02
@@ -198,17 +143,157 @@
    "requer": [
     "primo"
    ]
+  },
+  {
+   "id": "loja_balde",
+   "custo": 150,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   }
+  },
+  {
+   "id": "loja_balde_1",
+   "custo": 300,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   },
+   "requer": [
+    "loja_balde"
+   ]
+  },
+  {
+   "id": "loja_balde_2",
+   "custo": 500,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   },
+   "requer": [
+    "loja_balde_1"
+   ]
+  },
+  {
+   "id": "loja_carrinho",
+   "custo": 350,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   }
+  },
+  {
+   "id": "loja_carrinho_1",
+   "custo": 450,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.01
+   },
+   "requer": [
+    "loja_carrinho"
+   ]
+  },
+  {
+   "id": "loja_carrinho_2",
+   "custo": 650,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.01
+   },
+   "requer": [
+    "loja_carrinho_1"
+   ]
+  },
+  {
+   "id": "loja_esfregao_1",
+   "custo": 300,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.04
+   }
+  },
+  {
+   "id": "loja_esfregao_2",
+   "custo": 600,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   },
+   "requer": [
+    "loja_esfregao_1"
+   ]
+  },
+  {
+   "id": "loja_martelo_1",
+   "custo": 350,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.03
+   }
+  },
+  {
+   "id": "loja_martelo_2",
+   "custo": 650,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   },
+   "requer": [
+    "loja_martelo_1"
+   ]
+  },
+  {
+   "id": "loja_fole_1",
+   "custo": 300,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   }
+  },
+  {
+   "id": "loja_fole_2",
+   "custo": 550,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.02
+   },
+   "requer": [
+    "loja_fole_1"
+   ]
+  },
+  {
+   "id": "comissao_11",
+   "custo_horas": 25,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.1
+   },
+   "requer": [],
+   "_r31": "D067: comissao 10 -> 11% (Plano de Carreira, horas)"
+  },
+  {
+   "id": "comissao_12",
+   "custo_horas": 45,
+   "max": 1,
+   "efeito": {
+    "ganho": 1.0909090909090908
+   },
+   "requer": [
+    "comissao_11"
+   ],
+   "_r31": "D067: 11 -> 12% (15% inflava as coroas paradas em +39% no contrato 30; pacing-r31)"
   }
  ],
  "jogadores": {
   "rapido": {
    "habilidade": 1.0,
-   "estrategia": "melhor_razao"
+   "estrategia": "melhor_razao",
+   "explora": 0.33
   },
   "mediano": {
    "habilidade": 0.55,
    "estrategia": "mais_barato",
-   "explora": 0.0
+   "explora": 0.33
   }
  },
  "metas": {
@@ -222,6 +307,6 @@
     30
    ]
   },
-  "uso_minimo_por_area": 0.0
+  "uso_minimo_por_area": 0.15
  }
 }

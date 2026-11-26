@@ -1,0 +1,52 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1839 frac=0.64 cota=1177
+LabProbe: ativo | eventos=0 | passos=27 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=567 provas=20 tempo=140 cenario=moinho segurado=mafalda
+CONTAGEM {"brasa":2,"dano":3,"guardar":3,"mancha":5,"queimar":1,"resto":6} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5]
+LAB slot ferramenta pos=(4.98, 1.46, -0.957)
+LAB slot ferramenta pos=(5.4, 1.46, -0.958)
+LAB slot ferramenta pos=(5.82, 1.46, -0.9515)
+LAB artefato inicial (-1.378534, 0.13, -5.778224) sala=moenda
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=20 pedido=567 tempo=140 seed=2
+LAB prova dano p_dano_porta sup=s pos=(-1.911668, 0.92, 2.94) tam=(0.9, 1.8, 0.106) modelo=porta_chamuscada.glb
+LAB prova dano p_dano_mesa sup=chao pos=(-2.68, 0.2195, -3.4) tam=(1.0, 0.439, 0.6) modelo=mesa_achatada.glb
+LAB prova mancha p_mancha_dragao sup=o pos=(-3.0, 1.139592, -0.543604) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=l pos=(3.0, 1.500231, 0.067438) tam=(1.026038, 1.026038, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=n pos=(1.843374, 1.348053, -9.0) tam=(0.895661, 0.895661, 0.0) modelo=
+LAB prova mancha p_mancha_oleo sup=chao pos=(2.027134, 0.0, -0.090598) tam=(0.887945, 0.887945, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-1.622351, 0.0, -3.968677) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-2.016582, 0.0, 1.284378) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_cacos sup=chao pos=(6.165722, 0.3, 0.462444) tam=(0.481, 0.037, 0.388) modelo=cacos_ceramica.glb
+LAB prova resto p_resto_dragao sup=chao pos=(6.073518, 0.3, 1.259724) tam=(0.268, 0.05, 0.24) modelo=escama_pequena_c.glb
+LAB prova resto p_resto_dragao sup=chao pos=(1.639044, 0.3, 0.785089) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-1.492605, 0.3, -6.289503) tam=(0.28, 0.05, 0.224) modelo=escama_pequena_a.glb
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(1.89287, 0.3, -2.260538) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(1.422601, 0.3, 0.088168) tam=(0.344, 0.024, 0.088) modelo=serrote
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(1.77211, 0.3, -8.083971) tam=(0.3, 0.037, 0.037) modelo=lima
+LAB prova queimar p_queimar_escama sup=chao pos=(-1.246815, 0.3, -0.219127) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova mancha p_mancha_pegada_farinha sup=chao pos=(-1.384487, 0.0, -4.576719) tam=(0.34072, 0.60127, 0.0) modelo=
+LAB prova resto p_resto_graos sup=chao pos=(1.788662, 0.3, -1.710732) tam=(0.33, 0.05, 0.222) modelo=graos.glb
+LAB prova resto p_resto_saco sup=chao pos=(-1.984201, 0.3, -6.543998) tam=(0.637, 0.081, 0.463) modelo=saco_rasgado.glb
+LAB prova dano p_dano_engrenagem sup=chao pos=(-2.63, 0.0655, -0.9) tam=(0.7, 0.131, 0.7) modelo=engrenagem_quebrada.glb
+TELA local t=4.21 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LabProbe: 27 passos concluídos em 7.10 s
+LabProbe: concluído em 7.62 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r_moM_C\f.png
+77 frames at 10 FPS (movie length: 00:00:07:07), recorded in 00:00:13 (53% of real-time speed).
+CPU render time: 1.08 seconds (average: 14.01 ms/frame)
+GPU render time: 0.79 seconds (average: 10.28 ms/frame)
+Encoding time: 4.66 seconds (average: 60.47 ms/frame)
+--------------------------------------------------------------------------------

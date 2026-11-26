@@ -22,6 +22,10 @@ static func da_semana(semana: int, seed_c: int) -> String:
 	if existe(id):
 		return id
 	var prontos := ["forja", "moinho", "torre"].filter(func(x: String) -> bool: return existe(x))
+	# r25 (M1): capítulo sem cenário próprio sorteia entre os já abertos
+	var abertos: Array = Jogo.abertos.filter(func(x: String) -> bool: return existe(x))
+	if not abertos.is_empty():
+		prontos = abertos
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_c, "cenario"])
 	return prontos[rng.randi_range(0, prontos.size() - 1)]
@@ -36,6 +40,21 @@ static func _bruto(id: String) -> Dictionary:
 			v = {}
 		_cache[id] = v
 	return _cache[id]
+
+
+## r28: altura do chão numa rampa do cenário (a carreira do Porto); fora de rampa, 0.
+static func chao_y(cen: Dictionary, x: float, z: float) -> float:
+	for rp: Dictionary in cen.get("rampas", []):
+		var r: Array = rp["ret"]
+		if x >= float(r[0]) and x <= float(r[2]) and z >= float(r[1]) and z <= float(r[3]):
+			var k := clampf((z - float(rp["z0"])) / (float(rp["z1"]) - float(rp["z0"])), 0.0, 1.0)
+			return lerpf(float(rp["y0"]), float(rp["y1"]), k)
+	return 0.0
+
+
+## r28: o cenário tem este tamanho? (o Porto e a Mansão estreiam com P e M)
+static func tem_tamanho(id: String, tam: String) -> bool:
+	return (_bruto(id).get("tamanhos", {}) as Dictionary).has(tam)
 
 
 static func v2(a: Variant) -> Vector2:
@@ -76,7 +95,12 @@ static func de(id: String, tam: String) -> Dictionary:
 			var p: Dictionary = s["paredes"][pid]
 			var excl: Array = (p.get("excl", []) as Array).duplicate()
 			excl.append_array((mob.get("excl", {}) as Dictionary).get(pid, []))
-			par[pid] = {"normal": v3(p["normal"]), "plano": float(p["plano"]), "u": p.get("u", [-2.4, 2.4]), "excl": excl, "sala": sid}
+			# r32: "paredes_recuo" = quanto a face da arte fica à frente do plano do greybox (Porto: 14 cm); a prova
+			# de parede nasce na face da arte, não escondida atrás dela
+			var nrm := v3(p["normal"])
+			var rec := float(b.get("paredes_recuo", 0.0))
+			var pl := float(p["plano"]) + (nrm.x + nrm.z) * rec
+			par[pid] = {"normal": nrm, "plano": pl, "u": p.get("u", [-2.4, 2.4]), "excl": excl, "sala": sid}
 		s["paredes"] = par
 		var mc := {}
 		for k: String in (s.get("marcos", {}) as Dictionary).keys():
@@ -96,11 +120,46 @@ static func de(id: String, tam: String) -> Dictionary:
 		"carroca": v3(t.get("carroca", [0, 0, 4.6])), "estante_off": v3(mob.get("estante_off", [0, 0, 0])),
 		"painel_off": v3(mob.get("painel_off", [0, 0, 0])), "mobilia": str(t.get("mobilia", "oficina")),
 		"estante_pos": mob.get("estante_pos", []), "estante_rot": float(mob.get("estante_rot", -90.0)),
-		"trilha_roubo": trilha, "luz": str(t.get("luz", "")), "pecas": b.get("pecas", {}), "fundo": t.get("fundo", {}),
+		"trilha_roubo": trilha, "luz": str(t.get("luz", "")), "ceu_fora": str(t.get("ceu_fora", "")), "pecas": b.get("pecas", {}), "fundo": t.get("fundo", {}),
 		"ambiente": b.get("ambiente", []),
 		"kit": str(b.get("kit", "res://assets/modelos/kit")), "canais": t.get("canais", []), "densidade": b.get("densidade", {}), "andares": t.get("andares", []), "ligacoes": t.get("ligacoes", []),
-		"pocos": b.get("pocos", []), "espirais": b.get("espirais", []), "atanor": b.get("atanor", {}), "pe_escada": b.get("pe_escada", []), "luz_janela": b.get("luz_janela", {}),
+		"devolucao": t.get("devolucao", []), "rampas": b.get("rampas", []), "mare": b.get("mare", {}),   # r28: o Porto
+		"ondas": t.get("ondas", []),   # r29: a Mansão
+		"deco": _deco(id, tam),   # r32 (D072): células da decoração montada (obstáculo de geração)
+		"deco_grade": deco_grade(_deco(id, tam)),
+		"ancoras": b.get("ancoras", {}), "jardim": b.get("jardim", {}), "trocar_danos": b.get("trocar_danos", {}), "pocos": b.get("pocos", []), "espirais": b.get("espirais", []), "atanor": b.get("atanor", {}), "pe_escada": b.get("pe_escada", []), "luz_janela": b.get("luz_janela", {}),
 	}
+
+
+## r32 (D072): as caixas (AABB) de toda decoração montada no cenário, medidas pelo teste "deco_dump"
+## (dados/cenarios/deco/<id>.json, por tamanho). --lab-sem-deco desliga (o "antes" do teste).
+static var _deco_cache := {}
+static func _deco(id: String, tam: String) -> Array:
+	if Jogo.lab.has("sem-deco"):
+		return []
+	return deco_lista(id, tam)
+
+
+## As células de decoração numa grade (chave = célula de 0,4 m) para consulta rápida no gerador.
+static func deco_grade(lista: Array) -> Dictionary:
+	var g := {}
+	for a: AABB in lista:
+		var k := Vector2i(int(floor((a.position.x + 0.01) / 0.4)), int(floor((a.position.z + 0.01) / 0.4)))
+		if not g.has(k):
+			g[k] = []
+		(g[k] as Array).append(a)
+	return g
+
+
+static func deco_lista(id: String, tam: String) -> Array:
+	if not _deco_cache.has(id):
+		var t := FileAccess.get_file_as_string("res://dados/cenarios/deco/%s.json" % id)
+		var v: Variant = JSON.parse_string(t) if t != "" else null
+		_deco_cache[id] = v if typeof(v) == TYPE_DICTIONARY else {}
+	var out: Array = []
+	for q: Array in (_deco_cache[id] as Dictionary).get(tam, []):
+		out.append(AABB(Vector3(float(q[0]), float(q[1]), float(q[2])), Vector3(float(q[3]) - float(q[0]), float(q[4]) - float(q[1]), float(q[5]) - float(q[2]))))
+	return out
 
 
 ## Salas onde o gerador pode pôr provas (com área para sorteio).

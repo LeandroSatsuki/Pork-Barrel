@@ -1,0 +1,1 @@
+{"steps": [{"wait": 0.8}, {"log": "antes"}, {"aim": "dano", "frames": 10}, {"wait": 1.0}]}

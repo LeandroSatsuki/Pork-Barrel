@@ -1,0 +1,253 @@
+{
+ "comissao_base": 700,
+ "variacao": 0.25,
+ "pedido_semana": 1770,
+ "cota_sobe": 0.15,
+ "areas": [
+  {
+   "id": "forja",
+   "ganho": 1.0
+  },
+  {
+   "id": "moinho",
+   "ganho": 1.04
+  },
+  {
+   "id": "torre",
+   "ganho": 1.05
+  }
+ ],
+ "horas_por_s": 0.5,
+ "horas_teto": 15,
+ "jogadores": {
+  "rapido": {
+   "habilidade": 1.0,
+   "pressa_coroas": 15,
+   "limpo": 0.65,
+   "sobra": 30,
+   "metas_h": 11
+  },
+  "mediano": {
+   "habilidade": 0.55,
+   "pressa_coroas": 3,
+   "limpo": 0.3,
+   "sobra": 15,
+   "metas_h": 6
+  }
+ },
+ "jogo": "r31: + comissao 10->12->15 (custos [30, 55] h), cota 0.64",
+ "cota_frac": 0.64,
+ "pressa_coroas": false,
+ "upgrades": [
+  {
+   "id": "lupa",
+   "custo": 9,
+   "ganho": 1.02,
+   "moeda": "horas"
+  },
+  {
+   "id": "culpar_gato",
+   "custo": 14,
+   "ganho": 1.04,
+   "moeda": "horas",
+   "requer": [
+    "lupa"
+   ]
+  },
+  {
+   "id": "relogio_bolso",
+   "custo": 20,
+   "ganho": 1.04,
+   "moeda": "horas",
+   "requer": [
+    "culpar_gato"
+   ]
+  },
+  {
+   "id": "letra_dourada",
+   "custo": 27,
+   "ganho": 1.05,
+   "moeda": "horas",
+   "requer": [
+    "relogio_bolso"
+   ]
+  },
+  {
+   "id": "carimbo_ouro",
+   "custo": 36,
+   "ganho": 1.04,
+   "moeda": "horas",
+   "requer": [
+    "letra_dourada"
+   ]
+  },
+  {
+   "id": "contrato_duplo",
+   "custo": 50,
+   "ganho": 1.1,
+   "moeda": "horas",
+   "requer": [
+    "carimbo_ouro"
+   ]
+  },
+  {
+   "id": "cafe",
+   "custo": 7,
+   "ganho": 1.02,
+   "moeda": "horas"
+  },
+  {
+   "id": "rato",
+   "custo": 14,
+   "ganho": 1.03,
+   "moeda": "horas",
+   "requer": [
+    "cafe"
+   ]
+  },
+  {
+   "id": "juninho",
+   "custo": 20,
+   "ganho": 1.03,
+   "moeda": "horas",
+   "requer": [
+    "rato"
+   ]
+  },
+  {
+   "id": "corvo",
+   "custo": 27,
+   "ganho": 1.02,
+   "moeda": "horas",
+   "requer": [
+    "juninho"
+   ]
+  },
+  {
+   "id": "primo",
+   "custo": 34,
+   "ganho": 1.04,
+   "moeda": "horas",
+   "requer": [
+    "corvo"
+   ]
+  },
+  {
+   "id": "lareira",
+   "custo": 45,
+   "ganho": 1.03,
+   "moeda": "horas",
+   "requer": [
+    "primo"
+   ]
+  },
+  {
+   "id": "edna_balde",
+   "custo": 150,
+   "ganho": 1.04,
+   "moeda": "coroas"
+  },
+  {
+   "id": "edna_balde_1",
+   "custo": 300,
+   "ganho": 1.02,
+   "moeda": "coroas",
+   "requer": [
+    "edna_balde"
+   ]
+  },
+  {
+   "id": "edna_balde_2",
+   "custo": 500,
+   "ganho": 1.02,
+   "moeda": "coroas",
+   "requer": [
+    "edna_balde_1"
+   ]
+  },
+  {
+   "id": "edna_carrinho",
+   "custo": 350,
+   "ganho": 1.03,
+   "moeda": "coroas"
+  },
+  {
+   "id": "edna_carrinho_1",
+   "custo": 450,
+   "ganho": 1.01,
+   "moeda": "coroas",
+   "requer": [
+    "edna_carrinho"
+   ]
+  },
+  {
+   "id": "edna_carrinho_2",
+   "custo": 650,
+   "ganho": 1.01,
+   "moeda": "coroas",
+   "requer": [
+    "edna_carrinho_1"
+   ]
+  },
+  {
+   "id": "edna_esfregao_1",
+   "custo": 300,
+   "ganho": 1.04,
+   "moeda": "coroas"
+  },
+  {
+   "id": "edna_esfregao_2",
+   "custo": 600,
+   "ganho": 1.03,
+   "moeda": "coroas",
+   "requer": [
+    "edna_esfregao_1"
+   ]
+  },
+  {
+   "id": "edna_martelo_1",
+   "custo": 350,
+   "ganho": 1.03,
+   "moeda": "coroas"
+  },
+  {
+   "id": "edna_martelo_2",
+   "custo": 650,
+   "ganho": 1.02,
+   "moeda": "coroas",
+   "requer": [
+    "edna_martelo_1"
+   ]
+  },
+  {
+   "id": "edna_fole_1",
+   "custo": 300,
+   "ganho": 1.02,
+   "moeda": "coroas"
+  },
+  {
+   "id": "edna_fole_2",
+   "custo": 550,
+   "ganho": 1.02,
+   "moeda": "coroas",
+   "requer": [
+    "edna_fole_1"
+   ]
+  },
+  {
+   "id": "comissao_12",
+   "custo": 30,
+   "ganho": 1.2,
+   "moeda": "horas"
+  },
+  {
+   "id": "comissao_15",
+   "custo": 55,
+   "ganho": 1.25,
+   "moeda": "horas",
+   "requer": [
+    "comissao_12"
+   ]
+  }
+ ]
+}

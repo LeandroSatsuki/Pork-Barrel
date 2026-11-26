@@ -1,0 +1,1343 @@
+{
+ "dificuldade": 1.3,
+ "_sobre": "Cenário 4, o Porto (r28, conceito/porto-r2.md; entrega 1: P e M). Galpão de duas naves aberto para o mar (nave de carga x -10..-2, nave da carreira x -2..2, z -3..3), varanda de carga sobre o baixio (x -8,5..-3,6, z -5..-3), carreira que desce 0,8 m até a vala (x -2..2, z -3..-7). M: + o cais (x 2..18, z -3..3) e a rua com o portão. O mar fica ao norte (-z): baixio plano em y -1,0 até z -10,5, canal fundo depois, vala do bote sempre com água. A maré (40 s, começa na cheia) muda o alcance e o preço; não tranca nada. A dificuldade 1,3 é provisória (falta medir com o robô).",
+ "id": "porto",
+ "salas": {
+  "armazem": {
+   "montagem": "porto",
+   "nome": "l_sala_armazem",
+   "ret": [
+    -10.0,
+    -3.0,
+    2.0,
+    3.0
+   ],
+   "teto": true,
+   "provas": true,
+   "spawn": [
+    -6.0,
+    0.0,
+    2.2
+   ],
+   "porta_dx": -6.0,
+   "obst": [
+    [
+     [
+      -2.0,
+      -0.3
+     ],
+     0.35
+    ],
+    [
+     [
+      -2.0,
+      2.0
+     ],
+     0.35
+    ],
+    [
+     [
+      -1.5,
+      -1.9
+     ],
+     0.45
+    ],
+    [
+     [
+      -9.3,
+      2.3
+     ],
+     0.55
+    ],
+    [
+     [
+      -9.3,
+      1.3
+     ],
+     0.5
+    ]
+   ],
+   "sem_provas": [
+    [
+     -7.2,
+     1.8,
+     -4.8,
+     3.0
+    ],
+    [
+     -0.6,
+     -3.0,
+     0.6,
+     -2.2
+    ]
+   ],
+   "paredes": {
+    "n": {
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "plano": -3.0,
+     "u": [
+      -9.6,
+      -2.2
+     ],
+     "excl": [
+      [
+       -8.7,
+       -3.5
+      ]
+     ]
+    },
+    "s": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "plano": 3.0,
+     "u": [
+      -9.6,
+      1.6
+     ],
+     "excl": [
+      [
+       -7.3,
+       -4.7
+      ],
+      [
+       -9.6,
+       -8.4
+      ],
+      [
+       -3.6,
+       -2.4
+      ]
+     ]
+    },
+    "o": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "plano": -10.0,
+     "u": [
+      -2.6,
+      2.6
+     ],
+     "excl": [
+      [
+       0.6,
+       2.8
+      ],
+      [
+       -0.6,
+       0.6
+      ]
+     ]
+    },
+    "l": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "plano": 2.0,
+     "u": [
+      -2.6,
+      2.6
+     ],
+     "excl": []
+    }
+   },
+   "marcos": {
+    "breu": [
+     1.3,
+     -5.8
+    ],
+    "varanda": [
+     -6.0,
+     -4.0
+    ]
+   }
+  },
+  "varanda": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_varanda",
+   "ret": [
+    -8.5,
+    -5.0,
+    -3.6,
+    -3.0
+   ],
+   "teto": false,
+   "provas": false,
+   "obst": [
+    [
+     [
+      -7.3,
+      -4.7
+     ],
+     0.3
+    ]
+   ],
+   "paredes": {},
+   "marcos": {}
+  },
+  "carreira": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_carreira",
+   "ret": [
+    -2.0,
+    -7.0,
+    2.0,
+    -3.0
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      1.3,
+      -5.8
+     ],
+     0.55
+    ]
+   ],
+   "sem_provas": [
+    [
+     -2.0,
+     -7.0,
+     2.0,
+     -4.4
+    ]
+   ],
+   "paredes": {},
+   "marcos": {},
+   "sem_objetos": true
+  },
+  "cais": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_cais",
+   "ret": [
+    2.0,
+    -3.0,
+    18.0,
+    3.0
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      6.3,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      7.0,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      7.7,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      9.3,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      10.0,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      10.7,
+      -0.6
+     ],
+     0.35
+    ],
+    [
+     [
+      15.6,
+      -1.9
+     ],
+     0.95
+    ],
+    [
+     [
+      14.6,
+      0.7
+     ],
+     0.6
+    ],
+    [
+     [
+      13.6,
+      0.7
+     ],
+     0.4
+    ],
+    [
+     [
+      15.6,
+      0.7
+     ],
+     0.4
+    ],
+    [
+     [
+      12.6,
+      -1.3
+     ],
+     0.75
+    ],
+    [
+     [
+      11.9,
+      -1.3
+     ],
+     0.45
+    ],
+    [
+     [
+      13.3,
+      -1.3
+     ],
+     0.45
+    ],
+    [
+     [
+      5.2,
+      0.5
+     ],
+     0.75
+    ],
+    [
+     [
+      4.5,
+      0.5
+     ],
+     0.45
+    ],
+    [
+     [
+      5.9,
+      0.5
+     ],
+     0.45
+    ],
+    [
+     [
+      5.6,
+      -2.1
+     ],
+     0.55
+    ],
+    [
+     [
+      11.4,
+      0.6
+     ],
+     0.55
+    ],
+    [
+     [
+      12.0,
+      0.5
+     ],
+     0.45
+    ],
+    [
+     [
+      12.8,
+      0.9
+     ],
+     0.45
+    ],
+    [
+     [
+      3.0,
+      0.7
+     ],
+     0.3
+    ],
+    [
+     [
+      16.9,
+      0.7
+     ],
+     0.3
+    ],
+    [
+     [
+      17.4,
+      -2.3
+     ],
+     0.3
+    ],
+    [
+     [
+      5.0,
+      -2.45
+     ],
+     0.35
+    ],
+    [
+     [
+      9.0,
+      -2.45
+     ],
+     0.35
+    ],
+    [
+     [
+      13.0,
+      -2.45
+     ],
+     0.35
+    ],
+    [
+     [
+      3.5,
+      2.4
+     ],
+     0.6
+    ],
+    [
+     [
+      4.5,
+      2.4
+     ],
+     0.6
+    ],
+    [
+     [
+      5.6,
+      2.4
+     ],
+     0.6
+    ]
+   ],
+   "sem_provas": [
+    [
+     11.0,
+     2.0,
+     13.0,
+     3.0
+    ]
+   ],
+   "paredes": {},
+   "marcos": {
+    "regua_leste": [
+     17.2,
+     -2.6
+    ]
+   }
+  },
+  "fora": {
+   "montagem": "nenhuma",
+   "nome": "l_fora",
+   "ret": [
+    -10.0,
+    3.0,
+    18.0,
+    7.0
+   ],
+   "teto": false,
+   "provas": false,
+   "obst": [],
+   "paredes": {},
+   "marcos": {}
+  }
+ },
+ "portas": [
+  {
+   "a": "armazem",
+   "b": "varanda",
+   "pos": [
+    -6.0,
+    -3.0
+   ],
+   "normal": [
+    0,
+    -1
+   ]
+  },
+  {
+   "a": "armazem",
+   "b": "carreira",
+   "pos": [
+    0.0,
+    -3.0
+   ],
+   "normal": [
+    0,
+    -1
+   ]
+  },
+  {
+   "a": "armazem",
+   "b": "fora",
+   "pos": [
+    -6.0,
+    3.0
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "a": "armazem",
+   "b": "cais",
+   "pos": [
+    2.0,
+    -1.9
+   ],
+   "normal": [
+    1,
+    0
+   ]
+  },
+  {
+   "a": "cais",
+   "b": "fora",
+   "pos": [
+    12.0,
+    3.0
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  }
+ ],
+ "mobilia": {
+  "armazem_p": {
+   "estante_off": [
+    -1.0,
+    0.0,
+    2.8
+   ],
+   "painel_off": [
+    -4.7,
+    0.0,
+    0.0
+   ],
+   "obst": {
+    "armazem": [
+     [
+      [
+       1.6,
+       1.4
+      ],
+      0.55
+     ]
+    ]
+   },
+   "excl": {
+    "l": [
+     [
+      0.2,
+      2.6
+     ]
+    ],
+    "n": [
+     [
+      -3.7,
+      -2.0
+     ]
+    ]
+   }
+  },
+  "armazem_m": {
+   "estante_off": [
+    -1.0,
+    0.0,
+    2.8
+   ],
+   "painel_off": [
+    -4.7,
+    0.0,
+    0.0
+   ],
+   "obst": {
+    "armazem": [
+     [
+      [
+       1.6,
+       1.4
+      ],
+      0.55
+     ]
+    ]
+   },
+   "excl": {
+    "l": [
+     [
+      -3.0,
+      -0.6
+     ],
+     [
+      0.2,
+      2.6
+     ]
+    ],
+    "n": [
+     [
+      -3.7,
+      -2.0
+     ]
+    ]
+   }
+  }
+ },
+ "tamanhos": {
+  "P": {
+   "salas": [
+    "armazem",
+    "varanda",
+    "carreira",
+    "fora"
+   ],
+   "carroca": [
+    -6.0,
+    0.0,
+    5.5
+   ],
+   "mobilia": "armazem_p",
+   "trilha_roubo": [
+    [
+     -6.0,
+     2.4
+    ],
+    [
+     -5.2,
+     1.4
+    ],
+    [
+     -4.0,
+     0.6
+    ],
+    [
+     -3.0,
+     -0.4
+    ],
+    [
+     -1.0,
+     -0.9
+    ],
+    [
+     0.6,
+     -1.8
+    ],
+    [
+     -7.6,
+     0.2
+    ],
+    [
+     -8.6,
+     -1.6
+    ]
+   ],
+   "luz": "verao",
+   "devolucao": [
+    [
+     -7.9,
+     -4.45
+    ],
+    [
+     1.55,
+     -3.7
+    ]
+   ]
+  },
+  "M": {
+   "salas": [
+    "armazem",
+    "varanda",
+    "carreira",
+    "cais",
+    "fora"
+   ],
+   "carroca": [
+    -6.0,
+    0.0,
+    5.5
+   ],
+   "mobilia": "armazem_m",
+   "trilha_roubo": [
+    [
+     -6.0,
+     2.4
+    ],
+    [
+     -4.0,
+     0.6
+    ],
+    [
+     -1.0,
+     -0.9
+    ],
+    [
+     3.0,
+     -1.6
+    ],
+    [
+     5.0,
+     0.6
+    ],
+    [
+     8.5,
+     0.4
+    ],
+    [
+     12.0,
+     1.6
+    ],
+    [
+     16.0,
+     0.8
+    ]
+   ],
+   "luz": "verao",
+   "devolucao": [
+    [
+     -7.9,
+     -4.45
+    ],
+    [
+     1.55,
+     -3.7
+    ],
+    [
+     4.0,
+     -2.45
+    ],
+    [
+     16.8,
+     -2.45
+    ]
+   ]
+  }
+ },
+ "rampas": [
+  {
+   "ret": [
+    -2.0,
+    -7.0,
+    2.0,
+    -3.0
+   ],
+   "z0": -3.0,
+   "y0": 0.0,
+   "z1": -7.0,
+   "y1": -0.8
+  }
+ ],
+ "mare": {
+  "_sobre": "Linha da costa em z -3 (exceto a varanda e a carreira). Baixio plano em y -1,0 até z -10,5; depois o canal fundo. A vala do bote fica sempre com água. Valores de tempo e nível em feel.gd (mare_*).",
+  "borda_z": -3.0,
+  "canal_z": -10.5,
+  "vala": [
+   -0.6,
+   -10.5,
+   0.6,
+   -7.0
+  ],
+  "x": [
+   -10.0,
+   30.0
+  ],
+  "submerso": [
+   [
+    -2.0,
+    -7.0,
+    2.0,
+    -4.6
+   ]
+  ],
+  "caldeira": [
+   1.3,
+   0.3,
+   -5.8
+  ]
+ },
+ "densidade": {
+  "_sobre": "porto-r2 §11: kit do acontecimento em fração (P / M / G) para ~12 / ~15 provas contando as 3–4 do Porto",
+  "mancha": [
+   0.4,
+   0.5,
+   0.25
+  ],
+  "resto": [
+   0.7,
+   0.38,
+   0.45
+  ],
+  "guardar": [
+   0.4,
+   0.55,
+   0.25
+  ],
+  "queimar": [
+   1.0,
+   1.0,
+   0.5
+  ]
+ },
+ "trocar_danos": {
+  "p_dano_mesa": {
+   "nome": "p_dano_banca",
+   "cor": [
+    0.42,
+    0.46,
+    0.44
+   ],
+   "modelo": "res://assets/modelos/porto/dano_banca.glb"
+  },
+  "p_dano_cadeira": {
+   "nome": "p_dano_barril",
+   "cor": [
+    0.4,
+    0.28,
+    0.18
+   ],
+   "modelo": "res://assets/modelos/porto/dano_barril.glb"
+  },
+  "p_dano_gaveta": {
+   "nome": "p_dano_arca",
+   "cor": [
+    0.3,
+    0.36,
+    0.38
+   ],
+   "modelo": "res://assets/modelos/porto/dano_arca.glb"
+  },
+  "p_dano_cofre": {
+   "nome": "p_dano_cofre_alfandega",
+   "cor": [
+    0.3,
+    0.31,
+    0.33
+   ],
+   "modelo": "res://assets/modelos/porto/dano_cofre_alfandega.glb"
+  },
+  "p_dano_porta": {
+   "nome": "p_dano_portinhola",
+   "cor": [
+    0.16,
+    0.33,
+    0.38
+   ],
+   "modelo": "res://assets/modelos/porto/dano_portinhola.glb"
+  },
+  "p_dano_prateleira": {
+   "nome": "p_dano_estrado",
+   "cor": [
+    0.45,
+    0.45,
+    0.42
+   ],
+   "modelo": "res://assets/modelos/porto/dano_estrado.glb"
+  },
+  "p_dano_degrau": {
+   "nome": "p_dano_tabua",
+   "cor": [
+    0.45,
+    0.45,
+    0.42
+   ],
+   "modelo": "res://assets/modelos/porto/dano_tabua.glb"
+  }
+ },
+ "ancoras": {
+  "mesa": [
+   {
+    "parede": [
+     -10.0,
+     -1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -10.0,
+     0.2
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.2,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -0.8,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     6.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   },
+   {
+    "parede": [
+     15.5,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   }
+  ],
+  "cadeira": [
+   {
+    "junto": "mesa"
+   },
+   {
+    "parede": [
+     -8.8,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     9.0,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   }
+  ],
+  "gaveta": [
+   {
+    "parede": [
+     -10.0,
+     -2.2
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -2.4,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -9.0,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     14.2,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "parede": [
+     -10.0,
+     1.0
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -1.5,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -2.8,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     16.5,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   }
+  ],
+  "bote": [
+   {
+    "pos": [
+     -1.25,
+     0.25,
+     -5.2
+    ],
+    "rot": 0.0,
+    "suporte": [
+     -1.25,
+     -0.45,
+     -5.2
+    ]
+   }
+  ],
+  "grade_varanda": [
+   {
+    "pos": [
+     -6.05,
+     1.1,
+     -3.0
+    ],
+    "rot": 0.0,
+    "suporte": [
+     -6.05,
+     1.1,
+     -3.0
+    ]
+   }
+  ],
+  "_r29": "mesa (6,0→6,9) e gaveta (5,0→14,2) do cais saíram de trás da caixa da banca de peixe (x 3..6): a prova ficava escondida"
+ },
+ "_sobre_ancoras": "Danos de chão presos à parede do armazém ou à cerca do cais. O bote fica na carreira; a grade fecha o vão da varanda (M).",
+ "ambiente": [
+  {
+   "tipo": "dano",
+   "nome": "p_dano_grade_varanda",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "tam": [
+    4.7,
+    2.2,
+    0.14
+   ],
+   "face": "frente"
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_lampiao",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "parede": true
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_bote",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    1.1,
+    0.5,
+    2.4
+   ]
+  },
+  {
+   "tipo": "mancha",
+   "nome": "p_mancha_vinho_porto",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.7,
+    0.55
+   ],
+   "sala": "armazem",
+   "cor": [
+    0.56,
+    0.12,
+    0.23
+   ],
+   "decal": "res://assets/modelos/porto/provas/mancha_vinho.png"
+  },
+  {
+   "tipo": "mancha",
+   "nome": "p_mancha_maresia",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.8,
+    0.6
+   ],
+   "pos": [
+    0.6,
+    -0.5,
+    -5.4
+   ],
+   "cor": [
+    0.1,
+    0.2,
+    0.13
+   ],
+   "_sobre_decal": "r32b (N3): o decalque mancha_maresia.png lia como pontilhado amarelo na carreira; volta a alga escura do r30"
+  },
+  {
+   "tipo": "queimar",
+   "nome": "p_queimar_estopa",
+   "n": [
+    2,
+    1,
+    1
+   ],
+   "tam": [
+    0.35,
+    0.12,
+    0.25
+   ],
+   "sala": "armazem",
+   "cor": [
+    0.2,
+    0.17,
+    0.13
+   ],
+   "modelo": "porto/prova_estopa",
+   "tam_modelo": [
+    0.38,
+    0.12,
+    0.29
+   ],
+   "_sobre_variantes": "r32 (arte r4): o lixo de fogo do Porto sorteia estopa, rede podre, corda alcatroada ou caixote quebrado; as provas de fogo do acontecimento (escama, pe de cabra, carta) continuam as do kit",
+   "variantes": [
+    {
+     "nome": "p_queimar_estopa",
+     "modelo": "porto/prova_estopa",
+     "tam_modelo": [
+      0.38,
+      0.12,
+      0.29
+     ],
+     "cor": [
+      0.2,
+      0.17,
+      0.13
+     ]
+    },
+    {
+     "nome": "p_queimar_rede_podre",
+     "modelo": "porto/prova_rede_podre",
+     "tam_modelo": [
+      0.44,
+      0.23,
+      0.35
+     ],
+     "cor": [
+      0.2,
+      0.24,
+      0.18
+     ]
+    },
+    {
+     "nome": "p_queimar_corda_breu",
+     "modelo": "porto/prova_corda_alcatroada",
+     "tam_modelo": [
+      0.49,
+      0.17,
+      0.34
+     ],
+     "cor": [
+      0.12,
+      0.1,
+      0.09
+     ]
+    },
+    {
+     "nome": "p_queimar_caixote",
+     "modelo": "porto/prova_caixote_quebrado",
+     "tam_modelo": [
+      0.49,
+      0.31,
+      0.38
+     ],
+     "cor": [
+      0.45,
+      0.33,
+      0.22
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "resto",
+   "nome": "p_resto_espinha",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "tam": [
+    0.4,
+    0.06,
+    0.12
+   ],
+   "sala": "cais",
+   "cor": [
+    0.85,
+    0.82,
+    0.72
+   ],
+   "modelo": "porto/prova_espinha",
+   "tam_modelo": [
+    0.44,
+    0.05,
+    0.13
+   ]
+  }
+ ],
+ "pecas": {
+  "_sobre": "Greybox: só a mobília de guardar e a carroça já têm arte (as mesmas da Forja). As 14 peças do Porto são caixas até a arte chegar.",
+  "carroca": "res://assets/modelos/guardar/carroca.glb",
+  "estante": "res://assets/modelos/guardar/estante.glb",
+  "painel": "res://assets/modelos/guardar/painel_ferramentas.glb"
+ },
+ "paredes_recuo": 0.15,
+ "densidade_roubo": {
+  "_sobre": "r32: o roubo M nao tem restos: com a base acabava em 56% do relogio, com guardar .95 em 99%, com .7 em 86%; P igual a base",
+  "mancha": [
+   0.4,
+   0.85,
+   0.25
+  ],
+  "guardar": [
+   0.4,
+   0.6,
+   0.25
+  ]
+ },
+ "densidade_dragao": {
+  "_sobre": "r32/r32b: o dragao M passava de 85% do relogio; menos restos e manchas so no dragao M",
+  "resto": [
+   0.7,
+   0.3,
+   0.45
+  ],
+  "mancha": [
+   0.4,
+   0.4,
+   0.25
+  ]
+ },
+ "_sobre_janelas": "r32 (P26): as janelas (s em x -9 e -3; o em z 0) ficam fora das provas de parede",
+ "densidade_slime": {
+  "_sobre": "r32b: o slime M passava de 85% do relogio; menos manchas e restos so no slime M",
+  "resto": [
+   0.7,
+   0.3,
+   0.45
+  ],
+  "mancha": [
+   0.4,
+   0.35,
+   0.25
+  ]
+ }
+}

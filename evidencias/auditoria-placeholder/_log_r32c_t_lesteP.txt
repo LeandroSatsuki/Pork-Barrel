@@ -1,0 +1,27 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r32b
+COTA semana=1 soma_pedidos=1733 frac=0.64 cota=1109
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=0 sinistro=slime tamanho=P seed=1 pedido=450 provas=14 tempo=100 cenario=porto segurado=ulrich
+CONTAGEM {"dano":3,"goteira":1,"grudado":1,"guardar":1,"mancha":4,"queimar":2,"resto":3} pregos=[4, 4, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+LAB artefato inicial (0.614805, 0.239, 1.478327) sala=armazem
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=slime tamanho=P provas=14 pedido=450 tempo=100 seed=1
+TELA local t=3.78 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LabProbe: 17 passos concluídos em 4.87 s
+LabProbe: concluído em 5.38 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r32c_t_lesteP\f.png
+54 frames at 10 FPS (movie length: 00:00:05:04), recorded in 00:00:06 (83% of real-time speed).
+CPU render time: 0.66 seconds (average: 12.26 ms/frame)
+GPU render time: 0.54 seconds (average: 9.96 ms/frame)
+Encoding time: 1.07 seconds (average: 19.88 ms/frame)
+--------------------------------------------------------------------------------

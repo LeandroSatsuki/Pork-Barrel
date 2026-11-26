@@ -26,3 +26,8 @@ Meta do dono (D032): **4 a 5 cenários, cada um com salas que escalam.** O contr
 **Regra do lugar (dono, 24/11):** cenário novo não é reskin. Cada um tem uma ideia de espaço que muda a estratégia de limpar: Forja = um ponto (a fornalha); Moinho = uma linha d'água (proposta em `conceito/moinho-r2.md`); Torre = andares; Porto = o mar inteiro é o ralo. Onde se queima, o formato das salas e a volta mudam a cada cenário. Fornalha só onde faz sentido.
 
 **Regra (rodada com o dono):** cada cenário novo passa por você jogando antes de começar o próximo.
+
+## Fase secreta: o quarto do Barão (D064, no escopo, depois dos 5 cenários)
+- O Barão abre um chamado "urgente e confidencial" de um sinistro no próprio quarto. Não houve sinistro: o quarto está bagunçado e ele quer que alguém arrume.
+- Uma sala só, com os mesmos verbos (guardar, jogar fora, esfregar, queimar) aplicados a coisas inusitadas dele, como a cueca freada. Humor de lógica de empresa (D059): o laudo trata a bagunça como sinistro.
+- Ideias para amarrar depois: abre por uma carta lacrada (Ordens do Barão) ou por um conjunto completo de Achados e Perdidos; pode guardar um colecionável escondido.

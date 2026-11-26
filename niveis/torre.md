@@ -274,3 +274,43 @@ Só o G mudou. P, M, tempos e espiral ficaram iguais, e as contagens do P e do M
 
 - **G:** os 3 fecham pelo sino, sem quebrar. O dragão e o slime ficam na faixa; o roubo passa 2 pontos (87%). Sobram de 3 a 6 provas, a maioria em canteiros que dormiam.
 - **Logs:** `r22-logs/` e `r22b-logs/`. Forja roubo G e Moinho slime P: 0 erros.
+
+## r23: pulo, consertos no lugar, jardim no pátio, Observatório e arte r3
+- **Pulo (D045):** espaço, 0,5 m (0,25 m com o artefato), coyote e buffer de 0,1 s, sem pulo duplo.
+  - Medido: 0,54 m de altura e 0,43 s no ar; sobe num caixote de 0,45 m e sai do outro lado (`r23-logs/pulo.log`).
+  - Change Request no FEEL.md.
+- **Consertos no lugar (D046):**
+  - Cada dano de chão nasce num ponto de ancoragem do cenário (`ancoras` no JSON): encostado na parede, ao lado da mesa (a cadeira), no pé da escada (degrau) ou no parapeito do poço (aro). Sem ponto livre, não nasce. O dano de parede sem vão também não nasce mais (antes caía solto num ponto fixo).
+  - Na Torre, `trocar_danos` muda madeira por pedra, latão e ferro: aro de latão, grade, baú, cofre e dobradiça de ferro, suporte de latão, degrau de pedra.
+  - Teste `danos_ancorados`: 3 cenários × P/M/G × 12 sementes, 284 danos, nenhum a mais de 0,3 m do suporte (o pior: 0,12 m, a pá do moinho).
+- **Jardim no pátio (D048):**
+  - pátio murado de 10,4 × 11,4 m ao pé da torre, pela porta;
+  - o Relógio de Flores é o mesmo (as regras não mudaram), levado por um pivô para (0, 11) com giro de 124°;
+  - a erva daninha nasce no jardim; a calha termina no pátio;
+  - a carroça do G fica no pátio, em (3,8; 6,1).
+- **Observatório (8 m):** telescópio, mesa de cartas, suporte de lentes e astrolábio. Provas: carta estelar e lente (guardar) e poeira de estrela (esfregar).
+- **Crítica r22, os itens do programador:**
+  - **z-fighting:** de 776 para 130 pares (a malha do `_arco` não passa da corda, e os segmentos alternados ficam 4 mm acima). O resto é pequeno, menos de 0,02 m². `r23-logs/zfight_depois.json`;
+  - **paredes invisíveis:** mureta visível na espiral, nos patamares da galeria e na borda do laboratório; a régua de madeira saiu;
+  - **telescópio duplicado:** corrigido;
+  - **vaga-lumes e poeira:** somem perto da câmera.
+- **Arte r3 montada:**
+  - espiral com mureta e enchimento sob o 1º trecho;
+  - `piso_terreo`, as 3 lajes, `bau_ferro` no lugar do barril, `relogio_sol`;
+  - pátio: chão, canteiros, sebes e portões;
+  - `mesa_cartas`, `suporte_lentes`, `astrolabio`, `lente`, `carta_estelar`.
+  - Ficou de fora:
+    - `escadinha_atalho`: a forma não cabe na rampa;
+    - estantes de pedra: as classes dos lugares não batem com a guarda da Torre;
+    - o enchimento sob os 2 trechos de cima, que fecharia o térreo e a galeria.
+
+### Robô r23 (0 erros)
+| | P (100 s) | M (140 s) | G (180 s) |
+|---|---|---|---|
+| dragão | 72,0 s (72%) | 114,2 s (82%) | relógio, 8–9 restantes |
+| roubo | 89,5 s (89%) | 116,0 s (83%) | 136,6 s (76%) / 143,7 s (80%) com a arte r3 |
+| slime | 96,8 s (97%) | 93,9 s (67%), quebrou | 131,5 s (73%) / 153,6 s (85%) com a arte r3 |
+
+- **Forja:** 0 erros nos 9 casos.
+- **Moinho:** 0 erros nos 9. Corrigido: o robô ia para o mezanino para consertar a goteira do teto do celeiro.
+- **Aberto:** no M e no G, o artefato jogado contra a parede a 6 m/s não quebrou no teste `artefato_jogado` (só bateu a 2,7 m/s). No P quebra. Fica para investigar.

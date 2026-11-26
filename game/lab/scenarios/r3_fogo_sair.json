@@ -31,6 +31,9 @@
    "frames": 6
   },
   {
+   "wait": 0.12
+  },
+  {
    "button": "left",
    "hold": 0.05
   },
@@ -102,6 +105,9 @@
    "frames": 6
   },
   {
+   "wait": 0.12
+  },
+  {
    "button": "left",
    "hold": 0.05
   },
@@ -111,6 +117,186 @@
   {
    "aim": "fogo",
    "frames": 4
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
   },
   {
    "button": "left",

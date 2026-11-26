@@ -31,6 +31,8 @@ func _ready() -> void:
 	sons["sino"] = _wav(_sino())
 	sons["gota"] = _wav(_varre(1400.0, 500.0, 0.12, 0.3))
 	sons["pegar"] = _wav(_varre(300.0, 700.0, 0.06, 0.3))
+	sons["estalo"] = _wav(_varre(180.0, 1500.0, 0.07, 0.4))   # r30: o "pop" do grude arrancado
+	sons["grude"] = _wav(_varre(220.0, 480.0, 0.09, 0.22))    # r30: chiclete esticando (o tom sobe com o progresso)
 	sons["soltar"] = _wav(_varre(600.0, 250.0, 0.08, 0.25))
 	sons["arremesso"] = _wav(_ruido(0.12, 0.25, 0.25))
 	sons["erro"] = _wav(_tom(180.0, 0.15, 1, 0.3))

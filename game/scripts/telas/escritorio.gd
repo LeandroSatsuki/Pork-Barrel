@@ -113,13 +113,13 @@ func _moveis() -> void:
 	# capítulo, logo abaixo, em texto claro com sombra
 	UI.txt(Jogo.capitulo_txt(), "Claro12", Vector2(10, 72), palco)
 	# a meta do Barão: bilhete preso com o carimbo PB
-	var meta := _papel(Rect2(168, 6, 128, 40))
+	var meta := _papel(Rect2(168, 6, 150, 40))   # r26: 22 px a mais, para a cota de 4 dígitos não ficar sob o brasão
 	_meta = meta
 	UI.txt(Txt.t("meta"), "Display20", Vector2(8, 2), meta)
-	var mv := UI.txt("%d/%d" % [Jogo.total_semana(), Jogo.cota], "Display20", Vector2(8, 18), meta)
+	var mv := UI.caber_em(UI.txt("%d/%d" % [Jogo.total_semana(), Jogo.cota], "Display20", Vector2(8, 18), meta), 104)
 	mv.add_theme_color_override("font_color", UI.cor("gosma_2") if Jogo.total_semana() >= Jogo.cota else UI.cor("tinta"))
-	UI.img("brasao", Vector2(90, 2), meta)
-	UI.img("pino", Vector2(60, -4), meta)
+	UI.img("brasao", Vector2(112, 2), meta)
+	UI.img("pino", Vector2(71, -4), meta)
 	meta.mouse_filter = Control.MOUSE_FILTER_PASS
 	UI.dica(meta, Txt.t("d_cota_t"), Txt.t("d_cota"))
 	# cofrinho de porco com as economias
@@ -153,6 +153,53 @@ func _moveis() -> void:
 		qi.modulate = Color.WHITE
 		q.position.y = 6)
 	UI.dica(q, Txt.t("d_quadro_t"), Txt.t("d_quadro"))
+	# r25 (D057/D058): o Armário de Equipamentos (loja de ferramentas). Botão provisório (D056), sem arte
+	var ba := UI.botao(Txt.t("armario_placa"), func() -> void:
+		if not _indo:
+			Jogo.ir("armario"), 8)
+	ba.name = "Armario"
+	ba.position = Vector2(436, 8)
+	ba.size = Vector2(92, 24)
+	palco.add_child(ba)
+	ba.reset_size()
+	ba.position.x = 562 - ba.size.x   # r27: "VENDA DA EDNA" é mais largo; encosta no quadro
+	# r27 (D060): as metas do Coach Max; botão provisório
+	var bc := UI.botao(Txt.t("coach_placa"), func() -> void:
+		if not _indo:
+			Jogo.ir("coach"), 8)
+	bc.name = "Coach"
+	palco.add_child(bc)
+	bc.reset_size()
+	bc.position = Vector2(ba.position.x - bc.size.x - 6, 8)
+	# r27: o banco de horas aparece no escritório (nunca no HUD da fase)
+	var bh := _papel(Rect2(430, 322, 110, 32))
+	bh.name = "BancoHoras"
+	UI.img("relogio16", Vector2(4, 8), bh)
+	var bv := UI.txt(Txt.t("banco_v", Jogo.horas), "Display20", Vector2(22, 6), bh)
+	bv.size = Vector2(84, 20)
+	bv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	bh.mouse_filter = Control.MOUSE_FILTER_PASS
+	UI.dica(bh, Txt.t("d_horas_t"), Txt.t("d_horas"))
+	# r27: o Coach reporta a fatia das metas e os 100% (painel liso; clique fecha)
+	if not Jogo.coach_relato.is_empty():
+		var pr := UI.painel(Color("#16202a"), Color("#5a7088"))
+		pr.name = "RelatoCoach"
+		pr.position = Vector2(150, 50)
+		pr.custom_minimum_size = Vector2(340, 0)
+		pr.mouse_filter = Control.MOUSE_FILTER_STOP
+		var vr := VBoxContainer.new()
+		pr.add_child(vr)
+		for linha: String in Jogo.coach_relato:
+			var l := UI.label(linha, 8, Color("#e8e0d0"))
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(324, 0)
+			vr.add_child(l)
+		palco.add_child(pr)
+		pr.z_index = 20
+		Jogo.coach_relato.clear()
+		pr.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+				pr.queue_free())
 
 
 # ---------- r4: a mesa com 2 contratos (o 2º é arriscado) ----------
@@ -161,27 +208,28 @@ func _montar_mesa() -> void:
 	_mesa.size = Vector2(640, 360)
 	_mesa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	palco.add_child(_mesa)
-	var t := UI.txt(Txt.t("mesa_escolha"), "Claro20Ouro", Vector2(0, 88), _mesa)
+	var t := UI.txt(Txt.t("mesa_escolha"), "Claro20Ouro", Vector2(0, 86), _mesa)
 	t.size = Vector2(640, 20)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# r13: cartões maiores, retos (texto nítido), ocupando a mesa; a "bagunça" é só um degrau de altura
 	var ops := Jogo.contratos_da_mesa()
-	var w := 196 if ops.size() <= 2 else 180
-	var gap := 24 if ops.size() <= 2 else 10
+	# r25 (M1): 3 chamados (4 com o Contrato Duplo)
+	var w := 196 if ops.size() <= 2 else (180 if ops.size() == 3 else 154)   # r26: 154 cabe o ARRISCADO a 16 px
+	var gap := 24 if ops.size() <= 2 else (10 if ops.size() == 3 else 4)
 	var x0 := int((640 - ops.size() * w - (ops.size() - 1) * gap) / 2)
 	for i in ops.size():
-		_cartao_mesa(ops[i], i, Vector2(x0 + i * (w + gap), 114 + (3 if i % 2 else 0)), w)
+		_cartao_mesa(ops[i], i, Vector2(x0 + i * (w + gap), 108 + (3 if i % 2 else 0)), w)
 
 
 func _cartao_mesa(cc: Dictionary, i: int, pos: Vector2, w := 196) -> void:
-	var h := 176
+	var h := 206   # r25: + a linha do lugar (cenário) do chamado e a do carimbo de arriscado
 	var card := _papel(Rect2(pos, Vector2(w, h)), Color(0, 0, 0, 0), _mesa)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var sin: String = cc["sinistro"]
 	# topo: ícone + acontecimento + brasão
 	UI.img(ICONE_EVENTO.get(sin, "mancha16"), Vector2(8, 14), card)
-	UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(28, 6), card)   # o til do DRAGÃO cabe dentro do papel
+	UI.caber_em(UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(28, 6), card), w - 28 - 42)   # r23c: até o brasão
 	UI.img("brasao", Vector2(w - 40, 4), card)
 	var y := 38
 	if cc.get("duplo", false):
@@ -192,19 +240,34 @@ func _cartao_mesa(cc: Dictionary, i: int, pos: Vector2, w := 196) -> void:
 	# motivo: 2 linhas em Pixelify 12 (tamanho em que o traço fica de 1 px)
 	var mot := UI.txt(Txt.t("mot_%s_%d" % [sin, cc["motivo"]]), "Texto12Fraco", Vector2(8, y), card)
 	mot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	mot.max_lines_visible = 1 if cc.get("duplo", false) else 2
+	mot.max_lines_visible = 1   # r26: a 2ª linha agora é do ataque
 	mot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	mot.custom_minimum_size = Vector2(w - 16, 0)
-	mot.size = Vector2(w - 16, 30)
-	_clausulas(card, Vector2(8, 70), w - 16, 1)
+	mot.size = Vector2(w - 16, 12)
+	# r26 (D055): na ficha, o lugar do motivo vai para o que o ataque exige (por enquanto, o que o gerador já faz).
+	# O motivo continua no contrato aberto, na fala do segurado.
+	mot.visible = false
+	var ex := UI.txt(Txt.t("exige_" + sin), "Texto12", Vector2(8, y), card)
+	ex.name = "Ataque"
+	ex.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ex.max_lines_visible = 2 if cc.get("duplo", false) else 3
+	ex.custom_minimum_size = Vector2(w - 16, 0)
+	ex.size = Vector2(w - 16, 30)
+	ex.add_theme_constant_override("line_spacing", 1)
+	ex.add_theme_color_override("font_color", UI.cor("cera_2"))
+	if sin == "slime" or str(cc.get("sinistro2", "")) == "slime":
+		# r30 (CR-06): os 2 caminhos do Grudado na ficha (esfregar a poça ou arrancar)
+		UI.img("esfregar16", Vector2(w - 44, 54), card)
+		UI.img("puxar16", Vector2(w - 26, 54), card)
+	_clausulas(card, Vector2(8, 72), w - 16, 1)
 	# números: valor grande, tempo e tamanho
-	UI.img("moeda16", Vector2(8, 84), card)
-	UI.txt(str(cc["pedido"]), "Display30", Vector2(28, 70), card)
-	UI.img("relogio16", Vector2(8, 112), card)
-	UI.txt(UI.mmss(cc["tempo"]), "Display20", Vector2(28, 104), card)
+	UI.img("moeda16", Vector2(8, 88), card)   # r26: a linha de números desce 4 px (o ataque tem até 3 linhas)
+	UI.caber_em(UI.txt(str(int(cc["pedido"]) * Jogo.EMPRESA_X), "Display30", Vector2(28, 74), card), w - 36)   # r27: valor da empresa
+	UI.img("relogio16", Vector2(8, 114), card)
+	UI.txt(UI.mmss(cc["tempo"]), "Display20", Vector2(28, 106), card)
 	var tam: String = (Txt.lista("tam_letra") as Array)[clampi(int(cc["dia"]), 0, 2)]
-	UI.img("sala16", Vector2(86, 112), card)
-	UI.txt(tam, "Display20", Vector2(106, 104), card)
+	UI.img("sala16", Vector2(86, 114), card)
+	UI.txt(tam, "Display20", Vector2(106, 106), card)
 	if cc.get("arriscado", false):
 		# carimbo reto (texto pixel não gira): moldura dupla em cera
 		var cb := PanelContainer.new()
@@ -213,24 +276,34 @@ func _cartao_mesa(cc: Dictionary, i: int, pos: Vector2, w := 196) -> void:
 		sb.bg_color = Color(0, 0, 0, 0)
 		sb.border_color = UI.cor("cera_2")
 		sb.set_border_width_all(2)
-		sb.content_margin_left = 5
-		sb.content_margin_right = 5
+		sb.content_margin_left = 5 if w > 160 else 1
+		sb.content_margin_right = 5 if w > 160 else 1
 		sb.content_margin_top = 0
 		sb.content_margin_bottom = 1
 		cb.add_theme_stylebox_override("panel", sb)
-		cb.add_child(UI.txt(Txt.t("arriscado"), "Display20Cera"))
+		# r26: o carimbo tem linha própria, então volta aos 16 px (a 8 px ficava ilegível)
+		var la := UI.txt(Txt.t("arriscado"), "Display20Cera")
+		la.add_theme_font_size_override("font_size", 16)
+		cb.add_child(UI.encolher(la, w - 8.0))
 		card.add_child(cb)
 		cb.reset_size()
-		cb.position = Vector2(w - int(cb.size.x) - 8, 76)
+		cb.position = Vector2(maxi(2, w - int(cb.size.x) - 8), 144)   # r25: numa linha própria (não cobre o pedido)
 		UI.dica(card, Txt.t("arriscado"), Txt.t("arriscado_d"))
 	# as 5 ações (as ausentes apagadas), legíveis a 1x
 	var n := Gerador.acoes(cc)
 	var mapa := {"esfregar": "esfregar", "consertar": "consertar", "guardar": "guardar", "queimar": "queimar", "levar": "levar"}
-	var ix := int((w - 5 * 34) / 2)
+	var passo := mini(34, int((w - 8) / 5))
+	var ix := int((w - 5 * passo) / 2)
 	for k in ACOES.size():
 		var a: String = ACOES[k]
 		var tem := n.has(a)
-		UI.img(mapa[a] if tem else a + "_silhueta", Vector2(ix + k * 34, h - 42), card)
+		UI.img(mapa[a] if tem else a + "_silhueta", Vector2(ix + k * passo, h - 42), card)
+	# r25 (M1): o lugar do chamado (os cenários abertos continuam na mesa)
+	var cen := str(cc.get("cenario", "forja"))
+	var lc := UI.txt(Txt.t("local_" + cen).to_upper(), "Texto10", Vector2(8, 130), card)
+	lc.name = "Lugar"
+	lc.size = Vector2(w - 16, 10)
+	lc.clip_text = true
 	card.mouse_entered.connect(func() -> void: card.position.y = pos.y - 2)
 	card.mouse_exited.connect(func() -> void: card.position.y = pos.y)
 	card.gui_input.connect(func(ev: InputEvent) -> void:
@@ -297,7 +370,7 @@ func _contrato() -> void:
 	emp.size = Vector2(W - 28, 12)
 	var sin: String = c["sinistro"]
 	UI.img(ICONE_EVENTO.get(sin, "mancha16"), Vector2(X + 14, Y + 15), _pc)
-	UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(X + 34, Y + 4), _pc)
+	UI.caber_em(UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(X + 34, Y + 4), _pc), W - 34 - 50)   # r23c: até o brasão
 	var mt := UI.txt(Txt.t("mot_%s_%d" % [sin, c["motivo"]]), "Texto12Fraco", Vector2(X + 14, Y + 37), _pc)
 	mt.size = Vector2(W - 64, 14)
 	mt.clip_text = true
@@ -314,7 +387,7 @@ func _contrato() -> void:
 	UI.txt(seg[0], "Display20", Vector2(X + 92, Y + 58), _pc)
 	UI.txt(seg[1] if seg.size() > 1 else "", "Texto10Fraco", Vector2(X + 92, Y + 79), _pc)
 	# números ao lado do retrato
-	_stat("moeda16", Vector2(X + 92, Y + 96), str(c["pedido"]), "Display30", Txt.t("d_valor_t"), Txt.t("d_valor"))
+	_stat("moeda16", Vector2(X + 92, Y + 96), str(int(c["pedido"]) * Jogo.EMPRESA_X), "Display30", Txt.t("d_valor_t"), Txt.t("d_valor"))
 	_stat("relogio16", Vector2(X + 92, Y + 124), UI.mmss(c["tempo"]), "Display20", Txt.t("d_tempo_t"), Txt.t("d_tempo", UI.mmss(c["tempo"])))
 	var tam: String = (Txt.lista("tam_letra") as Array)[clampi(int(c["dia"]), 0, 2)]
 	_stat("sala16", Vector2(X + 160, Y + 124), tam, "Display20", Txt.t("d_sala_t", tam), Txt.t("d_sala"))
@@ -739,7 +812,8 @@ func _quebrar_selo() -> void:
 	ida.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ida.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(ida)
-	var lt := UI.txt(Txt.t("indo"), "Claro30", Vector2.ZERO, ida)
+	# r26: com os chamados em lugares diferentes, a ida diz o lugar do contrato (antes era sempre "A Forja...")
+	var lt := UI.txt(Txt.t("local_" + str(c.get("cenario", "forja"))) + "...", "Claro30", Vector2.ZERO, ida)
 	lt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	lt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lt.grow_horizontal = Control.GROW_DIRECTION_BOTH

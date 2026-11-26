@@ -1,0 +1,470 @@
+{
+ "dano_aro": {
+  "triangulos": 500,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 4
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 15
+   },
+   "prego_0": {
+    "pos": [
+     0.02,
+     0.41,
+     0.27
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.02,
+     0.41,
+     -0.27
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "dano_bau": {
+  "triangulos": 444,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 3
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 4
+   },
+   "prego_0": {
+    "pos": [
+     -0.24,
+     0.33,
+     -0.2
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.24,
+     0.33,
+     -0.2
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "dano_degrau_pedra": {
+  "triangulos": 108,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 3
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 3
+   },
+   "prego_0": {
+    "pos": [
+     -0.12,
+     0.11,
+     -0.015
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.2,
+     0.11,
+     0.015
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "dano_dobradica": {
+  "triangulos": 348,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 2
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "prego_0": {
+    "pos": [
+     -0.36,
+     1.34,
+     0.06
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     -0.36,
+     0.3,
+     0.06
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "dano_grade": {
+  "triangulos": 484,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 8
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 8
+   },
+   "prego_0": {
+    "pos": [
+     0.2,
+     0.72,
+     0.02
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.0,
+     0.45,
+     0.02
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "dano_suporte_latao": {
+  "triangulos": 196,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 2
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 5
+   },
+   "prego_0": {
+    "pos": [
+     0.33,
+     0.17,
+     -0.12
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.33,
+     0.19,
+     0.1
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "estante_selo_giro": {
+  "triangulos": 832,
+  "nos": {}
+ },
+ "flor_ciano": {
+  "triangulos": 208,
+  "nos": {
+   "petalas": {
+    "pos": [
+     0.0,
+     0.45,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "petalas_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 7
+   }
+  }
+ },
+ "flor_magenta": {
+  "triangulos": 208,
+  "nos": {
+   "petalas": {
+    "pos": [
+     0.0,
+     0.45,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "petalas_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 7
+   }
+  }
+ },
+ "muro_patio_2m": {
+  "triangulos": 116,
+  "nos": {}
+ },
+ "teto_laboratorio": {
+  "triangulos": 952,
+  "nos": {}
+ }
+}

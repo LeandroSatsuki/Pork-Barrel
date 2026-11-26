@@ -1,0 +1,1361 @@
+{
+ "dificuldade": 1.5,
+ "_sobre": "Cenário 5, a Mansão do Barão (r29, conceito/mansao-r2.md; entrega 1: P e M). Uma casa: o salão de gala (x -4..4, z -3..3,5) com a lareira (o único fogo) e a escadaria; a cozinha (x -11,5..-4,5, z -3..2,5) com a pia corrida na bancada do meio (ralo em linha) e o fogão fechado. M: o andar de cima (y 3,0) sobre a cozinha: galeria (x -7,5..-4,5) e escritório (x -11,5..-7,5), com a boca do monta-pratos (só restos; cai na pia). Onda no M: o andar de cima abre quando o térreo fica sem prova, ou aos 85 s. O pátio é só a chegada. Salas de cima ficam em coordenadas virtuais (x + 100) no gerador. A dificuldade 1,5 é provisória.",
+ "id": "mansao",
+ "salas": {
+  "salao": {
+   "montagem": "mansao",
+   "nome": "l_sala_salao",
+   "ret": [
+    -4.0,
+    -3.0,
+    4.0,
+    3.5
+   ],
+   "teto": false,
+   "provas": true,
+   "spawn": [
+    0.0,
+    0.0,
+    5.2
+   ],
+   "porta_dx": 0.0,
+   "obst": [
+    [
+     [
+      0.0,
+      0.8
+     ],
+     1.3
+    ],
+    [
+     [
+      -1.4,
+      0.8
+     ],
+     0.7
+    ],
+    [
+     [
+      1.4,
+      0.8
+     ],
+     0.7
+    ],
+    [
+     [
+      2.0,
+      -2.6
+     ],
+     1.2
+    ],
+    [
+     [
+      -1.8,
+      -2.35
+     ],
+     0.9
+    ],
+    [
+     [
+      -0.4,
+      -2.35
+     ],
+     0.8
+    ],
+    [
+     [
+      -3.2,
+      -2.35
+     ],
+     0.8
+    ],
+    [
+     [
+      3.7,
+      -2.2
+     ],
+     0.5
+    ],
+    [
+     [
+      3.7,
+      -1.2
+     ],
+     0.5
+    ],
+    [
+     [
+      -1.5,
+      3.2
+     ],
+     0.35
+    ]
+   ],
+   "sem_provas": [
+    [
+     -4.0,
+     -3.0,
+     0.6,
+     -1.5
+    ],
+    [
+     -1.0,
+     2.6,
+     1.0,
+     3.5
+    ]
+   ],
+   "paredes": {
+    "s": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "plano": 3.5,
+     "u": [
+      -3.8,
+      3.8
+     ],
+     "excl": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       2.0,
+       3.0
+      ]
+     ]
+    },
+    "l": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "plano": 4.0,
+     "u": [
+      -2.8,
+      3.3
+     ],
+     "excl": [
+      [
+       -0.6,
+       1.5
+      ],
+      [
+       -2.75,
+       -0.65
+      ],
+      [
+       1.8,
+       2.6
+      ]
+     ]
+    },
+    "o": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "plano": -4.0,
+     "u": [
+      -1.5,
+      3.3
+     ],
+     "excl": [
+      [
+       -1.7,
+       -0.5
+      ],
+      [
+       1.0,
+       2.0
+      ]
+     ]
+    }
+   },
+   "marcos": {
+    "lareira": [
+     2.0,
+     -2.0
+    ]
+   }
+  },
+  "cozinha": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_cozinha",
+   "ret": [
+    -11.5,
+    -3.0,
+    -4.5,
+    2.5
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      -9.65,
+      0.25
+     ],
+     1.1
+    ],
+    [
+     [
+      -10.4,
+      0.25
+     ],
+     0.5
+    ],
+    [
+     [
+      -8.9,
+      0.25
+     ],
+     0.5
+    ],
+    [
+     [
+      -6.8,
+      0.25
+     ],
+     0.85
+    ],
+    [
+     [
+      -7.4,
+      0.25
+     ],
+     0.45
+    ],
+    [
+     [
+      -6.2,
+      0.25
+     ],
+     0.45
+    ],
+    [
+     [
+      -9.7,
+      -2.55
+     ],
+     0.95
+    ],
+    [
+     [
+      -11.1,
+      0.25
+     ],
+     0.5
+    ]
+   ],
+   "sem_provas": [
+    [
+     -11.5,
+     -0.4,
+     -5.9,
+     0.9
+    ]
+   ],
+   "paredes": {
+    "n": {
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "plano": -3.0,
+     "u": [
+      -11.3,
+      -4.7
+     ],
+     "excl": [
+      [
+       -10.7,
+       -8.7
+      ],
+      [
+       -7.5,
+       -5.5
+      ]
+     ]
+    },
+    "s": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "plano": 2.5,
+     "u": [
+      -11.3,
+      -4.7
+     ],
+     "excl": [
+      [
+       -9.7,
+       -8.3
+      ]
+     ]
+    },
+    "o": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "plano": -11.5,
+     "u": [
+      -2.8,
+      2.3
+     ],
+     "excl": [
+      [
+       -0.4,
+       0.9
+      ]
+     ]
+    },
+    "l": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "plano": -4.5,
+     "u": [
+      -2.8,
+      2.3
+     ],
+     "excl": [
+      [
+       -1.7,
+       -0.5
+      ],
+      [
+       1.0,
+       2.1
+      ]
+     ]
+    }
+   },
+   "marcos": {
+    "pia": [
+     -8.3,
+     1.1
+    ]
+   }
+  },
+  "galeria": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_galeria",
+   "virtual_dx": 100.0,
+   "andar_y": 3.0,
+   "ret": [
+    92.5,
+    -3.0,
+    95.5,
+    0.5
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      95.6,
+      -2.35
+     ],
+     0.7
+    ]
+   ],
+   "paredes": {},
+   "marcos": {},
+   "danos_chao": false
+  },
+  "escritorio": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_escritorio",
+   "virtual_dx": 100.0,
+   "andar_y": 3.0,
+   "ret": [
+    88.5,
+    -3.0,
+    92.5,
+    0.5
+   ],
+   "teto": false,
+   "provas": true,
+   "obst": [
+    [
+     [
+      90.5,
+      -2.55
+     ],
+     1.1
+    ],
+    [
+     [
+      88.9,
+      0.15
+     ],
+     0.55
+    ],
+    [
+     [
+      88.75,
+      -2.2
+     ],
+     0.45
+    ],
+    [
+     [
+      88.75,
+      -1.4
+     ],
+     0.45
+    ]
+   ],
+   "paredes": {},
+   "marcos": {},
+   "danos_chao": false
+  },
+  "servico": {
+   "montagem": "nenhuma",
+   "nome": "l_sala_servico",
+   "ret": [
+    -10.0,
+    2.5,
+    -8.0,
+    3.5
+   ],
+   "teto": false,
+   "provas": false,
+   "obst": [],
+   "paredes": {},
+   "marcos": {}
+  },
+  "fora": {
+   "montagem": "nenhuma",
+   "nome": "l_fora",
+   "ret": [
+    -11.5,
+    3.5,
+    4.5,
+    9.0
+   ],
+   "teto": false,
+   "provas": false,
+   "obst": [
+    [
+     [
+      -9.4,
+      7.6
+     ],
+     1.0
+    ],
+    [
+     [
+      -8.0,
+      7.6
+     ],
+     0.7
+    ],
+    [
+     [
+      -10.8,
+      7.6
+     ],
+     0.7
+    ],
+    [
+     [
+      -1.5,
+      4.7
+     ],
+     0.3
+    ],
+    [
+     [
+      1.5,
+      4.7
+     ],
+     0.3
+    ]
+   ],
+   "paredes": {},
+   "marcos": {}
+  }
+ },
+ "portas": [
+  {
+   "a": "salao",
+   "b": "cozinha",
+   "pos": [
+    -4.25,
+    -1.1
+   ],
+   "normal": [
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "salao",
+   "b": "fora",
+   "pos": [
+    0.0,
+    3.5
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "a": "cozinha",
+   "b": "servico",
+   "pos": [
+    -9.0,
+    2.5
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  },
+  {
+   "a": "servico",
+   "b": "fora",
+   "pos": [
+    -9.0,
+    3.5
+   ],
+   "normal": [
+    0,
+    1
+   ]
+  }
+ ],
+ "mobilia": {
+  "mansao": {
+   "estante_off": [
+    1.0,
+    0.0,
+    1.8
+   ],
+   "painel_off": [
+    -8.35,
+    0.0,
+    0.0
+   ],
+   "obst": {
+    "salao": [
+     [
+      [
+       3.6,
+       0.4
+      ],
+      0.6
+     ]
+    ],
+    "cozinha": [
+     [
+      [
+       -6.5,
+       -2.6
+      ],
+      0.7
+     ]
+    ]
+   },
+   "excl": {}
+  }
+ },
+ "tamanhos": {
+  "P": {
+   "salas": [
+    "salao",
+    "cozinha",
+    "servico",
+    "fora"
+   ],
+   "carroca": [
+    -4.5,
+    0.0,
+    6.0
+   ],
+   "mobilia": "mansao",
+   "trilha_roubo": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.6,
+     2.0
+    ],
+    [
+     2.6,
+     1.4
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     2.4,
+     -1.0
+    ],
+    [
+     -2.6,
+     2.6
+    ],
+    [
+     -3.4,
+     1.4
+    ]
+   ],
+   "luz": "gala"
+  },
+  "M": {
+   "salas": [
+    "salao",
+    "cozinha",
+    "galeria",
+    "escritorio",
+    "servico",
+    "fora"
+   ],
+   "carroca": [
+    -4.5,
+    0.0,
+    6.0
+   ],
+   "mobilia": "mansao",
+   "trilha_roubo": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.6,
+     2.0
+    ],
+    [
+     2.6,
+     1.4
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     2.4,
+     -1.0
+    ],
+    [
+     -2.6,
+     2.6
+    ],
+    [
+     -3.4,
+     1.4
+    ]
+   ],
+   "luz": "gala",
+   "andares": [
+    {
+     "y": 0.0,
+     "nome": "terreo"
+    },
+    {
+     "y": 3.0,
+     "nome": "cima",
+     "ret": [
+      [
+       -11.5,
+       -3.0,
+       -4.0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "ligacoes": [
+    {
+     "tipo": "escada",
+     "requer": "onda2",
+     "de": [
+      0,
+      1.1,
+      -2.35
+     ],
+     "para": [
+      1,
+      -5.0,
+      -2.35
+     ],
+     "via": [
+      [
+       0.6,
+       -2.35
+      ],
+      [
+       -4.0,
+       -2.35
+      ]
+     ],
+     "mao_unica": false
+    }
+   ],
+   "ondas": [
+    {
+     "alas": [
+      "salao",
+      "cozinha"
+     ],
+     "teto": 85.0
+    },
+    {
+     "alas": [
+      "galeria",
+      "escritorio"
+     ]
+    }
+   ]
+  }
+ },
+ "artefato_alas": [
+  "salao",
+  "cozinha"
+ ],
+ "guardar_alas": {
+  "ferramenta": [
+   "salao"
+  ],
+  "*": [
+   "cozinha"
+  ]
+ },
+ "queimar_alas": [
+  "cozinha"
+ ],
+ "sem_barril": true,
+ "frac_ataque": {
+  "_sobre": "r30: o slime não dobra os restos na Mansão (invariante de 25% de cruzamento)",
+  "slime": {
+   "resto": 1.0
+  }
+ },
+ "pia": {
+  "rets": [
+   [
+    -10.7,
+    -0.2,
+    -8.6,
+    0.7
+   ],
+   [
+    -7.6,
+    -0.2,
+    -6.0,
+    0.7
+   ]
+  ],
+  "y": 0.86,
+  "saida": [
+   -6.1,
+   0.95,
+   0.25
+  ]
+ },
+ "monta_pratos": {
+  "boca_cima": [
+   -11.05,
+   3.9,
+   0.25
+  ],
+  "boca_baixo": [
+   -10.9,
+   0.95,
+   0.25
+  ]
+ },
+ "lareira": [
+  2.0,
+  0.45,
+  -2.55
+ ],
+ "densidade": {
+  "_sobre": "mansao-r2 §12: fração por verbo para 12 / 17 (P / M), contando as provas próprias",
+  "mancha": [
+   0.2,
+   0.2,
+   0.2
+  ],
+  "resto": [
+   0.3,
+   0.2,
+   0.3
+  ],
+  "guardar": [
+   0.15,
+   0.1,
+   0.2
+  ],
+  "queimar": [
+   0.6,
+   0.5,
+   0.5
+  ]
+ },
+ "trocar_danos": {
+  "p_dano_mesa": {
+   "nome": "p_dano_mesa_jantar",
+   "cor": [
+    0.36,
+    0.2,
+    0.12
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_mesa_jantar.glb"
+  },
+  "p_dano_cadeira": {
+   "nome": "p_dano_cadeira_torneada",
+   "cor": [
+    0.36,
+    0.2,
+    0.12
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_cadeira_torneada.glb"
+  },
+  "p_dano_gaveta": {
+   "nome": "p_dano_gaveta_mansao",
+   "cor": [
+    0.4,
+    0.24,
+    0.14
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_gaveta_mansao.glb"
+  },
+  "p_dano_cofre": {
+   "nome": "p_dano_cofre_escritorio",
+   "cor": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_cofre_escritorio.glb"
+  },
+  "p_dano_porta": {
+   "nome": "p_dano_porta_mansao",
+   "cor": [
+    0.22,
+    0.3,
+    0.22
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_porta_mansao.glb"
+  },
+  "p_dano_prateleira": {
+   "nome": "p_dano_prateleira_mansao",
+   "cor": [
+    0.4,
+    0.24,
+    0.14
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_prateleira_mansao.glb"
+  },
+  "p_dano_degrau": {
+   "nome": "p_dano_degrau_marmore",
+   "cor": [
+    0.82,
+    0.8,
+    0.76
+   ],
+   "modelo": "res://assets/modelos/mansao/dano_degrau_marmore.glb"
+  }
+ },
+ "ancoras": {
+  "mesa": [
+   {
+    "parede": [
+     -1.8,
+     3.5
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -11.5,
+     -1.8
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -6.4,
+     2.5
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   }
+  ],
+  "cadeira": [
+   {
+    "junto": "mesa"
+   },
+   {
+    "parede": [
+     3.4,
+     3.5
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -11.5,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   }
+  ],
+  "gaveta": [
+   {
+    "parede": [
+     4.0,
+     -2.2
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -10.6,
+     2.5
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -5.0,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "parede": [
+     4.0,
+     -1.2
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -7.4,
+     2.5
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   }
+  ]
+ },
+ "ambiente": [
+  {
+   "tipo": "dano",
+   "nome": "p_dano_aparador",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "tam": [
+    1.85,
+    1.9,
+    0.54
+   ],
+   "fixo": {
+    "parede": "l",
+    "u": -1.7
+   }
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_relogio",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.65,
+    1.8,
+    0.45
+   ],
+   "fixo": {
+    "parede": "l",
+    "u": 2.2
+   },
+   "_sobre_fixo": "r32b: com o D072 o relogio quase nao achava parede livre (5 vagas) e, quando achava, atravessava a mesa de jantar da ancora (4,0; 2,4); agora tem lugar fixo e a mesa saiu dali"
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_retrato",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "tam": [
+    1.0,
+    1.3,
+    0.08
+   ],
+   "parede": true
+  },
+  {
+   "tipo": "mancha",
+   "nome": "p_mancha_vinho_mansao",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.7,
+    0.55
+   ],
+   "sala": "salao",
+   "cor": [
+    0.56,
+    0.12,
+    0.23
+   ]
+  },
+  {
+   "tipo": "resto",
+   "nome": "p_resto_taca_quebrada",
+   "n": [
+    1,
+    0,
+    1
+   ],
+   "tam": [
+    0.28,
+    0.12,
+    0.28
+   ],
+   "sala": "salao",
+   "cor": [
+    0.75,
+    0.85,
+    0.85
+   ],
+   "modelo": "mansao/taca_quebrada",
+   "tam_modelo": [
+    0.275,
+    0.125,
+    0.275
+   ]
+  },
+  {
+   "tipo": "queimar",
+   "nome": "p_queimar_pano",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.4,
+    0.04,
+    0.4
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.86,
+    0.8,
+    0.66
+   ],
+   "modelo": "mansao/pano_chamuscado",
+   "tam_modelo": [
+    0.4,
+    0.0225,
+    0.3
+   ]
+  },
+  {
+   "tipo": "queimar",
+   "nome": "p_queimar_guardanapo",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "tam": [
+    0.35,
+    0.04,
+    0.35
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.9,
+    0.86,
+    0.78
+   ],
+   "modelo": "mansao/guardanapo_queimado",
+   "tam_modelo": [
+    0.25,
+    0.0225,
+    0.25
+   ]
+  },
+  {
+   "tipo": "queimar",
+   "nome": "p_queimar_papelada",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "tam": [
+    0.35,
+    0.08,
+    0.25
+   ],
+   "sala": "escritorio",
+   "cor": [
+    0.86,
+    0.8,
+    0.64
+   ],
+   "modelo": "mansao/papelada",
+   "tam_modelo": [
+    0.475,
+    0.0425,
+    0.25
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_prato",
+   "classe": "pote",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "modelo": "mansao/prato",
+   "tam_modelo": [
+    0.525,
+    0.05,
+    0.525
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_taca",
+   "classe": "pote",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.75,
+    0.85,
+    0.85
+   ],
+   "modelo": "mansao/taca",
+   "tam_modelo": [
+    0.1875,
+    0.25,
+    0.1783
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_bandeja",
+   "classe": "pote",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.82,
+    0.84,
+    0.88
+   ],
+   "modelo": "mansao/bandeja",
+   "tam_modelo": [
+    0.45,
+    0.0437,
+    0.3
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_castical",
+   "classe": "prata",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.82,
+    0.84,
+    0.88
+   ],
+   "modelo": "mansao/castical",
+   "tam_modelo": [
+    0.175,
+    0.2688,
+    0.175
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_talher",
+   "classe": "prata",
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.82,
+    0.84,
+    0.88
+   ],
+   "modelo": "mansao/talher",
+   "tam_modelo": [
+    0.425,
+    0.0188,
+    0.125
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_pasta",
+   "classe": "pasta",
+   "n": [
+    0,
+    1,
+    1
+   ],
+   "sala": "galeria",
+   "cor": [
+    0.9,
+    0.86,
+    0.72
+   ],
+   "modelo": "mansao/pasta_apolices",
+   "tam_modelo": [
+    0.325,
+    0.0688,
+    0.2438
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nome": "p_guardar_bengala",
+   "classe": "bengala",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "sala": "cozinha",
+   "cor": [
+    0.55,
+    0.36,
+    0.2
+   ],
+   "modelo": "mansao/bengala",
+   "tam_modelo": [
+    0.95,
+    0.075,
+    0.075
+   ]
+  }
+ ],
+ "pecas": {
+  "carroca": "res://assets/modelos/guardar/carroca.glb",
+  "estante": "res://assets/modelos/guardar/estante.glb",
+  "painel": "res://assets/modelos/guardar/painel_ferramentas.glb"
+ },
+ "artefatos": {
+  "_sobre": "r31b (lote 2 da Mansão): o artefato de cada acontecimento na Mansão (nó etiqueta para a placa do dono)",
+  "slime": {
+   "modelo": "mansao/busto_barao",
+   "tam": [
+    0.325,
+    0.4875,
+    0.2
+   ],
+   "nome": "art_busto"
+  },
+  "dragao": {
+   "modelo": "mansao/trofeu",
+   "tam": [
+    0.3808,
+    0.35,
+    0.2615
+   ],
+   "nome": "art_trofeu"
+  },
+  "roubo": {
+   "modelo": "mansao/apolice_emoldurada",
+   "tam": [
+    0.35,
+    0.45,
+    0.175
+   ],
+   "nome": "art_apolice"
+  }
+ }
+}

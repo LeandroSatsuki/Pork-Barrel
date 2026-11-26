@@ -1,0 +1,29 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r35
+COTA semana=1 soma_pedidos=1470 frac=0.64 cota=941
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=613 provas=32 tempo=140 cenario=forja segurado=ulrich
+CONTAGEM {"brasa":4,"dano":4,"guardar":8,"mancha":8,"queimar":1,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LAB artefato inicial (5.081614, 0.13, 0.454861) sala=deposito
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=32 pedido=613 tempo=140 seed=2
+TELA local t=6.81 quadro=0
+LAB aquecimento ok t=0.77
+LAB mira=dano t=1.28 pos=(0.79, 0.0, 2.38) yaw=-148.7 pitch=-2.5
+LAB mira=nada t=1.38 pos=(0.79, 0.0, 2.38) yaw=-178.4 pitch=-3.0
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LabProbe: 17 passos concluídos em 4.87 s
+LabProbe: concluído em 5.38 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder\_tmp_r35_forjaM_fora\f.png
+54 frames at 10 FPS (movie length: 00:00:05:04), recorded in 00:00:14 (35% of real-time speed).
+CPU render time: 0.26 seconds (average: 4.84 ms/frame)
+GPU render time: 0.17 seconds (average: 3.10 ms/frame)
+Encoding time: 1.80 seconds (average: 33.39 ms/frame)
+--------------------------------------------------------------------------------

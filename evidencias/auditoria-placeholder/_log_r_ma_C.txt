@@ -1,0 +1,54 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1505 frac=0.64 cota=963
+LabProbe: ativo | eventos=0 | passos=32 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=654 provas=19 tempo=140 cenario=mansao segurado=gertrude
+CONTAGEM {"brasa":1,"dano":5,"guardar":5,"mancha":3,"queimar":3,"resto":2} pregos=[5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0]
+LAB slot ferramenta pos=(-6.920001, 1.46, -2.957)
+LAB slot pote pos=(3.78, 0.545, -0.04)
+LAB slot prata pos=(3.755, 1.3344, -2.1)
+LAB slot pasta pos=(-11.3, 3.6844, -1.45)
+LAB slot bengala pos=(-1.65, 0.1125, 3.2)
+LAB artefato inicial (-5.677178, 0.195, -1.833799) sala=cozinha
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=19 pedido=654 tempo=140 seed=2
+LAB prova dano p_dano_porta_mansao sup=s pos=(-3.037332, 0.92, 3.44) tam=(0.9, 1.8, 0.106) modelo=dano_porta_mansao.glb
+LAB prova dano p_dano_mesa_jantar sup=chao pos=(-6.4, 0.2195, 2.18) tam=(1.0, 0.439, 0.6) modelo=dano_mesa_jantar.glb
+LAB prova dano p_dano_cadeira_torneada sup=chao pos=(-5.51, 0.4505, 2.18) tam=(0.477, 0.901, 0.526) modelo=dano_cadeira_torneada.glb
+LAB prova mancha p_mancha_dragao sup=n pos=(-8.016147, 1.160766, -3.0) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=chao pos=(-2.839804, 0.0, 1.268804) tam=(1.026038, 1.026038, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-7.245268, 0.0, -1.126086) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_cacos sup=chao pos=(-6.075531, 3.3, -1.241542) tam=(0.481, 0.037, 0.388) modelo=cacos_ceramica.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-1.219864, 0.3, 2.383825) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-1.129864, 0.3, -0.501441) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova queimar p_queimar_escama sup=chao pos=(-8.082901, 0.3, -1.550619) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova dano p_dano_aparador sup=l pos=(3.71, 0.95, -1.7) tam=(1.85, 1.9, 0.54) modelo=
+LAB prova dano p_dano_relogio sup=l pos=(3.755, 0.9, 2.2) tam=(0.65, 1.8, 0.45) modelo=
+LAB prova mancha p_mancha_vinho_mansao sup=chao pos=(-3.249623, 0.0, -0.722221) tam=(0.606247, 0.476337, 0.0) modelo=
+LAB prova queimar p_queimar_pano sup=chao pos=(-5.548558, 0.03125, -0.95407) tam=(0.4, 0.0225, 0.3) modelo=pano_chamuscado.glb
+LAB prova queimar p_queimar_papelada sup=chao pos=(-8.423752, 3.04125, -0.572478) tam=(0.475, 0.0425, 0.25) modelo=papelada.glb
+LAB prova guardar p_guardar_prato sup=chao pos=(-8.888623, 0.045, -1.044204) tam=(0.525, 0.05, 0.525) modelo=prato.glb
+LAB prova guardar p_guardar_castical sup=chao pos=(-10.47636, 0.1544, 1.617904) tam=(0.175, 0.2688, 0.175) modelo=castical.glb
+LAB prova guardar p_guardar_pasta sup=chao pos=(-5.423431, 3.0544, -1.778087) tam=(0.325, 0.0688, 0.2438) modelo=pasta_apolices.glb
+LAB prova guardar p_guardar_bengala sup=chao pos=(-9.987415, 0.0575, -1.189748) tam=(0.95, 0.075, 0.075) modelo=bengala.glb
+TELA local t=2.42 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LAB passo: mira5 t=7.90
+LabProbe: 32 passos concluídos em 8.22 s
+LabProbe: concluído em 8.72 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r_ma_C\f.png
+88 frames at 10 FPS (movie length: 00:00:08:08), recorded in 00:00:06 (133% of real-time speed).
+CPU render time: 0.24 seconds (average: 2.70 ms/frame)
+GPU render time: 0.18 seconds (average: 2.06 ms/frame)
+Encoding time: 1.87 seconds (average: 21.31 ms/frame)
+--------------------------------------------------------------------------------

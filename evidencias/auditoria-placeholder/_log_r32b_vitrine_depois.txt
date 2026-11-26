@@ -1,0 +1,42 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r32
+COTA semana=1 soma_pedidos=1762 frac=0.64 cota=1128
+LabProbe: ativo | eventos=0 | passos=42 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=604 provas=20 tempo=140 cenario=porto segurado=ulrich
+CONTAGEM {"brasa":2,"dano":4,"guardar":3,"mancha":6,"queimar":2,"resto":3} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0]
+LAB artefato inicial (14.59701, 0.13, -0.379339) sala=cais
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=20 pedido=604 tempo=140 seed=2
+TELA local t=4.12 quadro=0
+LAB prova_fechada tipo=dano nome=p_dano_porta valor=53 extra=0 dur=0.00 t=0.27 modo=primo restantes=19 quadro=2
+LAB primeira_moeda t=0.27
+LAB consertado porta_chamuscada -> porta_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_mesa valor=49 extra=0 dur=0.00 t=0.27 modo=primo restantes=18 quadro=2
+LAB consertado mesa_achatada -> mesa_ok.glb
+LAB prova_fechada tipo=dano nome=p_dano_lampiao valor=57 extra=0 dur=0.00 t=0.27 modo=primo restantes=17 quadro=2
+LAB conserto vivo p_dano_lampiao t=0.27
+LAB prova_fechada tipo=dano nome=p_dano_bote valor=53 extra=0 dur=0.00 t=0.27 modo=primo restantes=16 quadro=2
+LAB conserto vivo p_dano_bote t=0.27
+LAB primeira_moeda_na_bolsa t=0.67
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LAB passo: mira5 t=7.90
+LAB passo: mira6 t=9.02
+LAB passo: mira7 t=10.13
+LabProbe: 42 passos concluídos em 10.45 s
+LabProbe: concluído em 10.95 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r32b_vitrine_depois\f.png
+110 frames at 10 FPS (movie length: 00:00:11:00), recorded in 00:00:12 (91% of real-time speed).
+CPU render time: 1.36 seconds (average: 12.35 ms/frame)
+GPU render time: 1.04 seconds (average: 9.45 ms/frame)
+Encoding time: 3.22 seconds (average: 29.29 ms/frame)
+--------------------------------------------------------------------------------

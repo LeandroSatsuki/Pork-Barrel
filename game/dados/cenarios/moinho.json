@@ -1,4 +1,5 @@
 {
+ "dificuldade": 1.45,
  "_sobre": "Cenário O Moinho, r18 (D038, conceito/moinho-r2.md): a Casa da Roda é um salão comprido (x −3..3, z −9..3) cortado pelo canal (água 1,2 m em x −0,6..0,6, bordas de pedra até ±1,0); travessias só na tábua do meio (z −3) e no fundo junto da roda (z −7,4). O lixo vai para a água em qualquer ponto e a roda o cospe lá fora; queimar é na estufa (fundo oeste); a tremonha do mezanino (y 1,8, escada de 8 degraus) engole restos pequenos. M: + celeiro (sala seca, do lado da porta). G: + terreiro e margem atrás da casa: o canal sai sob a roda e vira o riacho, que é ralo inteiro; a carroça fica do outro lado da ponte.",
  "id": "moinho",
  "salas": {
@@ -174,6 +175,10 @@
       [
        -6.8,
        -1.8
+      ],
+      [
+       -8.9,
+       -6.3
       ]
      ]
     }
@@ -1228,7 +1233,791 @@
      ],
      "mao_unica": false
     }
-   ]
+   ],
+   "fundo": {
+    "_sobre": "r17 (lote 6, LISTA.md): céu de manhã, bruma clara 22-170 m, trigal a 8-20 m, morro com a vila a ~115 m num vão; campo do lote 5 em y -0,68.",
+    "ceu": "res://assets/modelos/moinho/exterior/ceu_manha.png",
+    "nevoa": [
+     22.0,
+     170.0
+    ],
+    "nevoa_cor": [
+     0.643,
+     0.675,
+     0.722
+    ],
+    "pecas": [
+     {
+      "glb": "fundo/campo_120m",
+      "pos": [
+       3,
+       -0.68,
+       -25.3
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -14,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -12,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -10,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -6,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -4,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -2,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       4,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       6,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       8,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       10,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -18,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -16,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -14,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -12,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -10,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -6,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -4,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -2,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       0,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       2,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       4,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       6,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       8,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       10,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       14,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       16,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -22,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -20,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -18,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -16,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -14,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -12,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -10,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -6,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -4,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -2,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       0,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       2,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       4,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       6,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       8,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       10,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       14,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       16,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       18,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       20,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -9,
+       0,
+       -15.5
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       10,
+       0,
+       -16.5
+      ],
+      "rot": [
+       0,
+       320,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       14,
+       0,
+       -30.0
+      ],
+      "rot": [
+       0,
+       30,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       -16,
+       0,
+       -32.0
+      ],
+      "rot": [
+       0,
+       340,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       20,
+       0,
+       -36.0
+      ],
+      "rot": [
+       0,
+       20,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/morro_vila",
+      "pos": [
+       -30,
+       -2,
+       -121.0
+      ],
+      "rot": [
+       0,
+       20,
+       0
+      ]
+     }
+    ],
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+   },
+   "luz": "manha"
   },
   "M": {
    "salas": [
@@ -1363,7 +2152,791 @@
      ],
      "mao_unica": false
     }
-   ]
+   ],
+   "fundo": {
+    "_sobre": "r17 (lote 6, LISTA.md): céu de manhã, bruma clara 22-170 m, trigal a 8-20 m, morro com a vila a ~115 m num vão; campo do lote 5 em y -0,68.",
+    "ceu": "res://assets/modelos/moinho/exterior/ceu_manha.png",
+    "nevoa": [
+     22.0,
+     170.0
+    ],
+    "nevoa_cor": [
+     0.643,
+     0.675,
+     0.722
+    ],
+    "pecas": [
+     {
+      "glb": "fundo/campo_120m",
+      "pos": [
+       3,
+       -0.68,
+       -25.3
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -14,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -12,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -10,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -6,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -4,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -2,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       4,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       6,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       8,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       10,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -18.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -18,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -16,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -14,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -12,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -10,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -6,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -4,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -2,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       0,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       2,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       4,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       6,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       8,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       10,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       14,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       16,
+       0,
+       -21.0
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -22,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -20,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -18,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -16,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -14,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -12,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -10,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -8,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -6,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       -4,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       -2,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       0,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       2,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       4,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       6,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       8,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       10,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       12,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       14,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal_verde",
+      "pos": [
+       16,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       18,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/trigal",
+      "pos": [
+       20,
+       0,
+       -24.5
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -9,
+       0,
+       -15.5
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       10,
+       0,
+       -16.5
+      ],
+      "rot": [
+       0,
+       320,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       14,
+       0,
+       -30.0
+      ],
+      "rot": [
+       0,
+       30,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       -16,
+       0,
+       -32.0
+      ],
+      "rot": [
+       0,
+       340,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       20,
+       0,
+       -36.0
+      ],
+      "rot": [
+       0,
+       20,
+       0
+      ]
+     },
+     {
+      "glb": "moinho/fundo/morro_vila",
+      "pos": [
+       -30,
+       -2,
+       -121.0
+      ],
+      "rot": [
+       0,
+       20,
+       0
+      ]
+     }
+    ],
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+   },
+   "luz": "manha"
   },
   "G": {
    "salas": [
@@ -2417,22 +3990,919 @@
   "_sobre": "sol da manhã entrando pelas frestas da veneziana (oeste)"
  },
  "densidade": {
-  "_sobre": "r19 (D039, regra 5): o salão comprido e a água custam tempo; menos provas do acontecimento para o robô ótimo fechar em 70–85% do relógio (alvo ~15/~20/~27 contando o cenário)",
+  "_sobre": "r19 (D039, regra 5): o salão comprido e a água custam tempo; menos provas do acontecimento para o robô ótimo fechar em 70–85% do relógio (alvo ~15/~20/~27 contando o cenário); r35: recalibrada para o robo voltar a 70-85% do relogio; r36: P no meio (x1,1 do r34): a variacao vinha de contagens inteiras pequenas (1 guardar a mais = ~7 s atravessando o canal) e de 1 seed por ataque",
   "mancha": [
-   0.6,
-   0.55,
-   0.6
+   0.66,
+   0.72,
+   0.43
   ],
   "resto": [
-   0.7,
-   0.6,
-   0.65
+   0.77,
+   0.78,
+   0.47
   ],
   "guardar": [
-   0.6,
-   0.5,
-   0.6
+   0.66,
+   0.65,
+   0.43
   ]
  },
- "andares_sobre": "r19: andares para o robô (y do piso e retângulos dos andares de cima) e ligações (de/para = [andar, x, z]; via = pontos da escada; mao_unica = escorregador, só desce)."
+ "andares_sobre": "r19: andares para o robô (y do piso e retângulos dos andares de cima) e ligações (de/para = [andar, x, z]; via = pontos da escada; mao_unica = escorregador, só desce).",
+ "ancoras": {
+  "mesa": [
+   {
+    "parede": [
+     -3.0,
+     -7.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -7.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -3.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.9
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.4
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "gaveta": [
+   {
+    "parede": [
+     -3.0,
+     -7.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -7.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -3.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.9
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.4
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "parede": [
+     -3.0,
+     -7.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -7.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -3.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.9
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.4
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "engrenagem": [
+   {
+    "parede": [
+     -3.0,
+     -7.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -7.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -3.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.9
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.4
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "degrau": [
+   {
+    "parede": [
+     -3.0,
+     -7.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -7.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -6.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -3.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -2.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -0.4
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     0.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.1
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     1.6
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.9
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     -7.4
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "cadeira": [
+   {
+    "junto": "mesa"
+   }
+  ],
+  "pa": [
+   {
+    "pos": [
+     3.0,
+     0.03,
+     -9.8
+    ],
+    "rot": 0,
+    "suporte": [
+     3.0,
+     0.03,
+     -9.5
+    ]
+   },
+   {
+    "pos": [
+     4.2,
+     0.03,
+     -9.8
+    ],
+    "rot": 0,
+    "suporte": [
+     4.2,
+     0.03,
+     -9.5
+    ]
+   }
+  ]
+ },
+ "_sobre_ancoras": "r23 (D046): o dano de chão nasce preso a um suporte (parede, mesa, escada); sem ponto livre, não nasce",
+ "_sobre_ancoras_r32": "r32: sem a ancora (-1,9; 3,0) junto da passagem sobre o canal: com o D072 os danos iam para la e fechavam o caminho do robo para a margem oeste"
 }

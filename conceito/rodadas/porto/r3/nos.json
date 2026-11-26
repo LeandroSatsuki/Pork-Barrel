@@ -1,0 +1,877 @@
+{
+ "baixio": {
+  "triangulos": 30,
+  "nos": {
+   "vala": {
+    "pos": [
+     0.0,
+     -1.0,
+     -8.75
+    ],
+    "filhos": 0
+   },
+   "canal": {
+    "pos": [
+     0.0,
+     -1.0,
+     -10.5
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "banca_peixe": {
+  "triangulos": 644,
+  "nos": {}
+ },
+ "barril_porto": {
+  "triangulos": 396,
+  "nos": {}
+ },
+ "boia_sino": {
+  "triangulos": 444,
+  "nos": {
+   "sino": {
+    "pos": [
+     0.0,
+     0.9,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "sino_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "corrente": {
+    "pos": [
+     0.0,
+     -0.07,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "corrente_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "bote": {
+  "triangulos": 768,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 5
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "rombo": {
+    "pos": [
+     0.522,
+     0.34,
+     -0.2
+    ],
+    "filhos": 0
+   },
+   "rombo_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_0": {
+    "pos": [
+     0.542,
+     0.34,
+     -0.55
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     0.542,
+     0.34,
+     -0.2
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_2": {
+    "pos": [
+     0.542,
+     0.34,
+     0.15
+    ],
+    "filhos": 0
+   },
+   "prego_2_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "cabeco": {
+  "triangulos": 260,
+  "nos": {}
+ },
+ "cais": {
+  "triangulos": 472,
+  "nos": {}
+ },
+ "caixote": {
+  "triangulos": 248,
+  "nos": {}
+ },
+ "caixote_marcado": {
+  "triangulos": 284,
+  "nos": {}
+ },
+ "calcada_2x2": {
+  "triangulos": 12,
+  "nos": {}
+ },
+ "caldeira_breu": {
+  "triangulos": 836,
+  "nos": {
+   "brasa_viva": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "brasa_viva_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 5
+   },
+   "brasa_abafada": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "brasa_abafada_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "boca": {
+    "pos": [
+     0.0,
+     1.13,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "boca_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "brasa": {
+    "pos": [
+     0.0,
+     0.68,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "brasa_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "fumaca": {
+    "pos": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "fumaca_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "carreira": {
+  "triangulos": 260,
+  "nos": {
+   "pe": {
+    "pos": [
+     0.0,
+     -0.8,
+     -4.0
+    ],
+    "filhos": 0
+   },
+   "pe_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "devolucao": {
+    "pos": [
+     -1.3,
+     0.0,
+     0.7
+    ],
+    "filhos": 0
+   },
+   "devolucao_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "bote": {
+    "pos": [
+     0.0,
+     -0.31,
+     -1.8
+    ],
+    "filhos": 0
+   },
+   "bote_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "coca_conves": {
+  "triangulos": 432,
+  "nos": {
+   "devolucao": {
+    "pos": [
+     1.2,
+     1.2,
+     -3.0
+    ],
+    "filhos": 0
+   },
+   "devolucao_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "estaca_cabo_ponta": {
+  "triangulos": 160,
+  "nos": {}
+ },
+ "estacas_cabo": {
+  "triangulos": 512,
+  "nos": {}
+ },
+ "estacas_fita": {
+  "triangulos": 216,
+  "nos": {}
+ },
+ "estrado_carga": {
+  "triangulos": 156,
+  "nos": {
+   "lugar_caixote_1": {
+    "pos": [
+     -1.5,
+     0.16,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_2": {
+    "pos": [
+     -0.5,
+     0.16,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_2_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_3": {
+    "pos": [
+     0.5,
+     0.16,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_3_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_4": {
+    "pos": [
+     1.5,
+     0.16,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_caixote_4_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "grade_varanda": {
+  "triangulos": 828,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 11
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 19
+   },
+   "prego_0": {
+    "pos": [
+     -1.9,
+     2.84,
+     -0.24
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_1": {
+    "pos": [
+     1.9,
+     2.84,
+     -0.24
+    ],
+    "filhos": 0
+   },
+   "prego_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "grade": {
+    "pos": [
+     0.0,
+     2.14,
+     -0.2
+    ],
+    "filhos": 0
+   },
+   "grade_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "guindaste": {
+  "triangulos": 328,
+  "nos": {}
+ },
+ "lampiao_parede": {
+  "triangulos": 180,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 5
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 6
+   },
+   "chama": {
+    "pos": [
+     0.0,
+     0.23,
+     0.22
+    ],
+    "filhos": 0
+   },
+   "chama_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_0": {
+    "pos": [
+     0.0,
+     0.44,
+     0.22
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "lampiao_poste": {
+  "triangulos": 384,
+  "nos": {
+   "estado_estragado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_estragado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 5
+   },
+   "estado_consertado": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "estado_consertado_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 6
+   },
+   "chama": {
+    "pos": [
+     0.42,
+     1.96,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "chama_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_0": {
+    "pos": [
+     0.42,
+     2.17,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "prego_0_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "mastro_sinal": {
+  "triangulos": 292,
+  "nos": {}
+ },
+ "parede_2x3": {
+  "triangulos": 36,
+  "nos": {}
+ },
+ "parede_janela_2x3": {
+  "triangulos": 144,
+  "nos": {}
+ },
+ "parede_portao_2x3": {
+  "triangulos": 240,
+  "nos": {}
+ },
+ "pilha_caixotes": {
+  "triangulos": 432,
+  "nos": {}
+ },
+ "piso_tabua_2x2": {
+  "triangulos": 84,
+  "nos": {}
+ },
+ "placa_carga": {
+  "triangulos": 116,
+  "nos": {}
+ },
+ "ponto_devolucao": {
+  "triangulos": 372,
+  "nos": {
+   "lugar_1": {
+    "pos": [
+     -0.3,
+     0.0,
+     -0.3
+    ],
+    "filhos": 0
+   },
+   "lugar_1_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_2": {
+    "pos": [
+     0.3,
+     0.0,
+     -0.3
+    ],
+    "filhos": 0
+   },
+   "lugar_2_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_3": {
+    "pos": [
+     -0.3,
+     0.0,
+     0.3
+    ],
+    "filhos": 0
+   },
+   "lugar_3_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "lugar_4": {
+    "pos": [
+     0.3,
+     0.0,
+     0.3
+    ],
+    "filhos": 0
+   },
+   "lugar_4_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "prancha": {
+  "triangulos": 120,
+  "nos": {}
+ },
+ "regua_mare": {
+  "triangulos": 312,
+  "nos": {
+   "limiar": {
+    "pos": [
+     0.0,
+     1.6,
+     0.16
+    ],
+    "filhos": 0
+   },
+   "limiar_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   },
+   "marca": {
+    "pos": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "filhos": 1
+   },
+   "marca_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 4
+   }
+  }
+ },
+ "rolo_corda": {
+  "triangulos": 232,
+  "nos": {}
+ },
+ "telhado_agua": {
+  "triangulos": 132,
+  "nos": {}
+ },
+ "tesoura": {
+  "triangulos": 72,
+  "nos": {}
+ },
+ "toldo_lona": {
+  "triangulos": 312,
+  "nos": {}
+ },
+ "trapiche": {
+  "triangulos": 376,
+  "nos": {
+   "devolucao": {
+    "pos": [
+     0.55,
+     0.0,
+     -1.2
+    ],
+    "filhos": 0
+   },
+   "devolucao_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "vao_carga": {
+  "triangulos": 524,
+  "nos": {
+   "roldana": {
+    "pos": [
+     0.0,
+     2.5,
+     -2.38
+    ],
+    "filhos": 0
+   },
+   "roldana_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ },
+ "varal_rede": {
+  "triangulos": 456,
+  "nos": {}
+ },
+ "varanda": {
+  "triangulos": 1036,
+  "nos": {
+   "devolucao": {
+    "pos": [
+     1.75,
+     0.0,
+     -1.0
+    ],
+    "filhos": 0
+   },
+   "devolucao_content": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "filhos": 0
+   }
+  }
+ }
+}

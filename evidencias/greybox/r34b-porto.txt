@@ -1,0 +1,6 @@
+r34bporto_limpa_dragao_P 2 {'mancha': 4, 'resto': 3, 'dano': [4, 4, 4], 'goteira': [], 'guardar': 2, 'queimar': 3, 'brasa': 1, 'grudado': 0}
+r34bporto_limpa_roubo_P 5 {'mancha': 5, 'resto': 0, 'dano': [4, 4, 4, 4], 'goteira': [], 'guardar': 3, 'queimar': 3, 'brasa': 0, 'grudado': 0}
+r34bporto_limpa_slime_P 1 {'mancha': 4, 'resto': 3, 'dano': [4, 4, 4], 'goteira': [2], 'guardar': 1, 'queimar': 2, 'brasa': 0, 'grudado': 1}
+r34bporto_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 20, "entregue": true, "quebrou": false, "encerrar": ["sino", "79.58", "20.4", "0"], "laudo": ["666", "480", "0"]}
+r34bporto_limpa_roubo_P {"erros": 0, "falhas_rota": 0, "rotas": 14, "entregue": true, "quebrou": false, "encerrar": ["sino", "76.77", "23.2", "0"], "laudo": ["654", "455", "0"]}
+r34bporto_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 16, "entregue": true, "quebrou": false, "encerrar": ["sino", "74.07", "25.9", "0"], "laudo": ["646", "450", "0"]}

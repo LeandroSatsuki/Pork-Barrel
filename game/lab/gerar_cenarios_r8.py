@@ -17,6 +17,9 @@ sys.path.insert(0, AQUI)
 import gerar_cenarios_r3 as r3  # noqa: E402
 
 TAM = {"P": 0, "M": 1, "G": 2}
+# r28: R8_TAMS="P,M" roda só esses tamanhos (o Porto estreia sem o G)
+if os.environ.get("R8_TAMS"):
+    TAM = {k: v for k, v in TAM.items() if k in os.environ["R8_TAMS"].split(",")}
 # r16: R8_EXTRA="--lab-cenario=moinho" R8_PREFIXO=r16 roda o mesmo robô em outro cenário
 EXTRA = os.environ.get("R8_EXTRA", "").split()
 PREF = os.environ.get("R8_PREFIXO", "r8")
@@ -46,7 +49,7 @@ def contagem(seed, dia):
     nd = cont.get("dano", 0)
     return m.group(1), {"mancha": cont.get("mancha", 0), "resto": cont.get("resto", 0), "dano": pregos[:nd],
                         "goteira": pregos[nd:nd + cont.get("goteira", 0)], "guardar": cont.get("guardar", 0),
-                        "queimar": cont.get("queimar", 0), "brasa": cont.get("brasa", 0)}
+                        "queimar": cont.get("queimar", 0), "brasa": cont.get("brasa", 0), "grudado": cont.get("grudado", 0)}
 
 
 def levar():
@@ -56,6 +59,20 @@ def levar():
             {"goto": "perto:carroca", "timeout": 16, "olhar": True},   # r22: com a regra nova da quebra, o robô carrega na velocidade normal
             {"aim": "carroca", "frames": 30}, {"wait": 0.4},
             {"release": "left"}, {"wait": 0.8}]
+
+
+BALDE = "balde" in os.environ.get("R8_EXTRA", "")
+
+
+def jogar_balde():
+    # r30: com o balde, junta restos até encher e despeja tudo de uma vez na boca
+    p = [{"log": "jogar fora (balde)"}, {"goto": "perto:resto", "timeout": 6}, {"aim": "resto", "frames": 6},
+         {"button": "left", "hold": 0.08}, {"wait": 0.15}]
+    for _ in range(3):
+        mais = [{"goto": "perto:resto", "timeout": 6}, {"aim": "resto", "frames": 6}, {"button": "left", "hold": 0.08}, {"wait": 0.15}]
+        p += [{"se_tem": "balde_cabe", "senao_pula": len(mais)}] + mais
+    p += [{"goto": "perto:fornalha", "timeout": 6}, {"aim": "fornalha", "frames": 6}, {"wait": 0.12}, {"button": "left", "hold": 0.05}, {"wait": 0.5}]
+    return p
 
 
 def se_tem(tipo, bloco):
@@ -73,13 +90,25 @@ def rodada(ct, pre=""):
     for _ in range(ct["mancha"]):
         p += se_tem(pre + "mancha", r3.esfregar())
     for _ in range(ct["resto"]):
-        p += se_tem(pre + "resto", r3.jogar())
+        p += se_tem(pre + "resto", jogar_balde() if BALDE else r3.jogar())
     for n in ct["dano"]:
         p += se_tem(pre + "dano", r3.consertar(n))
+    # r33: um bloco de dano a mais. O bloco tem um clique por prego; um prego torto pede um clique a mais, o dano
+    # passa para o bloco seguinte e o último (o armário da Forja G) ficava sem bloco e travava o guardar. Pula se não sobrou
+    if ct["dano"] and not pre:
+        p += se_tem("dano", r3.consertar(max(ct["dano"])))
     for _ in range(ct["guardar"]):
         p += se_tem(pre + "guardar", r3.guardar())
+    # r30 (CR-06): os pedaços do grude arrancado (2 por objeto; os blocos pulam se não houver)
+    for _ in range(2 * ct.get("grudado", 0)):
+        p += se_tem(pre + "resto", jogar_balde() if BALDE else r3.jogar())
     for _ in range(ct["queimar"]):
         p += se_tem(pre + "queimar", r3.queimar())
+    # r31: uma volta a mais para o que o mar devolveu (fogo molhado) ou caiu da mão; pula se não sobrou nada
+    if ct["queimar"] > 0:
+        p += se_tem(pre + "queimar", r3.queimar())
+    if ct["guardar"] > 0:
+        p += se_tem(pre + "guardar", r3.guardar())
     return p
 
 
@@ -89,6 +118,9 @@ def passos(sin, ct):
     p += rodada(ct)
     p += levar() if sin != "roubo" else []
     # r21: uma repassada (r21c: era duas) só para o que ficou num canteiro que dormia (na Torre G); fora disso os blocos pulam
+    # r29: na Mansão (M), espera a porta de onda abrir (progresso ou teto de 85 s) antes de subir
+    for _ in range(40):   # até 40 s (o teto da onda é 85 s)
+        p += [{"se_tem": "onda_fechada", "senao_pula": 1}, {"wait": 1.0}]
     p += [{"log": "repasse 1"}] + rodada(ct, "rep:")
     p += r3.fim()
     return p

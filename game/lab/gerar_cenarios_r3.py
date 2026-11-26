@@ -14,6 +14,10 @@ def esfregar():
     return [{"log": "esfregar"}, {"goto": "perto:mancha", "timeout": 6}, {"aim": "mancha", "frames": 6},
             {"button": "left", "hold": -1},
             {"wiggle": [220, 160], "hz": 2.5, "ratio": 1.37, "dur": 6, "until": "lab_livre"},
+            # r29: mancha de parede de 1,1 m parava em 82% (a passada só cobria +-0,3 m); uma 2ª passada
+            # mais alta só quando a 1ª não fechou (custo zero nas manchas que já fechavam)
+            {"se_tem": "esfregando", "senao_pula": 1},
+            {"wiggle": [220, 330], "hz": 2.5, "ratio": 1.37, "dur": 4, "until": "lab_livre"},
             {"release": "left"}]
 
 
@@ -28,6 +32,7 @@ def jogar():
     return [{"log": "jogar fora"}, {"goto": "perto:resto", "timeout": 6}, {"aim": "resto", "frames": 6},
             {"button": "left", "hold": 0.08}, {"wait": 0.15},
             {"goto": "perto:fornalha", "timeout": 6}, {"aim": "fornalha", "frames": 6},
+            {"wait": 0.12},   # r31: a mira rápida contava como "arremesso com o mouse" e o resto saía de lado
             {"button": "left", "hold": 0.05}, {"wait": 0.5}]
 
 
@@ -43,9 +48,15 @@ def consertar(pregos, errar=False, alvo="dano"):
 
 
 def guardar():
+    # r30 (CR-06): mirando um grudado (a política escolheu arrancar), segura 0,7 s; arrancado, ele já vem para a mão
     return [{"log": "guardar"}, {"goto": "perto:guardar", "timeout": 7}, {"aim": "guardar", "frames": 6},
+            {"wait": 0.1}, {"se_tem": "arrancar", "senao_pula": 2}, {"button": "left", "hold": 0.7}, {"wait": 0.85},
+            {"se_tem": "mao_vazia", "senao_pula": 2},
             {"button": "left", "hold": 0.08}, {"wait": 0.15},
             {"goto": "perto:slot", "timeout": 8}, {"aim": "slot", "frames": 6}, {"wait": 0.5},
+            # r31: o lugar da ponta da estante não encaixava de 1,25 m (o pote batia no lado); 2ª tentativa a 0,85 m
+            {"se_tem": "segurando_guardar", "senao_pula": 3},
+            {"goto": "perto:slot_perto", "timeout": 4}, {"aim": "slot", "frames": 6}, {"wait": 0.5},
             {"button": "left", "hold": 0.05}, {"wait": 0.5}]
 
 
@@ -53,7 +64,7 @@ def queimar(parar=False, sair=False):
     passos = [{"log": "queimar"}, {"goto": "perto:queimar", "timeout": 7}, {"aim": "queimar", "frames": 6},
               {"button": "left", "hold": 0.08}, {"wait": 0.15},
               {"goto": "perto:fornalha", "timeout": 6}, {"aim": "fornalha", "frames": 6},
-              {"button": "left", "hold": 0.05}, {"wait": 0.4}, {"aim": "fogo", "frames": 4}]
+              {"wait": 0.12}, {"button": "left", "hold": 0.05}, {"wait": 0.4}, {"aim": "fogo", "frames": 4}]
     bombas = 8
     if sair:
         passos += [{"button": "left", "hold": 0.04}, {"wait": 0.25}] * 3
@@ -61,12 +72,16 @@ def queimar(parar=False, sair=False):
                    {"log": "voltar e terminar"}, {"goto": "perto:queimar", "timeout": 7}, {"aim": "queimar", "frames": 6},
                    {"button": "left", "hold": 0.08}, {"wait": 0.15},
                    {"goto": "perto:fornalha", "timeout": 6}, {"aim": "fornalha", "frames": 6},
-                   {"button": "left", "hold": 0.05}, {"wait": 0.4}, {"aim": "fogo", "frames": 4}]
+                   {"wait": 0.12}, {"button": "left", "hold": 0.05}, {"wait": 0.4}, {"aim": "fogo", "frames": 4}]
     if parar:
         passos += [{"button": "left", "hold": 0.04}, {"wait": 0.25}] * 4
         passos += [{"log": "fole parado"}, {"wait": 3.0}]
         bombas = 10
     passos += [{"button": "left", "hold": 0.04}, {"wait": 0.25}] * bombas
+    # r28: o breu do Porto na cheia (e o fogo molhado) pede o dobro: enquanto a prova ainda arde, mais 8 bombadas
+    for _ in range(3):
+        mais = [{"button": "left", "hold": 0.04}, {"wait": 0.25}] * 8
+        passos += [{"se_tem": "fogo_aceso", "senao_pula": len(mais)}] + mais
     return passos
 
 

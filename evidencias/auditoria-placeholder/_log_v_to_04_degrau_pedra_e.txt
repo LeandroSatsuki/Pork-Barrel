@@ -1,0 +1,30 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+LAB canteiros provas=[2, 2, 1, 1]
+COTA semana=1 soma_pedidos=1656 frac=0.64 cota=1060
+LabProbe: ativo | eventos=0 | passos=7 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+LAB canteiros provas=[1, 1, 1, 0]
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=699 provas=23 tempo=180 cenario=torre segurado=ambrosio
+CONTAGEM {"brasa":1,"dano":7,"guardar":5,"mancha":4,"queimar":2,"resto":4} pregos=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3]
+LAB artefato inicial (-1.762383, 4.13, -1.701913) sala=biblioteca
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=23 pedido=699 tempo=180 seed=2
+TELA local t=4.17 quadro=0
+LAB relogio dorme canteiro=0 t=0.00
+LAB relogio sebe fechou canteiro=0 t=0.00
+LAB aquecimento ok t=0.77
+LAB mira=dano t=1.38 pos=(-1.55, 0.0, -0.02) yaw=90.7 pitch=-46.8
+LAB passo: mira0 t=2.32
+LabProbe: 7 passos concluídos em 2.63 s
+LabProbe: concluído em 3.15 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_v_to_04_degrau_pedra_e\f.png
+32 frames at 10 FPS (movie length: 00:00:03:02), recorded in 00:00:07 (42% of real-time speed).
+CPU render time: 0.48 seconds (average: 15.02 ms/frame)
+GPU render time: 0.48 seconds (average: 15.01 ms/frame)
+Encoding time: 1.23 seconds (average: 38.29 ms/frame)
+--------------------------------------------------------------------------------

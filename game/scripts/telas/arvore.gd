@@ -11,15 +11,15 @@ const RAIZ := Vector2(320, 338)
 # r12 (D034, árvore r2): 3 ramos x 6 nós; cada nó destrava o seguinte no ramo. Ícones provisórios
 # (ui-proto/icones_arvore_r2.py para os novos). [id visual, sprite, id em Jogo.NOS, chave do nome, degrau]
 const RAMOS := [
-	["maleta", 112, [["balde", "balde", "balde", "n_balde", false], ["esfregao3", "esfregao3", "esfregao3", "n_esfregao3", false],
-		["carrinho", "carrinho", "carrinho", "n_carrinho", false], ["martelo", "martelo_arremesso", "martelo_pesado", "n_martelo_pesado", false],
-		["fole", "fole", "fole_bolso", "n_fole_bolso", false], ["sem_fundo", "balde_sem_fundo", "balde_sem_fundo", "n_balde_sem_fundo", false]]],
+	# r25 (D057/D058): o ramo Maleta (Almoxarifado) saiu daqui e virou a loja de ferramentas (telas/armario.gd)
 	["labia", 320, [["lupa", "lupa", "lupa", "n_lupa", false], ["gato", "gato", "culpar_gato", "n_culpar_gato", false],
 		["relogio", "relogio", "relogio_bolso", "n_relogio_bolso", false], ["letra", "letra_miuda", "letra_dourada", "n_letra_dourada", false],
 		["carimbo", "carimbo", "carimbo_ouro", "n_carimbo_ouro", false], ["dois", "dois_contratos", "contrato_duplo", "n_contrato_duplo", false]]],
 	["contatos", 528, [["cafe", "cafe", "cafe", "n_cafe", false], ["rato", "rato", "rato", "n_rato", false],
 		["juninho", "juninho", "juninho", "n_juninho_aj", false], ["corvo", "corvo", "corvo", "n_corvo", false],
 		["primo", "serrote", "primo", "n_primo", false], ["lareira", "lareira", "lareira", "n_lareira", false]]],
+	# r31 (D067): a comissão sobe no Plano de Carreira (menu provisório, D056); ícone provisório (cofrinho com +)
+	["rh", 424, [["comissao_11", "comissao_up", "comissao_11", "n_comissao_11", false], ["comissao_12", "comissao_up", "comissao_12", "n_comissao_12", false]]],
 ]
 
 var palco: Control
@@ -33,8 +33,7 @@ const NOTAS := [[Vector2(200, 84), 0], [Vector2(244, 150), 1], [Vector2(212, 232
 # r5: a foto do Barão no canto e as pistas guardadas, pregadas em volta e ligadas a ela por barbante
 const BARAO := Vector2(600, 158)
 const PISTA_POS := [Vector2(470, 302), Vector2(566, 296), Vector2(470, 214), Vector2(566, 246), Vector2(486, 104), Vector2(440, 40)]
-const TEIA := [["maleta", 1, "labia", 2], ["labia", 1, "contatos", 2], ["maleta", 3, "labia", 4], ["labia", 3, "contatos", 4],
-	["maleta", 5, "labia", 5], ["labia", 0, "contatos", 1]]
+const TEIA := [["labia", 1, "contatos", 2], ["labia", 3, "contatos", 4], ["labia", 0, "contatos", 1]]
 var _nos: Array = []          # {ramo, i, spr, id, nome, degrau, c (centro), tam, no (Control)}
 var _econ: Label
 var _econ_v := 0
@@ -63,7 +62,7 @@ func _ready() -> void:
 	_fios.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fios.draw.connect(_desenhar_fios)
 	palco.add_child(_fios)
-	_econ_v = Jogo.economias
+	_econ_v = Jogo.horas   # r27: o Plano de Carreira custa horas do banco
 	for r: Array in RAMOS:
 		var nos: Array = r[2]
 		for i in nos.size():
@@ -72,13 +71,26 @@ func _ready() -> void:
 			var cx := float(r[1]) + (20.0 if i % 2 else -20.0)
 			_nos.append({"ramo": r[0], "i": i, "spr": n[1], "id": n[2], "nome": n[3], "degrau": n[4],
 				"c": Vector2(cx, ROWS[i] + 20), "tam": tam, "no": null})
-		_etiqueta(Rect2(float(r[1]) - 56, 12, 112, 18), Txt.t("r_%s_up" % r[0]), "papel9", "pino")
-	_etiqueta(Rect2(RAIZ.x - 60, RAIZ.y - 9, 120, 18), Txt.t("raiz"), "papel9_latao", "pino_lata")
+		var lw := 80.0 if r[0] == "rh" else 112.0   # r31: o ramo do meio (Folha) cabe entre os dois
+		var ly := 12.0 if r[0] != "rh" else float(ROWS[nos.size() - 1]) - 26.0   # r31: a Folha tem 2 nós; a plaquinha fica logo acima deles
+		_etiqueta(Rect2(float(r[1]) - lw / 2.0, ly, lw, 18), Txt.t("r_%s_up" % r[0]), "papel9", "pino")
+	# r27 (Amarração A): a árvore é o Plano de Carreira, com a Rhonda do RH; menu provisório (D056)
+	_etiqueta(Rect2(RAIZ.x - 90, RAIZ.y - 9, 180, 18), Txt.t("plano_t"), "papel9_latao", "pino_lata")
+	var rh := UI.label(Txt.t("rhonda_" + str(1 + Jogo.semana % 3)), 8, UI.cor("papel"))
+	rh.name = "FalaRhonda"
+	rh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rh.custom_minimum_size = Vector2(200, 0)
+	var cx := VBoxContainer.new()   # a caixa de largura fixa faz a fala quebrar a linha
+	cx.position = Vector2(14, 40)
+	cx.size = Vector2(200, 60)
+	cx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cx.add_child(rh)
+	palco.add_child(cx)
 	# economias
 	var ec := UI.papel9(Rect2(554, 330, 72, 20), "papel9", palco)
-	UI.img("moeda16", Vector2(6, 2), ec)
+	UI.img("relogio16", Vector2(6, 2), ec)
 	_econ = UI.txt(str(_econ_v), "Display20", Vector2(24, -4), ec)
-	UI.dica(ec, Txt.t("d_econ_t"), Txt.t("d_econ"))
+	UI.dica(ec, Txt.t("d_horas_t"), Txt.t("d_horas"))
 	# voltar
 	var vt := UI.papel9(Rect2(14, 330, 110, 20), "papel9", palco)
 	var lv := UI.txt("◂ " + Txt.t("voltar_curto"), "Display20", Vector2(0, -4), vt)
@@ -165,7 +177,7 @@ func _montar_no(n: Dictionary) -> void:
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 2)
-		h.add_child(UI.img("moeda16"))
+		h.add_child(UI.img("relogio16"))   # r27: preço em horas
 		var l := UI.txt(str(_custo(n)), "Display16", Vector2.ZERO, h)
 		if st == "caro":
 			l.add_theme_color_override("font_color", UI.cor("cera_2"))
@@ -187,7 +199,7 @@ func _montar_no(n: Dictionary) -> void:
 				_comprar(n))
 	var desc := Txt.t(str(n["nome"]) + "_d")
 	if n["id"] != "" and st != "comprado":
-		desc += "\n%d" % _custo(n)
+		desc += "\n" + Txt.t("horas_n", _custo(n))
 	if st == "portao":
 		desc += "\n" + Txt.t("portao")
 	elif st == "travado":
@@ -419,7 +431,7 @@ func _comprar(n: Dictionary) -> void:
 		Som.tocar("erro")
 		_ocupado = false
 		return
-	_econ_v = Jogo.economias
+	_econ_v = Jogo.horas
 	_econ.text = str(_econ_v)
 	# o percevejo vermelho cai do alto e bate
 	var pino := UI.img("pino", (n["c"] as Vector2) - Vector2(4, int(n["tam"]) / 2 + 3) + Vector2(0, -26), palco)

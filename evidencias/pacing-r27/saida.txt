@@ -1,0 +1,3 @@
+antes {"rapido":{"arvore":1,"edna":12.025,"fim":12.025,"coroas":27991.37155017763,"seguidas":9.95},"mediano":{"arvore":1,"edna":20.925,"fim":20.925,"coroas":7903.37566122972,"seguidas":2.475}} 
+depois {"rapido":{"arvore":12.275,"edna":6.15,"fim":12.275,"coroas":34825.0937235492,"seguidas":9.9},"mediano":{"arvore":26.875,"edna":10.7,"fim":26.875,"coroas":14239.890415166548,"seguidas":2.85}} 
+arvore em horas: 303 [('lupa', 9), ('culpar_gato', 14), ('relogio_bolso', 20), ('letra_dourada', 27), ('carimbo_ouro', 36), ('contrato_duplo', 50), ('cafe', 7), ('rato', 14), ('juninho', 20), ('corvo', 27), ('primo', 34), ('lareira', 45)]

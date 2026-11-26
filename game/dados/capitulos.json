@@ -1,8 +1,23 @@
 {
-  "_sobre": "Capítulos da história (a narrativa está sendo escrita). Um por semana; depois do último, repete o último. Nome em [EN, PT].",
-  "capitulos": [
-    {"nome": ["The Forge", "A Forja"]},
-    {"nome": ["The Forge, again", "A Forja, de novo"]},
-    {"nome": ["The Mill", "O Moinho"]}
-  ]
+ "_sobre": "Capítulos da história (a narrativa está sendo escrita). Um por semana; depois do último, repete o último. Nome em [EN, PT].",
+ "capitulos": [
+  {
+   "nome": [
+    "The Forge",
+    "A Forja"
+   ]
+  },
+  {
+   "nome": [
+    "The Forge, again",
+    "A Forja, de novo"
+   ]
+  },
+  {
+   "nome": [
+    "The Mill",
+    "O Moinho"
+   ]
+  }
+ ]
 }

@@ -33,12 +33,13 @@ var _dica_sino: Control
 var _dica: Label
 var _dica_box: Control
 var _verbo_ic: TextureRect
+var _verbo_ic2: TextureRect   # r30: o 2º ícone do grudado (mão puxando)
 var _rel_box: Control
 var _fase_mira := 0
 var _t_mira := 0.0
 const VERBO_ICONE := {"v_esfregar": "esfregar16", "v_martelar": "prego16", "v_endireitar": "prego16", "v_pegar": "cacos16",
 	"v_guardar": "livro16", "v_queimar": "chama16", "v_bombear": "chama16", "v_carregar": "carro16", "v_pesado": "carro16",
-	"v_esconder": "mancha16", "v_bolso": "bolso16"}
+	"v_esconder": "mancha16", "v_bolso": "bolso16", "v_grudado": "esfregar16"}
 var _pistas: Label
 var dica_texto := ""              # dica de onboarding (o local decide)
 var dica_pos := Vector3.ZERO
@@ -56,11 +57,24 @@ func _ready() -> void:
 	add_child(raiz)
 	# palco 640x360 centrado: as peças ficam nas coordenadas do HUD.html
 	var pc := UI.palco(raiz)
-	_rel_box = UI.img("papel_relogio", Vector2(276, 4), pc)
+	# r25: o papel estica nas pontas (nine-patch) quando o tempo tem 5 caracteres ("16:34"), para caber
+	var np := NinePatchRect.new()
+	np.texture = UI.spr("papel_relogio")
+	np.patch_margin_left = 10
+	np.patch_margin_right = 10
+	np.position = Vector2(276, 4)
+	np.size = Vector2(88, 38)
+	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pc.add_child(np)
+	_rel_box = np
 	_rel_box.pivot_offset = Vector2(44, 19)
-	relogio = UI.txt("2:30", "Display40", Vector2(0, -10), _rel_box)
-	relogio.size = Vector2(88, 40)
+	relogio = UI.txt("2:30", "Display40", Vector2(0, 0), _rel_box)
+	# r25: 16 px fixo (a 32 px o Label crescia para 128 px e, depois de encolher a fonte, o texto ficava fora do centro:
+	# o último dígito saía do papel). Centrado no papel, que estica com 5 caracteres.
+	relogio.add_theme_font_size_override("font_size", 16)
+	relogio.size = Vector2(88, 36)
 	relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	relogio.vertical_alignment = VERTICAL_ALIGNMENT_CENTER   # r23c: na grade menor o tempo fica no meio do papel
 	var ped := UI.img("papel_pedido", Vector2(6, 4), pc)
 	UI.txt(Txt.t("pedido_t").to_upper(), "Texto10Fraco", Vector2(6, 3), ped)
 	pedido = UI.txt("0", "Display30Cera", Vector2(6, 8), ped)
@@ -88,6 +102,13 @@ func _ready() -> void:
 	_verbo_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_verbo_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	raiz.add_child(_verbo_ic)
+	_verbo_ic2 = TextureRect.new()
+	_verbo_ic2.set_anchors_preset(Control.PRESET_CENTER)
+	_verbo_ic2.offset_left = 31
+	_verbo_ic2.offset_top = 8
+	_verbo_ic2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_verbo_ic2.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	raiz.add_child(_verbo_ic2)
 	verbo = UI.label("", 10, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	verbo.visible = false   # o protótipo mostra só o ícone; o nome do verbo fica para a dica
 	verbo.set_anchors_preset(Control.PRESET_CENTER)
@@ -163,7 +184,7 @@ func _montar_inicio() -> void:
 	com.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(com)
 	var c: Dictionary = local.c
-	v.add_child(UI.label("%s · %s %d · %s" % [Txt.t("sin_" + str(c["sinistro"])), Txt.t("pedido"), c["pedido"], UI.mmss(c["tempo"])], 12, UI.PAPEL, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UI.label("%s · %s %d · %s" % [Txt.t("sin_" + str(c["sinistro"])), Txt.t("pedido"), int(c["pedido"]) * Jogo.EMPRESA_X, UI.mmss(c["tempo"])], 12, UI.PAPEL, HORIZONTAL_ALIGNMENT_CENTER))
 	_inicio.visible = not local.iniciado
 
 
@@ -218,12 +239,22 @@ func balde(n: int) -> void:
 		UI.img("balde", Vector2(-4, -12), p)
 		_balde_l = UI.txt("", "Display16", Vector2(22, -2), p)
 	_balde_l.get_parent().visible = n > 0
-	_balde_l.text = Txt.t("balde_n", [n + 1, Feel.i("balde_cap")])
+	_balde_l.text = Txt.t("balde_n", [n + 1, int(local.nv("balde_cap_nv", "balde"))])
+
+
+## r25: largura do papel do relógio pelo texto (16 px por caractere + 12 px de borda de cada lado), centrado em x 320.
+func _rel_largura() -> void:
+	var larg := maxf(88.0, relogio.text.length() * 16.0 + 24.0)
+	_rel_box.size.x = larg
+	_rel_box.position.x = round(320.0 - larg * 0.5)
+	_rel_box.pivot_offset = Vector2(larg * 0.5, 19)
+	relogio.size = Vector2(larg, 36)
+	relogio.set_meta("caber", larg - 16.0)
 
 
 func iniciar(pedido_ini: int) -> void:
 	_pedido_mostra = pedido_ini
-	pedido.text = str(pedido_ini)
+	pedido.text = str(pedido_ini * Jogo.EMPRESA_X)   # r27: o pedido é dinheiro da empresa (×10); a sua parte é a comissão
 	bolsa.text = "0"
 
 
@@ -233,7 +264,10 @@ func _process(delta: float) -> void:
 	var real := delta / maxf(Engine.time_scale, 0.0001)
 	# relógio
 	var t: float = local.tempo
-	relogio.text = UI.mmss(t)
+	var rt := UI.mmss(t)
+	if relogio.text != rt:
+		relogio.text = rt
+		_rel_largura()
 	var final: bool = t <= Feel.f("alerta_final") and not local.acabou
 	if final:
 		_pulso += real
@@ -256,7 +290,8 @@ func _process(delta: float) -> void:
 	elif j.alvo != null and is_instance_valid(j.alvo):
 		vb = str(j.alvo.verbo())
 	verbo.text = Txt.t(vb) if vb != "" else ""
-	_verbo_ic.texture = UI.spr(VERBO_ICONE.get(vb, "esfregar16")) if vb != "" and j.estado != "esfregando" else null
+	_verbo_ic.texture = _com_borda(VERBO_ICONE.get(vb, "esfregar16")) if vb != "" and j.estado != "esfregando" else null
+	_verbo_ic2.texture = _com_borda("puxar16") if vb == "v_grudado" and j.estado != "esfregando" else null   # r30: esfrega ou arranca
 	_t_mira += real
 	if _t_mira > 0.25:
 		_t_mira = 0.0
@@ -295,6 +330,43 @@ func _process(delta: float) -> void:
 			Engine.get_frames_per_second(), j.estado, Vector2(j.velocity.x, j.velocity.z).length(),
 			str(j.global_position.snapped(Vector3.ONE * 0.01)), local.provas.size(), local.c["seed"],
 			local.arremessos, local.entalados, local.t_local]
+
+
+var _bordas := {}
+
+
+## r30: o ícone do verbo com 1 px de borda escura (no sol do Porto o martelo sumia no banco claro).
+func _com_borda(nome: String) -> Texture2D:
+	if _bordas.has(nome):
+		return _bordas[nome]
+	var t := UI.spr(nome)
+	if t == null:
+		return null
+	var src := t.get_image()
+	if src == null:
+		return t
+	src = src.duplicate()
+	if src.is_compressed():
+		src.decompress()
+	src.convert(Image.FORMAT_RGBA8)
+	var w := src.get_width()
+	var h := src.get_height()
+	var out := Image.create(w + 2, h + 2, false, Image.FORMAT_RGBA8)
+	var escuro := Color(0.07, 0.04, 0.09, 1.0)
+	for y in h:
+		for x in w:
+			if src.get_pixel(x, y).a > 0.5:
+				for dy in [-1, 0, 1]:
+					for dx in [-1, 0, 1]:
+						out.set_pixel(x + 1 + dx, y + 1 + dy, escuro)
+	for y2 in h:
+		for x2 in w:
+			var c := src.get_pixel(x2, y2)
+			if c.a > 0.5:
+				out.set_pixel(x2 + 1, y2 + 1, c)
+	var it := ImageTexture.create_from_image(out)
+	_bordas[nome] = it
+	return it
 
 
 func _desenhar_mira() -> void:
@@ -461,7 +533,7 @@ func _set_bolsa(v: float) -> void:
 
 func _set_pedido(v: float) -> void:
 	_pedido_mostra = v
-	pedido.text = str(maxi(0, int(round(v))))
+	pedido.text = str(maxi(0, int(round(v))) * Jogo.EMPRESA_X)
 
 
 func _moeda_chegou(m: Control) -> void:

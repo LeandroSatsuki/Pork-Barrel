@@ -1,0 +1,18 @@
+r32bo_limpa_dragao_P 2 {'mancha': 5, 'resto': 4, 'dano': [4, 4], 'goteira': [], 'guardar': 3, 'queimar': 1, 'brasa': 1, 'grudado': 0}
+r32bo_limpa_dragao_M 2 {'mancha': 5, 'resto': 6, 'dano': [5, 5, 5], 'goteira': [], 'guardar': 3, 'queimar': 1, 'brasa': 2, 'grudado': 0}
+r32bo_limpa_dragao_G 2 {'mancha': 7, 'resto': 7, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 2, 'grudado': 0}
+r32bo_limpa_roubo_P 5 {'mancha': 6, 'resto': 1, 'dano': [4, 4, 4], 'goteira': [], 'guardar': 5, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r32bo_limpa_roubo_M 5 {'mancha': 6, 'resto': 3, 'dano': [5, 5, 5], 'goteira': [], 'guardar': 4, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r32bo_limpa_roubo_G 5 {'mancha': 10, 'resto': 2, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 0, 'grudado': 0}
+r32bo_limpa_slime_P 1 {'mancha': 5, 'resto': 4, 'dano': [4, 4], 'goteira': [], 'guardar': 2, 'queimar': 0, 'brasa': 0, 'grudado': 2}
+r32bo_limpa_slime_M 1 {'mancha': 6, 'resto': 6, 'dano': [5, 5, 5], 'goteira': [2], 'guardar': 2, 'queimar': 0, 'brasa': 0, 'grudado': 2}
+r32bo_limpa_slime_G 1 {'mancha': 11, 'resto': 11, 'dano': [5, 5, 5], 'goteira': [2], 'guardar': 3, 'queimar': 0, 'brasa': 0, 'grudado': 3}
+r32bo_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 15, "entregue": true, "quebrou": false, "encerrar": ["sino", "66.87", "33.1", "0"], "laudo": ["666", "498", "0"]}
+r32bo_limpa_dragao_M {"erros": 0, "falhas_rota": 0, "rotas": 17, "entregue": true, "quebrou": false, "encerrar": ["sino", "80.20", "59.8", "0"], "laudo": ["785", "577", "0"]}
+r32bo_limpa_dragao_G {"erros": 0, "falhas_rota": 0, "rotas": 32, "entregue": true, "quebrou": false, "encerrar": ["relogio", "180.00", "0.0", "0"], "laudo": ["1143", "844", "0"]}
+r32bo_limpa_roubo_P {"erros": 0, "falhas_rota": 11, "rotas": 0, "entregue": false, "quebrou": false, "encerrar": ["relogio", "100.02", "0.0", "13"], "laudo": ["46", "445", "399"]}
+r32bo_limpa_roubo_M {"erros": 0, "falhas_rota": 15, "rotas": 0, "entregue": false, "quebrou": false, "encerrar": ["relogio", "140.00", "0.0", "11"], "laudo": ["100", "441", "341"]}
+r32bo_limpa_roubo_G {"erros": 0, "falhas_rota": 16, "rotas": 0, "entregue": false, "quebrou": false, "encerrar": ["relogio", "180.00", "0.0", "22"], "laudo": ["13", "625", "612"]}
+r32bo_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 12, "entregue": true, "quebrou": false, "encerrar": ["sino", "63.13", "36.9", "0"], "laudo": ["435", "309", "0"]}
+r32bo_limpa_slime_M {"erros": 0, "falhas_rota": 0, "rotas": 14, "entregue": true, "quebrou": false, "encerrar": ["sino", "88.20", "51.8", "0"], "laudo": ["777", "541", "0"]}
+r32bo_limpa_slime_G {"erros": 0, "falhas_rota": 0, "rotas": 23, "entregue": true, "quebrou": false, "encerrar": ["sino", "157.88", "22.1", "0"], "laudo": ["1074", "794", "0"]}

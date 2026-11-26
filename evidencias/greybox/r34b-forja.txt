@@ -1,0 +1,6 @@
+r34bforja_limpa_dragao_P 2 {'mancha': 7, 'resto': 5, 'dano': [4, 4, 4, 4], 'goteira': [], 'guardar': 7, 'queimar': 1, 'brasa': 2, 'grudado': 0}
+r34bforja_limpa_roubo_P 5 {'mancha': 8, 'resto': 0, 'dano': [4, 4, 4, 4, 4], 'goteira': [], 'guardar': 10, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r34bforja_limpa_slime_P 1 {'mancha': 8, 'resto': 11, 'dano': [4, 4, 4, 4], 'goteira': [2], 'guardar': 4, 'queimar': 0, 'brasa': 0, 'grudado': 4}
+r34bforja_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 8, "entregue": true, "quebrou": false, "encerrar": ["sino", "83.40", "16.6", "7"], "laudo": ["499", "510", "123"]}
+r34bforja_limpa_roubo_P {"erros": 0, "falhas_rota": 0, "rotas": 6, "entregue": true, "quebrou": false, "encerrar": ["sino", "79.43", "20.6", "0"], "laudo": ["634", "447", "0"]}
+r34bforja_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 3, "entregue": true, "quebrou": false, "encerrar": ["sino", "76.18", "23.8", "0"], "laudo": ["713", "507", "0"]}

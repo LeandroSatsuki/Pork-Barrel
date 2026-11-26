@@ -1,0 +1,9 @@
+r30q_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 16, "entregue": true, "quebrou": false, "encerrar": ["sino", "70.23", "29.8", "1"], "laudo": ["611", "498", "55"]}
+r30q_limpa_dragao_M {"erros": 0, "falhas_rota": 0, "rotas": 19, "entregue": true, "quebrou": false, "encerrar": ["sino", "83.35", "56.6", "0"], "laudo": ["775", "566", "0"]}
+r30q_limpa_dragao_G {"erros": 0, "falhas_rota": 0, "rotas": 31, "entregue": true, "quebrou": false, "encerrar": ["sino", "169.50", "10.5", "1"], "laudo": ["1020", "772", "19"]}
+r30q_limpa_roubo_P {"erros": 0, "falhas_rota": 0, "rotas": 16, "entregue": true, "quebrou": false, "encerrar": ["sino", "68.32", "31.7", "1"], "laudo": ["619", "449", "15"]}
+r30q_limpa_roubo_M {"erros": 0, "falhas_rota": 0, "rotas": 20, "entregue": true, "quebrou": false, "encerrar": ["sino", "81.85", "58.1", "0"], "laudo": ["597", "428", "0"]}
+r30q_limpa_roubo_G {"erros": 0, "falhas_rota": 0, "rotas": 27, "entregue": true, "quebrou": false, "encerrar": ["sino", "164.52", "15.5", "0"], "laudo": ["911", "651", "0"]}
+r30q_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 12, "entregue": true, "quebrou": false, "encerrar": ["sino", "66.32", "33.7", "0"], "laudo": ["435", "309", "0"]}
+r30q_limpa_slime_M {"erros": 0, "falhas_rota": 1, "rotas": 17, "entregue": true, "quebrou": false, "encerrar": ["sino", "105.80", "34.2", "0"], "laudo": ["787", "558", "0"]}
+r30q_limpa_slime_G {"erros": 0, "falhas_rota": 0, "rotas": 22, "entregue": true, "quebrou": false, "encerrar": ["sino", "144.78", "35.2", "1"], "laudo": ["1058", "794", "16"]}

@@ -9,8 +9,13 @@ signal acao(nome: String, info: Dictionary)
 var local: Node
 var cam: Camera3D
 var yaw := 0.0
+var _t_fora_chao := 0.0   # r23: coyote
+var _t_pulo_pedido := -1.0   # r23: buffer
+var _pulou := false
 var pitch := 0.0
-var estado := "livre"            # livre | esfregando
+var estado := "livre"            # livre | esfregando | arrancando (r30: Grudado)
+var _arr_alvo: Resto = null      # r30 (CR-06): objeto grudado sendo arrancado
+var _arr_t := 0.0
 var alvo: Node = null
 var segurado: Resto = null
 var mancha: Mancha = null
@@ -114,7 +119,7 @@ func _clique() -> void:
 	if segurado != null:
 		# r12 (Balde): mirando outro resto com o balde, o da mão vai para o balde e você pega o novo
 		if segurado.tipo == "resto" and local.tem_no("balde") and alvo is Resto and (alvo as Resto).tipo == "resto" \
-				and alvo != segurado and balde.size() + 1 < Feel.i("balde_cap"):
+				and alvo != segurado and balde.size() + 1 < int(local.nv("balde_cap_nv", "balde")):
 			_guardar_no_balde(segurado)
 			segurado = null
 		elif segurado.tipo == "resto" and local.tem_no("balde") and not balde.is_empty() and local.perto_da_boca(global_position):
@@ -147,6 +152,13 @@ func _clique() -> void:
 			_esf_ant_px = mancha.ponto_px(_esf_alvo)
 		_esfregao_mostrar(true)
 		acao.emit("esfregar_inicio", {})
+	elif alvo is Resto and (alvo as Resto).grudado:
+		# r30 (CR-06): segurar parado no objeto grudado arranca (0,6 s); soltar antes, ele volta
+		estado = "arrancando"
+		_arr_alvo = alvo as Resto
+		_arr_t = 0.0
+		Som.tocar("pegar", 0.7, -6.0)
+		acao.emit("arrancar_inicio", {})
 	elif alvo is Resto and (alvo as Resto).tipo == "resto" and local.tem_no("balde_sem_fundo"):
 		# r12 (Balde Sem Fundo): o resto some na hora (vale como jogado na fornalha)
 		local.portal_balde(alvo as Resto)
@@ -168,7 +180,9 @@ func _clique() -> void:
 
 
 func _soltar_botao() -> void:
-	if estado == "esfregando" or estado == "travado":
+	if estado == "arrancando":
+		_cancelar_arrancar()
+	elif estado == "esfregando" or estado == "travado":
 		_parar_esfregar()
 	elif segurado != null and segurado.tipo == "artefato":
 		_largar()  # levar ao carro: soltar o botão = o artefato cai
@@ -321,7 +335,7 @@ func _viewmodel_criar() -> void:
 	if mao3 != null:
 		_vm_mao.add_child(mao3)
 	# balde (mão esquerda) e fole
-	_balde_vm = _glb_mao("balde")
+	_balde_vm = _glb_mao("balde") if local.tem_no("balde") else null   # r25: fora da maleta, o balde não existe no local
 	if _balde_vm != null:
 		_vm_cam.add_child(_balde_vm)
 		_balde_vm.position = Vector3(-0.55, -0.62, -1.3)
@@ -590,7 +604,27 @@ func _physics_process(delta: float) -> void:
 	hv = hv.move_toward(alvo_v, taxa * delta)
 	velocity.x = hv.x
 	velocity.z = hv.z
-	velocity.y = 0.0 if is_on_floor() else velocity.y - Feel.f("gravidade") * delta
+	# r23 (D045): pulo simples (sem pulo duplo), com coyote e buffer; carregando o artefato, mais baixo
+	if is_on_floor():
+		_t_fora_chao = 0.0
+	else:
+		_t_fora_chao += delta
+	if Input.is_action_just_pressed("jump"):
+		_t_pulo_pedido = Feel.f("pulo_buffer")
+	else:
+		_t_pulo_pedido -= delta
+	if is_on_floor() and velocity.y <= 0.0:
+		velocity.y = 0.0
+	else:
+		velocity.y -= Feel.f("gravidade") * delta
+	if _t_pulo_pedido > 0.0 and _t_fora_chao <= Feel.f("pulo_coyote") and not _pulou:
+		var h := Feel.f("pulo_altura_artefato") if (segurado != null and segurado.tipo == "artefato") else Feel.f("pulo_altura")
+		velocity.y = sqrt(2.0 * Feel.f("gravidade") * h)
+		_t_pulo_pedido = 0.0
+		_pulou = true
+		Jogo.log_lab("LAB pulo h=%.2f t=%.2f pos=%s" % [h, local.t_local, global_position.snapped(Vector3.ONE * 0.01)])
+	if is_on_floor() and velocity.y <= 0.0:
+		_pulou = false
 	move_and_slide()
 	# balanço da cabeça (desligável)
 	var sp := hv.length()
@@ -620,6 +654,8 @@ func _physics_process(delta: float) -> void:
 		_martelo_n -= 1
 		if _martelo_n == 0:
 			_impacto()
+	if estado == "arrancando":
+		_arrancar_passo(delta)
 	# mira
 	if estado == "livre" and segurado == null:
 		_mirar()
@@ -700,6 +736,41 @@ func progresso_sino() -> float:
 
 func progresso_cha() -> float:
 	return _t_t / Feel.f("sino_segurar")
+
+
+## r30 (CR-06): enquanto segura no grudado, ele estica (fios afinam, o som sobe); em arrancar_t, estala.
+## Se a mira sair do objeto, cancela (é "segurar parado").
+func _arrancar_passo(delta: float) -> void:
+	var r := _arr_alvo
+	if r == null or not is_instance_valid(r) or not r.grudado:
+		estado = "livre"
+		_arr_alvo = null
+		return
+	_mirar()
+	if alvo != r and alvo != r.poca:
+		_cancelar_arrancar()   # a mira saiu do objeto e da poça dele (a borda da poça ainda conta como "parado")
+		return
+	var passo_ant := int(_arr_t / 0.15)
+	_arr_t += delta
+	if int(_arr_t / 0.15) != passo_ant:
+		Som.tocar("grude", 0.8 + 0.9 * clampf(_arr_t / Feel.f("arrancar_t"), 0.0, 1.0), -4.0)   # o chiclete sobe de tom
+	r.esticar(clampf(_arr_t / Feel.f("grude_estica_t"), 0.0, 1.0), _arr_t / Feel.f("arrancar_t"))
+	if _arr_t >= Feel.f("arrancar_t"):
+		estado = "livre"
+		_arr_alvo = null
+		local.arrancar(r, _arr_t)
+		segurado = r
+		r.pegar()
+		_vm_pegar = 0.25
+		Som.tocar("pegar")
+		acao.emit("pegar", {"tipo": r.tipo})
+
+
+func _cancelar_arrancar() -> void:
+	if _arr_alvo != null and is_instance_valid(_arr_alvo):
+		_arr_alvo.voltar_grude(_arr_t)
+	_arr_alvo = null
+	estado = "livre"
 
 
 func _mirar() -> void:

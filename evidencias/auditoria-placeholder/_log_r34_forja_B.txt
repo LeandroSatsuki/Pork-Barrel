@@ -1,0 +1,34 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1645 frac=0.64 cota=1053
+LabProbe: ativo | eventos=0 | passos=27 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=641 provas=33 tempo=180 cenario=forja segurado=ulrich
+CONTAGEM {"brasa":4,"dano":5,"guardar":8,"mancha":8,"queimar":2,"resto":6} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5]
+LAB conserto armario trava o guardar de ferramenta t=0.00
+LAB artefato inicial (1.611305, 0.13, -1.527113) sala=oficina
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=33 pedido=641 tempo=180 seed=2
+TELA local t=3.89 quadro=0
+LAB mira=dano t=0.07 pos=(5.3, 0.04, 1.0) yaw=0.0 pitch=0.0
+LAB aquecimento ok t=0.77
+LAB mira=nada t=1.28 pos=(5.3, 0.0, 1.0) yaw=-75.0 pitch=-2.4
+LAB passo: mira0 t=2.32
+LAB mira=dano t=2.48 pos=(5.3, 0.0, 1.0) yaw=-0.0 pitch=-2.9
+LAB passo: mira1 t=3.43
+LAB mira=nada t=3.48 pos=(5.3, 0.0, 1.0) yaw=-90.0 pitch=-2.9
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LabProbe: 27 passos concluídos em 7.10 s
+LabProbe: concluído em 7.62 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r34_forja_B\f.png
+77 frames at 10 FPS (movie length: 00:00:07:07), recorded in 00:00:12 (58% of real-time speed).
+CPU render time: 1.38 seconds (average: 17.98 ms/frame)
+GPU render time: 1.37 seconds (average: 17.79 ms/frame)
+Encoding time: 2.09 seconds (average: 27.13 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,4 +1,28 @@
 {
+ "dificuldade": 1.0,
+ "camada_sob": [
+  1,
+  0,
+  0
+ ],
+ "densidade": {
+  "_sobre": "r31: a Forja P sobe carga (o robo fazia 59-72% do relogio depois do conserto do ponto de pe); M e G ficam 1,0; r33: o M sobe (roubo 62,9% e dragao 69,7% do relogio depois do D072 e da passagem entre moveis-dano); r35: recalibrada para o robo voltar a 70-85% do relogio",
+  "resto": [
+   1.5,
+   1.2,
+   1.15
+  ],
+  "guardar": [
+   1.3,
+   1.25,
+   1.15
+  ],
+  "mancha": [
+   1.0,
+   1.2,
+   1.0
+  ]
+ },
  "_sobre": "Cenário A Forja (D033, ROTEIRO.md). Um cenário é dados: salas (retângulo no chão xz em metros, teto, obstáculos, paredes onde cabem provas, marcos para o laudo), portas entre salas (rota do robô e do jogador), e por tamanho P/M/G: quais salas existem, onde fica a carroça, onde ficam a estante e o painel (mobília de guardar) e a trilha de pegadas do roubo. A montagem 3D de cada sala está em scripts/local/sala.gd (função 'montagem'). Vetores: [x, y, z] ou [x, z] no chão. Moinho, Torre, Porto e Mansão seguem o mesmo formato.",
  "id": "forja",
  "salas": {
@@ -1119,7 +1143,253 @@
      -1.2,
      1.1
     ]
-   ]
+   ],
+   "fundo": {
+    "_sobre": "Lote 5 (conceito/rodadas/lote5/r01/LISTA.md): o anel da vila em volta do quintal. Coordenadas do anel convertidas: z = 9,3 - z_anel (a cerca sul do quintal é o z=0 do anel e a rua fica para +Z aqui); rot Y = 180 - rot_anel (frente das casas para o quintal). Sem colisão.",
+    "pecas": [
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -9.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -1.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       7.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       -5,
+       0,
+       31.3
+      ],
+      "rot": [
+       0,
+       165,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       5,
+       0,
+       34.3
+      ],
+      "rot": [
+       0,
+       190,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_puxado",
+      "pos": [
+       13,
+       0,
+       28.3
+      ],
+      "rot": [
+       0,
+       210,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       21,
+       0,
+       40.3
+      ],
+      "rot": [
+       0,
+       220,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       -15,
+       0,
+       38.3
+      ],
+      "rot": [
+       0,
+       150,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       -0.5,
+       0,
+       26.8
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       10,
+       0,
+       41.3
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -10,
+       0,
+       27.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       17,
+       0,
+       33.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       25,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       120,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       -17,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       200,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -12,
+       0,
+       13.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       19,
+       0,
+       14.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/morro_moinho",
+      "pos": [
+       -28,
+       -2,
+       109.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/campo_120m",
+      "pos": [
+       3,
+       0,
+       19.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     }
+    ],
+    "nevoa": [
+     18.0,
+     160.0
+    ],
+    "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png",
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+   },
+   "ceu_fora": "fim_de_tarde"
   },
   "M": {
    "salas": [
@@ -1190,7 +1460,253 @@
      -1.2,
      1.1
     ]
-   ]
+   ],
+   "fundo": {
+    "_sobre": "Lote 5 (conceito/rodadas/lote5/r01/LISTA.md): o anel da vila em volta do quintal. Coordenadas do anel convertidas: z = 9,3 - z_anel (a cerca sul do quintal é o z=0 do anel e a rua fica para +Z aqui); rot Y = 180 - rot_anel (frente das casas para o quintal). Sem colisão.",
+    "pecas": [
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -9.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       -1.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/muro_rua_8m",
+      "pos": [
+       7.0,
+       0,
+       23.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       -5,
+       0,
+       31.3
+      ],
+      "rot": [
+       0,
+       165,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       5,
+       0,
+       34.3
+      ],
+      "rot": [
+       0,
+       190,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_puxado",
+      "pos": [
+       13,
+       0,
+       28.3
+      ],
+      "rot": [
+       0,
+       210,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_palha",
+      "pos": [
+       21,
+       0,
+       40.3
+      ],
+      "rot": [
+       0,
+       220,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_sobrado",
+      "pos": [
+       -15,
+       0,
+       38.3
+      ],
+      "rot": [
+       0,
+       150,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       -0.5,
+       0,
+       26.8
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       10,
+       0,
+       41.3
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -10,
+       0,
+       27.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       17,
+       0,
+       33.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       25,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       120,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_dupla",
+      "pos": [
+       -17,
+       0,
+       24.3
+      ],
+      "rot": [
+       0,
+       200,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/pinheiro",
+      "pos": [
+       -12,
+       0,
+       13.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/arvore_redonda",
+      "pos": [
+       19,
+       0,
+       14.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/morro_moinho",
+      "pos": [
+       -28,
+       -2,
+       109.3
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/campo_120m",
+      "pos": [
+       3,
+       0,
+       19.3
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     }
+    ],
+    "nevoa": [
+     18.0,
+     160.0
+    ],
+    "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png",
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+   },
+   "ceu_fora": "fim_de_tarde"
   },
   "G": {
    "salas": [
@@ -1530,5 +2046,375 @@
   "carroca": "res://assets/modelos/guardar/carroca.glb",
   "estante": "res://assets/modelos/guardar/estante.glb",
   "painel": "res://assets/modelos/guardar/painel_ferramentas.glb"
+ },
+ "ancoras": {
+  "mesa": [
+   {
+    "parede": [
+     -1.9,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     -1.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     1.6,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     0.6
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "gaveta": [
+   {
+    "parede": [
+     -1.9,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     -1.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     1.6,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     0.6
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "parede": [
+     -1.9,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     -1.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     1.6,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     0.6
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "engrenagem": [
+   {
+    "parede": [
+     -1.9,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     -1.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     1.6,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     0.6
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "degrau": [
+   {
+    "parede": [
+     -1.9,
+     -3.0
+    ],
+    "normal": [
+     0,
+     1
+    ]
+   },
+   {
+    "parede": [
+     -1.9,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     1.6,
+     3.0
+    ],
+    "normal": [
+     0,
+     -1
+    ]
+   },
+   {
+    "parede": [
+     -3.0,
+     -1.9
+    ],
+    "normal": [
+     1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     3.0,
+     0.6
+    ],
+    "normal": [
+     -1,
+     0
+    ]
+   }
+  ],
+  "cadeira": [
+   {
+    "junto": "mesa"
+   }
+  ],
+  "armario": [
+   {
+    "pos": [
+     1.85,
+     0.83,
+     -2.78
+    ],
+    "rot": 0,
+    "suporte": [
+     1.85,
+     0.83,
+     -3.0
+    ],
+    "tamanhos": [
+     "P"
+    ]
+   },
+   {
+    "pos": [
+     5.4,
+     0.83,
+     -0.78
+    ],
+    "rot": 0,
+    "suporte": [
+     5.4,
+     0.83,
+     -1.0
+    ],
+    "tamanhos": [
+     "M",
+     "G"
+    ]
+   }
+  ]
+ },
+ "_sobre_ancoras": "r23 (D046): o dano de chão nasce preso a um suporte (parede, mesa, escada); sem ponto livre, não nasce",
+ "ambiente": [
+  {
+   "tipo": "dano",
+   "nome": "p_dano_tocha",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.25,
+    1.0,
+    0.45
+   ],
+   "parede": true,
+   "_sobre": "r24 (D049): tocha da parede apagada; consertada, volta a acender"
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_quadro",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    0.6,
+    0.47,
+    0.06
+   ],
+   "parede": true,
+   "_sobre": "r24: quadro torto; consertado, volta ao lugar"
+  },
+  {
+   "tipo": "dano",
+   "nome": "p_dano_armario",
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "tam": [
+    1.0,
+    1.66,
+    0.4
+   ],
+   "_sobre": "r24: armario de ferramentas quebrado; so se guarda ferramenta depois de consertar (no maximo 1 destravador por contrato)"
+  }
+ ],
+ "densidade_slime": {
+  "_sobre": "r33: o slime M fica com a carga de antes (com a do M novo ia a 91% do relogio)",
+  "mancha": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "resto": [
+   1.5,
+   1.0,
+   1.0
+  ],
+  "guardar": [
+   1.3,
+   1.0,
+   1.0
+  ]
  }
 }

@@ -86,31 +86,17 @@
    "until": "lab_livre"
   },
   {
-   "release": "left"
-  },
-  {
-   "log": "esfregar"
-  },
-  {
-   "goto": "perto:mancha",
-   "timeout": 6
-  },
-  {
-   "aim": "mancha",
-   "frames": 6
-  },
-  {
-   "button": "left",
-   "hold": -1
+   "se_tem": "esfregando",
+   "senao_pula": 1
   },
   {
    "wiggle": [
     220,
-    160
+    330
    ],
    "hz": 2.5,
    "ratio": 1.37,
-   "dur": 6,
+   "dur": 4,
    "until": "lab_livre"
   },
   {
@@ -142,31 +128,17 @@
    "until": "lab_livre"
   },
   {
-   "release": "left"
-  },
-  {
-   "log": "esfregar"
-  },
-  {
-   "goto": "perto:mancha",
-   "timeout": 6
-  },
-  {
-   "aim": "mancha",
-   "frames": 6
-  },
-  {
-   "button": "left",
-   "hold": -1
+   "se_tem": "esfregando",
+   "senao_pula": 1
   },
   {
    "wiggle": [
     220,
-    160
+    330
    ],
    "hz": 2.5,
    "ratio": 1.37,
-   "dur": 6,
+   "dur": 4,
    "until": "lab_livre"
   },
   {
@@ -198,6 +170,20 @@
    "until": "lab_livre"
   },
   {
+   "se_tem": "esfregando",
+   "senao_pula": 1
+  },
+  {
+   "wiggle": [
+    220,
+    330
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
    "release": "left"
   },
   {
@@ -223,6 +209,104 @@
    "hz": 2.5,
    "ratio": 1.37,
    "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "se_tem": "esfregando",
+   "senao_pula": 1
+  },
+  {
+   "wiggle": [
+    220,
+    330
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "se_tem": "esfregando",
+   "senao_pula": 1
+  },
+  {
+   "wiggle": [
+    220,
+    330
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
+   "until": "lab_livre"
+  },
+  {
+   "release": "left"
+  },
+  {
+   "log": "esfregar"
+  },
+  {
+   "goto": "perto:mancha",
+   "timeout": 6
+  },
+  {
+   "aim": "mancha",
+   "frames": 6
+  },
+  {
+   "button": "left",
+   "hold": -1
+  },
+  {
+   "wiggle": [
+    220,
+    160
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 6,
+   "until": "lab_livre"
+  },
+  {
+   "se_tem": "esfregando",
+   "senao_pula": 1
+  },
+  {
+   "wiggle": [
+    220,
+    330
+   ],
+   "hz": 2.5,
+   "ratio": 1.37,
+   "dur": 4,
    "until": "lab_livre"
   },
   {
@@ -253,6 +337,9 @@
   {
    "aim": "fornalha",
    "frames": 6
+  },
+  {
+   "wait": 0.12
   },
   {
    "button": "left",
@@ -288,6 +375,9 @@
    "frames": 6
   },
   {
+   "wait": 0.12
+  },
+  {
    "button": "left",
    "hold": 0.05
   },
@@ -319,6 +409,9 @@
   {
    "aim": "fornalha",
    "frames": 6
+  },
+  {
+   "wait": 0.12
   },
   {
    "button": "left",
@@ -386,6 +479,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -395,6 +506,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
@@ -422,6 +548,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -431,6 +575,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
@@ -458,6 +617,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -467,6 +644,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
@@ -509,6 +701,9 @@
    "frames": 6
   },
   {
+   "wait": 0.12
+  },
+  {
    "button": "left",
    "hold": 0.05
   },
@@ -518,6 +713,186 @@
   {
    "aim": "fogo",
    "frames": 4
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "button": "left",
+   "hold": 0.04
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "se_tem": "fogo_aceso",
+   "senao_pula": 16
   },
   {
    "button": "left",

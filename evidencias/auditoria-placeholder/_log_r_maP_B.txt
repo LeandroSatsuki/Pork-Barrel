@@ -1,0 +1,44 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1628 frac=0.64 cota=1042
+LabProbe: ativo | eventos=0 | passos=22 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=0 sinistro=dragao tamanho=P seed=2 pedido=425 provas=13 tempo=100 cenario=mansao segurado=gertrude
+CONTAGEM {"brasa":1,"dano":2,"guardar":3,"mancha":2,"queimar":2,"resto":3} pregos=[4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0]
+LAB slot ferramenta pos=(-6.920001, 1.46, -2.957)
+LAB slot pote pos=(3.78, 0.545, -0.04)
+LAB slot bengala pos=(-1.65, 0.1125, 3.2)
+LAB artefato inicial (-7.402585, 0.195, -1.851082) sala=cozinha
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=P provas=13 pedido=425 tempo=100 seed=2
+LAB prova dano p_dano_porta_mansao sup=s pos=(-3.037332, 0.92, 3.44) tam=(0.9, 1.8, 0.106) modelo=dano_porta_mansao.glb
+LAB prova mancha p_mancha_dragao sup=n pos=(-8.016642, 1.167617, -3.0) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-10.63189, 0.0, 1.700095) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_cacos sup=chao pos=(2.011211, 0.3, -0.404124) tam=(0.481, 0.037, 0.388) modelo=cacos_ceramica.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-2.00739, 0.3, 2.134942) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-0.741427, 0.3, -0.67942) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova queimar p_queimar_escama sup=chao pos=(-6.373707, 0.3, -1.407622) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova dano p_dano_relogio sup=l pos=(3.755, 0.9, 2.2) tam=(0.65, 1.8, 0.45) modelo=
+LAB prova mancha p_mancha_vinho_mansao sup=chao pos=(-3.009793, 0.0, 0.170853) tam=(0.617082, 0.48485, 0.0) modelo=
+LAB prova resto p_resto_taca_quebrada sup=chao pos=(-1.328148, 0.0825, -0.532095) tam=(0.275, 0.125, 0.275) modelo=taca_quebrada.glb
+LAB prova queimar p_queimar_pano sup=chao pos=(-6.907825, 0.03125, -0.914222) tam=(0.4, 0.0225, 0.3) modelo=pano_chamuscado.glb
+LAB prova guardar p_guardar_prato sup=chao pos=(-5.548558, 0.045, -0.95407) tam=(0.525, 0.05, 0.525) modelo=prato.glb
+LAB prova guardar p_guardar_bengala sup=chao pos=(-10.37045, 0.0575, -0.987557) tam=(0.95, 0.075, 0.075) modelo=bengala.glb
+TELA local t=4.61 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LabProbe: 22 passos concluídos em 5.98 s
+LabProbe: concluído em 6.50 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r_maP_B\f.png
+66 frames at 10 FPS (movie length: 00:00:06:06), recorded in 00:00:09 (66% of real-time speed).
+CPU render time: 0.44 seconds (average: 6.67 ms/frame)
+GPU render time: 0.24 seconds (average: 3.59 ms/frame)
+Encoding time: 2.70 seconds (average: 40.85 ms/frame)
+--------------------------------------------------------------------------------

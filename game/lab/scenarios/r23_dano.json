@@ -1,0 +1,19 @@
+{
+ "description": "r23: um dano preso ao suporte",
+ "steps": [
+  {
+   "wait": 0.8
+  },
+  {
+   "goto": "perto:dano",
+   "timeout": 14
+  },
+  {
+   "aim": "dano",
+   "frames": 12
+  },
+  {
+   "wait": 1.5
+  }
+ ]
+}

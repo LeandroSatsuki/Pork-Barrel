@@ -702,3 +702,304 @@ O loop inteiro do GDD §2–§10 roda no Godot 4.6.2 (GL Compatibility, 640x360 
   - escadinha e estante-selo com arte que caiba no traçado;
   - lajes e jardim com arte;
   - ninguém jogou.
+
+## r23 (D045–D048 e crítica r22)
+- **Pulo:** `jogador.gd` e `feel.gd` (FEEL.md com changelog). Testes `pulo_altura` e `pulo_caixote` OK.
+- **Danos ancorados:** `ancoras` e `trocar_danos` em `dados/cenarios/*.json`; `Gerador._dano_chao`. Teste `danos_ancorados` OK.
+- **Jardim no pátio:** sala `patio`, `_patio_torre`, `_mover_jardim` (pivô); Observatório em `_observatorio`.
+- **Arte r3 montada:** em `_torre_arte`, o pátio em `_mover_jardim`, as lajes escondendo o greybox. Ficaram de fora a escadinha (forma) e as estantes de pedra (classes).
+- **Auditoria de z-fighting:** `--lab-teste=zfight` mais `node .agents/skills/godot-z-fighting/scripts/audit.mjs`: 776 → 130 pares.
+- **Capturas:**
+  - `evidencias/greybox/r23_c01..c10.png`: as posições da crítica não estavam registradas; refiz pelos nomes, com `--lab-pos`;
+  - `r23_pulo_*`, `r23_dano_{forja,moinho,torre}`, `r23_patio_jardim`, `r23_porta_para_o_patio`, `r23_observatorio`.
+- **Robô:** 0 erros em Torre, Forja e Moinho. Torre G: dragão no relógio; roubo 76–80%; slime 73–85%.
+- **Build:** `BUILD r23`, export pelo Start-Process do PowerShell, carimbo `index.pck?v=eb7402e1fb` (8,3 MB).
+  - ⚠ A 8124 não respondeu (curl 000) e a aba c3 não tem shell. Não subi outro servidor.
+- **Aberto:** `artefato_jogado` falha no M/G; a escadinha precisa de peça nova.
+- **Próximo:** r23b (fonte Press Start 2P, D050), depois r24.
+
+## r23b: fonte Press Start 2P (D050) e quebra do artefato jogado
+- **Fonte:**
+  - `ui/theme.tres` passa a usar só `PressStart2P-Regular.ttf`, com os tamanhos na grade de 8/16/24/32. Import sem antialias, sem hinting e sem subpixel.
+  - `Ui.tam_grade()` cuida dos tamanhos pedidos no código.
+- **Português sem acento:** `game/tools/sem_acento.py` trocou 195 textos PT (pares [EN, PT] em `txt.gd`, `narrativa.json` e `capitulos.json`). Créditos atualizados.
+- **Caixas apertadas (não consertei, a pedido):** o nome DRAGAO e o selo ARRISCADO se sobrepõem na ficha; o relógio do HUD sai cortado ("16:"). Capturas `evidencias/greybox/r23b_{hud,dica_anel,ficha_contrato}.png`.
+- **Artefato jogado (M/G):**
+  - Causa: o contato chega ao `_integrate_forces` um passo depois da batida, com a velocidade já freada pelo solver (2,7 m/s); além disso, o `_vn` velho ficava guardado.
+  - Correção: usar a velocidade de dois passos atrás e zerar o `_vn` sem contato. Não era o "segurado", nem a velocidade do jogador.
+  - Os testes `artefato_jogado`, `torre_artefato_parede`, `torre_artefato_frente` e `artefato_parado_na_parede` passam nos 3 tamanhos.
+- **Build:** `BUILD r23b`, `index.pck?v=0697e6a2a5`, servido na 8124 (conferido com curl).
+- **Robô:** a rodada de conferência (Torre, Forja, Moinho) ainda estava rodando na entrega. Logs em `evidencias/greybox/r23b-*-logs/`.
+
+## r23c: regressão da fonte
+- `UI.caber_tudo` roda a cada 0,25 s: o texto que passa da caixa (o pai) desce um degrau na grade (32→24→16→8). O texto que quebra linha se mede pela palavra mais longa.
+- `UI.caber_em` e `UI.encolher` tratam os casos em que a caixa não é o pai: título da ficha até o brasão, carimbo ARRISCADO e título do laudo.
+- O relógio do HUD fica centrado no papel.
+- Não mexi em layout, tamanho de caixa nem posição.
+- **Capturas:** `evidencias/greybox/r23c-telas/` (título, abertura, escritório, cláusula, fim de semana, árvore, HUD, laudo e dica do anel, em PT e EN).
+- **Fica para a revisão de UI:** o selo PB sobre o "PORK BARREL" do título; "Pago ao segurado" sob o número no laudo; o botão Pular cortado no alto; as abas da árvore em 8 px ainda justas.
+- **Robô do r23b** (Torre, Forja e Moinho): 0 erros. Quebras do artefato: 1 na Torre (slime M, como antes), 0 na Forja e no Moinho. A correção do arremesso não aumentou as quebras.
+- **Build:** `BUILD r23c`, `index.pck?v=684fecd7b9` (8124 conferida).
+- **Torre:** `pecas.estante` e `pecas.painel` apontam para `estante_torre` e `painel_torre`; a `escadinha_atalho_arco` vai em (0; 2,4; 0) e esconde a rampa de greybox.
+
+## r24: consertos vivos da Forja (D049)
+- **Danos de cenário em `forja.json → ambiente`:** `p_dano_tocha` (parede), `p_dano_quadro` (parede) e `p_dano_armario` (âncora no lugar do painel, por tamanho). No máximo 1 destravador por contrato: só o armário.
+- **Arte:** `assets/modelos/consertos/*.glb` com `estado_estragado`/`estado_consertado` (`local._conserto_vivo`/`_consertou`). A chama da tocha usa material emissivo em `chama_0..2`, sem omni. A caixa de greybox some, e os pregos ficam.
+- **Armário:**
+  - os 6 `lugar_ferramenta` dele viram os lugares de guarda de ferramenta, e o painel some;
+  - quebrado, a ferramenta na mão é recusada com "Conserte antes" e o armário treme;
+  - consertado, as portas abrem (sem colisão) e a guarda passa.
+- **Testes OK nos 3 tamanhos:** `conserto_tocha_acende` e `conserto_destrava_guardar`.
+- **Robô na Forja 3×3:** 0 erros, todos pelo sino (P 62–71%, M 65–77%, G 71–76%). O robô conserta antes de guardar (a ordem dos blocos garante). Torre e Moinho também com 0 erros.
+- **Capturas:** `evidencias/greybox/r24_{tocha,armario,quadro}_{antes,depois}.png` (teste `consertos_vitrine`).
+- **Build:** `BUILD r24`, `index.pck?v=a75e6913a3` (8124 conferida).
+
+## r25: meta entre contratos (M1, D057, D058)
+- **Quadro de Chamados:**
+  - `Jogo.contratos_da_mesa()` monta 3 chamados: o do capítulo, um de outro cenário aberto e um arriscado de qualquer aberto;
+  - com o Contrato Duplo, há um 4º, duplo;
+  - a lista `abertos` fica no save, e o cenário do capítulo entra nela ao abrir a mesa;
+  - `Cenario.da_semana` sorteia entre os abertos quando o capítulo não tem cenário;
+  - a ficha mostra o lugar e tem uma linha própria para o carimbo de arriscado.
+- **Dificuldade:** `"dificuldade"` no JSON do cenário multiplica o `mult_valor` no gerador (Forja 1,0 · Moinho 1,45 · Torre 1,9).
+- **Loja (`telas/armario.gd`, botão ARMARIO no escritório):**
+  - `Jogo.FERR`, `nivel()`, `leva()`, `preco_ferr()`, `comprar_ferr()` e `alternar_maleta()`, com as tabelas `loja_*` e `*_nv` em `feel.gd`;
+  - `local.tem_no()` traduz os ids antigos (`balde`, `carrinho`, `esfregao3`, `martelo_pesado`, `fole_bolso`), e `local.nv()` lê o valor do nível;
+  - o balde fora da maleta não cria nem o viewmodel.
+  - Lab: `--lab-ferr=balde:0,martelo:2`, `--lab-maleta=carrinho`, `--lab-loja-comprar=balde`, `--lab-abertos=forja,moinho`.
+- **Árvore:** o ramo Maleta e os fios dele saíram. Nada mais mudou (o papel da árvore ainda está em decisão). O lado esquerdo da placa ficou vazio.
+- **Save:** `arvore: 3`, com `ferr`, `maleta`, `vale` e `abertos`. O save r2 é migrado e regravado.
+- **Testes OK:**
+  - `--lab-teste=chamados`, com 3 e com 4 chamados (Contrato Duplo);
+  - `--lab-teste=migracao`;
+  - `--lab-teste=maleta`, com a maleta só com o carrinho (balde comprado e deixado: não existe no local) e só com o balde.
+- **Robô 3×3, 0 erros nos 27:**
+  - Forja: P 70 / 66 / 77%, M 65–77%, G 71–75%;
+  - Moinho e Torre: iguais ao r24 em tempo;
+  - logs em `evidencias/greybox/r25-{forja,moinho,torre}-logs/` (resumo.txt). O teste com 2 manchas por baixo está em `r25-forja-sob2-logs`.
+- **Capturas:**
+  - `evidencias/greybox/r25_chamados_3_{pt,en}.png` e `r25_chamados_4_{pt,en}.png`;
+  - `r25_armario_{pt,en}.png`;
+  - `r25_relogio_5_caracteres.png`.
+- **Build:** `BUILD r25`, `index.pck?v=0b9fed994a`, com a 8124 conferida.
+- **Pendente:**
+  - roubo P em 66%, abaixo da meta;
+  - meta do rápido no pacing-sim (decisão do dono);
+  - fator da Torre a medir com uma pessoa;
+  - nome da moeda dos desafios.
+
+## r26: rodada 1 de arte, ficha do ataque, pacing proporcional
+- **Arte (`sala.gd`):**
+  - Moinho: em `_ambiente()`, para o id moinho, ambiente 0,35 e cor (0,78; 0,84; 1,0);
+  - `_casa_da_roda()` ganhou o `sol_feixes` (DirectionalLight 1,2, rotação (−32, −90)). O sol do terreiro só nasce se ele não existir;
+  - água: `_agua_viva()` recolore `agua_quadros.png` pela ordem de valor;
+  - reflexos: `_reflexos_agua()`, 3 quads em x 3,12 que tremulam no passo da água;
+  - Torre: `PanoramaSkyMaterial(torre/ceu_estrelas.png)`, `background_energy_multiplier` 0,6 e `fog_sky_affect` 0. Com `--lab-ceu-cor`, volta o céu procedural.
+- **Medidas:** `pesquisa/identidade-visual/rodada1/jogo_r26/` (12 capturas, `metricas.md`, paletas). Os PNG do estudo não foram tocados (`capturar.ps1 -Saida`, `medir.py --dir`).
+- **Ficha:**
+  - `exige_<ataque>` em `txt.gd`, no lugar do motivo do cartão;
+  - os números do cartão desceram 4 px;
+  - o 2º chamado tem ataque diferente do 1º, e o teste `chamados` checa ≥ 2 ataques em 13 mesas.
+- **Texto:** META em 150 px (`caber_em` até o brasão); ARRISCADO a 16 px; com 4 chamados, cartões de 154 px.
+- **pacing-sim:** `"escolha": "proporcional"` é o padrão (`ruido`, `foco`), e os exemplos usam `"melhor"`.
+- **Robô 3×3:** 0 erros nos 27, com os mesmos tempos do r25. Logs em `evidencias/greybox/r26-{forja,moinho,torre}-logs/`.
+- **Capturas:**
+  - `evidencias/greybox/r26_chamados_{3,4}_{pt,en}.png`;
+  - `r26_moinho_1_principal.png`, `r26_moinho_4_meio.png`;
+  - `r26_torre_4_terraco_ceu.png`, `r26_torre_3_fora_patio.png`.
+- **Build:** `BUILD r26`, `index.pck?v=d78c461b24` (8124 conferida).
+- **Pendente:**
+  - tempo de quadro do céu no Web, com o painel à vista;
+  - Moinho: frio e agitados ainda fora do alvo (o canal listrado e os props são do próximo lote de arte);
+  - maior cor do terraço em 43%.
+
+## r27: comissão, Venda da Edna, Banco de Horas, Plano de Carreira e metas do Coach
+- **`jogo.gd`:**
+  - `horas`, `metas_*`, `troca_usada`, `coach_relato` e `EMPRESA_X = 10`;
+  - `comprar()` (a árvore) agora gasta horas;
+  - `metas_oferta`, `pegar_meta`, `largar_meta` e `calcular_metas(verbos, aplicar)`;
+  - `fim_contrato` credita as horas do turno e a fatia das metas.
+  - O save ganhou `horas` e `metas_*`. As economias continuam como saldo, e os nós comprados continuam.
+- **`laudo.gd`:**
+  - `horas_do_turno()` (estática) e `emp()` (×10);
+  - a comissão não leva mais pressa;
+  - a linha "Banco de horas: +Xh turno, +Yh metas" fica sob a comissão.
+- **`local.gd`:** `verbos()` conta o turno por verbo; `fechadas` guarda `pregos` e `vivo`.
+- **Telas:**
+  - `telas/coach.gd`: painel liso das metas;
+  - `armario.gd`: Venda da Edna, com as falas;
+  - `arvore.gd`: Plano de Carreira (preço em horas, ícone de relógio, fala da Rosana);
+  - escritório: botões COACH e VENDA DA EDNA, papel do banco de horas e relato do Coach.
+- **`feel.gd`:**
+  - `horas_por_s` 0,5 e `horas_teto` 15;
+  - `metas` como `{id: [alvo, prêmio]}`;
+  - `custo_*` em horas;
+  - `pressa_por_s` 0;
+  - `cota_frac` 0,64.
+- **Lab:** `--lab-horas`, `--lab-metas`, `--lab-coach-pegar`, `--lab-coach-relato`, `--lab-laudo-horas=t,m` e `--lab-teste=horas|metas|carreira`, todos OK. `migracao` e `chamados` também OK.
+- **Robô 3×3:** 0 erros nos 27, com os tempos iguais aos do r26. Logs em `evidencias/greybox/r27-{forja,moinho,torre}-logs/`.
+- **Capturas:** `evidencias/greybox/r27_{laudo,coach,edna,carreira,esc}_{pt,en}.png`.
+- **Build:** `BUILD r27`, `index.pck?v=e7d5903bcb` (8124 conferida).
+- **Pendente:**
+  - um sumidouro de coroas depois da Edna;
+  - o rápido acaba a árvore na semana 4;
+  - na mesa de 4 chamados, o título do ataque cai para 8 px.
+
+## r28: o Porto P/M (CR-07)
+- **Dados:** `game/dados/cenarios/porto.json`:
+  - salas armazém, varanda, carreira, cais (M) e rua;
+  - `mare`, `devolucao`, `rampas`;
+  - densidade em fração: mancha .4/.25, resto .7/.4, guardar .4/.25, queimar 1/1;
+  - estopa 2/1/1;
+  - `dificuldade` 1,3 (provisória).
+  - Medidas e testes em `niveis/porto.md`.
+- **Código:**
+  - `scripts/local/porto_sala.gd` (montagem e arte), `porto_mare.gd` (maré e devolução);
+  - no `local.gd`: `_restos_porto`, o mar no `lab_point`, `PORTO_VIVOS`, `lab_tem("fogo_aceso")` e os testes `porto_*`;
+  - `gerador.gd` (rampa, `face` da grade, mancha em lugar fixo) e `cenario.gd` (`chao_y`, `tem_tamanho`);
+  - o Porto entra aberto no quadro (`Jogo.ABERTOS_GREYBOX`) e nunca no dia G.
+  - `?cenario=porto` funciona.
+- **Robô:**
+  - Porto, 2 rodadas: P dragão 75%, roubo 70%, slime 75%; M dragão 92–93% (passa de 85), roubo 68%, slime 82%. 0 erros, 0 rota.
+  - Forja, Moinho e Torre: 0 erros.
+  - Logs em `evidencias/greybox/r28-*-logs/` (resumo.txt).
+- **Desempenho (nativo, GL Compatibility, sem vsync):**
+  - Porto M: 16,3 ms (p95 23); sem sombra, 10,7 ms; sem a animação da água, −1,6 ms;
+  - Forja M (referência): 17,5 ms; Torre P/G: 5,7 / 8,7 ms.
+  - A sombra do sol passou a ir só até 40 m.
+  - **Web: não medido.** O painel do navegador interno não fica à vista nesta sessão (a página roda a 0,3 qps).
+- **Capturas:**
+  - `evidencias/greybox/r28_porto_{p,m}_{cheia,baixa}.png`, `r28_porto_p_carreira.png`, `r28_porto_m_cais.png`;
+  - onda em 3 quadros: `r28_porto_onda_{0,9,18}.png`;
+  - `r28_porto_agua_x_moinho.png`.
+  - Identidade visual do lote 2: `pesquisa/identidade-visual/rodada2/jogo_r28/`.
+- **Build:** `BUILD r28`, `index.pck?v=fe74193bc0` (8124 conferida).
+- **Pendente:**
+  - dragão M acima de 85%;
+  - teste com 2 robôs (joga tudo no mar × carrega);
+  - contraste do contorno na luz forte (não conferido);
+  - Web sem número;
+  - G (prancha de 3,29 m não cabe no vão de 0,4 m).
+
+## r29: a Mansão P/M (CR-08) e as sobras do Porto (lote 3)
+- **Mansão** (`game/dados/cenarios/mansao.json`, `scripts/local/mansao_sala.gd`, `mansao_onda.gd`; medidas, desvios e arte em `niveis/mansao.md`):
+  - salão com escadaria, cozinha (pia corrida, fogão fechado, monta-pratos), galeria e escritório no andar de cima (M), pátio;
+  - portas de onda: o andar de cima abre quando o térreo esvazia; a porta não é prova e não tem verbo;
+  - ralos: lareira, pia e monta-pratos; o que não é resto volta à beira de quem jogou;
+  - densidade final: mancha .3/.35, resto .4/.55, guardar .35/.35, queimar .85/.9;
+  - `?cenario=mansao` abre o quadro com os 3 contratos na Mansão (conferido no Web);
+  - G e narrativa do Barão: não construídos. Contrato com texto neutro.
+  - Testes OK: `mansao_onda_fechavel` (72 contratos), `mansao_porta_sem_interacao`, `mansao_onda`, `mansao_ralos`.
+- **Robô (relógio usado, meta 70–85%), 0 erros em tudo:**
+
+  | | Dragão | Roubo | Slime |
+  |---|---|---|---|
+  | Mansão P | 69,5% | 75,4% | 79,0% |
+  | Mansão M | 74,6% | 80,3% | 82,5% (1 aberta) |
+  | Porto P | 75,5% | 70,9% | 72,5% |
+  | Porto M | 75,1% | 71,2% | 75,8% (1 aberta) |
+
+  - O dragão P da Mansão fica em 69,5%: nenhuma densidade mexe nele sem tirar outro da faixa (o robô é determinístico; as contagens não mudam com mancha, guardar ou queimar).
+  - **Mudança no robô:** uma 2ª passada de esfregar, mais alta, só quando a 1ª não fecha (manchas de parede de 1,1 m paravam em 82%). Moinho slime M saiu do relógio (7 abertas) para 72% com 1 aberta. Na Forja, o slime P agora chega ao relógio: as mesmas 6 provas que o robô não alcança já ficavam abertas antes, e ele gasta mais tempo nelas.
+  - Forja, Moinho e Torre: 0 erros. Logs e `resumo.txt` em `evidencias/greybox/r29-final-*/`.
+- **Porto, sobras:**
+  1. **Dragão M:** 75%. O número do r28 (76%) escondia uma prova que nunca fechava: a banca do cais nascia atrás da caixa da banca de peixe. Mesa e gaveta do cais mudaram de lugar; a banca de peixe tem obst nos 3 m. Para voltar à faixa, roubo M precisou de guardar M .25 → .32.
+  2. **`porto_agua_x_moinho`:** não passa. Canal do Moinho 188° / L* 56. Raso do Porto 166° / 70 (ΔH 22, ΔL* 14); fundo 208° / 55 (ΔH 20). Falta 3–5° de matiz em um deles. `evidencias/greybox/r29_porto_agua_x_moinho.png`.
+  3. **`porto_mar_nao_e_correio` (2 robôs, comissão carregando × tudo no mar):** dragão P 634 × 465, M 774 × 647; roubo P 641 × 464, M 762 × 620; slime P 665 × 536, M 771 × 699. Tudo no mar perde sempre e deixa 4–6 provas abertas. Passa. Logs em `r29-final-porto-tudo-mar/`.
+  4. **Piso estourado:** era o piso chapado. Com o lote 3 e sem mexer na luz, p95 de L* do piso de dentro do armazém olhando o cais caiu de 99 para 95 (pixels acima de 95: 11,5% → 4,2%); no cais, 95 → 94. O bloco cinza era a caixa do guindaste do greybox (1,6 × 4,5 m em 15,6; −1,9); o guindaste do lote 3 a trocou. `r29_porto_m_{cais,cheia,baixa}.png` (de dentro do armazém) e `*_antes_depois.png`; `--lab-sem-lote3` faz o "antes".
+  5. **Contraste na luz forte** (`r29_porto_verbo_*.png`, folha `r29_porto_verbos.png`):
+     - a mira (colchetes pretos) lê em todo fundo;
+     - lêem bem: o resto azul na tábua, a escama no armazém e a brasa;
+     - **fraco:**
+       - a ferramenta de guardar é clara na tábua clara;
+       - o ícone do martelo, cinza-roxo, some no banco azul-claro;
+       - o contorno de destaque quase não aparece no sol;
+     - **falha:** a maresia da carreira não se vê na cheia (fica debaixo d'água) nem na baixa (clara na madeira clara).
+- **Lote 3 do Porto:**
+  - **montado:** piso de tábua, calçada (rua e cais), guindaste, cabeços, barris, placas e mastros de sinal. A bola sobe na cheia e desce na baixa; na varanda o curso é de 0,9 a 1,9 m, e a bola aparece no vão nas duas marés (`r29_porto_sinal_mare_cheia_baixa.png`);
+  - **barris do armazém:** ficaram onde o greybox já estava. O canto norte sugerido é o das âncoras da mesa e da gaveta;
+  - **fora:** `banca_peixe`.
+- **Capturas da Mansão:** `r29_mansao_{m_salao,m_cozinha,m_escada,m_cima,m_patio,p_salao}.png`.
+- **Build:** `BUILD r29`, `index.pck?v=10109ff8ab` (8124 conferida com curl). As GLBs da Mansão foram regravadas por outra sessão às 22:13–22:19 e entraram no export.
+- **Pendente:**
+  - Web fps (com o coordenador);
+  - dragão P da Mansão em 69,5%;
+  - água × Moinho (3–5°);
+  - maresia e guardar no sol;
+  - kit de paredes e fachada da Mansão;
+  - banca de peixe.
+- **Próximo:** r30, o Grudado (`ataques-r2.md` e a seção r2 da crítica).
+
+## r30: Grudado (CR-06), Mansão vestida, contraste do Porto no sol
+- **Grudado (só o slime):** CR-06 no GDD (§4.3) e no FEEL (Grudado), antes do código.
+  - **Código e regra:**
+    - `gerador.gd`: `_frac`, `_frac_ataque`, `_pedacos`; a poça `p_mancha_grude` vale 8; a camada "sob" é desligada no slime.
+    - `resto.gd`: `grudar`, `esticar`, `voltar_grude`, `soltar_grude`; os fios.
+    - `jogador.gd`: estado `arrancando` (segurar parado 0,6 s; a borda da poça conta como "parado").
+    - `local.gd`: `arrancar` (2 pedaços em chão livre, o pedido não muda) e a poça esfregada solta o objeto.
+    - Força da poça: `grude_forca_mult` 0,27 (o 0,35 do conceito dava 1,65 s); medido 2,03 s. Arrancar: 0,60 s.
+  - **Ficha e interface:**
+    - linha `Stuck in goo. Scrub or rip.`;
+    - ícones esfregão + `puxar16` na ficha e na mira; `puxar16` é **placeholder meu**, a arte é do dono;
+    - a mesa já nunca saía com 3 ataques iguais (o 2º chamado tem outro ataque).
+  - Teste `grudado` OK na Forja e no Moinho: o pedido não muda; os pedaços ficam a 0,4–0,8 m, no chão; soltar cedo devolve o pote; a poça esfregada solta.
+  - Ainda Quente, Gaveta Fechada e Malote: não construídos.
+- **Políticas do robô no slime (Forja; % do relógio; o robô é determinístico, a variação entre rodadas é 0):**
+
+  | | esfregar | arrancar | auto |
+  |---|---|---|---|
+  | P sem balde | **67,4** | 72,2 | 71,9 |
+  | P com balde nv 2 | 65,4 | **62,1** | — |
+  | M sem balde | **94,1 s** (1 aberta) | 103,3 s (1 aberta) | 98,2 s |
+  | M com balde nv 2 | 85,2 s (1 aberta) | **85,3 s** (0 abertas) | — |
+
+  - Sem balde, esfregar ganha por 4,8 s no P (4,8%: no limite do critério de 5%) e por 9,2 s no M.
+  - Com balde, arrancar ganha por 3,2 s no P (≥ 2 s); no M empatam, e o esfregar deixa 1 pote para trás.
+  - A política `auto` (arranca perto do ralo) é pior que esfregar no P: só serve de robô padrão.
+  - A prova que fica aberta no M é um pote que o robô não encaixa no lugar 4 da estante (ele o derruba). No `auto` os 4 entram.
+  - H1 (slime ±10% do slime de hoje): Forja P 71,9% com 0 abertas, contra o r29 que ia ao relógio com 6 abertas; não comparável.
+- **Robô, 0 erros nos 5 cenários (logs em `evidencias/greybox/r30-*`, com `resumo.txt`):**
+
+  | | Dragão | Roubo | Slime |
+  |---|---|---|---|
+  | Mansão P | 70,1% | 78,5% | 74,0% |
+  | Mansão M | 77,9% | 82,3% | 74,3% |
+  | Porto P | 75,5% | 71,5% | 72,2% (1 aberta) |
+  | Porto M | 75,2% | 71,5% | 80,3% |
+
+  - **Item 4 (dragão P da Mansão):** foi a 70,05% sem mexer em prova. Quem levou foram as mudanças do r30 (0,1 s a mais por guardar, para a mira assentar, e o novo ponto de pé na parede). Fica no fio.
+  - **Densidade da Mansão:**
+    - M: mancha .25, resto .3, guardar .4, queimar 1,0, com o aparador;
+    - no slime da Mansão, os restos não dobram (`frac_ataque`), senão a onda 1 cruzava 21%;
+    - `mansao_onda_fechavel` OK (72 contratos). A poça de grude conta com o objeto dela.
+  - **Forja, Moinho e Torre:**
+    - 0 erros;
+    - Forja: slime P 71,9% com 0 abertas, dragão P 59,5% (caiu de 66,8%);
+    - Moinho: slime P 66,3%, M 75,6%;
+    - a Torre continua com provas de canteiro abertas, como antes.
+- **Item 5 (Forja slime P no relógio):** as 6 abertas do r29 eram:
+  - a mancha de slime da parede norte em x −1,46, atrás do barril (o ponto de pé do robô caía dentro do barril; ele perdia 2 × 20 s);
+  - e, por isso, os 4 restos e mais 1 prova que não deram tempo.
+  - Uma pessoa alcança a mancha (de pé ao lado do barril, a ~1 m; ela fica acima da tampa). Defeito do robô, não da geração. Corrigido: o robô anda ao longo da parede até achar chão livre.
+- **Mansão (lote 1, `niveis/mansao.md`):**
+  - montado tudo o que a pasta tem;
+  - fora, com motivo: a balaustrada (a galeria não tem borda aberta no greybox, e a escadaria já traz a dela), a escada de serviço (não existe no greybox), a parede de janela e as portas de onda de 160 e 200;
+  - nenhuma omni nova (4 na casa);
+  - capturas `r30_mansao_*` nas câmeras do r29 e a folha `r30_mansao_folha.png`.
+  - Peças novas apareceram na pasta durante o export (`candelabro_parede`, `carruagem`, `cortina_veludo`, `piso_patio_2x2`, `placa_funcionario`, `taca`): **não montadas**.
+- **Contraste do Porto:**
+  - contorno em borda dupla (escura 2,2 cm e clara 4,5 cm) como casca invertida no mirado;
+  - borda escura fina sempre na ferramenta de guardar;
+  - 1 px de borda escura nos ícones de verbo;
+  - maresia em alga escura, deitada na rampa: lê na baixa; na cheia continua debaixo d'água (de propósito).
+  - Folha: `r30_porto_verbos.png`, `r30_porto_verbos_zoom.png`, `r30_porto_verbo_*.png`.
+  - Ainda fraco: no resto achatado, a casca fica meio no chão. Também aparece nos pregos do dano mirado.
+- **Água × Moinho:** não mexi (fica com a arte).
+- **Build:** `BUILD r30`, `index.pck?v=8e8c7f943a` (8124 conferida com curl; `--main-pack` imprime `BUILD r30`).
+- **Pendente:**
+  - Web fps;
+  - arte do ícone de arrancar;
+  - critério de 5% no P sem balde (4,8%);
+  - pote 4 da estante no M (robô);
+  - peças novas da Mansão;
+  - Forja dragão P em 59,5%.

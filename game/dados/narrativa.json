@@ -7,7 +7,7 @@
     "expr": "assustado",
     "fala": [
      "Excuse me! I'm here about the job op— AAAH, A PIG!",
-     "Com licença! Vim pela vaga de... AAAH, UM PORCO!"
+     "Com licenca! Vim pela vaga de... AAAH, UM PORCO!"
     ],
     "efeito": {
      "tremor": true
@@ -18,7 +18,7 @@
     "expr": "grita",
     "fala": [
      "BARON. Baron Hogsworth.\nOwner of Pork Barrel Assurance.",
-     "BARÃO. Barão Torresmo.\nDono da Pork Barrel Assurance."
+     "BARAO. Barao Torresmo.\nDono da Pork Barrel Assurance."
     ],
     "efeito": {
      "zoom": 2
@@ -29,7 +29,7 @@
     "expr": "satisfeito",
     "fala": [
      "We sell peace of mind. Protection.\nAnd above all...",
-     "Vendemos tranquilidade. Proteção.\nE, acima de tudo..."
+     "Vendemos tranquilidade. Protecao.\nE, acima de tudo..."
     ]
    },
    {
@@ -49,7 +49,7 @@
     "expr": "assustado",
     "fala": [
      "Is that... legal?",
-     "Isso é... legal?"
+     "Isso e... legal?"
     ]
    },
    {
@@ -57,7 +57,7 @@
     "expr": "grita",
     "fala": [
      "It's SIGNED.",
-     "É ASSINADO."
+     "E ASSINADO."
     ],
     "efeito": {
      "som": "carimbo",
@@ -69,7 +69,7 @@
     "expr": "desconfia",
     "fala": [
      "Disasters happen every day. You go there and make\nthe evidence vanish. Scrub, fix, put away, burn.",
-     "Desastres acontecem todo dia. Você vai lá e some\ncom as provas. Esfrega, conserta, guarda, queima."
+     "Desastres acontecem todo dia. Voce vai la e some\ncom as provas. Esfrega, conserta, guarda, queima."
     ]
    },
    {
@@ -77,7 +77,7 @@
     "expr": "grita",
     "fala": [
      "Hit the weekly quota, or the next thing\nthat vanishes is YOU.",
-     "Bata a cota da semana, ou a próxima coisa\nque some é VOCÊ."
+     "Bata a cota da semana, ou a proxima coisa\nque some e VOCE."
     ]
    },
    {
@@ -85,7 +85,7 @@
     "expr": "sorriso",
     "fala": [
      "Coffee, Baron? I made it extra hot!\nHi! I'm Junior, the intern!",
-     "Café, Barão? Fiz bem quentinho!\nOi! Sou o Juninho, o estagiário!"
+     "Cafe, Barao? Fiz bem quentinho!\nOi! Sou o Juninho, o estagiario!"
     ]
    },
    {
@@ -93,7 +93,7 @@
     "expr": "carapau",
     "fala": [
      "Rule number one, kid: if anything goes wrong...\nit's the intern's fault.",
-     "Regra número um, garoto: se der errado...\na culpa é do estagiário."
+     "Regra numero um, garoto: se der errado...\na culpa e do estagiario."
     ]
    },
    {
@@ -123,7 +123,7 @@
     "expr": "sua",
     "fala": [
      "And keep your eyes open. Someone's been\nsabotaging the kingdom. Someone in a top hat.",
-     "E fique de olho. Alguém anda sabotando\no reino. Alguém de cartola."
+     "E fique de olho. Alguem anda sabotando\no reino. Alguem de cartola."
     ]
    },
    {
@@ -131,7 +131,7 @@
     "expr": "carapau",
     "fala": [
      "...Baron, you're wearing a top hat.",
-     "...Barão, o senhor está de cartola."
+     "...Barao, o senhor esta de cartola."
     ]
    },
    {
@@ -139,7 +139,7 @@
     "expr": "grita",
     "fala": [
      "IT'S A COMMON HAT.",
-     "É UMA CARTOLA COMUM."
+     "E UMA CARTOLA COMUM."
     ],
     "efeito": {
      "tremor": true
@@ -152,7 +152,7 @@
     "expr": "satisfeito",
     "fala": [
      "Not one coin paid. I could kiss you.\nI won't. But I could.",
-     "Nenhuma moeda paga. Eu poderia te beijar.\nNão vou. Mas poderia."
+     "Nenhuma moeda paga. Eu poderia te beijar.\nNao vou. Mas poderia."
     ]
    },
    {
@@ -160,7 +160,7 @@
     "expr": "rabugenta",
     "fala": [
      "Nobody kisses anybody. Form 7-B. In triplicate.\nAnd YOU stop dripping on my carpet.",
-     "Ninguém beija ninguém. Formulário 7-B. Em três vias.\nE VOCÊ para de pingar no meu tapete."
+     "Ninguem beija ninguem. Formulario 7-B. Em tres vias.\nE VOCE para de pingar no meu tapete."
     ]
    },
    {
@@ -168,7 +168,7 @@
     "expr": "assustado",
     "fala": [
      "Who is—",
-     "Quem é—"
+     "Quem e—"
     ]
    },
    {
@@ -176,7 +176,7 @@
     "expr": "irritada",
     "fala": [
      "Rhonda. HR. I hate you already. It's not personal,\nI hate everyone. It's in my spreadsheet.",
-     "Rosana. RH. Já te odeio. Não é pessoal,\nodeio todo mundo. Está na minha planilha."
+     "Rosana. RH. Ja te odeio. Nao e pessoal,\nodeio todo mundo. Esta na minha planilha."
     ]
    },
    {
@@ -184,7 +184,7 @@
     "expr": "desconfia",
     "fala": [
      "Paunch. The policyholders keep describing a chubby\nman in a top hat. Find him. Before they find ME.",
-     "Pança. Os segurados falam de um gordinho\nde cartola. Ache ele. Antes que achem a MIM."
+     "Panca. Os segurados falam de um gordinho\nde cartola. Ache ele. Antes que achem a MIM."
     ]
    },
    {
@@ -205,7 +205,7 @@
     "expr": "carapau",
     "fala": [
      "Baron... your office smells like bacon.",
-     "Barão... sua sala está cheirando a torresmo."
+     "Barao... sua sala esta cheirando a torresmo."
     ]
    },
    {
@@ -213,7 +213,7 @@
     "expr": "sua",
     "fala": [
      "It's LUNCH. A pig can't have lunch now?",
-     "É o ALMOÇO. Porco não pode almoçar agora?"
+     "E o ALMOCO. Porco nao pode almocar agora?"
     ]
    },
    {
@@ -221,7 +221,7 @@
     "expr": "desconfia",
     "fala": [
      "Also. Someone has been wearing the hoof slippers\nI gave at Secret Santa. I want them BACK.",
-     "Outra coisa. Alguém anda usando os chinelos de\ncasco que eu dei no amigo-secreto. Quero DE VOLTA."
+     "Outra coisa. Alguem anda usando os chinelos de\ncasco que eu dei no amigo-secreto. Quero DE VOLTA."
     ]
    },
    {
@@ -229,7 +229,7 @@
     "expr": "inocente",
     "fala": [
      "Ooh, those were so comfy. I mean— whoever has\nthem must find them comfy! Coffee?",
-     "Aaah, aqueles são tão confortáveis. Quer dizer—\nquem estiver com eles deve achar! Café?"
+     "Aaah, aqueles sao tao confortaveis. Quer dizer—\nquem estiver com eles deve achar! Cafe?"
     ]
    },
    {
@@ -250,7 +250,7 @@
     "expr": "satisfeito",
     "fala": [
      "Another week, zero coins paid.\nThis is what love feels like.",
-     "Mais uma semana, zero moedas pagas.\nÉ isso que é o amor."
+     "Mais uma semana, zero moedas pagas.\nE isso que e o amor."
     ]
    }
   ],
@@ -260,7 +260,7 @@
     "expr": "grita",
     "fala": [
      "You PAID people?! With MONEY?!",
-     "Você PAGOU gente?! Com DINHEIRO?!"
+     "Voce PAGOU gente?! Com DINHEIRO?!"
     ],
     "efeito": {
      "tremor": true
@@ -271,7 +271,7 @@
     "expr": "sorriso_forcado",
     "fala": [
      "I'll get the form. I LOVE this form.",
-     "Vou pegar o formulário. EU AMO esse formulário."
+     "Vou pegar o formulario. EU AMO esse formulario."
     ]
    },
    {
@@ -279,7 +279,7 @@
     "expr": "derrotado",
     "fala": [
      "...Can I at least keep the mop?",
-     "...Posso pelo menos ficar com o esfregão?"
+     "...Posso pelo menos ficar com o esfregao?"
     ]
    },
    {
@@ -287,7 +287,7 @@
     "expr": "preocupado",
     "fala": [
      "Don't worry, sir! I'll take good care of your desk.",
-     "Não se preocupe, senhor! Eu cuido bem da sua mesa."
+     "Nao se preocupe, senhor! Eu cuido bem da sua mesa."
     ]
    }
   ],
@@ -297,7 +297,7 @@
     "expr": "grita",
     "fala": [
      "The Kingdom Gazette printed a drawing of the\n'top hat saboteur'. It looks NOTHING like me.",
-     "O Jornal do Reino publicou o desenho do\n'sabotador de cartola'. NÃO se parece comigo."
+     "O Jornal do Reino publicou o desenho do\n'sabotador de cartola'. NAO se parece comigo."
     ],
     "efeito": {
      "tremor": true
@@ -308,7 +308,7 @@
     "expr": "carapau",
     "fala": [
      "It has your monocle.",
-     "Tem o seu monóculo."
+     "Tem o seu monoculo."
     ]
    },
    {
@@ -316,7 +316,7 @@
     "expr": "sua",
     "fala": [
      "A COMMON MONOCLE. We're moving to the Mill.\nNew town, new claims, same answer: NO.",
-     "UM MONÓCULO COMUM. Vamos para o Moinho.\nCidade nova, sinistros novos, mesma resposta: NÃO."
+     "UM MONOCULO COMUM. Vamos para o Moinho.\nCidade nova, sinistros novos, mesma resposta: NAO."
     ]
    }
   ],
@@ -326,7 +326,7 @@
     "expr": "grita",
     "fala": [
      "A WIZARD. With a TOWER. Do you know what\nwizards file claims for? EVERYTHING.",
-     "Um MAGO. Com uma TORRE. Sabe pelo que mago\npede indenização? POR TUDO."
+     "Um MAGO. Com uma TORRE. Sabe pelo que mago\npede indenizacao? POR TUDO."
     ],
     "efeito": {
      "tremor": true
@@ -345,7 +345,7 @@
     "expr": "sua",
     "fala": [
      "Then CLIMB. And bring the bill down\nfaster than you went up.",
-     "Então SUBA. E desça com a conta\nmais rápido do que subiu."
+     "Entao SUBA. E desca com a conta\nmais rapido do que subiu."
     ]
    }
   ]
@@ -355,21 +355,21 @@
   {
    "nome": [
     "Chapter 1: Fire, Iron and a Hole",
-    "Capítulo 1: Fogo, Ferro e Furo"
+    "Capitulo 1: Fogo, Ferro e Furo"
    ],
    "cenario": "forja"
   },
   {
    "nome": [
     "Chapter 2: Flour Everywhere",
-    "Capítulo 2: Farinha pra Todo Lado"
+    "Capitulo 2: Farinha pra Todo Lado"
    ],
    "cenario": "moinho"
   },
   {
    "nome": [
     "Chapter 3: The Wizard's Tower",
-    "Capítulo 3: A Torre do Mago"
+    "Capitulo 3: A Torre do Mago"
    ],
    "cenario": "torre",
    "_provisorio": "r20: texto provisório; o coordenador escreve o final"
@@ -420,7 +420,7 @@
   "grao": {
    "nome": [
     "Old Grist",
-    "Seu Grão"
+    "Seu Grao"
    ],
    "oficio": [
     "owns the mill",
@@ -442,7 +442,7 @@
   "ambrosio": {
    "nome": [
     "Master Ambrose",
-    "Mestre Ambrósio"
+    "Mestre Ambrosio"
    ],
    "oficio": [
     "wizard",
@@ -479,14 +479,14 @@
     "segurado": "ulrich",
     "fala": [
      "A slime came in through the window and turned\nmy forge into a pool. Before it, a chubby fellow\nin a top hat ran past. Must be a coincidence.",
-     "Um slime entrou pela janela e fez da minha forja\numa piscina. Antes dele, passou um gordinho de\ncartola correndo. Deve ser coincidência."
+     "Um slime entrou pela janela e fez da minha forja\numa piscina. Antes dele, passou um gordinho de\ncartola correndo. Deve ser coincidencia."
     ]
    },
    {
     "segurado": "bodo",
     "fala": [
      "It ate my lunch, my boots and the anvil oil.\nIt came out of a crate nobody ordered.\nSmelled like bacon.",
-     "Comeu meu almoço, minhas botas e o óleo da\nbigorna. Saiu de um caixote que ninguém pediu.\nCheirava a torresmo."
+     "Comeu meu almoco, minhas botas e o oleo da\nbigorna. Saiu de um caixote que ninguem pediu.\nCheirava a torresmo."
     ]
    }
   ],
@@ -495,14 +495,14 @@
     "segurado": "gertrude",
     "fala": [
      "A dragon sneezed on my forge and left apologizing.\nSomeone had left an open sack of pepper\nright next to it. Who carries pepper around?",
-     "Um dragão espirrou na minha forja e foi embora\npedindo desculpa. Alguém deixou um saco de\npimenta aberto do lado dele. Quem anda com pimenta?"
+     "Um dragao espirrou na minha forja e foi embora\npedindo desculpa. Alguem deixou um saco de\npimenta aberto do lado dele. Quem anda com pimenta?"
     ]
    },
    {
     "segurado": "ulrich",
     "fala": [
      "It sneezed twice, said 'excuse me' and flew off.\nI saw someone short running away. Or chubby.\nIt was dark. He had a hat.",
-     "Espirrou duas vezes, pediu licença e voou.\nVi alguém baixinho correndo. Ou gordinho.\nEstava escuro. Tinha um chapéu."
+     "Espirrou duas vezes, pediu licenca e voou.\nVi alguem baixinho correndo. Ou gordinho.\nEstava escuro. Tinha um chapeu."
     ]
    }
   ],
@@ -511,14 +511,14 @@
     "segurado": "bodo",
     "fala": [
      "They broke in, turned everything upside down\nand took my savings. On the way out I heard\nhooves in the hallway. We don't own a horse.",
-     "Entraram, reviraram tudo e levaram minhas\neconomias. Na saída, ouvi barulho de casco no\ncorredor. A gente nem tem cavalo."
+     "Entraram, reviraram tudo e levaram minhas\neconomias. Na saida, ouvi barulho de casco no\ncorredor. A gente nem tem cavalo."
     ]
    },
    {
     "segurado": "gertrude",
     "fala": [
      "My whole shop, upside down. Tools everywhere.\nThe thief left a coffee cup behind.\nWho stops for coffee during a robbery?",
-     "A oficina inteira de pernas pro ar. Ferramenta\npra todo lado. O ladrão deixou um copinho de\ncafé. Quem para pra tomar café num roubo?"
+     "A oficina inteira de pernas pro ar. Ferramenta\npra todo lado. O ladrao deixou um copinho de\ncafe. Quem para pra tomar cafe num roubo?"
     ]
    }
   ]
@@ -532,7 +532,7 @@
     "acontecimento": "slime",
     "fala": [
      "Psst! I heard there's a leak in the roof there.\nTake the hammer first, sir!",
-     "Psst! Fiquei sabendo que lá tem goteira.\nLeva o martelo primeiro, senhor!"
+     "Psst! Fiquei sabendo que la tem goteira.\nLeva o martelo primeiro, senhor!"
     ],
     "bonus": "prego_inicial"
    },
@@ -542,7 +542,7 @@
     "acontecimento": "roubo",
     "fala": [
      "They say thieves always hide the good stuff\nin a barrel. Not that I'd know! Coffee?",
-     "Dizem que ladrão sempre esconde o melhor num\nbarril. Não que eu saiba! Café?"
+     "Dizem que ladrao sempre esconde o melhor num\nbarril. Nao que eu saiba! Cafe?"
     ],
     "bonus": "artefato_20"
    },
@@ -552,7 +552,7 @@
     "acontecimento": "dragao",
     "fala": [
      "Dragons hate the bellows. I mean, scales burn\nfaster if you pump hard. I read it somewhere!",
-     "Dragão odeia fole. Quer dizer, escama queima\nmais rápido se bombear forte. Li em algum lugar!"
+     "Dragao odeia fole. Quer dizer, escama queima\nmais rapido se bombear forte. Li em algum lugar!"
     ],
     "bonus": "fole_rapido"
    },
@@ -562,7 +562,7 @@
     "acontecimento": "*",
     "fala": [
      "You have a hundred seconds, Paunch.\nEvery second you waste is a form I fill.",
-     "Você tem cem segundos, Pança.\nCada segundo perdido é um formulário que eu preencho."
+     "Voce tem cem segundos, Panca.\nCada segundo perdido e um formulario que eu preencho."
     ],
     "bonus": "pressa_50"
    },
@@ -572,7 +572,7 @@
     "acontecimento": "*",
     "fala": [
      "Don't break anything valuable. I'm not\ndoing the paperwork for a broken egg AGAIN.",
-     "Não quebre nada valioso. Não vou fazer papelada\nde ovo quebrado DE NOVO."
+     "Nao quebre nada valioso. Nao vou fazer papelada\nde ovo quebrado DE NOVO."
     ],
     "bonus": "luva_1"
    }
@@ -580,7 +580,7 @@
   "bonus_texto": {
    "prego_inicial": [
     "One nail already in place",
-    "Um prego já pregado"
+    "Um prego ja pregado"
    ],
    "artefato_20": [
     "Artifact worth +20%",
@@ -592,7 +592,7 @@
    ],
    "pressa_50": [
     "Rush bonus +50%",
-    "Bônus de pressa +50%"
+    "Bonus de pressa +50%"
    ],
    "luva_1": [
     "The artifact survives one bump",
@@ -622,7 +622,7 @@
    "dono": "juninho",
    "nome": [
     "A Pork Barrel coffee cup",
-    "Um copinho de café da Pork Barrel"
+    "Um copinho de cafe da Pork Barrel"
    ],
    "capitulo": 1
   },
@@ -642,7 +642,7 @@
     "expr": "carapau",
     "fala": [
      "Baron. Found this at the scene.",
-     "Barão. Achei isto na cena."
+     "Barao. Achei isto na cena."
     ]
    },
    {
@@ -650,7 +650,7 @@
     "expr": "sua",
     "fala": [
      "That's... a common hat. Millions of them.\nIn XXL. With my initials. COMMON.",
-     "Isso é... uma cartola comum. Milhões delas.\nTamanho GGG. Com minhas iniciais. COMUM."
+     "Isso e... uma cartola comum. Milhoes delas.\nTamanho GGG. Com minhas iniciais. COMUM."
     ],
     "efeito": {
      "tremor": true
@@ -671,7 +671,7 @@
     "expr": "grita",
     "fala": [
      "MY SLIPPER! Who has the other one?!\nI want NAMES!",
-     "MEU CHINELO! Quem está com o outro?!\nQuero NOMES!"
+     "MEU CHINELO! Quem esta com o outro?!\nQuero NOMES!"
     ],
     "efeito": {
      "tremor": true
@@ -682,7 +682,7 @@
     "expr": "inocente",
     "fala": [
      "Not me, sir! I wear socks. Warm socks.\n...Coffee?",
-     "Eu não, senhor! Eu uso meia. Meia quentinha.\n...Café?"
+     "Eu nao, senhor! Eu uso meia. Meia quentinha.\n...Cafe?"
     ]
    }
   ],
@@ -692,7 +692,7 @@
     "expr": "carapau",
     "fala": [
      "Whose coffee cup is this? It has our logo.",
-     "De quem é este copinho? Tem o nosso logo."
+     "De quem e este copinho? Tem o nosso logo."
     ]
    },
    {
@@ -700,7 +700,7 @@
     "expr": "rabugenta",
     "fala": [
      "Everyone's. Nobody's. Mine, if it's clean.\nIt's not clean.",
-     "De todo mundo. De ninguém. Meu, se estiver limpo.\nNão está limpo."
+     "De todo mundo. De ninguem. Meu, se estiver limpo.\nNao esta limpo."
     ]
    },
    {
@@ -718,7 +718,7 @@
     "expr": "irritada",
     "fala": [
      "Of course it's mine. I stamp EVERYONE.\nThat doesn't make me a saboteur. It makes me thorough.",
-     "Claro que é meu. Eu carimbo TODO MUNDO.\nIsso não me faz sabotadora. Me faz eficiente."
+     "Claro que e meu. Eu carimbo TODO MUNDO.\nIsso nao me faz sabotadora. Me faz eficiente."
     ],
     "efeito": {
      "som": "carimbo"
@@ -729,7 +729,7 @@
     "expr": "assustado",
     "fala": [
      "...She's hiding something.",
-     "...Ela está escondendo alguma coisa."
+     "...Ela esta escondendo alguma coisa."
     ]
    }
   ]
@@ -739,27 +739,27 @@
   "feliz": [
    [
     "Paid! I'll name my next anvil after you!",
-    "Pagaram! Vou dar seu nome à minha próxima bigorna!"
+    "Pagaram! Vou dar seu nome a minha proxima bigorna!"
    ]
   ],
   "desconfiado": [
    [
     "This much? For all that? ...Hmm.",
-    "Só isso? Por tudo aquilo? ...Hmm."
+    "So isso? Por tudo aquilo? ...Hmm."
    ],
    [
     "Funny. I don't remember the floor being this clean.",
-    "Engraçado. Não lembro do chão tão limpo assim."
+    "Engracado. Nao lembro do chao tao limpo assim."
    ]
   ],
   "furioso": [
    [
     "NOTHING?! The slime drank my anvil oil!",
-    "NADA?! O slime bebeu o óleo da minha bigorna!"
+    "NADA?! O slime bebeu o oleo da minha bigorna!"
    ],
    [
     "'It was the cat'?! I DON'T HAVE A CAT!",
-    "'Foi o gato'?! EU NÃO TENHO GATO!"
+    "'Foi o gato'?! EU NAO TENHO GATO!"
    ]
   ],
   "por_cenario": {
@@ -773,7 +773,7 @@
     "desconfiado": [
      [
       "Funny how the flour is all gone. ALL of it.",
-      "Engraçado como a farinha sumiu. TODA ela."
+      "Engracado como a farinha sumiu. TODA ela."
      ]
     ],
     "furioso": [
@@ -787,13 +787,13 @@
     "feliz": [
      [
       "Splendid! I'll name a star after you. A small one.",
-      "Esplêndido! Vou batizar uma estrela com seu nome. Uma pequena."
+      "Esplendido! Vou batizar uma estrela com seu nome. Uma pequena."
      ]
     ],
     "desconfiado": [
      [
       "Odd. The well looks... fuller.",
-      "Estranho. O poço parece... mais cheio."
+      "Estranho. O poco parece... mais cheio."
      ]
     ],
     "furioso": [
@@ -817,14 +817,14 @@
      "segurado": "mafalda",
      "fala": [
       "A slime fell into the flour and now it's a giant\ndumpling rolling around my mill. Someone left\nthe door open. Someone with very small feet.",
-      "Um slime caiu na farinha e virou um bolinho gigante\nrolando pelo meu moinho. Alguém deixou a porta\naberta. Alguém de pé bem pequenininho."
+      "Um slime caiu na farinha e virou um bolinho gigante\nrolando pelo meu moinho. Alguem deixou a porta\naberta. Alguem de pe bem pequenininho."
      ]
     },
     {
      "segurado": "pipo",
      "fala": [
       "It ate three sacks of flour and burped a cloud.\nBefore it came, I found a coffee cup on the stairs.\nWe only drink milk here.",
-      "Comeu três sacos de farinha e arrotou uma nuvem.\nAntes dele, achei um copinho de café na escada.\nAqui a gente só bebe leite."
+      "Comeu tres sacos de farinha e arrotou uma nuvem.\nAntes dele, achei um copinho de cafe na escada.\nAqui a gente so bebe leite."
      ]
     }
    ],
@@ -833,14 +833,14 @@
      "segurado": "grao",
      "fala": [
       "A dragon sneezed into the millstones.\nNow I have toasted flour and a scorched gear.\nThe sack of pepper by the door isn't mine either.",
-      "Um dragão espirrou nas pedras de mó.\nAgora tenho farinha torrada e engrenagem queimada.\nO saco de pimenta na porta também não é meu."
+      "Um dragao espirrou nas pedras de mo.\nAgora tenho farinha torrada e engrenagem queimada.\nO saco de pimenta na porta tambem nao e meu."
      ]
     },
     {
      "segurado": "mafalda",
      "fala": [
       "It sneezed, said sorry, and set the barn on fire.\nI saw a little fellow in a top hat waving at it.\nLike he was cheering.",
-      "Espirrou, pediu desculpa e pôs fogo no celeiro.\nVi um rapazinho de cartola acenando pra ele.\nParecia que estava torcendo."
+      "Espirrou, pediu desculpa e pos fogo no celeiro.\nVi um rapazinho de cartola acenando pra ele.\nParecia que estava torcendo."
      ]
     }
    ],
@@ -849,14 +849,14 @@
      "segurado": "pipo",
      "fala": [
       "They turned the mill upside down looking for gold.\nThere's no gold. It's a MILL. Flour everywhere,\nand hoofprints in the flour. Tiny hooves.",
-      "Reviraram o moinho atrás de ouro.\nNão tem ouro. É um MOINHO. Farinha pra todo lado,\ne pegada de casco na farinha. Casco pequenininho."
+      "Reviraram o moinho atras de ouro.\nNao tem ouro. E um MOINHO. Farinha pra todo lado,\ne pegada de casco na farinha. Casco pequenininho."
      ]
     },
     {
      "segurado": "grao",
      "fala": [
       "My scales, my sieves, my good shovel. All over\nthe floor. The thief smelled of bacon\nand very strong coffee.",
-      "Minha balança, minhas peneiras, minha pá boa.\nTudo no chão. O ladrão cheirava a torresmo\ne a café bem forte."
+      "Minha balanca, minhas peneiras, minha pa boa.\nTudo no chao. O ladrao cheirava a torresmo\ne a cafe bem forte."
      ]
     }
    ]
@@ -867,7 +867,7 @@
      "segurado": "selene",
      "fala": [
       "The slime got into the potion shelf.\nNow it glows. And sings. Off-key.",
-      "O slime entrou na estante de poções.\nAgora ele brilha. E canta. Desafinado."
+      "O slime entrou na estante de pocoes.\nAgora ele brilha. E canta. Desafinado."
      ]
     }
    ],
@@ -876,7 +876,7 @@
      "segurado": "ambrosio",
      "fala": [
       "A small dragon. A SMALL one. It only\nset fire to the books I hadn't read.",
-      "Um dragão pequeno. PEQUENO. Só pôs fogo\nnos livros que eu não tinha lido."
+      "Um dragao pequeno. PEQUENO. So pos fogo\nnos livros que eu nao tinha lido."
      ]
     }
    ],
@@ -885,7 +885,7 @@
      "segurado": "gaspar",
      "fala": [
       "Someone climbed all the stairs just to\nsteal from the top. Who has that much energy?",
-      "Alguém subiu a escada toda só pra roubar\nlá de cima. Quem tem tanta disposição?"
+      "Alguem subiu a escada toda so pra roubar\nla de cima. Quem tem tanta disposicao?"
      ]
     }
    ],

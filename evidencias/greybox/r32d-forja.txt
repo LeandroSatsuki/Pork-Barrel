@@ -1,0 +1,12 @@
+r32df_limpa_dragao_M 2 {'mancha': 7, 'resto': 5, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 6, 'queimar': 1, 'brasa': 3, 'grudado': 0}
+r32df_limpa_dragao_G 2 {'mancha': 8, 'resto': 6, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 8, 'queimar': 2, 'brasa': 4, 'grudado': 0}
+r32df_limpa_roubo_M 5 {'mancha': 9, 'resto': 0, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 8, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r32df_limpa_roubo_G 5 {'mancha': 14, 'resto': 1, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 8, 'queimar': 2, 'brasa': 0, 'grudado': 0}
+r32df_limpa_slime_M 1 {'mancha': 10, 'resto': 7, 'dano': [5, 5, 5, 5, 5, 5], 'goteira': [2], 'guardar': 4, 'queimar': 0, 'brasa': 0, 'grudado': 4}
+r32df_limpa_slime_G 1 {'mancha': 14, 'resto': 13, 'dano': [5, 5, 5, 5, 5, 5], 'goteira': [2], 'guardar': 5, 'queimar': 0, 'brasa': 0, 'grudado': 5}
+r32df_limpa_dragao_M {"erros": 0, "falhas_rota": 1, "rotas": 17, "entregue": true, "quebrou": false, "encerrar": ["sino", "97.13", "42.9", "0"], "laudo": ["722", "523", "0"]}
+r32df_limpa_dragao_G {"erros": 0, "falhas_rota": 0, "rotas": 15, "entregue": true, "quebrou": false, "encerrar": ["sino", "102.33", "77.7", "15"], "laudo": ["579", "641", "274"]}
+r32df_limpa_roubo_M {"erros": 0, "falhas_rota": 3, "rotas": 19, "entregue": true, "quebrou": false, "encerrar": ["sino", "135.43", "4.6", "2"], "laudo": ["529", "456", "89"]}
+r32df_limpa_roubo_G {"erros": 0, "falhas_rota": 2, "rotas": 20, "entregue": true, "quebrou": false, "encerrar": ["sino", "152.23", "27.8", "2"], "laudo": ["641", "547", "84"]}
+r32df_limpa_slime_M {"erros": 0, "falhas_rota": 0, "rotas": 20, "entregue": true, "quebrou": false, "encerrar": ["sino", "103.17", "36.8", "0"], "laudo": ["839", "572", "0"]}
+r32df_limpa_slime_G {"erros": 0, "falhas_rota": 0, "rotas": 30, "entregue": true, "quebrou": false, "encerrar": ["sino", "149.15", "30.8", "3"], "laudo": ["1022", "766", "53"]}

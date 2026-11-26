@@ -5,21 +5,43 @@ extends Node
 const SAVE := "user://frame_and_deny.json"
 const CLAUSULAS := ["letra_miuda", "seguro_do_seguro", "fornalha_faminta", "botas_espuma", "martelo_leve", "contrato_relampago"]
 # nó -> ramo e chave do custo no Feel (GDD §7)
-# r12 (D034, árvore r2): 18 nós em 3 ramos; cada um destrava o seguinte no ramo (ordem desta lista)
+# r12 (D034, árvore r2): cada nó destrava o seguinte no ramo (ordem desta lista)
+# r25 (D057/D058): o ramo Almoxarifado (maleta) saiu da árvore e virou a loja de ferramentas (FERR, abaixo)
 const NOS := {
-	"balde": ["maleta", "custo_balde"], "esfregao3": ["maleta", "custo_esfregao3"], "carrinho": ["maleta", "custo_carrinho"],
-	"martelo_pesado": ["maleta", "custo_martelo_pesado"], "fole_bolso": ["maleta", "custo_fole_bolso"], "balde_sem_fundo": ["maleta", "custo_balde_sem_fundo"],
 	"lupa": ["labia", "custo_lupa"], "culpar_gato": ["labia", "custo_culpar_gato"], "relogio_bolso": ["labia", "custo_relogio_bolso"],
 	"letra_dourada": ["labia", "custo_letra_dourada"], "carimbo_ouro": ["labia", "custo_carimbo_ouro"], "contrato_duplo": ["labia", "custo_contrato_duplo"],
 	"cafe": ["contatos", "custo_cafe"], "rato": ["contatos", "custo_rato"], "juninho": ["contatos", "custo_juninho"],
 	"corvo": ["contatos", "custo_corvo"], "primo": ["contatos", "custo_primo"], "lareira": ["contatos", "custo_lareira"],
+	"comissao_11": ["rh", "custo_comissao_11"], "comissao_12": ["rh", "custo_comissao_12"],   # r31 (D067)
 }
+# r25 (D058): loja de ferramentas. Esfregão, martelo e fole vão sempre (nível 0 = o de hoje); balde e carrinho
+# se compram (nível 0) e vão na maleta de 2 vagas. Cada uma tem 2 níveis de melhoria direta (sem troca), em coroas.
+const FERR := ["esfregao", "martelo", "fole", "balde", "carrinho"]
+const OPCIONAIS := ["balde", "carrinho"]
+const MALETA_VAGAS := 2
+# nó do ramo antigo -> [ferramenta, nível] (migração do save da árvore r2)
+const NOS_MALETA := {"balde": ["balde", 0], "esfregao3": ["esfregao", 2], "carrinho": ["carrinho", 0],
+	"martelo_pesado": ["martelo", 1], "fole_bolso": ["fole", 2], "balde_sem_fundo": ["balde", 2]}
 # árvore antiga (r1): quem tinha esses nós recebe o valor de volta em economias (migração do save)
 const NOS_ANTIGOS := {"espuma_teimosa": 300, "tapete": 500, "hora_do_cha": 375, "culpar_gato": 625, "corvo": 375, "goblin": 750}
 
 # persistente
 var economias := 0
 var nos := {}
+var ferr := {}          # r25: ferramenta -> nível (opcional ausente = não comprada)
+var maleta: Array = []  # r25: opcionais que vão para o local (até MALETA_VAGAS)
+var vales := 0          # r25: chave reservada (D059: a moeda extra virou o Banco de Horas, `horas`)
+# r27 (Amarração A, D060/D061): coroas = saldo da comissão (gasto na Venda da Edna); horas = Banco de Horas
+# (sobra do turno com laudo limpo + metas do Coach Max), gasto só no Plano de Carreira (a árvore, com a Rhonda/Rosana)
+var horas := 0
+var metas_ativas: Array = []   # até 3 ids de Feel.FEEL["metas"]
+var metas_prog := {}           # id -> quanto já fez (acumulado, só enquanto ativa)
+var metas_pago := {}           # id -> horas já pagas por essa meta
+var metas_alvo := {}           # id -> alvo atual (o Coach triplica a cada 100%)
+var troca_usada := false       # 1 troca por semana
+var coach_relato: Array = []   # falas do Coach a mostrar no escritório (fatia e 100%)
+const EMPRESA_X := 10          # r27: a tela mostra o dinheiro da empresa; a comissão (o que cai no bolso) é 1/10
+var abertos: Array = [] # r25 (M1): cenários já abertos pelo capítulo (continuam no quadro de chamados)
 var volume := 0.8
 var fov := 80.0
 var sens := 0.12
@@ -40,11 +62,12 @@ var fim: Dictionary = {}         # do fim da semana
 # telas
 var tela: Node = null
 var lab := {}
+const BUILD := "r36"
 var _hitstop := 0.0
 
 
 func _ready() -> void:
-	print("BUILD r22b")
+	print("BUILD " + BUILD)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--lab-"):
@@ -56,6 +79,13 @@ func _ready() -> void:
 		if typeof(q) == TYPE_STRING and Cenario.existe(str(q)):
 			lab["cenario"] = str(q)
 			print("CENARIO pela URL: ", q)
+		# r34b (D074): ?passeio=1 abre o modo passeio (sem relógio, sem laudo, sem gravar); combina com ?cenario=
+		var qp: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('passeio') || ''", true)
+		if typeof(qp) == TYPE_STRING and str(qp) in ["1", "true", "sim"]:
+			lab["passeio"] = "true"
+	if lab.has("passeio"):
+		var cen_p := str(lab.get("cenario", "forja")) if Cenario.existe(str(lab.get("cenario", ""))) else "forja"
+		Passeio.preparar(cen_p, int(lab["dia"]) if lab.has("dia") else Passeio.dia_de(cen_p))
 	_input_map()
 	carregar()
 	run_seed = int(lab.get("seed", str(randi() % 100000)))
@@ -76,6 +106,29 @@ func iniciar() -> void:
 		for n: String in str(lab["nos"]).split(","):
 			if NOS.has(n):
 				nos[n] = true
+			elif NOS_MALETA.has(n):
+				_migrar_no(n)
+	if lab.has("ferr"):
+		# lab r25: --lab-ferr=balde:0,martelo:2 (ferramenta:nível)
+		for kv: String in str(lab["ferr"]).split(","):
+			var p := kv.split(":")
+			if FERR.has(p[0]):
+				ferr[p[0]] = int(p[1]) if p.size() > 1 else 0
+				if OPCIONAIS.has(p[0]) and not maleta.has(p[0]) and maleta.size() < MALETA_VAGAS:
+					maleta.append(p[0])
+	if lab.has("maleta"):
+		maleta = []
+		for f: String in str(lab["maleta"]).split(","):
+			if OPCIONAIS.has(f) and nivel(f) >= 0 and maleta.size() < MALETA_VAGAS:
+				maleta.append(f)
+	if lab.has("abertos"):
+		abertos = Array(str(lab["abertos"]).split(","))
+	if lab.has("horas"):
+		horas = int(lab["horas"])
+	if lab.has("metas"):
+		metas_ativas = Array(str(lab["metas"]).split(",")).filter(func(x: String) -> bool: return (Feel.FEEL["metas"] as Dictionary).has(x))
+	if lab.has("coach-relato"):
+		coach_relato = [Txt.t("coach_fatia", [12, 440, 30]), Txt.t("coach_100", [900, 45])]
 	if lab.has("clausulas"):
 		for c: String in str(lab["clausulas"]).split(","):
 			if CLAUSULAS.has(c):
@@ -106,9 +159,394 @@ func iniciar() -> void:
 		if ir_para == "fim_semana":
 			comissoes.append(260)
 			fechar_semana()
+	if str(lab.get("teste", "")) in ["chamados", "migracao", "horas", "metas", "carreira", "mansao_onda_fechavel", "deco_dump", "deco_livre", "dano_giro"]:
+		_teste_meta(str(lab["teste"]))
+		return
 	ir(ir_para)
 	if lab.has("resize"):
 		_teste_resize()
+
+
+# ---------- r32 (D072): prova nunca nasce debaixo de decoração ----------
+const DECO_CENARIOS := ["forja", "moinho", "torre", "porto", "mansao"]
+
+
+## Monta cada cenário × tamanho sem contrato e grava as caixas da decoração (dados/cenarios/deco/<id>.json).
+## Fica de fora o que não esconde prova: piso, parede, forro, água, o que é maior que 4,6 m e o que fica no alto.
+func _deco_dump() -> void:
+	await get_tree().process_frame   # a raiz ainda monta os filhos no _ready
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://dados/cenarios/deco"))
+	for cen: String in DECO_CENARIOS:
+		var out := {}
+		for tam: String in ["P", "M", "G"]:
+			if not Cenario.tem_tamanho(cen, tam):
+				continue
+			var sala := Sala.new()
+			get_tree().root.add_child(sala)
+			sala.montar(Cenario.de(cen, tam))
+			await get_tree().process_frame
+			# r32: células de 0,4 m com a faixa de altura dos triângulos que caem nelas (a caixa inteira de uma peça
+			# curva ou em rampa cobria a sala toda); a rampa e o piso viram células rasas, que o gerador ignora
+			var celulas := {}
+			var planos: Array = []   # [normal, plano] das paredes onde nasce prova: o que está dentro da espessura é pele da parede
+			for pd: Dictionary in Cenario.todas_paredes(Cenario.de(cen, tam)).values():
+				planos.append([pd["normal"], float(pd["plano"])])
+			for c: Node in sala.find_children("*", "MeshInstance3D", true, false):
+				var mi := c as MeshInstance3D
+				if mi.mesh == null or not mi.is_visible_in_tree():
+					continue
+				var sem_deco := false
+				var anc: Node = mi
+				while anc != null and anc != sala:
+					if anc.has_meta("sem_deco"):
+						sem_deco = true
+						break
+					anc = anc.get_parent()
+				if sem_deco:
+					continue   # r36: teto do laboratório da Torre (malhas pequenas no alto, fora do alcance)
+				var a: AABB = mi.global_transform * mi.get_aabb()
+				var lx := maxf(a.size.x, a.size.z)
+				var sx := minf(a.size.x, a.size.z)
+				if a.end.y < 0.15 and a.size.y < 0.35:
+					continue   # piso, tapete, soleira
+				if a.end.y < -0.05 and a.size.y < 0.6:
+					continue   # água
+				if lx >= 1.0 and sx <= 0.6 and a.size.y >= 2.0:
+					continue   # parede e módulo de parede
+				if lx >= 1.5 and sx <= 0.36:
+					continue   # arremate comprido da parede (rodapé, cornija, verga fina)
+				if a.size.y < 0.5 and a.position.y >= 2.3:
+					continue   # forro, viga
+				if a.position.y >= 2.5 and lx > 4.0:
+					continue   # r34: telhado por fora (a célula juntava o telhado com o tapete e o chão raso virava obstáculo)
+				var pele := false
+				for pl: Array in planos:
+					var nn: Vector3 = pl[0]
+					var cc := a.get_center()
+					var dist := absf((cc.x if absf(nn.x) > 0.5 else cc.z) - float(pl[1]))
+					var esp := a.size.x if absf(nn.x) > 0.5 else a.size.z
+					if dist < 0.3 and esp <= 0.4 and a.size.y >= 1.0:
+						pele = true   # pilar de janela/porta embutido na parede: é a parede
+				if pele:
+					continue
+				if lx > 30.0:
+					continue   # mar, terra, horizonte
+				var f: PackedVector3Array = mi.mesh.get_faces()
+				var xf := mi.global_transform
+				for t in range(0, f.size(), 3):
+					var v0 := xf * f[t]
+					var v1 := xf * f[t + 1]
+					var v2 := xf * f[t + 2]
+					var tam_t := maxf(v0.distance_to(v1), maxf(v1.distance_to(v2), v2.distance_to(v0)))
+					var nn := clampi(int(tam_t / 0.25) + 1, 1, 24)
+					for ia in nn + 1:
+						for ib in nn + 1 - ia:
+							var u := float(ia) / nn
+							var w := float(ib) / nn
+							var q := v0 + (v1 - v0) * u + (v2 - v0) * w
+							var key := Vector2i(int(floor(q.x / 0.4)), int(floor(q.z / 0.4)))
+							if celulas.has(key):
+								var mm: Vector2 = celulas[key]
+								celulas[key] = Vector2(minf(mm.x, q.y), maxf(mm.y, q.y))
+							else:
+								celulas[key] = Vector2(q.y, q.y)
+			var lst: Array = []
+			for key: Vector2i in celulas.keys():
+				var mm2: Vector2 = celulas[key]
+				lst.append([snappedf(key.x * 0.4, 0.01), snappedf(mm2.x, 0.01), snappedf(key.y * 0.4, 0.01),
+					snappedf(key.x * 0.4 + 0.4, 0.01), snappedf(maxf(mm2.y, mm2.x + 0.02), 0.01), snappedf(key.y * 0.4 + 0.4, 0.01)])
+			out[tam] = lst
+			print("DECO %s %s caixas=%d" % [cen, tam, lst.size()])
+			sala.queue_free()
+			await get_tree().process_frame
+		var f := FileAccess.open("res://dados/cenarios/deco/%s.json" % cen, FileAccess.WRITE)
+		f.store_string(JSON.stringify(out))
+		f.close()
+	get_tree().quit()
+
+
+## ≥ 200 contratos por ataque × tamanho × cenário: nenhuma prova com o centro dentro/embaixo de uma caixa de
+## decoração, e toda prova com um ponto de pé alcançável (chão livre a 0,6–2,0 m) e linha de visão livre até ela.
+func _deco_livre() -> void:
+	var total := 0
+	var falhas := 0
+	var exemplos: Array = []
+	var por_cat := {}
+	for cen: String in DECO_CENARIOS:
+		if lab.has("deco-cen") and str(lab["deco-cen"]) != cen:
+			continue
+		Cenario._deco_cache.clear()
+		for tam: String in ["P", "M", "G"]:
+			if not Cenario.tem_tamanho(cen, tam):
+				continue
+			var cd := Cenario.de(cen, tam)
+			var deco_t: Dictionary = Cenario.deco_grade(Cenario.deco_lista(cen, tam))   # as células medidas, com ou sem uso na geração
+			var por_ataque := {"slime": 0, "dragao": 0, "roubo": 0}
+			var sd := 0
+			var dia_t := ["P", "M", "G"].find(tam)
+			while (por_ataque.values().min() as int) < 200 and sd < 3000:
+				sd += 1
+				var c := Gerador.gerar_seed(hash([cen, tam, sd]), dia_t, [], cen)
+				por_ataque[c["sinistro"]] = int(por_ataque[c["sinistro"]]) + 1
+				for p: Dictionary in c["provas"]:
+					if str(p.get("sup", "")) == "teto" or bool(p.get("fixo", false)) or p.has("canteiro"):
+						continue   # lugar fixo de propósito (o bote na carreira, a grade, a maresia; r32: a prova no canteiro do jardim da Torre, entre as plantas): é desenho do nível
+					total += 1
+					var motivo := _deco_falha(p, deco_t, cd)
+					if motivo != "":
+						falhas += 1
+						var kk := "%s/%s/%s" % [cen, str(p["tipo"]), motivo]
+						por_cat[kk] = int(por_cat.get(kk, 0)) + 1
+						if exemplos.size() < int(lab.get("deco-ex", "12")):
+							exemplos.append("%s %s %s %s %s" % [cen, tam, p["nome"], (p["pos"] as Vector3).snapped(Vector3.ONE * 0.01), motivo])
+	print("TESTE deco_livre %s provas=%d falhas=%d %s" % ["OK" if falhas == 0 else "FALHOU", total, falhas, " | ".join(exemplos)])
+	print("DECO_CAT %s" % JSON.stringify(por_cat))
+	get_tree().quit()
+
+
+func _celulas_perto(g: Dictionary, a: Vector2, b: Vector2, m: float) -> Array:
+	var out: Array = []
+	for ix in range(int(floor((minf(a.x, b.x) - m) / 0.4)), int(floor((maxf(a.x, b.x) + m) / 0.4)) + 1):
+		for iz in range(int(floor((minf(a.y, b.y) - m) / 0.4)), int(floor((maxf(a.y, b.y) + m) / 0.4)) + 1):
+			out.append_array(g.get(Vector2i(ix, iz), []))
+	return out
+
+
+func _deco_falha(p: Dictionary, grade: Dictionary, cd: Dictionary) -> String:
+	var pos: Vector3 = p["pos"]
+	var parede := str(p.get("sup", "chao")) != "chao"
+	var n: Vector3 = p.get("normal", Vector3.UP)
+	var p2 := Vector2(pos.x, pos.z)
+	for a: AABB in _celulas_perto(grade, p2, p2, 0.5):
+		if parede:
+			var c := AABB(pos + n * 0.12 - Vector3(0.05, 0.05, 0.05), Vector3(0.1, 0.1, 0.1))
+			if a.intersects(c):
+				return "atras_de_deco"
+		elif pos.x > a.position.x and pos.x < a.end.x and pos.z > a.position.z and pos.z < a.end.z 				and a.end.y > pos.y + 0.06 and a.position.y < pos.y + (1.25 if str(p["tipo"]) == "mancha" else 0.95) 				and not (a.size.y < 0.2 and a.end.y < pos.y + 0.35):
+			return "dentro_ou_embaixo"   # (a célula da própria superfície onde a prova está não conta: +6 cm)
+	# ponto de pé alcançável com linha de visão (2D, à altura do olho): 16 direções × 3 distâncias
+	var alvo := Vector2(pos.x, pos.z) + (Vector2(n.x, n.z) * 0.3 if parede else Vector2.ZERO)
+	for dist: float in [0.9, 1.4, 2.0]:
+		for k in 16:
+			var q := alvo + Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)) * dist
+			var na_sala := false
+			for sl: Dictionary in (cd["salas"] as Dictionary).values():   # r32: o jogador fica de pé também onde não nasce prova ("fora" da Torre P)
+				if (sl["rect"] as Rect2).grow(-0.25).has_point(q) and not sl.has("virtual_dx"):
+					na_sala = true
+			if not na_sala:
+				continue
+			var livre := true
+			for a2: AABB in _celulas_perto(grade, q, alvo, 0.0):
+				if a2.position.y < pos.y + 1.6 and a2.end.y > pos.y + 0.3 and _seg_cruza(q, alvo, a2):
+					livre = false
+					break
+			if livre:
+				return ""
+	if pos.y > 2.5 or absf(pos.x) > 50.0:
+		return ""   # andar de cima / sala virtual: o teste 2D não vale (o robô cobre)
+	return "sem_visada"
+
+
+func _seg_cruza(a: Vector2, b: Vector2, box: AABB) -> bool:
+	# o segmento a→b passa pela caixa (em xz, encolhida 5 cm), sem contar o pedacinho final junto da prova
+	var r := Rect2(box.position.x + 0.05, box.position.z + 0.05, box.size.x - 0.1, box.size.z - 0.1)
+	if r.size.x <= 0.0 or r.size.y <= 0.0:
+		return false
+	for i in 20:
+		var t := float(i) / 20.0 * 0.85
+		if r.has_point(a.lerp(b, t)):
+			return true
+	return false
+
+
+## r25: testes da meta entre contratos (sem tela). --lab-teste=chamados | migracao
+func _teste_meta(nome: String) -> void:
+	match nome:
+		"deco_dump":
+			_deco_dump()
+			return
+		"deco_livre":
+			_deco_livre()
+			return
+		"dano_giro":
+			# r32 (D073): todo dano de parede, nos 5 cenários, olha para fora da parede (a frente +Z = a normal),
+			# e só o estado estragado fica torto (consertado = sem torto)
+			var n_ok := 0
+			var falhas_g: Array = []
+			for cen: String in DECO_CENARIOS:
+				for tam: String in ["P", "M", "G"]:
+					if not Cenario.tem_tamanho(cen, tam):
+						continue
+					for sd in range(1, 121):
+						var c := Gerador.gerar_seed(hash([cen, tam, sd, "giro"]), ["P", "M", "G"].find(tam), [], cen)
+						for p: Dictionary in c["provas"]:
+							if str(p["tipo"]) != "dano" or str(p.get("sup", "chao")) in ["chao", "teto"]:
+								continue
+							var dn := Dano.new()
+							dn.setup(p, null, Color.WHITE)
+							get_tree().root.add_child(dn)
+							dn._aplicar(1.0)
+							var n: Vector3 = p["normal"]
+							var fz := Basis.from_euler(dn.rotation).z.normalized()
+							if fz.dot(Vector3(n.x, 0, n.z).normalized()) < 0.95:
+								if falhas_g.size() < 10:
+									falhas_g.append("%s %s %s n=%s z=%s rot=%s" % [cen, tam, p["nome"], n, fz.snapped(Vector3.ONE * 0.01), dn.rotation_degrees])
+							else:
+								n_ok += 1
+							dn.queue_free()
+			print("TESTE dano_giro %s ok=%d falhas=%s" % ["OK" if falhas_g.is_empty() else "FALHOU", n_ok, falhas_g])
+			get_tree().quit()
+			return
+		"chamados":
+			# 3 chamados (4 com Contrato Duplo): o 1º do capítulo, os outros de cenários abertos; o 3º arriscado;
+			# o pedido leva a dificuldade do lugar; escolher o 2º leva ao lugar dele; o capítulo abre o cenário
+			var ops := contratos_da_mesa()
+			var cap := Narrativa.cenario_do_capitulo(Narrativa.capitulo_n(semana))
+			var ok := ops.size() == (4 if tem("contrato_duplo") else 3)
+			ok = ok and str(ops[0]["cenario"]) == (cap if Cenario.existe(cap) else "forja")
+			ok = ok and abertos.has(str(ops[0]["cenario"]))
+			var lugares: Array = []
+			for k in ops.size():
+				var o: Dictionary = ops[k]
+				lugares.append(str(o["cenario"]))
+				ok = ok and abertos.has(str(o["cenario"]))
+				var dif := float(Cenario._bruto(str(o["cenario"])).get("dificuldade", 1.0))
+				ok = ok and absf(float(o["mult_valor"]) - dif) < 0.001
+			ok = ok and bool(ops[2].get("arriscado", false))
+			var ataques := {}
+			for o: Dictionary in ops.slice(0, 3):
+				ataques[str(o["sinistro"])] = true
+			ok = ok and ataques.size() >= 2
+			if ops.size() > 3:
+				ok = ok and bool(ops[3].get("duplo", false))
+			escolher_contrato(1)
+			ok = ok and contrato == ops[1]
+			# a mesa de outro dia muda os lugares, mas só entre os abertos
+			var var_lugares := {}
+			for d2 in 12:
+				run_seed += 1
+				contrato_novo = true
+				var at2 := {}
+				for o: Dictionary in contratos_da_mesa().slice(0, 3):
+					at2[str(o["sinistro"])] = true
+				ok = ok and at2.size() >= 2   # r26: nunca 3 chamados do mesmo ataque
+				for o: Dictionary in contratos_da_mesa():
+					var_lugares[str(o["cenario"])] = true
+					ok = ok and abertos.has(str(o["cenario"]))
+			print("TESTE chamados %s n=%d capitulo=%s lugares=%s abertos=%s vistos_12_mesas=%s" % ["OK" if ok else "FALHOU",
+				ops.size(), cap, ",".join(lugares), ",".join(abertos), ",".join(var_lugares.keys())])
+		"migracao":
+			# save da árvore r2 com nós do Almoxarifado vira ferramentas da loja (o save do jogador é guardado e devolvido)
+			var guardado := FileAccess.get_file_as_string(SAVE) if FileAccess.file_exists(SAVE) else ""
+			var f := FileAccess.open(SAVE, FileAccess.WRITE)
+			f.store_string(JSON.stringify({"economias": 100, "arvore": 2, "nos": ["balde", "esfregao3", "fole_bolso", "martelo_pesado", "carrinho", "lupa"]}))
+			f.close()
+			ferr = {}
+			maleta = []
+			nos = {}
+			lab.erase("sem-save")
+			carregar()
+			var ok := nivel("balde") == 0 and nivel("esfregao") == 2 and nivel("fole") == 2 and nivel("martelo") == 1 				and nivel("carrinho") == 0 and maleta.size() == 2 and tem("lupa") and not nos.has("balde")
+			var gravado: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+			ok = ok and int(gravado.get("arvore", 0)) == 3
+			print("TESTE migracao %s ferr=%s maleta=%s nos=%s arvore_gravada=%d" % ["OK" if ok else "FALHOU", JSON.stringify(ferr),
+				",".join(maleta), ",".join(nos.keys()), int(gravado.get("arvore", 0))])
+			if guardado != "":
+				var g := FileAccess.open(SAVE, FileAccess.WRITE)
+				g.store_string(guardado)
+				g.close()
+			else:
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE))
+		"mansao_onda_fechavel":
+			# r29 (mansao-r2 §3): 3 acontecimentos × P/M × 12 sementes. Toda prova da onda N tem ralo, fogo e lugar
+			# de guardar numa ala aberta até N; o artefato nasce no térreo (onda 1); nenhuma prova no pátio; e em toda
+			# onda ≥ 25% das provas têm destino em outra ala (o cruzamento)
+			var ok := true
+			var n := 0
+			var piores: Array = []
+			for dia2 in 2:
+				for sd in range(1, 37):
+					var c := Gerador.gerar_seed(sd * 7919, dia2, [], "mansao")
+					n += 1
+					if (c["artefato"] as Dictionary).has("andar"):
+						ok = false
+						piores.append("artefato em cima s=%d" % sd)
+					var por_onda := {1: [0, 0], 2: [0, 0]}
+					for p: Dictionary in c["provas"]:
+						if p.has("grude_de"):
+							continue   # r30 (CR-06): a poça de grude é parte do objeto grudado (um objeto, uma regra): conta 1 vez, no objeto
+						var pp: Vector3 = p["pos"]
+						if p.has("normal") and str(p.get("sup", "")) not in ["chao", "teto"]:
+							pp += (p["normal"] as Vector3) * 0.25   # prova de parede: o ponto dentro da sala
+						var ala: String = str(p.get("andar", Cenario.sala_de(Cenario.de("mansao", ["P", "M"][dia2]), Vector2(pp.x, pp.z))))
+						if ala in ["fora", "servico"]:
+							ok = false
+							piores.append("prova no %s s=%d" % [ala, sd])
+						var w := 2 if p.has("andar") else 1
+						# destino: resto → lareira (salão) ou pia (cozinha); fogo → lareira; guardar ferramenta → cozinha; outros → salão
+						var dest := ala
+						match str(p["tipo"]):
+							"queimar":
+								dest = "salao"
+							"guardar":
+								dest = {"ferramenta": "cozinha", "pasta": "escritorio"}.get(str(p.get("classe", "")), "salao")   # r31b: a pasta vai à estante do escritório
+							"resto":
+								dest = "salao" if ala in ["salao"] else "cozinha"
+						if w == 1 and dest in ["galeria", "escritorio"]:
+							ok = false
+							piores.append("destino fechado %s s=%d" % [p["nome"], sd])
+						(por_onda[w] as Array)[0] += 1
+						if dest != ala:
+							(por_onda[w] as Array)[1] += 1
+					for w2: int in [1, 2]:
+						var tot: int = (por_onda[w2] as Array)[0]
+						if tot > 0 and float((por_onda[w2] as Array)[1]) / tot < 0.25:
+							ok = false
+							piores.append("onda %d cruza %d/%d s=%d dia=%d %s" % [w2, (por_onda[w2] as Array)[1], tot, sd, dia2, c["sinistro"]])
+			print("TESTE mansao_onda_fechavel %s contratos=%d falhas=%d %s" % ["OK" if ok else "FALHOU", n, piores.size(), ", ".join(piores.slice(0, 6))])
+		"horas":
+			# r27: o laudo limpo com sobra no relógio vai para o banco de horas (com teto); sujo, não
+			var t1 := Laudo.horas_do_turno(60.0, 0.9, "")
+			var t2 := Laudo.horas_do_turno(60.0, 0.5, "")
+			var t3 := Laudo.horas_do_turno(8.0, 0.95, "")
+			var teto := Feel.i("horas_teto")
+			var ok := t1 == teto and t2 == 0 and t3 == int(floor(8.0 * Feel.f("horas_por_s")))
+			var h0 := horas
+			fim_contrato({"comissao": 300, "horas": t1, "verbos": {}})
+			ok = ok and horas == h0 + t1 and int(comissoes[-1]) == 300
+			print("TESTE horas %s sobra60_limpo=%d sobra60_sujo=%d sobra8=%d teto=%d banco=%d" % ["OK" if ok else "FALHOU", t1, t2, t3, teto, horas])
+		"metas":
+			# r27: fatia paga na proporção, sem repetir o já pago; a 100% o Coach triplica; 1 troca por semana
+			metas_ativas = []
+			var ok := pegar_meta("manchas") and pegar_meta("pregos") and pegar_meta("restos") and not pegar_meta("guardados")
+			var alvo0 := meta_alvo("manchas")
+			var premio: int = int((Feel.FEEL["metas"]["manchas"] as Array)[1])
+			var n12 := int(round(alvo0 * 0.12))
+			var h0 := horas
+			fim_contrato({"comissao": 0, "horas": 0, "verbos": {"manchas": n12}})
+			var pago1 := horas - h0
+			ok = ok and pago1 == int(floor(n12 * meta_taxa("manchas")))
+			fim_contrato({"comissao": 0, "horas": 0, "verbos": {}})
+			ok = ok and horas - h0 == pago1
+			fim_contrato({"comissao": 0, "horas": 0, "verbos": {"manchas": alvo0 - n12}})
+			ok = ok and horas - h0 == premio and meta_alvo("manchas") == alvo0 * 3
+			var rel := coach_relato.duplicate()
+			ok = ok and rel.size() >= 2
+			ok = ok and largar_meta("restos") and not largar_meta("pregos")
+			ok = ok and pegar_meta("guardados")
+			print("TESTE metas %s alvo0=%d n12=%d fatia12=%dh total=%dh premio=%d alvo_novo=%d ativas=%s oferta=%s" % ["OK" if ok else "FALHOU",
+				alvo0, n12, pago1, horas - h0, premio, meta_alvo("manchas"), ",".join(metas_ativas), ",".join(metas_oferta())])
+			for r: String in rel:
+				print("COACH ", r)
+		"carreira":
+			# r27: a árvore compra com horas e recusa coroas
+			economias = 99999
+			horas = 0
+			var ok := not comprar("lupa") and not tem("lupa")
+			horas = Feel.i("custo_lupa")
+			ok = ok and comprar("lupa") and horas == 0 and economias == 99999
+			print("TESTE carreira %s custo_lupa=%dh economias=%d horas=%d" % ["OK" if ok else "FALHOU", Feel.i("custo_lupa"), economias, horas])
+	get_tree().quit()
 
 
 ## Regra da jam: o jogo responde ao redimensionar. --lab-resize=1000x750 --lab-shot=<png>
@@ -187,7 +625,28 @@ func medir_quadros(rotulo: String, n := 20) -> void:
 		_ft_med.append([rotulo, n, []])
 
 
+var _caber_t := 0.0
+
+
+var _fps_dts: Array = []
+
+
 func _process(delta: float) -> void:
+	if lab.has("fps") and Time.get_ticks_msec() > 4000:
+		# lab r26: --lab-fps=N mede N s de quadros (tempo real) a partir de 4 s e imprime a média e o p95
+		_fps_dts.append(delta)
+		var soma := 0.0
+		for x: float in _fps_dts:
+			soma += x
+		if soma >= float(lab["fps"]):
+			var o := _fps_dts.duplicate()
+			o.sort()
+			print("FPS media=%.1f quadro_ms=%.2f p95_ms=%.2f n=%d" % [o.size() / soma, soma / o.size() * 1000.0, float(o[int(o.size() * 0.95)]) * 1000.0, o.size()])
+			lab.erase("fps")
+	_caber_t -= delta
+	if _caber_t <= 0.0:
+		_caber_t = 0.25
+		UI.caber_tudo(get_tree().root)
 	if lab.has("quadros"):
 		var agora := Time.get_ticks_usec()
 		if _ft_ult > 0:
@@ -273,6 +732,8 @@ func novo_contrato() -> void:
 	var cont := {}
 	for pv: Dictionary in contrato["provas"]:
 		cont[pv["tipo"]] = int(cont.get(pv["tipo"], 0)) + 1
+		if pv.has("grudado"):
+			cont["grudado"] = int(cont.get("grudado", 0)) + 1   # r30: o robô reserva 2 idas ao ralo por grudado
 	print("CONTAGEM ", JSON.stringify(cont), " pregos=", (contrato["provas"] as Array).map(func(pv: Dictionary) -> int: return int(pv.get("pregos", 0))))
 
 
@@ -299,29 +760,83 @@ func guardar_pista(id: String) -> void:
 	salvar()
 
 
-## r4: dois contratos na mesa por dia; o segundo é arriscado (mais provas e pedido maior).
+## r25 (M1, D051): Quadro de Chamados. 3 chamados na mesa: o 1º é do cenário do capítulo; o 2º e o 3º vêm de
+## cenários já abertos (que não somem quando o capítulo vira); o 3º é o arriscado. Com o nó Contrato Duplo,
+## um 4º chamado, duplo. O pedido de cada um já vem escalado pela dificuldade do lugar (Gerador, "dificuldade").
 var _opcoes: Array = []
 var _opcoes_chave := ""
+
+
+func cenario_do_capitulo() -> String:
+	return Cenario.da_semana(semana, hash([run_seed, semana]))
+
+
+## O cenário do capítulo entra na lista dos abertos (e fica lá; a lista vai no save).
+## r28: cenários novos em greybox entram abertos no quadro (o dono joga sem esperar o capítulo)
+const ABERTOS_GREYBOX := ["porto", "mansao"]
+
+
+func abrir_cenario_do_capitulo() -> void:
+	for g: String in ABERTOS_GREYBOX:
+		if Cenario.existe(g) and not abertos.has(g):
+			abertos.append(g)
+	var c0 := Narrativa.cenario_do_capitulo(Narrativa.capitulo_n(semana))
+	if not Cenario.existe(c0):
+		c0 = "forja"
+	if not abertos.has(c0):
+		abertos.append(c0)
+		print("CENARIO aberto %s abertos=%s" % [c0, ",".join(abertos)])
+		salvar()
+
+
+## Sorteia o lugar de um chamado entre os abertos (evita `evitar` se houver outro).
+func _cen_chamado(sd: int, evitar := "") -> String:
+	var lab_c := str(lab.get("cenario", ""))
+	if Cenario.existe(lab_c):
+		return lab_c
+	var tam_d: String = ["P", "M", "G"][clampi(dia, 0, 2)]
+	var pool: Array = abertos.filter(func(x: String) -> bool: return Cenario.existe(x) and Cenario.tem_tamanho(x, tam_d))
+	if pool.is_empty():
+		return cenario_do_capitulo()
+	if pool.size() > 1 and pool.has(evitar):
+		pool.erase(evitar)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([sd, "chamado"])
+	return str(pool[rng.randi_range(0, pool.size() - 1)])
 
 
 func contratos_da_mesa() -> Array:
 	var chave := "%d-%d-%d" % [run_seed, semana, dia]
 	if _opcoes_chave != chave:
 		_opcoes_chave = chave
+		abrir_cenario_do_capitulo()
 		var a := contrato_do_dia()
-		var sb := hash([run_seed, semana, dia, "arriscado"])
-		var b := Gerador.gerar_seed(sb, dia, clausulas, Cenario.da_semana(semana, sb))
-		Gerador.tornar_arriscado(b)
-		b["arriscado"] = true
+		var cap: String = str(a.get("cenario", "forja"))
+		var s2 := hash([run_seed, semana, dia, "chamado2"])
+		# r26 (D055): a mesa nunca sai com um ataque só: o 2º chamado tem ataque diferente do 1º
+		var cen2 := _cen_chamado(s2, cap)
+		var b := Gerador.gerar_seed(s2, dia, clausulas, cen2)
+		for k in 12:
+			if str(b["sinistro"]) != str(a["sinistro"]):
+				break
+			s2 = hash([s2, "outro_ataque"])
+			b = Gerador.gerar_seed(s2, dia, clausulas, cen2)
+		var s3 := hash([run_seed, semana, dia, "arriscado"])
+		var c3 := Gerador.gerar_seed(s3, dia, clausulas, _cen_chamado(s3))
+		Gerador.tornar_arriscado(c3)
+		c3["arriscado"] = true
 		_talvez_dono(a, "")
 		_talvez_dono(b, str((a["artefato"] as Dictionary).get("dono_id", "")))
-		_opcoes = [a, b]
+		_talvez_dono(c3, str((b["artefato"] as Dictionary).get("dono_id", "")))
+		_opcoes = [a, b, c3]
 		if tem("contrato_duplo"):
-			# r12: 3º contrato com acontecimento duplo (os kits de 2 acontecimentos somados)
+			# r12: acontecimento duplo (os kits de 2 acontecimentos somados); r25: é o 4º chamado
 			var sd := hash([run_seed, semana, dia, "duplo"])
-			var d2 := Gerador.gerar_duplo(sd, dia, clausulas, Cenario.da_semana(semana, sd))
+			var d2 := Gerador.gerar_duplo(sd, dia, clausulas, _cen_chamado(sd))
 			_talvez_dono(d2, "")
 			_opcoes.append(d2)
+		print("CHAMADOS %s" % JSON.stringify(_opcoes.map(func(x: Dictionary) -> String:
+			return "%s/%s/%d%s" % [x.get("cenario", "?"), x["sinistro"], int(x["pedido"]), "/arriscado" if x.get("arriscado", false) else ("/duplo" if x.get("duplo", false) else "")])))
 	return _opcoes
 
 
@@ -415,6 +930,11 @@ func contrato_do_dia() -> Dictionary:
 
 func fim_contrato(res: Dictionary) -> void:
 	resultado = res
+	# r27: o banco de horas recebe a sobra do turno (laudo limpo) e a fatia das metas do Coach
+	var mt := calcular_metas(res.get("verbos", {}), true)
+	horas += int(res.get("horas", 0)) + int(mt["horas"])
+	_relatar_coach(mt["linhas"])
+	print("HORAS turno=%d metas=%d total=%d prog=%s" % [int(res.get("horas", 0)), int(mt["horas"]), horas, JSON.stringify(metas_prog)])
 	run_contratos += 1
 	comissoes.append(int(res["comissao"]))
 	contrato_novo = true
@@ -464,6 +984,7 @@ func fechar_semana() -> void:
 	dia = 0
 	comissoes = []
 	clausulas = []
+	troca_usada = false   # r27: a troca de meta é por semana
 	cota = calcular_cota()
 	contrato_novo = true
 	salvar()
@@ -485,18 +1006,176 @@ func calcular_cota() -> int:
 
 
 func comprar(no: String) -> bool:
+	# r27: o Plano de Carreira custa horas do banco, não coroas (custo_* em Feel está em horas)
 	var custo := Feel.i(NOS[no][1])
-	if nos.has(no) or economias < custo:
+	if nos.has(no) or horas < custo:
 		return false
-	economias -= custo
+	horas -= custo
 	nos[no] = true
-	print("NO comprado ", no, " economias=", economias)
+	print("NO comprado ", no, " horas=", horas)
 	salvar()
 	return true
 
 
 func tem(no: String) -> bool:
 	return nos.has(no)
+
+
+## r31 (D067): a porcentagem da comissão (10% de base; o Plano de Carreira sobe para 11 e 12).
+func comissao_pct() -> int:
+	return 12 if tem("comissao_12") else (11 if tem("comissao_11") else 10)
+
+
+# ---------- r27 (D060): metas do Coach Max, pagas por fatia em horas ----------
+
+## As 5 metas oferecidas nesta semana (das 7 de Feel.metas), sorteadas pela semana e pela run.
+func metas_oferta() -> Array:
+	var todas: Array = (Feel.FEEL["metas"] as Dictionary).keys()
+	todas.sort()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([run_seed, semana, "metas"])
+	for i in range(todas.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var t: Variant = todas[i]
+		todas[i] = todas[j]
+		todas[j] = t
+	var of: Array = todas.slice(0, 5)
+	for m: String in metas_ativas:
+		if not of.has(m):
+			of.append(m)   # a ativa continua à vista, mesmo fora da oferta
+	return of
+
+
+func meta_alvo(id: String) -> int:
+	return int(metas_alvo.get(id, (Feel.FEEL["metas"][id] as Array)[0]))
+
+
+## Horas por unidade: prêmio ÷ alvo inicial. Triplicar o alvo não muda o valor de cada unidade.
+func meta_taxa(id: String) -> float:
+	var m: Array = Feel.FEEL["metas"][id]
+	return float(m[1]) / float(m[0])
+
+
+## Pegar é livre até 3; largar uma ativa gasta a troca da semana.
+func pegar_meta(id: String) -> bool:
+	if metas_ativas.has(id) or metas_ativas.size() >= 3 or not (Feel.FEEL["metas"] as Dictionary).has(id):
+		return false
+	metas_ativas.append(id)
+	print("META pegou %s ativas=%s" % [id, ",".join(metas_ativas)])
+	salvar()
+	return true
+
+
+func largar_meta(id: String) -> bool:
+	if not metas_ativas.has(id) or troca_usada:
+		return false
+	metas_ativas.erase(id)
+	troca_usada = true
+	print("META largou %s ativas=%s" % [id, ",".join(metas_ativas)])
+	salvar()
+	return true
+
+
+## Quanto as metas ativas pagam com estes verbos: {horas, linhas: [[id, antes, depois, h, triplicou, alvo, prog]]}.
+## Sem `aplicar`, só calcula (o laudo mostra antes de o contrato fechar).
+func calcular_metas(verbos: Dictionary, aplicar := false) -> Dictionary:
+	var tot := 0
+	var linhas: Array = []
+	for id: String in metas_ativas:
+		var n := int(verbos.get(id, 0))
+		var prog := int(metas_prog.get(id, 0))
+		var alvo := meta_alvo(id)
+		var antes := float(prog) / alvo
+		prog += n
+		var devido := maxi(0, int(floor(prog * meta_taxa(id))) - int(metas_pago.get(id, 0)))
+		var trip := false
+		while prog >= alvo:
+			alvo *= 3   # "Cem por cento? Entao eu mirei baixo."
+			trip = true
+		tot += devido
+		linhas.append([id, antes, float(prog) / alvo, devido, trip, alvo, prog])
+		if aplicar:
+			metas_prog[id] = prog
+			metas_pago[id] = int(metas_pago.get(id, 0)) + devido
+			metas_alvo[id] = alvo
+	return {"horas": tot, "linhas": linhas}
+
+
+func _relatar_coach(linhas: Array) -> void:
+	for l: Array in linhas:
+		if int(l[3]) <= 0 and not bool(l[4]):
+			continue
+		if bool(l[4]):
+			coach_relato.append(Txt.t("coach_100", [int(l[5]), int(l[3])]))
+		else:
+			var pct := int(floor(float(l[2]) * 100.0))
+			coach_relato.append(Txt.t("coach_fatia", [pct, maxi(0, int(l[5]) - int(l[6])), int(l[3])]))
+
+
+# ---------- r25 (D058): loja de ferramentas e maleta ----------
+
+## Nível da ferramenta: -1 = opcional não comprada; 0 = a de hoje; 1 e 2 = melhorias.
+func nivel(f: String) -> int:
+	return int(ferr.get(f, -1 if OPCIONAIS.has(f) else 0))
+
+
+## A ferramenta existe no local? As do núcleo vão sempre; as opcionais só se compradas e na maleta.
+func leva(f: String) -> bool:
+	if not OPCIONAIS.has(f):
+		return true
+	return nivel(f) >= 0 and maleta.has(f)
+
+
+## Preço do próximo nível em coroas (-1 = já no máximo). Índice 0 = comprar (opcionais).
+func preco_ferr(f: String) -> int:
+	var tab: Array = Feel.FEEL["loja_" + f]
+	var prox := nivel(f) + 1   # o núcleo começa no 0 (o índice 0 da tabela não se usa)
+	if prox >= tab.size():
+		return -1
+	return int(tab[prox])
+
+
+## Preço em vales do próximo nível (a moeda dos desafios entra na rodada seguinte: hoje é 0).
+func preco_vale(f: String) -> int:
+	var tab: Array = Feel.FEEL.get("loja_vale_" + f, [])
+	var prox := nivel(f) + 1
+	return int(tab[prox]) if prox < tab.size() else 0
+
+
+func comprar_ferr(f: String) -> bool:
+	var c := preco_ferr(f)
+	if c < 0 or economias < c or vales < preco_vale(f):
+		return false
+	economias -= c
+	vales -= preco_vale(f)
+	ferr[f] = nivel(f) + 1
+	if OPCIONAIS.has(f) and nivel(f) == 0 and maleta.size() < MALETA_VAGAS and not maleta.has(f):
+		maleta.append(f)
+	print("LOJA comprou %s nivel=%d economias=%d" % [f, nivel(f), economias])
+	salvar()
+	return true
+
+
+func alternar_maleta(f: String) -> bool:
+	if maleta.has(f):
+		maleta.erase(f)
+	elif OPCIONAIS.has(f) and nivel(f) >= 0 and maleta.size() < MALETA_VAGAS:
+		maleta.append(f)
+	else:
+		return false
+	print("MALETA %s" % ",".join(maleta))
+	salvar()
+	return true
+
+
+## Save da árvore r2: o nó do ramo antigo vira a ferramenta (o maior nível vence).
+func _migrar_no(n: String) -> void:
+	var fn: Array = NOS_MALETA[n]
+	var f: String = fn[0]
+	ferr[f] = maxi(nivel(f), int(fn[1]))
+	if OPCIONAIS.has(f) and not maleta.has(f) and maleta.size() < MALETA_VAGAS:
+		maleta.append(f)
+	print("ARVORE r2->loja: %s vira %s nivel %d" % [n, f, nivel(f)])
 
 
 func tem_clausula(c: String) -> bool:
@@ -506,7 +1185,12 @@ func tem_clausula(c: String) -> bool:
 # ---------- save (user://, com fallback) ----------
 
 func salvar() -> void:
-	var dados := {"economias": economias, "nos": nos.keys(), "lang": Txt.lang, "volume": volume, "fov": fov, "sens": sens, "balanco": balanco, "modo_ajuda": modo_ajuda, "pistas": pistas, "arvore": 2, "fotos": fotos, "donos_vistos": donos_vistos}
+	if lab.has("sem-save"):
+		return   # r25: o robô e os testes não gravam por cima do save de quem joga
+	var dados := {"economias": economias, "nos": nos.keys(), "lang": Txt.lang, "volume": volume, "fov": fov, "sens": sens, "balanco": balanco, "modo_ajuda": modo_ajuda, "pistas": pistas, "arvore": 3, "fotos": fotos, "donos_vistos": donos_vistos,
+		"ferr": ferr, "maleta": maleta, "vale": vales, "abertos": abertos,
+		"horas": horas, "metas_ativas": metas_ativas, "metas_prog": metas_prog, "metas_pago": metas_pago, "metas_alvo": metas_alvo,
+		"troca_usada": troca_usada}
 	var f := FileAccess.open(SAVE, FileAccess.WRITE)
 	if f == null:
 		push_warning("save indisponível: %s" % FileAccess.get_open_error())
@@ -535,6 +1219,8 @@ func carregar() -> void:
 			print("ARVORE migrada: %s devolvido %d" % [n, int(NOS_ANTIGOS.get(str(n), 0))])
 		elif NOS.has(str(n)):
 			nos[str(n)] = true
+		elif NOS_MALETA.has(str(n)):
+			_migrar_no(str(n))   # r25: o ramo Almoxarifado virou a loja
 	Txt.lang = int(dd.get("lang", 0))
 	volume = float(dd.get("volume", 0.8))
 	fov = float(dd.get("fov", 80.0))
@@ -544,6 +1230,27 @@ func carregar() -> void:
 	pistas = (dd.get("pistas", []) as Array).duplicate()
 	fotos = (dd.get("fotos", []) as Array).duplicate()
 	donos_vistos = (dd.get("donos_vistos", []) as Array).duplicate()
+	var fd: Variant = dd.get("ferr", {})
+	if typeof(fd) == TYPE_DICTIONARY:
+		for f: Variant in (fd as Dictionary).keys():
+			if FERR.has(str(f)):
+				ferr[str(f)] = maxi(nivel(str(f)), int((fd as Dictionary)[f]))
+	if dd.has("maleta"):
+		maleta = []
+		for f: Variant in dd["maleta"]:
+			if OPCIONAIS.has(str(f)) and nivel(str(f)) >= 0 and maleta.size() < MALETA_VAGAS and not maleta.has(str(f)):
+				maleta.append(str(f))
+	vales = int(dd.get("vale", 0))
+	abertos = (dd.get("abertos", []) as Array).duplicate()
+	# r27: as economias continuam como saldo em coroas; os nós comprados continuam; o banco de horas começa em 0
+	horas = int(dd.get("horas", 0))
+	metas_ativas = (dd.get("metas_ativas", []) as Array).duplicate()
+	metas_prog = (dd.get("metas_prog", {}) as Dictionary).duplicate()
+	metas_pago = (dd.get("metas_pago", {}) as Dictionary).duplicate()
+	metas_alvo = (dd.get("metas_alvo", {}) as Dictionary).duplicate()
+	troca_usada = bool(dd.get("troca_usada", false))
+	if arvore_v == 2:
+		salvar()   # r25: grava já migrado (arvore 3)
 	_aplicar_volume()
 
 
@@ -564,6 +1271,7 @@ func _input_map() -> void:
 	_acao("move_left", [KEY_A, KEY_LEFT])
 	_acao("move_right", [KEY_D, KEY_RIGHT])
 	_acao("run", [KEY_SHIFT])
+	_acao("jump", [KEY_SPACE])   # r23 (D045): pulo para sair de obstáculos
 	_acao("interact", [KEY_E])
 	_acao("cha", [KEY_T])
 	_acao("lupa", [KEY_F])

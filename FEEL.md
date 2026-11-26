@@ -13,7 +13,7 @@ Unidade: 1 un = 1 m · Física a 60 Hz · Câmera em 1ª pessoa · Mouse e tecla
 | Correndo (Shift) | 6,5 m/s | ±5% | idem |
 | Tempo até a vel. máx. | 0,10 s | ±0,02 s | idem |
 | Tempo até parar | 0,08 s | ±0,02 s | idem |
-| Pulo | não há | — | — |
+| Pulo (D045, r23) | espaço; **0,5 m** de altura (passa caixote e degrau), **0,25 m** carregando o artefato; coyote 0,1 s; buffer 0,1 s; sem pulo duplo. Serve para sair de obstáculos, não é plataforma | ±0,05 m | `--lab-teste=pulo`: altura 0,54 m, 0,43 s no ar; sobe num caixote de 0,45 m e sai do outro lado |
 | Altura do olho | 1,6 m | — | cena |
 | FOV | 80° (ajustável de 70 a 100) | — | configurações |
 | Sensibilidade do mouse | 0,12°/px (ajustável) | — | sem aceleração nem suavização: a câmera **é** o mouse |
@@ -40,6 +40,16 @@ O alcance de interação é de **2,2 m** do olho. O alvo sob a mira ganha um con
 | Ajuda de mira no ralo | cone de 12° e raio de 0,6 m em volta da boca do ralo: o que passa perto entra (física perdoadora) |
 | Ralo engoliu | 0,15 s de sucção, arroto, moedas cuspidas para a bolsa |
 | Entalar | se o objeto parar mais de 1,5 s fora de um lugar válido, um "puf" o devolve ao chão (meta: < 5% de arremessos entalados) |
+
+### Grudado: esfregar a poça ou arrancar (CR-06, só no slime)
+| Parâmetro | Valor | Como medir |
+|---|---|---|
+| Poça de grude (`grude_poca`) | 0,35 m (cabe no pincel base de 0,36 m) | cena |
+| Força na poça (`grude_forca_mult`) | 0,35 do esfregar normal; a poça fecha em **2,0–2,4 s** | sonda, log `dur` |
+| Arrancar (`arrancar_t`) | segurar parado **0,6 s ± 0,05** no objeto | sonda com entrada real |
+| Pedaços (`arrancar_pedacos`) | 2, a 0,4–0,8 m, só em chão livre | cena |
+| Estica (`grude_estica`) | 0,25 m em 0,3 s no clique curto; volta em 0,2 s ao soltar antes de 0,6 s | captura |
+| Resposta no 1º quadro | ao segurar, o objeto já estica e os fios afinam | captura |
 
 ### Consertar (dano)
 | Parâmetro | Valor |
@@ -82,3 +92,7 @@ Use os cenários `events` do `tools/godot-lab` com entrada real: esfregar uma ma
 |---|---|---|
 | 2026-11-22 | Primeira versão | Fase 1; decisões D007, D010, D011 |
 | 2026-11-24 | Quebra do artefato (3,5 m/s, sem mudança no limite). **Segurado:** conta só a velocidade do jogador projetada na normal do contato; a mola da mão não empurra para dentro do que o artefato toca. **Solto ou jogado:** conta a componente normal do impacto (r20). | Bug: parado olhando o guarda-corpo, a mola empurrava o artefato a 4,6–5 m/s e ele quebrava (r21d, decisão do coordenador) |
+| 2026-11-25 | Pulo: de "não há" para 0,5 m (0,25 m com o artefato), coyote e buffer de 0,1 s, sem pulo duplo. Change Request D045 | O dono ficava travado em obstáculos ao jogar a Torre |
+| 2026-11-25 | Porto (CR-07), fora dos pins: maré de 40 s (`mare_ciclo`; 20 de cheia e 20 de baixa, começando na cheia), aviso de 3 s, nível −1,9 ↔ −0,3 com patamar em −1,0; devolução em 3 s (`devolucao_t`); debaixo d'água e molhado custam ×2 (`submerso_mult`, `molhado_mult`). Os tempos de contrato não mudam | `conceito/porto-r2.md` §10 |
+| 2026-11-26 | Mansão (CR-08), fora dos pins: escadaria de 34,3° (4,4 m no plano, sobe 3,0 m); teto da onda 1 do M em 85 s; aviso da onda de 3 s (`relogio_aviso`); o que não é resto volta da pia em 1,2 s. Os tempos de contrato não mudam | `conceito/mansao-r2.md` §4–§5 |
+| 2026-11-26 | Grudado (CR-06), fora dos pins: `grude_poca` 0,35 m, `grude_forca_mult` 0,35 (poça em 2,0–2,4 s), `arrancar_t` 0,6 s, 2 pedaços, estica 0,25 m / 0,3 s. Os tempos de contrato não mudam | `conceito/ataques-r2.md` §2 e a crítica r2 |

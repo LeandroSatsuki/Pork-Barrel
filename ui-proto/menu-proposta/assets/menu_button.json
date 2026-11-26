@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "project": "pork-barrel-menu",
+    "mode": "strip",
+    "frameCount": 2,
+    "frameWidth": 216,
+    "frameHeight": 24,
+    "fps": 2,
+    "width": 432,
+    "height": 24,
+    "scale": 1,
+    "format": "png",
+    "image": "menu_button.png",
+    "animations": {
+      "normal": [
+        0
+      ],
+      "hover": [
+        1
+      ]
+    }
+  },
+  "frames": {
+    "frame_0": {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 24,
+      "logical": {
+        "x": 0,
+        "y": 0,
+        "width": 216,
+        "height": 24
+      }
+    },
+    "frame_1": {
+      "x": 216,
+      "y": 0,
+      "width": 216,
+      "height": 24,
+      "logical": {
+        "x": 216,
+        "y": 0,
+        "width": 216,
+        "height": 24
+      }
+    }
+  }
+}

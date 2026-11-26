@@ -1,0 +1,18 @@
+r26t_limpa_dragao_P 2 {'mancha': 5, 'resto': 3, 'dano': [4], 'goteira': [], 'guardar': 3, 'queimar': 2, 'brasa': 1}
+r26t_limpa_dragao_M 2 {'mancha': 6, 'resto': 5, 'dano': [5, 5, 5], 'goteira': [], 'guardar': 4, 'queimar': 2, 'brasa': 2}
+r26t_limpa_dragao_G 2 {'mancha': 5, 'resto': 3, 'dano': [5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 1}
+r26t_limpa_roubo_P 5 {'mancha': 4, 'resto': 1, 'dano': [4, 4], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 0}
+r26t_limpa_roubo_M 5 {'mancha': 7, 'resto': 1, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 0}
+r26t_limpa_roubo_G 5 {'mancha': 5, 'resto': 1, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 2, 'brasa': 0}
+r26t_limpa_slime_P 1 {'mancha': 5, 'resto': 4, 'dano': [4], 'goteira': [], 'guardar': 3, 'queimar': 1, 'brasa': 0}
+r26t_limpa_slime_M 1 {'mancha': 5, 'resto': 4, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 4, 'queimar': 1, 'brasa': 0}
+r26t_limpa_slime_G 1 {'mancha': 4, 'resto': 3, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 1, 'brasa': 0}
+r26t_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 9, "entregue": true, "quebrou": false, "encerrar": ["sino", "70.88", "29.1", "5"], "laudo": ["594", "561", "133"]}
+r26t_limpa_dragao_M {"erros": 0, "falhas_rota": 0, "rotas": 14, "entregue": false, "quebrou": false, "encerrar": ["sino", "101.85", "38.1", "9"], "laudo": ["657", "846", "301"]}
+r26t_limpa_dragao_G {"erros": 0, "falhas_rota": 1, "rotas": 15, "entregue": false, "quebrou": false, "encerrar": ["sino", "165.47", "14.5", "8"], "laudo": ["697", "824", "244"]}
+r26t_limpa_roubo_P {"erros": 0, "falhas_rota": 0, "rotas": 8, "entregue": true, "quebrou": false, "encerrar": ["sino", "68.15", "31.9", "6"], "laudo": ["516", "529", "198"]}
+r26t_limpa_roubo_M {"erros": 0, "falhas_rota": 0, "rotas": 14, "entregue": true, "quebrou": false, "encerrar": ["sino", "107.95", "32.0", "4"], "laudo": ["950", "742", "111"]}
+r26t_limpa_roubo_G {"erros": 0, "falhas_rota": 0, "rotas": 15, "entregue": true, "quebrou": false, "encerrar": ["sino", "137.58", "42.4", "6"], "laudo": ["804", "709", "205"]}
+r26t_limpa_slime_P {"erros": 0, "falhas_rota": 0, "rotas": 10, "entregue": true, "quebrou": false, "encerrar": ["sino", "96.82", "3.2", "4"], "laudo": ["495", "502", "156"]}
+r26t_limpa_slime_M {"erros": 0, "falhas_rota": 0, "rotas": 18, "entregue": false, "quebrou": true, "encerrar": ["sino", "97.62", "42.4", "1"], "laudo": ["862", "725", "29"]}
+r26t_limpa_slime_G {"erros": 0, "falhas_rota": 0, "rotas": 19, "entregue": false, "quebrou": false, "encerrar": ["sino", "152.82", "27.2", "4"], "laudo": ["766", "720", "105"]}

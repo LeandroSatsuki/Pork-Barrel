@@ -1,0 +1,37 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r34
+COTA semana=1 soma_pedidos=1682 frac=0.64 cota=1076
+LabProbe: ativo | eventos=0 | passos=37 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=654 provas=21 tempo=140 cenario=mansao segurado=gertrude
+CONTAGEM {"brasa":1,"dano":7,"guardar":5,"mancha":3,"queimar":3,"resto":2} pregos=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3]
+LAB artefato inicial (-5.677178, 0.195, -1.833799) sala=cozinha
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=21 pedido=654 tempo=140 seed=2
+TELA local t=4.31 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB mira=dano t=2.38 pos=(0.0, 0.0, -0.1) yaw=53.0 pitch=-27.4
+LAB passo: mira1 t=3.43
+LAB mira=nada t=3.48 pos=(0.0, 0.0, -0.1) yaw=23.5 pitch=-36.6
+LAB mira=dano t=3.58 pos=(0.0, 0.0, -0.1) yaw=-0.0 pitch=-42.9
+LAB passo: mira2 t=4.55
+LAB mira=nada t=4.58 pos=(0.0, 0.0, -0.1) yaw=-15.7 pitch=-39.4
+LAB mira=dano t=4.68 pos=(0.0, 0.0, -0.1) yaw=-47.0 pitch=-32.4
+LAB passo: mira3 t=5.67
+LAB mira=nada t=5.78 pos=(0.0, 0.0, -0.1) yaw=-65.0 pitch=-24.4
+LAB passo: mira4 t=6.78
+LAB passo: mira5 t=7.90
+LAB passo: mira6 t=9.02
+LabProbe: 37 passos concluídos em 9.33 s
+LabProbe: concluído em 9.83 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_r34_mansao_d_estragado\f.png
+99 frames at 10 FPS (movie length: 00:00:09:09), recorded in 00:00:09 (100% of real-time speed).
+CPU render time: 0.46 seconds (average: 4.68 ms/frame)
+GPU render time: 0.29 seconds (average: 2.96 ms/frame)
+Encoding time: 2.86 seconds (average: 28.86 ms/frame)
+--------------------------------------------------------------------------------

@@ -179,12 +179,83 @@ static func tela_base(raiz: Control, cor := FUNDO) -> void:
 	raiz.add_child(bg)
 
 
+## r23c (regressão da fonte): texto que passa da caixa desce um degrau na grade (32→24→16→8) até caber.
+## Não mexe em layout, tamanho de caixa nem posição; só no tamanho da letra. Roda a cada 0,25 s (textos que mudam).
+static func caber_tudo(raiz: Node) -> void:
+	for n: Node in raiz.find_children("*", "Label", true, false):
+		var l := n as Label
+		if not l.is_visible_in_tree() or l.text == "":
+			continue
+		var quebra := l.autowrap_mode != TextServer.AUTOWRAP_OFF
+		var f := l.get_theme_font("font")
+		if f == null:
+			continue
+		var tam := l.get_theme_font_size("font_size")
+		var disp := _largura_livre(l)
+		if disp <= 0.0:
+			continue
+		if quebra:
+			disp = l.size.x   # texto que quebra linha: a palavra mais longa tem que caber na largura dele
+		var t := tam
+		while t > 8 and (_maior_palavra(f, l.text, t) if quebra else _largura_texto(f, l.text, t)) > disp + 1.0:
+			t = 24 if t > 24 else (16 if t > 16 else 8)
+		if t != tam:
+			l.add_theme_font_size_override("font_size", t)
+			if Jogo.lab.has("caber-log"):
+				print("CABER %s %d->%d disp=%.0f '%s'" % [l.get_path(), tam, t, disp, l.text.left(20)])
+
+
+static func _largura_texto(f: Font, txt: String, t: int) -> float:
+	var w := 0.0
+	for linha: String in txt.split(char(10)):
+		w = maxf(w, f.get_string_size(linha, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x)
+	return w
+
+
+static func _maior_palavra(f: Font, txt: String, t: int) -> float:
+	var w := 0.0
+	for pal: String in txt.replace(char(10), " ").split(" ", false):
+		w = maxf(w, f.get_string_size(pal, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x)
+	return w
+
+
+## r23c: encolhe já (antes de medir a caixa em volta), na grade, até caber na largura.
+static func encolher(l: Label, largura: float) -> Label:
+	var f := l.get_theme_font("font")
+	var t := l.get_theme_font_size("font_size")
+	while t > 8 and f != null and _largura_texto(f, l.text, t) > largura:
+		t = 24 if t > 24 else (16 if t > 16 else 8)
+	l.add_theme_font_size_override("font_size", t)
+	return caber_em(l, largura)
+
+
+## Marca a largura que um texto pode ocupar (quando a caixa visível não é o pai: o título da ficha até o brasão).
+static func caber_em(l: Label, largura: float) -> Label:
+	l.set_meta("caber", largura)
+	return l
+
+
+static func _largura_livre(l: Label) -> float:
+	if l.has_meta("caber"):
+		return float(l.get_meta("caber"))
+	var p := l.get_parent()
+	# o Label cresce até o tamanho do texto; a caixa que conta é a do pai (o papel, a ficha, o botão)
+	if p is Control and (p as Control).size.x > 4.0:
+		return (p as Control).size.x - maxf(l.position.x, 0.0)
+	return l.get_viewport_rect().size.x - l.global_position.x
+
+
+## r23b (D050): o tamanho pedido vai para a grade de 8 px da Press Start 2P.
+static func tam_grade(tam: int) -> int:
+	return 8 if tam <= 13 else (16 if tam <= 20 else (24 if tam <= 30 else 32))
+
+
 static func label(txt: String, tam := 12, cor := Color.WHITE, alinhar := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
 	l.text = txt
-	# r13: a Pixelify só fica com traço limpo em 12, 16 e 20 (outros tamanhos borram/engrossam); 30 vira Jersey
-	var t := 12 if tam <= 13 else (16 if tam <= 17 else (20 if tam <= 25 else 30))
-	if t == 30:
+	# r23b (D050): Press Start 2P na grade de 8 px (8, 16, 24 ou 32; nunca fracionário)
+	var t := tam_grade(tam)
+	if t >= 24:
 		l.theme_type_variation = "Display30"
 	l.add_theme_font_size_override("font_size", t)
 	l.add_theme_color_override("font_color", cor)
@@ -196,7 +267,7 @@ static func label(txt: String, tam := 12, cor := Color.WHITE, alinhar := HORIZON
 static func botao(txt: String, cb: Callable, tam := 12) -> Button:
 	var b := Button.new()
 	b.text = txt
-	b.add_theme_font_size_override("font_size", 10 if tam < 12 else 20)   # r13: Jersey só em múltiplos de 10
+	b.add_theme_font_size_override("font_size", 8 if tam < 12 else 16)   # r23b: Press Start 2P na grade de 8 px
 	b.pressed.connect(func() -> void:
 		Som.tocar("clique")
 		cb.call())

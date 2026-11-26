@@ -191,10 +191,14 @@ func esfregar_mundo(p: Vector3, raio: float, forca: float) -> void:
 
 
 func _carimbo(c: Vector2, forca: float, espuma: bool, raio_m := -1.0) -> void:
+	if d.has("grude_de"):
+		forca *= Feel.f("grude_forca_mult")   # r30 (CR-06): a poça de grude é grossa (2,0–2,4 s)
+	if local.mare != null:
+		forca *= local.mare.mult_esfregar(global_position)   # r28: a maresia sai na metade da velocidade na cheia
 	var pxm := Feel.f("mancha_px_m")
 	var r := (Feel.f("pincel") if raio_m < 0.0 else raio_m) * pxm
-	if raio_m < 0.0 and local.tem_no("esfregao3"):
-		r *= Feel.f("esfregao3_mult")   # r12: Esfregão de Três Cabeças
+	if raio_m < 0.0:
+		r *= float(local.nv("esfregao_nv", "esfregao"))   # r25: esfregão melhorado (loja)
 	var x0 := maxi(int(c.x - r), 0)
 	var x1 := mini(int(c.x + r) + 1, _rw)
 	var y0 := maxi(int(c.y - r), 0)

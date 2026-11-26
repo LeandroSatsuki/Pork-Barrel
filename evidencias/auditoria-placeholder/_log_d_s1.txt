@@ -1,0 +1,46 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r32
+COTA semana=1 soma_pedidos=1678 frac=0.64 cota=1074
+LabProbe: ativo | eventos=0 | passos=7 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=slime tamanho=M seed=1 pedido=529 provas=19 tempo=140 cenario=porto segurado=ulrich
+CONTAGEM {"dano":4,"goteira":1,"grudado":2,"guardar":2,"mancha":6,"queimar":1,"resto":5} pregos=[5, 5, 5, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+LAB slot pote pos=(1.78, 0.633, 0.96)
+LAB slot pote pos=(1.78, 0.628, 1.18)
+LAB artefato inicial (3.235302, 0.239, -1.097525) sala=cais
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=slime tamanho=M provas=19 pedido=529 tempo=140 seed=1
+LAB prova dano p_dano_estrado sup=s pos=(-0.176337, 1.3, 2.67) tam=(0.9, 0.216, 0.32)
+LAB prova dano p_dano_banca sup=chao pos=(-9.68, 0.2195, -1.6) tam=(1.0, 0.439, 0.6)
+LAB prova dano p_dano_lampiao sup=s pos=(-4.200394, 1.3, 2.68) tam=(0.3, 0.6, 0.3)
+LAB prova dano p_dano_bote sup=chao pos=(-1.25, -0.19, -5.2) tam=(1.1, 0.5, 2.4)
+LAB prova goteira p_goteira sup=teto pos=(0.102069, 2.975, 0.637543) tam=(0.4, 0.05, 0.4)
+LAB prova mancha p_mancha_slime sup=chao pos=(-3.254909, 0.0, 0.55882) tam=(1.06954, 0.802155, 0.0)
+LAB prova mancha p_mancha_slime sup=chao pos=(-3.231358, 0.0, -1.920782) tam=(1.012268, 0.759201, 0.0)
+LAB prova resto p_resto_slime sup=chao pos=(-6.971667, 0.3, 1.592435) tam=(0.247, 0.0375, 0.197)
+LAB prova resto p_resto_slime sup=chao pos=(-5.22106, 0.3, -0.063278) tam=(0.247, 0.0375, 0.197)
+LAB prova resto p_resto_slime sup=chao pos=(-8.503456, 0.3, -1.573801) tam=(0.247, 0.0375, 0.197)
+LAB prova resto p_resto_slime sup=chao pos=(10.25347, 0.3, 1.998228) tam=(0.247, 0.0375, 0.197)
+LAB prova guardar p_guardar_pote sup=chao pos=(11.96847, 0.3, 1.716974) tam=(0.163, 0.226, 0.163)
+LAB prova guardar p_guardar_pote sup=chao pos=(-5.635306, 0.3, -0.583824) tam=(0.171, 0.216, 0.18)
+LAB prova mancha p_mancha_grude sup=chao pos=(11.96847, 0.0, 1.716974) tam=(0.35, 0.35, 0.0)
+LAB prova mancha p_mancha_grude sup=chao pos=(-5.635306, 0.0, -0.583824) tam=(0.35, 0.35, 0.0)
+LAB prova mancha p_mancha_vinho_porto sup=chao pos=(-6.390206, 0.0, 0.709685) tam=(0.683953, 0.537391, 0.0)
+LAB prova mancha p_mancha_maresia sup=chao pos=(0.6, -0.4, -5.4) tam=(0.684555, 0.513416, 0.0)
+LAB prova queimar p_queimar_estopa sup=chao pos=(-7.302897, 0.08, -0.703385) tam=(0.38, 0.12, 0.29)
+LAB prova resto p_resto_espinha sup=chao pos=(13.88376, 0.045, -0.141761) tam=(0.44, 0.05, 0.13)
+TELA local t=2.87 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LabProbe: 7 passos concluídos em 2.63 s
+LabProbe: concluído em 3.15 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_d_s1\f.png
+32 frames at 10 FPS (movie length: 00:00:03:02), recorded in 00:00:05 (60% of real-time speed).
+CPU render time: 0.41 seconds (average: 12.89 ms/frame)
+GPU render time: 0.35 seconds (average: 10.99 ms/frame)
+Encoding time: 0.96 seconds (average: 30.04 ms/frame)
+--------------------------------------------------------------------------------

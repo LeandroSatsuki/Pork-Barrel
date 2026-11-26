@@ -1,0 +1,39 @@
+baixio                  30 tri  vala(0.0, -1.0, -8.75)  canal(0.0, -1.0, -10.5)
+banca_peixe            644 tri  
+barril_porto           396 tri  
+boia_sino              444 tri  sino(0.0, 0.9, 0.0)  sino_content(0.0, 0.0, 0.0)  corrente(0.0, -0.07, 0.0)  corrente_content(0.0, 0.0, 0.0)
+bote                   768 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[5]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[1]  rombo(0.522, 0.34, -0.2)  rombo_content(0.0, 0.0, 0.0)  prego_0(0.542, 0.34, -0.55)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.542, 0.34, -0.2)  prego_1_content(0.0, 0.0, 0.0)  prego_2(0.542, 0.34, 0.15)  prego_2_content(0.0, 0.0, 0.0)
+cabeco                 260 tri  
+cais                   472 tri  
+caixote                248 tri  
+caixote_marcado        284 tri  
+calcada_2x2             12 tri  
+caldeira_breu          836 tri  brasa_viva(0.0, 0.0, 0.0)[1]  brasa_viva_content(0.0, 0.0, 0.0)[5]  brasa_abafada(0.0, 0.0, 0.0)[1]  brasa_abafada_content(0.0, 0.0, 0.0)[1]  boca(0.0, 1.13, 0.0)  boca_content(0.0, 0.0, 0.0)  brasa(0.0, 0.68, 0.0)  brasa_content(0.0, 0.0, 0.0)  fumaca(0.0, 1.2, 0.0)  fumaca_content(0.0, 0.0, 0.0)
+carreira               260 tri  pe(0.0, -0.8, -4.0)  pe_content(0.0, 0.0, 0.0)  devolucao(-1.3, 0.0, 0.7)  devolucao_content(0.0, 0.0, 0.0)  bote(0.0, -0.31, -1.8)  bote_content(0.0, 0.0, 0.0)
+coca_conves            432 tri  devolucao(1.2, 1.2, -3.0)  devolucao_content(0.0, 0.0, 0.0)
+estaca_cabo_ponta      160 tri  
+estacas_cabo           512 tri  
+estacas_fita           216 tri  
+estrado_carga          156 tri  lugar_caixote_1(-1.5, 0.16, 0.0)  lugar_caixote_1_content(0.0, 0.0, 0.0)  lugar_caixote_2(-0.5, 0.16, 0.0)  lugar_caixote_2_content(0.0, 0.0, 0.0)  lugar_caixote_3(0.5, 0.16, 0.0)  lugar_caixote_3_content(0.0, 0.0, 0.0)  lugar_caixote_4(1.5, 0.16, 0.0)  lugar_caixote_4_content(0.0, 0.0, 0.0)
+grade_varanda          828 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[11]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[19]  prego_0(-1.9, 2.84, -0.24)  prego_0_content(0.0, 0.0, 0.0)  prego_1(1.9, 2.84, -0.24)  prego_1_content(0.0, 0.0, 0.0)  grade(0.0, 2.14, -0.2)  grade_content(0.0, 0.0, 0.0)
+guindaste              328 tri  
+lampiao_parede         180 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[5]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[6]  chama(0.0, 0.23, 0.22)  chama_content(0.0, 0.0, 0.0)  prego_0(0.0, 0.44, 0.22)  prego_0_content(0.0, 0.0, 0.0)
+lampiao_poste          384 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[5]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[6]  chama(0.42, 1.96, 0.0)  chama_content(0.0, 0.0, 0.0)  prego_0(0.42, 2.17, 0.0)  prego_0_content(0.0, 0.0, 0.0)
+mastro_sinal           292 tri  
+parede_2x3              36 tri  
+parede_janela_2x3      144 tri  
+parede_portao_2x3      240 tri  
+pilha_caixotes         432 tri  
+piso_tabua_2x2          84 tri  
+placa_carga            116 tri  
+ponto_devolucao        372 tri  lugar_1(-0.3, 0.0, -0.3)  lugar_1_content(0.0, 0.0, 0.0)  lugar_2(0.3, 0.0, -0.3)  lugar_2_content(0.0, 0.0, 0.0)  lugar_3(-0.3, 0.0, 0.3)  lugar_3_content(0.0, 0.0, 0.0)  lugar_4(0.3, 0.0, 0.3)  lugar_4_content(0.0, 0.0, 0.0)
+prancha                120 tri  
+regua_mare             312 tri  limiar(0.0, 1.6, 0.16)  limiar_content(0.0, 0.0, 0.0)  marca(0.0, 1.6, 0.0)[1]  marca_content(0.0, 0.0, 0.0)[4]
+rolo_corda             232 tri  
+telhado_agua           132 tri  
+tesoura                 72 tri  
+toldo_lona             312 tri  
+trapiche               376 tri  devolucao(0.55, 0.0, -1.2)  devolucao_content(0.0, 0.0, 0.0)
+vao_carga              524 tri  roldana(0.0, 2.5, -2.38)  roldana_content(0.0, 0.0, 0.0)
+varal_rede             456 tri  
+varanda               1036 tri  devolucao(1.75, 0.0, -1.0)  devolucao_content(0.0, 0.0, 0.0)

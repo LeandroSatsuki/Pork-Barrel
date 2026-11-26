@@ -23,7 +23,7 @@ func _ready() -> void:
 	topo.offset_top = 20
 	add_child(topo)
 	if not r.is_empty():
-		var sub := UI.label("%s +%d" % [Txt.t("comissao"), r["comissao"]], 12, UI.OURO, HORIZONTAL_ALIGNMENT_CENTER)
+		var sub := UI.label("%s +%d" % [Txt.t("comissao", [Jogo.comissao_pct()]), r["comissao"]], 12, UI.OURO, HORIZONTAL_ALIGNMENT_CENTER)
 		sub.set_anchors_preset(Control.PRESET_TOP_WIDE)
 		sub.offset_top = 44
 		add_child(sub)

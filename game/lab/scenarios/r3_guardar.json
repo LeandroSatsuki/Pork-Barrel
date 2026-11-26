@@ -16,6 +16,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -25,6 +43,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
@@ -52,6 +85,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -61,6 +112,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
@@ -88,6 +154,24 @@
    "frames": 6
   },
   {
+   "wait": 0.1
+  },
+  {
+   "se_tem": "arrancar",
+   "senao_pula": 2
+  },
+  {
+   "button": "left",
+   "hold": 0.7
+  },
+  {
+   "wait": 0.85
+  },
+  {
+   "se_tem": "mao_vazia",
+   "senao_pula": 2
+  },
+  {
    "button": "left",
    "hold": 0.08
   },
@@ -97,6 +181,21 @@
   {
    "goto": "perto:slot",
    "timeout": 8
+  },
+  {
+   "aim": "slot",
+   "frames": 6
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "se_tem": "segurando_guardar",
+   "senao_pula": 3
+  },
+  {
+   "goto": "perto:slot_perto",
+   "timeout": 4
   },
   {
    "aim": "slot",
