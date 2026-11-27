@@ -1,17 +1,14 @@
 class_name UI
 extends RefCounted
-## Peças de interface. UI de verdade (D020): porte do protótipo aprovado em ui-proto/ (contrato A,
-## laudo, árvore, HUD). Tema único em res://ui/theme.tres (gerado por res://ui/gerar_tema.gd);
-## cores vêm dos tokens do tema (UI.cor). Sprites exportados do pixel.js em res://ui/sprites/.
-## As constantes abaixo espelham os mesmos tokens para as telas antigas (título, cláusula, fim da semana).
-
-const FUNDO := Color("#120a14")
-const PAPEL := Color("#f0dcae")
-const TINTA := Color("#3a2232")
-const OURO := Color("#ffe27a")
-const VERMELHO := Color("#c43a3c")
-const VERDE := Color("#76b63e")
-const CINZA := Color("#8f88ab")
+## Componentes compartilhados. Cores, foco e fontes em res://ui/theme.tres.
+## A grade de 640 × 360 mantém o tamanho dos controles de campo e dos papéis.
+const FUNDO := Color("#101922")
+const PAPEL := Color("#e9dcc0")
+const TINTA := Color("#182630")
+const OURO := Color("#eac58a")
+const VERMELHO := Color("#9c3429")
+const VERDE := Color("#42614a")
+const CINZA := Color("#a2afb1")
 
 static var _tema: Theme
 static var _tex := {}
@@ -40,13 +37,22 @@ static func spr(nome: String) -> Texture2D:
 ## Sprite a 1x (pixel), posicionado em coordenadas do palco 640x360.
 static func img(nome: String, pos := Vector2.ZERO, pai: Node = null) -> TextureRect:
 	var t := TextureRect.new()
-	t.texture = spr(nome)
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	t.stretch_mode = TextureRect.STRETCH_KEEP
+	if nome in ["moeda16", "brasao"]:
+		var lado := 16 if nome == "moeda16" else 32
+		var recurso := "moeda" if nome == "moeda16" else "brasao"
+		t.texture = load("res://assets/identidade/%s.png" % recurso)
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.size = Vector2(lado,lado)
+	else:
+		t.texture = spr(nome)
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		t.stretch_mode = TextureRect.STRETCH_KEEP
+		if t.texture != null:
+			t.size = t.texture.get_size()
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.position = pos
-	if t.texture != null:
-		t.size = t.texture.get_size()
 	if pai != null:
 		pai.add_child(t)
 	return t
@@ -307,30 +313,14 @@ static func mmss(seg: float) -> String:
 	return "%d:%02d" % [s / 60, s % 60]
 
 
-## r4: selo provisório da empresa do protagonista (o nome é a chave "empresa"; o dono ainda escolhe).
+## A mesma matriz identifica o título, a via do contrato e a assinatura do laudo.
 static func selo_empresa(pai: Control, centro: Vector2, raio: int) -> Control:
-	var c := Control.new()
-	c.position = centro - Vector2(raio, raio)
-	c.size = Vector2(raio * 2, raio * 2)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.draw.connect(func() -> void:
-		var m := Vector2(raio, raio)
-		c.draw_circle(m, raio, cor("contorno"))
-		c.draw_circle(m, raio - 1, cor("cera_2"))
-		c.draw_arc(m, raio - 3, 0, TAU, 20, cor("cera_3"), 1.0)
-		c.draw_circle(m - Vector2(1, 1), 1.5, cor("cera_1")))
-	pai.add_child(c)
-	var l := txt(Txt.t("empresa_sigla"), "Display14", Vector2.ZERO, c)
-	l.add_theme_color_override("font_color", cor("creme"))
-	l.size = c.size
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.position.y = -1
-	return c
+	var selo := img("brasao", centro - Vector2(raio, raio), pai)
+	selo.size = Vector2(raio, raio) * 2.0
+	return selo
 
 
-## r6 (D027): carimbo com o logo da empresa (círculo "PB") e linhas de texto; moldura dupla e falhas de tinta.
-## Depois de pôr na árvore, chame UI.ajustar_carimbo(box) para calcular o tamanho.
+## Carimbo de assinatura da seguradora. ajustar_carimbo mede a caixa após montar o texto.
 static func carimbo(linhas: Array, variacao: String, tinta: Color, seed_falhas := 4) -> Control:
 	var box := Control.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -339,17 +329,9 @@ static func carimbo(linhas: Array, variacao: String, tinta: Color, seed_falhas :
 	h.position = Vector2(9, 4)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(h)
-	var logo := Control.new()
-	logo.custom_minimum_size = Vector2(22, 22)
+	var logo := img("brasao")
+	logo.custom_minimum_size = Vector2(22,22)
 	logo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	logo.draw.connect(func() -> void:
-		logo.draw_arc(Vector2(11, 11), 10, 0, TAU, 24, tinta, 2.0)
-		logo.draw_arc(Vector2(11, 11), 7, 0, TAU, 20, tinta, 1.0))
-	var ll := txt(Txt.t("empresa_sigla"), "Display14", Vector2(0, 0), logo)
-	ll.add_theme_color_override("font_color", tinta)
-	ll.size = Vector2(22, 22)
-	ll.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ll.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h.add_child(logo)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", -6 if variacao != "Display40" else 0)

@@ -1,166 +1,162 @@
 class_name Dialogo
 extends Control
-## Cena de diálogo estilo visual novel (r5, reutilizável): retrato à esquerda ou à direita, balão de papel,
-## texto aparecendo rápido (o clique completa e depois avança), troca de expressão por fala e tremidinha
-## no retrato quando a expressão é "grita" ou "furioso". Retratos em res://ui/retratos/<quem>_<expr>.png.
-## Modos: "cena" (tela escurecida, retrato 2x, botão Pular), "balao" (pequeno, posicionado por quem chama;
-## passivo: não pega clique e fica na tela).
-
+## Falas entre contratos. O quadro muda de tamanho com a pressão da conversa.
 signal terminou
 
-const DIREITA := ["hogsworth", "rosana", "gato"]     # quem fala do lado direito
-const TREME := ["grita", "furioso"]
-
-var falas: Array = []          # [{quem, expr, texto (já no idioma, com {kw})}]
+const ILUSTRADOS := ["hogsworth","bart","rosana","coach","juninho","gato"]
+var falas: Array = []
 var modo := "cena"
-var area := Rect2(0, 0, 640, 360)   # no modo balão: retângulo do balão (o retrato fica em cima, à esquerda)
+var area := Rect2(0,0,640,360)
 var _i := -1
 var _palco: Control
-var _ret: TextureRect
-var _ret_base := Vector2.ZERO
+var _quadro: Panel
+var _imagem: TextureRect
+var _balao: Panel
 var _nome: Label
-var _rt: RichTextLabel
-var _balao: Control
-var _treme := 0.0
-var _ratio := 0.0
-var _espera := 0.0   # efeito pausa_ms: o texto só começa depois
+var _texto: RichTextLabel
+var _avanco: Button
+var _pular: Button
+var _fechado := false
+var _foco_anterior: Control
 
+static func retrato(quem: String, expr := "") -> Texture2D:
+	if quem == "bart" and expr in ["assustado","derrotado"]:
+		return load("res://assets/identidade/bart_recolhido.webp")
+	if quem == "hogsworth" and expr == "desconfia":
+		return load("res://assets/identidade/hogsworth_olho.webp")
+	if quem in ILUSTRADOS:
+		return load("res://assets/identidade/%s.webp" % quem)
+	return preload("res://assets/identidade/brasao.png")
 
 static func cena(lista: Array) -> Dialogo:
 	var dl := Dialogo.new()
 	dl.falas = lista
 	return dl
 
-
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP if modo == "cena" else Control.MOUSE_FILTER_IGNORE
 	if modo == "cena":
-		var esc := ColorRect.new()
-		esc.color = UI.cor("contorno") * Color(1, 1, 1, 0.55)
-		esc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		esc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(esc)
-		mouse_filter = Control.MOUSE_FILTER_STOP
-	else:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_foco_anterior = get_viewport().gui_get_focus_owner()
+		var fundo := ColorRect.new()
+		fundo.color = UI.FUNDO
+		fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(fundo)
 	_palco = UI.palco(self)
-	_ret = TextureRect.new()
-	_ret.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_ret.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ret.stretch_mode = TextureRect.STRETCH_SCALE
-	_palco.add_child(_ret)
-	var b := Rect2(24, 262, 592, 86) if modo == "cena" else area
-	_balao = UI.papel9(b, "papel9", _palco)
-	_nome = UI.txt("", "Display20" if modo == "cena" else "Display16", Vector2(10, -2), _balao)
-	_rt = RichTextLabel.new()
-	_rt.bbcode_enabled = true
-	_rt.scroll_active = false
-	_rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rt.position = Vector2(10, 20 if modo == "cena" else 15)
-	_rt.size = b.size - Vector2(20, 24 if modo == "cena" else 17)
-	if modo != "cena":
-		_rt.add_theme_font_size_override("normal_font_size", 12)   # r13: Pixelify nítida em 12
-	_balao.add_child(_rt)
+	_quadro = _painel(UI.TINTA)
+	_imagem = TextureRect.new()
+	_imagem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_imagem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_imagem.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_imagem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quadro.clip_contents = true
+	_quadro.add_child(_imagem)
+	_balao = _painel(UI.PAPEL)
+	_nome = UI.label("",8,UI.VERMELHO)
+	_balao.add_child(_nome)
+	_texto = RichTextLabel.new()
+	_texto.add_theme_font_size_override("normal_font_size",8)
+	_texto.add_theme_color_override("default_color", UI.TINTA)
+	_texto.add_theme_constant_override("line_separation",3)
+	_texto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_texto.bbcode_enabled = true
+	_texto.scroll_active = false
+	_balao.add_child(_texto)
 	if modo == "cena":
-		var pular := UI.papel9(Rect2(560, 8, 72, 20), "papel9", _palco)
-		var lp := UI.txt(Txt.t("pular"), "Display16", Vector2(0, -2), pular)
-		lp.size = Vector2(72, 20)
-		lp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		pular.mouse_filter = Control.MOUSE_FILTER_STOP
-		pular.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		pular.gui_input.connect(func(ev: InputEvent) -> void:
-			if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
-				accept_event()
-				_fim())
-	_proxima()
+		_pular = UI.botao(Txt.t("pular"),_fim,8)
+		_botao(_pular,Rect2(18,319,94,28))
+		_avanco = UI.botao(["Next","Avancar"][Txt.lang],avancar,8)
+		_botao(_avanco,Rect2(502,319,120,28))
+		_avanco.grab_focus()
+	avancar()
 
+func _painel(cor: Color) -> Panel:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", UI.caixa(cor,UI.TINTA,0))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_palco.add_child(p)
+	return p
 
-func _proxima() -> void:
+func _botao(b: Button, r: Rect2) -> void:
+	_palco.add_child(b)
+	_colocar(b,r)
+	b.focus_neighbor_left = b.get_path()
+	b.focus_neighbor_right = b.get_path()
+	if is_instance_valid(_avanco) and is_instance_valid(_pular):
+		_pular.focus_next = _avanco.get_path()
+		_avanco.focus_next = _pular.get_path()
+		_pular.focus_previous = _avanco.get_path()
+		_avanco.focus_previous = _pular.get_path()
+		_pular.focus_neighbor_right = _avanco.get_path()
+		_avanco.focus_neighbor_left = _pular.get_path()
+
+func _colocar(c: Control, r: Rect2) -> void:
+	c.position = r.position
+	c.size = r.size
+
+func avancar() -> void:
+	if _fechado:
+		return
 	_i += 1
 	if _i >= falas.size():
 		_fim()
 		return
 	var f: Dictionary = falas[_i]
-	var quem := str(f.get("quem", ""))
-	var expr := str(f.get("expr", ""))
-	var tex: Texture2D = load("res://ui/retratos/%s_%s.png" % [quem, expr]) if ResourceLoader.exists("res://ui/retratos/%s_%s.png" % [quem, expr]) else null
-	_ret.texture = tex
-	var ef: Dictionary = f.get("efeito", {})
-	var esc := 2 if modo == "cena" else 1
-	if ef.has("zoom"):
-		esc = maxi(1, int(round(esc * float(ef["zoom"]))))   # zoom em escala inteira (pixel)
-	_ret.size = Vector2(64, 64) * esc
+	var quem := str(f.get("quem",""))
+	var pressao := str(f.get("expr","")) in ["grita","furioso","irritada","desconfia"]
+	_imagem.texture = retrato(quem,str(f.get("expr","")))
+	var quadro := Rect2(area.position-Vector2(0,50),Vector2(50,50))
+	var balao := area
 	if modo == "cena":
-		_ret_base = Vector2(616 - 64 * esc if quem in DIREITA else 24, 262 - 64 * esc + 4)
-	else:
-		_ret_base = area.position + Vector2(0, -64 + 3)
-	_ret.position = _ret_base
-	_nome.text = str(f.get("nome", ""))
-	_rt.text = Narrativa.bbcode(str(f.get("texto", "")))
-	_ratio = 0.0
-	_rt.visible_ratio = 0.0
-	_treme = 0.35 if (expr in TREME or bool(ef.get("tremor", false))) else 0.0
-	_espera = float(ef.get("pausa_ms", 0)) / 1000.0
-	if not ef.is_empty() or _i == 0:
-		Jogo.log_lab("LAB dialogo fala=%d quem=%s expr=%s efeito=%s retrato=%s esc=%d" % [_i, quem, expr, JSON.stringify(ef), tex != null, esc])
-	if ef.has("som"):
-		Som.tocar(str(ef["som"]))
-	elif expr in TREME:
-		Som.tocar("carimbo", 1.4, -10.0)
+		quadro = Rect2(14,16,348,278) if pressao else Rect2(28,26,252,250)
+		balao = Rect2(327,93,293,152) if pressao else Rect2(255,107,363,128)
+	_colocar(_quadro,quadro)
+	_colocar(_imagem,Rect2(Vector2(2,2),quadro.size-Vector2(4,4)))
+	_colocar(_balao,balao)
+	var pad := 12 if modo == "cena" else 5
+	_colocar(_nome,Rect2(pad,pad,balao.size.x-2*pad,16))
+	_nome.text = str(f.get("nome",""))
+	_nome.clip_text = true
+	_colocar(_texto,Rect2(pad,pad+17,balao.size.x-2*pad,balao.size.y-pad*2-17))
+	_texto.text = Narrativa.bbcode(str(f.get("texto","")))
+	if modo == "cena":
+		var efeitos: Dictionary = f.get("efeito",{})
+		if efeitos.has("som"):
+			Som.tocar(str(efeitos["som"]))
+		Jogo.log_lab("LAB dialogo fala=%d quem=%s" % [_i,quem])
 
-
-func _process(delta: float) -> void:
-	if _i < 0 or _i >= falas.size():
+func _input(ev: InputEvent) -> void:
+	if modo != "cena" or not is_visible_in_tree() or _fechado:
 		return
-	var n := maxi(_rt.get_total_character_count(), 1)
-	if _espera > 0.0:
-		_espera -= delta
-	elif _ratio < 1.0:
-		_ratio = minf(1.0, _ratio + delta * Feel.f("dialogo_cps") / n)
-		_rt.visible_ratio = _ratio
-	if _treme > 0.0:
-		_treme -= delta
-		var o := Vector2(1 if int(_treme * 40.0) % 2 == 0 else -1, 0)
-		_ret.position = _ret_base + (o if _treme > 0.0 else Vector2.ZERO)
+	if ev.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_fim()
+	elif ev.is_action_pressed("confirmar"):
+		get_viewport().set_input_as_handled()
+		if _pular.has_focus():
+			_fim()
+		else:
+			avancar()
 
-
-func avancar() -> void:
-	if _ratio < 1.0:
-		_ratio = 1.0
-		_rt.visible_ratio = 1.0
-	else:
-		_proxima()
-
-
-func _gui_input(event: InputEvent) -> void:
-	if modo == "cena" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+func _gui_input(ev: InputEvent) -> void:
+	if modo == "cena" and ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
 		accept_event()
 		avancar()
 
-
-func _unhandled_input(event: InputEvent) -> void:
-	if modo == "cena" and event.is_action_pressed("confirmar"):
-		get_viewport().set_input_as_handled()
-		avancar()
-
-
 func _fim() -> void:
+	if _fechado:
+		return
+	_fechado = true
+	if is_instance_valid(_foco_anterior) and _foco_anterior.is_visible_in_tree():
+		_foco_anterior.grab_focus()
+	terminou.emit()
 	if modo == "cena":
-		terminou.emit()
 		queue_free()
-	else:
-		_ratio = 1.0
-		_rt.visible_ratio = 1.0
-		terminou.emit()
 
-
-## Converte uma fala da narrativa.json para o formato do diálogo (nome do falante incluído).
 static func fala(quem: String, expr: String, par: Variant, efeito: Variant = {}) -> Dictionary:
 	var nome := ""
 	match quem:
-		"hogsworth": nome = Txt.t("n_hogsworth")
-		"bart": nome = Txt.t("n_bart")
-		"rosana", "juninho", "gato": nome = Txt.t("n_" + quem)
-		_:
-			nome = Narrativa.t(Narrativa.segurado(quem).get("nome", quem))
-	return {"quem": quem, "expr": expr, "nome": nome, "texto": Narrativa.t(par), "efeito": efeito if efeito is Dictionary else {}}
+		"hogsworth","bart","rosana","juninho","gato": nome = Txt.t("n_" + quem)
+		_: nome = Narrativa.t(Narrativa.segurado(quem).get("nome",quem))
+	return {"quem":quem,"expr":expr,"nome":nome,"texto":Narrativa.t(par),"efeito":efeito if efeito is Dictionary else {}}

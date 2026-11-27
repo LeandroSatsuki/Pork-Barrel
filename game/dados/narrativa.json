@@ -4,146 +4,31 @@
   "abertura": [
    {
     "quem": "bart",
-    "expr": "assustado",
     "fala": [
-     "Excuse me! I'm here about the job op— AAAH, A PIG!",
-     "Com licenca! Vim pela vaga de... AAAH, UM PORCO!"
-    ],
-    "efeito": {
-     "tremor": true
-    }
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "grita",
-    "fala": [
-     "BARON. Baron Hogsworth.\nOwner of Pork Barrel Assurance.",
-     "BARAO. Barao Torresmo.\nDono da Pork Barrel Assurance."
-    ],
-    "efeito": {
-     "zoom": 2
-    }
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "satisfeito",
-    "fala": [
-     "We sell peace of mind. Protection.\nAnd above all...",
-     "Vendemos tranquilidade. Protecao.\nE, acima de tudo..."
+     "The dragon admitted fault.",
+     "O dragao admitiu a culpa."
     ]
    },
    {
     "quem": "hogsworth",
-    "expr": "satisfeito",
     "fala": [
-     "...we NEVER pay.",
-     "...NUNCA pagamos."
-    ],
-    "efeito": {
-     "pausa_ms": 700,
-     "zoom": 2
-    }
-   },
-   {
-    "quem": "bart",
-    "expr": "assustado",
-    "fala": [
-     "Is that... legal?",
-     "Isso e... legal?"
-    ]
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "grita",
-    "fala": [
-     "It's SIGNED.",
-     "E ASSINADO."
-    ],
-    "efeito": {
-     "som": "carimbo",
-     "tremor": true
-    }
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "desconfia",
-    "fala": [
-     "Disasters happen every day. You go there and make\nthe evidence vanish. Scrub, fix, put away, burn.",
-     "Desastres acontecem todo dia. Voce vai la e some\ncom as provas. Esfrega, conserta, guarda, queima."
-    ]
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "grita",
-    "fala": [
-     "Hit the weekly quota, or the next thing\nthat vanishes is YOU.",
-     "Bata a cota da semana, ou a proxima coisa\nque some e VOCE."
-    ]
-   },
-   {
-    "quem": "juninho",
-    "expr": "sorriso",
-    "fala": [
-     "Coffee, Baron? I made it extra hot!\nHi! I'm Junior, the intern!",
-     "Cafe, Barao? Fiz bem quentinho!\nOi! Sou o Juninho, o estagiario!"
+     "In writing?",
+     "Por escrito?"
     ]
    },
    {
     "quem": "bart",
-    "expr": "carapau",
     "fala": [
-     "Rule number one, kid: if anything goes wrong...\nit's the intern's fault.",
-     "Regra numero um, garoto: se der errado...\na culpa e do estagiario."
-    ]
-   },
-   {
-    "quem": "juninho",
-    "expr": "animado",
-    "fala": [
-     "Haha! Noted, sir!",
-     "Hahaha! Anotado, senhor!"
-    ],
-    "efeito": {
-     "pausa_ms": 400
-    }
-   },
-   {
-    "quem": "gato",
-    "expr": "desdem",
-    "fala": [
-     "...",
-     "..."
-    ],
-    "efeito": {
-     "pausa_ms": 600
-    }
-   },
-   {
-    "quem": "hogsworth",
-    "expr": "sua",
-    "fala": [
-     "And keep your eyes open. Someone's been\nsabotaging the kingdom. Someone in a top hat.",
-     "E fique de olho. Alguem anda sabotando\no reino. Alguem de cartola."
-    ]
-   },
-   {
-    "quem": "bart",
-    "expr": "carapau",
-    "fala": [
-     "...Baron, you're wearing a top hat.",
-     "...Barao, o senhor esta de cartola."
+     "On the wall.",
+     "Na parede."
     ]
    },
    {
     "quem": "hogsworth",
-    "expr": "grita",
     "fala": [
-     "IT'S A COMMON HAT.",
-     "E UMA CARTOLA COMUM."
-    ],
-    "efeito": {
-     "tremor": true
-    }
+     "Have it washed.",
+     "Mande lavar."
+    ]
    }
   ],
   "fim_semana_1_promovido": [
@@ -183,8 +68,8 @@
     "quem": "hogsworth",
     "expr": "desconfia",
     "fala": [
-     "Paunch. The policyholders keep describing a chubby\nman in a top hat. Find him. Before they find ME.",
-     "Panca. Os segurados falam de um gordinho\nde cartola. Ache ele. Antes que achem a MIM."
+     "The policyholders keep describing a chubby\nman in a top hat. Find him. Before they find ME.",
+     "Os segurados falam de um gordinho\nde cartola. Ache ele. Antes que achem a MIM."
     ]
    },
    {
@@ -204,16 +89,16 @@
     "quem": "bart",
     "expr": "carapau",
     "fala": [
-     "Baron... your office smells like bacon.",
-     "Barao... sua sala esta cheirando a torresmo."
+     "Baron, that sealing wax smells familiar.",
+     "Barao, conheco o cheiro desse lacre."
     ]
    },
    {
     "quem": "hogsworth",
     "expr": "sua",
     "fala": [
-     "It's LUNCH. A pig can't have lunch now?",
-     "E o ALMOCO. Porco nao pode almocar agora?"
+     "Central purchasing. Every branch has it.",
+     "Compra centralizada. Toda filial recebe."
     ]
    },
    {
@@ -485,8 +370,8 @@
    {
     "segurado": "bodo",
     "fala": [
-     "It ate my lunch, my boots and the anvil oil.\nIt came out of a crate nobody ordered.\nSmelled like bacon.",
-     "Comeu meu almoco, minhas botas e o oleo da\nbigorna. Saiu de um caixote que ninguem pediu.\nCheirava a torresmo."
+     "It ate my lunch, my boots and the anvil oil.\nIt came out of a crate nobody ordered.\nSmelled of sealing wax.",
+     "Comeu meu almoco, minhas botas e o oleo da\nbigorna. Saiu de um caixote que ninguem pediu.\nCheirava a cera de lacre."
     ]
    }
   ],
@@ -561,8 +446,8 @@
     "expr": "rabugenta",
     "acontecimento": "*",
     "fala": [
-     "You have a hundred seconds, Paunch.\nEvery second you waste is a form I fill.",
-     "Voce tem cem segundos, Panca.\nCada segundo perdido e um formulario que eu preencho."
+     "You have a hundred seconds.\nEvery second you waste is a form I fill.",
+     "Voce tem cem segundos.\nCada segundo perdido e um formulario que eu preencho."
     ],
     "bonus": "pressa_50"
    },
@@ -810,7 +695,7 @@
   "demitido": []
  },
  "aberturas_por_cenario": {
-  "_sobre": "Relatos por cenário (substituem os de aberturas_contrato quando o cenário bate). Coerentes com o que a fase mostra; sem charada; cada um com uma pitada do invasor (cartola, casco, torresmo, copinho de café, baixinho).",
+  "_sobre": "Relatos por cenário (substituem os de aberturas_contrato quando o cenário bate). Coerentes com o que a fase mostra; sem charada; cada um com uma pitada do invasor (cartola, casco, lacre, copinho de café, baixinho).",
   "moinho": {
    "slime": [
     {
@@ -855,8 +740,8 @@
     {
      "segurado": "grao",
      "fala": [
-      "My scales, my sieves, my good shovel. All over\nthe floor. The thief smelled of bacon\nand very strong coffee.",
-      "Minha balanca, minhas peneiras, minha pa boa.\nTudo no chao. O ladrao cheirava a torresmo\ne a cafe bem forte."
+      "My scales, my sieves, my good shovel. All over\nthe floor. The thief smelled of sealing wax\nand very strong coffee.",
+      "Minha balanca, minhas peneiras, minha pa boa.\nTudo no chao. O ladrao cheirava a cera de lacre\ne a cafe bem forte."
      ]
     }
    ]

@@ -1,5 +1,7 @@
 # Narrativa r4 — Humor Ácido Corporativo (Inspiração Aggretsuko × Mangá JoJo)
 
+**Registro histórico.** A direção posterior do dono, D091 e D092, mantém a espécie do perito aberta. A Bíblia visual reúne a referência do Barão e o novo estudo de atuação da agência. [Direção atual](../design.md)
+
 Origem: pedido do dono (25/11/2026) — sair do placeholder do protagonista, aplicar regras de humor ácido corporativo inspiradas em *Aggretsuko* (máscara polida × raiva/exaustão interna) com impacto visual de mangá estilo *JoJo's Bizarre Adventure*, preservando todas as decisões travadas (D022–D031, D057–D061).
 
 Convenções:

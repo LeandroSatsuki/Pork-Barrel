@@ -15,6 +15,18 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233)) + semente) * 43758.5453);
 }
 
+// r37 (D075, "o marcador está atravessando o chão"): a tábua da arte sobe até ~2 cm acima do plano do piso.
+// A mancha é puxada 3 cm para a câmera ao longo do próprio raio de visão: fica no mesmo lugar da tela, mas
+// ganha do piso irregular no teste de profundidade (sem z-fighting e sem afundar).
+uniform float puxa = 0.03;
+
+void vertex() {
+	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	float dist = length(v.xyz);
+	v.xyz -= v.xyz / max(dist, 0.001) * min(puxa, dist * 0.5);
+	POSITION = PROJECTION_MATRIX * v;
+}
+
 void fragment() {
 	vec4 c = texture(mascara, UV);
 	vec2 px = floor(UV * res);

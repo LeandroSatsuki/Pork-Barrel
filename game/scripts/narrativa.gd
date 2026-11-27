@@ -136,7 +136,9 @@ static func para_dialogo(lista: Array, n_pistas := 0) -> Array:
 	for l: Dictionary in lista:
 		if n_pistas < int(l.get("se_pistas_min", 0)):
 			continue
-		out.append(Dialogo.fala(str(l.get("quem", "")), str(l.get("expr", "")), l.get("fala", ""), l.get("efeito", {})))
+		var fala := Dialogo.fala(str(l.get("quem", "")), str(l.get("expr", "")), l.get("fala", ""), l.get("efeito", {}))
+		fala["quadro"] = str(l.get("quadro", ""))
+		out.append(fala)
 	return out
 
 

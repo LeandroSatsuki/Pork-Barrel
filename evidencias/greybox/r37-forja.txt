@@ -1,0 +1,42 @@
+r37f_limpa_dragao_P 2 {'mancha': 7, 'resto': 5, 'dano': [4, 4, 4, 4], 'goteira': [], 'guardar': 7, 'queimar': 1, 'brasa': 2, 'grudado': 0}
+r37f_limpa_dragao_M 2 {'mancha': 8, 'resto': 7, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 8, 'queimar': 1, 'brasa': 4, 'grudado': 0}
+r37f_limpa_dragao_G 2 {'mancha': 8, 'resto': 7, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 9, 'queimar': 2, 'brasa': 4, 'grudado': 0}
+r37f_limpa_roubo_P 5 {'mancha': 8, 'resto': 0, 'dano': [4, 4, 4, 4, 4], 'goteira': [], 'guardar': 10, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r37f_limpa_roubo_M 5 {'mancha': 12, 'resto': 1, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 10, 'queimar': 1, 'brasa': 0, 'grudado': 0}
+r37f_limpa_roubo_G 5 {'mancha': 14, 'resto': 1, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 9, 'queimar': 2, 'brasa': 0, 'grudado': 0}
+r37f_limpa_slime_P 1 {'mancha': 8, 'resto': 11, 'dano': [4, 4, 4, 4], 'goteira': [2], 'guardar': 4, 'queimar': 0, 'brasa': 0, 'grudado': 4}
+r37f_limpa_slime_M 1 {'mancha': 10, 'resto': 7, 'dano': [5, 5, 5, 5, 5, 5], 'goteira': [2], 'guardar': 4, 'queimar': 0, 'brasa': 0, 'grudado': 4}
+r37f_limpa_slime_G 1 {'mancha': 14, 'resto': 13, 'dano': [5, 5, 5, 5, 5, 5], 'goteira': [2], 'guardar': 5, 'queimar': 0, 'brasa': 0, 'grudado': 5}
+r37f_limpa_dragao_P {"erros": 0, "falhas_rota": 0, "rotas": 12, "entregue": true, "quebrou": false, "encerrar": ["sino", "80.60", "19.4", "0"], "laudo": ["622", "510", "0"]}
+Traceback (most recent call last):
+  File "E:\Laboratory Game\projetos\frame-and-deny-jam\game\lab\gerar_cenarios_r8.py", line 173, in <module>
+    for nome, rs in ex.map(roda, jobs):
+                    ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Laboratory Game\projetos\frame-and-deny-jam\game\lab\gerar_cenarios_r8.py", line 167, in roda
+    t = godot(["--lab-jump=local", "--lab-contrato-seed=%d" % sd, "--lab-dia=%d" % dia,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Laboratory Game\projetos\frame-and-deny-jam\game\lab\gerar_cenarios_r8.py", line 34, in godot
+    subprocess.run([GODOT.replace("_console", ""), "--log-file", log, "--headless", "--path", JOGO, "--", "--lab-sem-save"] + EXTRA + args,
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lpsan\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1630, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['E:/Laboratory Game/tools/godot/Godot_v4.6.2-stable_win64.exe', '--log-file', 'C:\\Users\\lpsan\\AppData\\Local\\Temp\\tmpz5gih5zf.log', '--headless', '--path', 'E:\\Laboratory Game\\projetos\\frame-and-deny-jam\\game', '--', '--lab-sem-save', '--lab-cenario=forja', '--lab-jump=local', '--lab-contrato-seed=2', '--lab-dia=1', '--lab-quit-after=190', '--lab-scenario=res://lab/scenarios/r37f_limpa_dragao_M.json']' timed out after 600 seconds

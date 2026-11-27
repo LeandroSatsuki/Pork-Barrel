@@ -145,8 +145,8 @@ if __name__ == "__main__":
     with open(os.path.join(SAIDA, "r8_parado.json"), "w") as f:
         json.dump({"steps": [{"wait": 1.0}]}, f)
     seeds = {}
-    s = 1
-    while len(seeds) < 3 and s < 60:
+    s = int(os.environ.get("R8_SEED0", "1"))   # r39: outras sementes (média de 3 sementes na calibragem)
+    while len(seeds) < 3 and s < 200:
         sin, _ = contagem(s, 0)
         seeds.setdefault(sin, s)
         s += 1

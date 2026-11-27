@@ -165,7 +165,7 @@
      0.0
     ]
    },
-   "janelas": [
+   "_janelas_r36": [
     {
      "glb": "fundo/janela_vista",
      "pos": [
@@ -179,7 +179,8 @@
       0
      ]
     }
-   ]
+   ],
+   "_sobre_janelas_r37": "r37 (D079): o cartão janela_vista (uma casa pintada 2 m fora da janela) saiu: com o mundo do G no P/M ele boiava; a janela mostra o mundo de verdade"
   },
   "deposito": {
    "montagem": "deposito_kit",
@@ -570,12 +571,16 @@
        0.7,
        0.4
       ],
-      "energia": 1.6,
+      "energia": 0.9,
       "alcance": 5.0
      }
     }
    ],
-   "janelas": [
+   "janela_parede": {
+    "lado": "leste",
+    "z0": 1.0
+   },
+   "_janelas_r36": [
     {
      "glb": "fundo/janela_vista",
      "pos": [
@@ -589,11 +594,7 @@
       0
      ]
     }
-   ],
-   "janela_parede": {
-    "lado": "leste",
-    "z0": 1.0
-   }
+   ]
   },
   "quintal": {
    "montagem": "quintal_terra",
@@ -1102,12 +1103,13 @@
   "P": {
    "salas": [
     "oficina",
-    "fora"
+    "deposito",
+    "quintal"
    ],
    "carroca": [
     0.0,
     0.0,
-    4.6
+    3.9
    ],
    "mobilia": "oficina",
    "trilha_roubo": [
@@ -1372,12 +1374,181 @@
       "glb": "fundo/campo_120m",
       "pos": [
        3,
-       0,
+       -0.05,
        19.3
       ],
       "rot": [
        0,
        180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -58,
+       0,
+       -4
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       58,
+       0,
+       -6
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       -135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -110,
+       -0.5,
+       -20
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       110,
+       -0.5,
+       -30
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       0,
+       -0.5,
+       -110
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       -140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       -24,
+       0,
+       36
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       13,
+       0,
+       44
+      ],
+      "rot": [
+       0,
+       200,
        0
       ]
      }
@@ -1387,20 +1558,75 @@
      160.0
     ],
     "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png",
-    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)",
+    "grades": [
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -36,
+       -8
+      ],
+      "z": [
+       -24,
+       20
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       8,
+       36
+      ],
+      "z": [
+       -24,
+       12
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -8,
+       8
+      ],
+      "z": [
+       -36,
+       -8
+      ],
+      "passo": 4
+     }
+    ],
+    "_sobre_r38": "r38 (D079, arte do passeio): trigal de 4 m em grade (MultiMesh), trigal ao longe em anel a 50–60 m, colinas a 80–110 m, casa alta na vila"
    },
-   "ceu_fora": "fim_de_tarde"
+   "ceu_fora": "fim_de_tarde",
+   "travadas": [
+    "deposito",
+    "quintal"
+   ],
+   "travas": [
+    {
+     "a": "oficina",
+     "b": "deposito",
+     "tipo": "tabuas"
+    },
+    {
+     "a": "oficina",
+     "b": "quintal",
+     "tipo": "carrinho"
+    }
+   ]
   },
   "M": {
    "salas": [
     "oficina",
     "deposito",
-    "fora"
+    "quintal"
    ],
    "carroca": [
     0.0,
     0.0,
-    4.6
+    3.9
    ],
    "mobilia": "deposito",
    "trilha_roubo": [
@@ -1689,12 +1915,181 @@
       "glb": "fundo/campo_120m",
       "pos": [
        3,
-       0,
+       -0.05,
        19.3
       ],
       "rot": [
        0,
        180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -58,
+       0,
+       -4
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       58,
+       0,
+       -6
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       -135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -110,
+       -0.5,
+       -20
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       110,
+       -0.5,
+       -30
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       0,
+       -0.5,
+       -110
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       -140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       -24,
+       0,
+       36
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       13,
+       0,
+       44
+      ],
+      "rot": [
+       0,
+       200,
        0
       ]
      }
@@ -1704,9 +2099,58 @@
      160.0
     ],
     "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png",
-    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)"
+    "_sobre_r35": "r35 (B1/D071): o P e o M usam o mesmo mundo do G (ceu, chao ate o horizonte, fundo)",
+    "grades": [
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -36,
+       -8
+      ],
+      "z": [
+       -24,
+       20
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       8,
+       36
+      ],
+      "z": [
+       -24,
+       12
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -8,
+       8
+      ],
+      "z": [
+       -36,
+       -8
+      ],
+      "passo": 4
+     }
+    ],
+    "_sobre_r38": "r38 (D079, arte do passeio): trigal de 4 m em grade (MultiMesh), trigal ao longe em anel a 50–60 m, colinas a 80–110 m, casa alta na vila"
    },
-   "ceu_fora": "fim_de_tarde"
+   "ceu_fora": "fim_de_tarde",
+   "travadas": [
+    "quintal"
+   ],
+   "travas": [
+    {
+     "a": "oficina",
+     "b": "quintal",
+     "tipo": "carrinho"
+    }
+   ]
   },
   "G": {
    "salas": [
@@ -2023,12 +2467,181 @@
       "glb": "fundo/campo_120m",
       "pos": [
        3,
-       0,
+       -0.05,
        19.3
       ],
       "rot": [
        0,
        180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -58,
+       0,
+       -4
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       58,
+       0,
+       -6
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       20,
+       0,
+       -56
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       -50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       -135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/trigal_longe_40m",
+      "pos": [
+       50,
+       0,
+       -40
+      ],
+      "rot": [
+       0,
+       135,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -110,
+       -0.5,
+       -20
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       110,
+       -0.5,
+       -30
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       0,
+       -0.5,
+       -110
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       -80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       -140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/colinas_90m",
+      "pos": [
+       80,
+       -0.5,
+       -90
+      ],
+      "rot": [
+       0,
+       140,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       -24,
+       0,
+       36
+      ],
+      "rot": [
+       0,
+       160,
+       0
+      ]
+     },
+     {
+      "glb": "fundo/casa_alta",
+      "pos": [
+       13,
+       0,
+       44
+      ],
+      "rot": [
+       0,
+       200,
        0
       ]
      }
@@ -2037,7 +2650,46 @@
      18.0,
      160.0
     ],
-    "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png"
+    "ceu": "res://assets/modelos/fundo/ceu_fim_de_tarde.png",
+    "grades": [
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -36,
+       -8
+      ],
+      "z": [
+       -24,
+       20
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       8,
+       36
+      ],
+      "z": [
+       -24,
+       12
+      ],
+      "passo": 4
+     },
+     {
+      "glb": "fundo/trigal_4m",
+      "x": [
+       -8,
+       8
+      ],
+      "z": [
+       -36,
+       -8
+      ],
+      "passo": 4
+     }
+    ],
+    "_sobre_r38": "r38 (D079, arte do passeio): trigal de 4 m em grade (MultiMesh), trigal ao longe em anel a 50–60 m, colinas a 80–110 m, casa alta na vila"
    }
   }
  },
@@ -2402,19 +3054,57 @@
  "densidade_slime": {
   "_sobre": "r33: o slime M fica com a carga de antes (com a do M novo ia a 91% do relogio)",
   "mancha": [
-   1.0,
+   0.9,
    1.0,
    1.0
   ],
   "resto": [
-   1.5,
+   1.35,
    1.0,
    1.0
   ],
   "guardar": [
-   1.3,
+   1.17,
    1.0,
    1.0
-  ]
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x0.90;"
+ },
+ "_sobre_r38": "r38 (CR-11, D080/D081): a planta é a do G nos 3 tamanhos. P: depósito com tábuas e cavalete, quintal com o carrinho na porta. M: quintal com o carrinho na porta. G: tudo aberto",
+ "densidade_dragao": {
+  "mancha": [
+   1.0,
+   0.918,
+   1.0
+  ],
+  "resto": [
+   1.5,
+   0.918,
+   1.15
+  ],
+  "guardar": [
+   1.3,
+   0.956,
+   1.15
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): dragao M x0.90; r38d: dragao M x0.85;"
+ },
+ "densidade_roubo": {
+  "mancha": [
+   1.0,
+   1.2,
+   1.265
+  ],
+  "resto": [
+   1.5,
+   1.2,
+   1.454
+  ],
+  "guardar": [
+   1.3,
+   1.25,
+   1.454
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): roubo G x1.15; r38d: roubo G x1.10;"
  }
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pork Barrel · Estudo do menu</title>
+<link rel="stylesheet" href="menu.css">
+<body>
+<header class="review" lang="pt-BR">
+  <span class="review-title">Estudo do menu</span>
+  <div role="group" aria-label="Comparar propostas de capa">
+    <button id="coverA" aria-pressed="true">A · O Barão</button><button id="coverB" aria-pressed="false">B · O guichê</button>
+  </div>
+</header>
+<main class="book" id="book" data-cover="a">
+  <div class="mast"><span class="brand"><span class="monogram" aria-hidden="true">PB</span>Pork Barrel Assurance</span><span data-t="department"></span></div>
+  <div class="spread">
+    <section class="paper">
+      <div class="edition"><span class="mark">✳</span><span data-t="edition"></span><i></i></div>
+      <h1 aria-label="Pork Barrel"><span>Pork</span><span>Barrel</span></h1>
+      <p class="motto" data-t="motto"></p>
+      <div class="commands"><button class="start" id="start"><span data-t="play"></span><b aria-hidden="true">→</b></button>
+        <div class="tools"><button id="sound"><span class="speaker" aria-hidden="true">◖))</span> <span data-t="sound"></span></button><span aria-hidden="true">/</span><button id="lang"></button></div>
+      </div>
+    </section>
+    <figure class="cover-art"><img id="portrait" src="arte/barao.webp" alt=""><figcaption><span class="fig-index">FIG. <b id="fig">I</b></span><span id="caption"></span></figcaption></figure>
+  </div>
+  <footer class="imprint"><span data-t="imprint"></span><span class="rule"></span><span>PB—01</span></footer>
+</main>
+<dialog id="audioDialog" class="sound-sheet" aria-labelledby="soundTitle">
+  <form method="dialog"><button class="x" aria-label="Close" value="close">×</button></form>
+  <div class="edition"><span class="mark">✳</span>Pork Barrel Assurance</div>
+  <h2 id="soundTitle" data-t="sound"></h2>
+  <label for="volume"><span data-t="volume"></span> <output for="volume" id="volValue">65%</output></label>
+  <input id="volume" type="range" min="0" max="100" value="65">
+  <button id="sample" class="start"><span data-t="test"></span><b aria-hidden="true">♪</b></button>
+</dialog>
+<dialog id="scene" class="scene" aria-labelledby="sceneTitle">
+  <div class="scene-head"><span class="brand">Pork Barrel Assurance</span><form method="dialog"><button class="x" aria-label="Close">×</button></form></div>
+  <div class="scene-title"><div class="edition" data-t="file"></div><h2 id="sceneTitle" data-t="sceneTitle"></h2></div>
+  <div class="panels" id="panels"></div>
+  <div class="scene-foot"><span id="counter"></span><button class="start" id="next"></button></div>
+</dialog>
+<script src="menu.js"></script>
+</body>
+</html>

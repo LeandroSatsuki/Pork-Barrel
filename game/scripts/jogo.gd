@@ -62,7 +62,7 @@ var fim: Dictionary = {}         # do fim da semana
 # telas
 var tela: Node = null
 var lab := {}
-const BUILD := "r36"
+const BUILD := "r39c"
 var _hitstop := 0.0
 
 
@@ -159,7 +159,7 @@ func iniciar() -> void:
 		if ir_para == "fim_semana":
 			comissoes.append(260)
 			fechar_semana()
-	if str(lab.get("teste", "")) in ["chamados", "migracao", "horas", "metas", "carreira", "mansao_onda_fechavel", "deco_dump", "deco_livre", "dano_giro"]:
+	if str(lab.get("teste", "")) in ["chamados", "migracao", "horas", "metas", "carreira", "mansao_onda_fechavel", "deco_dump", "deco_livre", "dano_giro", "painel_parede"]:
 		_teste_meta(str(lab["teste"]))
 		return
 	ir(ir_para)
@@ -359,6 +359,60 @@ func _seg_cruza(a: Vector2, b: Vector2, box: AABB) -> bool:
 	return false
 
 
+## r37 (D075): o quadro de ferramentas encosta na face da parede, nunca dentro dela. Para cada cenário × tamanho:
+## nenhum triângulo do cenário na frente do fundo do quadro (até 6 cm, na área do quadro) e a parede atrás a
+## menos de 3 cm (não fica solto no ar).
+func _painel_parede() -> void:
+	await get_tree().process_frame
+	var falhas: Array = []
+	var LG: GDScript = load("res://scripts/local/local.gd")
+	var n_ok := 0
+	for cen: String in DECO_CENARIOS:
+		for tam: String in ["P", "M", "G"]:
+			if not Cenario.tem_tamanho(cen, tam):
+				continue
+			var sala := Sala.new()
+			get_tree().root.add_child(sala)
+			sala.montar(Cenario.de(cen, tam))
+			await get_tree().process_frame
+			var pn := sala.find_child("painel_guardar", true, false) as Node3D
+			if pn == null:
+				print("PAINEL %s %s sem painel" % [cen, tam])
+				sala.queue_free()
+				continue
+			var inv := pn.global_transform.affine_inverse()
+			var dentro := 0
+			var dono_d := ""
+			var atras := -1.0
+			for c: Node in sala.find_children("*", "MeshInstance3D", true, false):
+				var mi := c as MeshInstance3D
+				if mi.mesh == null or not mi.is_visible_in_tree() or pn.is_ancestor_of(mi):
+					continue
+				var f: PackedVector3Array = mi.mesh.get_faces()
+				var xf := inv * mi.global_transform
+				var frente := AABB(Vector3(-0.55, 0.08, 0.004), Vector3(1.1, 0.64, 0.25))
+				var tras := AABB(Vector3(-0.55, 0.08, -0.25), Vector3(1.1, 0.64, 0.254))
+				for t in range(0, f.size(), 3):
+					var a := xf * f[t]
+					var b := xf * f[t + 1]
+					var d := xf * f[t + 2]
+					if bool(LG.call("_as_tri_corta", frente, a, b, d)):
+						dentro += 1
+						dono_d = str(sala.get_path_to(mi))
+					elif bool(LG.call("_as_tri_corta", tras, a, b, d)):
+						atras = maxf(atras, maxf(a.z, maxf(b.z, d.z)))
+			var ok := dentro == 0 and atras > -0.03
+			if ok:
+				n_ok += 1
+			else:
+				falhas.append("%s %s dentro=%d (%s) parede_atras_z=%.3f pos=%s" % [cen, tam, dentro, dono_d, atras, pn.global_position.snapped(Vector3.ONE * 0.01)])
+			print("PAINEL %s %s dentro=%d parede_atras_z=%.3f pos=%s %s" % [cen, tam, dentro, atras, pn.global_position.snapped(Vector3.ONE * 0.01), dono_d])
+			sala.queue_free()
+			await get_tree().process_frame
+	print("TESTE painel_parede %s ok=%d falhas=%s" % ["OK" if falhas.is_empty() else "FALHOU", n_ok, falhas])
+	get_tree().quit()
+
+
 ## r25: testes da meta entre contratos (sem tela). --lab-teste=chamados | migracao
 func _teste_meta(nome: String) -> void:
 	match nome:
@@ -367,6 +421,9 @@ func _teste_meta(nome: String) -> void:
 			return
 		"deco_livre":
 			_deco_livre()
+			return
+		"painel_parede":
+			_painel_parede()
 			return
 		"dano_giro":
 			# r32 (D073): todo dano de parede, nos 5 cenários, olha para fora da parede (a frente +Z = a normal),
@@ -1221,10 +1278,12 @@ func carregar() -> void:
 			nos[str(n)] = true
 		elif NOS_MALETA.has(str(n)):
 			_migrar_no(str(n))   # r25: o ramo Almoxarifado virou a loja
-	Txt.lang = int(dd.get("lang", 0))
-	volume = float(dd.get("volume", 0.8))
-	fov = float(dd.get("fov", 80.0))
-	sens = float(dd.get("sens", 0.12))
+	Txt.lang = clampi(int(dd.get("lang", 0)), 0, 1)
+	volume = clampf(float(dd.get("volume", 0.8)), 0.0, 1.0)
+	fov = clampf(float(dd.get("fov", 80.0)), 70.0, 100.0)
+	sens = clampf(float(dd.get("sens", 0.12)), 0.03, 0.4)
+	Feel.FEEL["fov"] = fov
+	Feel.FEEL["sens"] = sens
 	balanco = bool(dd.get("balanco", true))
 	modo_ajuda = bool(dd.get("modo_ajuda", true))
 	pistas = (dd.get("pistas", []) as Array).duplicate()

@@ -334,6 +334,13 @@
       -0.993
      ],
      0.9
+    ],
+    [
+     [
+      97.45,
+      -1.85
+     ],
+     0.85
     ]
    ],
    "paredes": {},
@@ -343,7 +350,8 @@
      -0.993
     ]
    },
-   "danos_chao": false
+   "danos_chao": false,
+   "_sobre_obst_r38": "r38 (teste assentar): as provas do laboratório nasciam dentro da colisão da escadinha que chega da galeria (r ≈ 3,1, θ ≈ 216°)"
   },
   "terraco": {
    "montagem": "nenhuma",
@@ -449,6 +457,83 @@
       -2.013
      ],
      0.4
+    ],
+    [
+     [
+      203.187,
+      1.84
+     ],
+     0.5
+    ],
+    [
+     [
+      200.0,
+      3.68
+     ],
+     0.5
+    ],
+    [
+     [
+      196.813,
+      1.84
+     ],
+     0.5
+    ],
+    [
+     [
+      196.813,
+      -1.84
+     ],
+     0.5
+    ],
+    [
+     [
+      200.0,
+      -3.68
+     ],
+     0.5
+    ],
+    [
+     [
+      203.187,
+      -1.84
+     ],
+     0.5
+    ],
+    [
+     [
+      197.0,
+      -1.2
+     ],
+     0.55
+    ],
+    [
+     [
+      196.9,
+      -0.2
+     ],
+     0.55
+    ],
+    [
+     [
+      196.9,
+      0.8
+     ],
+     0.55
+    ],
+    [
+     [
+      197.1,
+      1.6
+     ],
+     0.55
+    ],
+    [
+     [
+      197.9,
+      0.0
+     ],
+     0.7
     ]
    ],
    "paredes": {},
@@ -462,7 +547,8 @@
      1.5
     ]
    },
-   "canteiros": false
+   "canteiros": false,
+   "_sobre_obst_r38z": "r38z: as 6 colunas do teto em cone (raio 3,68 m, a 30°+60°k) e a beira de dentro da chegada da escada (raio ~3,1, x 196,9..197,1); o teste assentar achou carta e lente nascendo em cima dos degraus"
   },
   "fora": {
    "montagem": "fora_torre",
@@ -752,12 +838,14 @@
   "P": {
    "salas": [
     "biblioteca",
-    "fora"
+    "laboratorio",
+    "terraco",
+    "patio"
    ],
    "carroca": [
     0.0,
     0.0,
-    7.0
+    5.35
    ],
    "mobilia": "torre",
    "trilha_roubo": [
@@ -956,74 +1044,53 @@
       ]
      ],
      "mao_unica": false
-    },
-    {
-     "tipo": "atalho",
-     "requer": "atalho",
-     "de": [
-      1,
-      -1.632,
-      1.322
-     ],
-     "para": [
-      2,
-      -1.658,
-      -1.118
-     ],
-     "via": [
-      [
-       -1.732,
-       1.0
-      ],
-      [
-       -1.841,
-       0.781
-      ],
-      [
-       -1.923,
-       0.551
-      ],
-      [
-       -1.975,
-       0.313
-      ],
-      [
-       -1.999,
-       0.07
-      ],
-      [
-       -1.992,
-       -0.174
-      ],
-      [
-       -1.956,
-       -0.416
-      ],
-      [
-       -1.891,
-       -0.651
-      ],
-      [
-       -1.798,
-       -0.877
-      ]
-     ],
-     "mao_unica": false
     }
    ],
    "luz": "noite",
-   "espiral2": false
+   "espiral2": false,
+   "travadas": [
+    "laboratorio",
+    "terraco",
+    "patio"
+   ],
+   "travas": [
+    {
+     "tipo": "grade",
+     "pos": [
+      -2.463,
+      -3.152
+     ],
+     "normal": [
+      0.788,
+      -0.616
+     ],
+     "aberto": [
+      -1.368,
+      -3.759
+     ],
+     "y": 4.15,
+     "largura": 1.0,
+     "a": "laboratorio",
+     "b": "terraco"
+    },
+    {
+     "a": "biblioteca",
+     "b": "patio",
+     "tipo": "carrinho"
+    }
+   ]
   },
   "M": {
    "salas": [
     "biblioteca",
     "laboratorio",
-    "fora"
+    "terraco",
+    "patio"
    ],
    "carroca": [
     0.0,
     0.0,
-    7.0
+    5.35
    ],
    "mobilia": "torre",
    "trilha_roubo": [
@@ -1278,7 +1345,37 @@
     }
    ],
    "luz": "noite",
-   "espiral2": false
+   "espiral2": false,
+   "travadas": [
+    "terraco",
+    "patio"
+   ],
+   "travas": [
+    {
+     "tipo": "grade",
+     "pos": [
+      -2.463,
+      -3.152
+     ],
+     "normal": [
+      0.788,
+      -0.616
+     ],
+     "aberto": [
+      -1.368,
+      -3.759
+     ],
+     "y": 4.15,
+     "largura": 1.0,
+     "a": "laboratorio",
+     "b": "terraco"
+    },
+    {
+     "a": "biblioteca",
+     "b": "patio",
+     "tipo": "carrinho"
+    }
+   ]
   },
   "G": {
    "salas": [
@@ -1615,7 +1712,7 @@
      "tipo": "calha",
      "de": [
       3,
-      -1.8,
+      -2.1,
       0.0
      ],
      "para": [
@@ -2121,5 +2218,76 @@
  "trocar_classe": {
   "ferramenta": "pote"
  },
- "_sobre_trocar_classe": "r35: a Torre nao tem lugar de ferramenta; a ferramenta do kit vira pote (frasco do laboratorio)"
+ "_sobre_trocar_classe": "r35: a Torre nao tem lugar de ferramenta; a ferramenta do kit vira pote (frasco do laboratorio)",
+ "_sobre_r38": "r38 (CR-11): planta do G nos 3 tamanhos (teto pontudo e o alto sempre). P: o laboratório fica sem prova mas aberto (o atanor, o único fogo da Torre, mora nele); terraço com grade e selo; pátio com o carrinho na porta. M: terraço com grade; carrinho na porta. G: tudo aberto",
+ "densidade_slime": {
+  "mancha": [
+   0.562,
+   0.58,
+   0.15
+  ],
+  "resto": [
+   0.75,
+   0.662,
+   0.22
+  ],
+  "guardar": [
+   0.5,
+   0.552,
+   0.15
+  ],
+  "queimar": [
+   1.0,
+   1.104,
+   0.3
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.25; r38 (CR-11, recalibragem): slime M x1.15; r38b: slime M x1.20 (62% no r38r);"
+ },
+ "densidade_dragao": {
+  "mancha": [
+   0.45,
+   0.386,
+   0.128
+  ],
+  "resto": [
+   0.6,
+   0.442,
+   0.187
+  ],
+  "guardar": [
+   0.4,
+   0.368,
+   0.128
+  ],
+  "queimar": [
+   0.8,
+   0.736,
+   0.255
+  ],
+  "_sobre_r38": "r38e: dragao M x0.92;",
+  "_sobre_r39": " r39c: dragao G x0.85 pela média de 3 sementes (86/89/100);"
+ },
+ "densidade_roubo": {
+  "mancha": [
+   0.45,
+   0.525,
+   0.128
+  ],
+  "resto": [
+   0.6,
+   0.6,
+   0.187
+  ],
+  "guardar": [
+   0.4,
+   0.5,
+   0.128
+  ],
+  "queimar": [
+   0.8,
+   1.0,
+   0.255
+  ],
+  "_sobre_r38": "r38b: roubo M x1.25 (56% no r38r: com o objeto da mão voltando quando preso, a Torre M ficou mais rápida) r39c: roubo G x0,85 (média de 3 sementes 87,5%);"
+ }
 }

@@ -31,3 +31,6 @@ Meta do dono (D032): **4 a 5 cenários, cada um com salas que escalam.** O contr
 - O Barão abre um chamado "urgente e confidencial" de um sinistro no próprio quarto. Não houve sinistro: o quarto está bagunçado e ele quer que alguém arrume.
 - Uma sala só, com os mesmos verbos (guardar, jogar fora, esfregar, queimar) aplicados a coisas inusitadas dele, como a cueca freada. Humor de lógica de empresa (D059): o laudo trata a bagunça como sinistro.
 - Ideias para amarrar depois: abre por uma carta lacrada (Ordens do Barão) ou por um conjunto completo de Achados e Perdidos; pode guardar um colecionável escondido.
+
+## Segredo do telescópio (D086, futuro)
+Na Torre, clicar no telescópio mostra a lua e, ao longe, um ETzinho dando adeus. Há 10 variações, ligadas a comportamentos do jogador; aparece uma só por partida e não troca depois de vista. É segredo: nada na interface avisa. Não construir agora.

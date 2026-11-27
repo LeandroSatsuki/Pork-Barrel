@@ -14,7 +14,14 @@ var verbo: Label
 var mira: Control
 var debug: Label
 var aviso: Label
+const Mesa := preload("res://scripts/telas/mesa_ui.gd")
 var pausa: Control
+var _painel_pausa: Control
+var _ajustes: Control
+var _acao_pausa := ""
+var _tit_pedido: Label
+var _tit_parte: Label
+var _tit_sino: Label
 var _efeitos: Control
 var _bolsa_mostra := 0.0
 var _bolsa_alvo := 0
@@ -76,7 +83,7 @@ func _ready() -> void:
 	relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	relogio.vertical_alignment = VERTICAL_ALIGNMENT_CENTER   # r23c: na grade menor o tempo fica no meio do papel
 	var ped := UI.img("papel_pedido", Vector2(6, 4), pc)
-	UI.txt(Txt.t("pedido_t").to_upper(), "Texto10Fraco", Vector2(6, 3), ped)
+	_tit_pedido = UI.txt(Txt.t("pedido_t").to_upper(), "Texto10Fraco", Vector2(6, 3), ped)
 	pedido = UI.txt("0", "Display30Cera", Vector2(6, 8), ped)
 	# r5: contador de pistas (pontos de narrativa), pequeno, sob o pedido
 	_pistas = UI.txt("", "Claro10", Vector2(8, 46), pc)
@@ -84,6 +91,7 @@ func _ready() -> void:
 	_bolsa_box = UI.img("papel_parte", Vector2(556, 4), pc)
 	_bolsa_box.pivot_offset = Vector2(39, 20)
 	var cap := UI.txt(Txt.t("parte_t").to_upper(), "Texto10Fraco", Vector2(0, 3), _bolsa_box)
+	_tit_parte = cap
 	cap.size = Vector2(72, 12)
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	UI.img("moeda16", Vector2(6, 20), _bolsa_box)
@@ -137,7 +145,8 @@ func _ready() -> void:
 	tecla.theme_type_variation = "Preco"
 	tecla.add_child(UI.txt("E", "Texto10"))
 	sh.add_child(tecla)
-	sh.add_child(UI.txt(Txt.t("sino_curto"), "Claro10"))
+	_tit_sino = UI.txt(Txt.t("sino_curto"), "Claro10")
+	sh.add_child(_tit_sino)
 	sh.modulate.a = 0.8
 	sh.visible = false
 	pc.add_child(sh)
@@ -600,79 +609,74 @@ func avisar(s: String, cor := UI.OURO, dur := 1.2) -> void:
 
 func _montar_pausa() -> void:
 	pausa = ColorRect.new()
-	(pausa as ColorRect).color = Color(0, 0, 0, 0.6)
+	(pausa as ColorRect).color = Color(0.02, 0.03, 0.06, 0.85)
 	pausa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	pausa.visible = false
-	pausa.gui_input.connect(_clique_pausa)
+	pausa.hide()
 	add_child(pausa)
-	var cc := UI.centro(pausa)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	cc.add_child(v)
-	v.add_child(UI.label(Txt.t("pausa"), 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UI.label(Txt.t("pausa_dica"), 11, UI.CINZA, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(_slider(Txt.t("fov"), 70.0, 100.0, 1.0, Feel.f("fov"), _set_fov))
-	v.add_child(_slider(Txt.t("sens"), 0.03, 0.4, 0.01, Feel.f("sens"), _set_sens))
-	v.add_child(_slider(Txt.t("volume"), 0.0, 1.0, 0.05, Jogo.volume, Jogo.set_volume))
-	var cb := CheckButton.new()
-	cb.text = Txt.t("balanco")
-	cb.button_pressed = Jogo.balanco
-	cb.toggled.connect(func(on: bool) -> void: Jogo.balanco = on)
-	v.add_child(cb)
-	# r4: modo ajuda (dicas de contexto sempre)
-	var aj := CheckButton.new()
-	aj.text = Txt.t("modo_ajuda")
-	aj.button_pressed = Jogo.modo_ajuda
-	aj.toggled.connect(func(on: bool) -> void:
-		Jogo.modo_ajuda = on
-		local.dicas = on or Jogo.run_contratos == 0)
-	v.add_child(aj)
-	var cont := UI.botao(Txt.t("continuar"), _despausar, 14)
-	v.add_child(cont)
-	v.add_child(UI.botao(Txt.t("sair_titulo"), _sair, 11))
 
 
-func _set_fov(x: float) -> void:
-	Feel.FEEL["fov"] = x
-	Jogo.fov = x
-	local.jog.cam.fov = x
+func _pagina_pausa() -> void:
+	if is_instance_valid(_painel_pausa):
+		_painel_pausa.hide()
+		_painel_pausa.queue_free()
+	_painel_pausa = UI.palco(pausa)
+	var papel := Mesa.folha(_painel_pausa, Rect2(151, 33, 338, 294))
+	Mesa.texto(papel, Txt.t("pausa"), Rect2(17, 12, 307, 31), 24, UI.cor("tinta"))
+	Mesa.bloco(papel, Rect2(17, 52, 304, 1), UI.cor("tinta"))
+	if _acao_pausa.is_empty():
+		Mesa.texto(papel, Txt.t("local_"+str(local.c["cenario"])) + " / "+UI.mmss(local.tempo), Rect2(17, 56, 304, 23), 8, UI.cor("tinta_fraca"))
+		var continuar := Mesa.botao(papel, Txt.t("continuar"), Rect2(16, 88, 306, 34), _despausar, true)
+		Mesa.botao(papel, Txt.t("nav_ajustes"), Rect2(16, 129, 306, 32), _abrir_ajustes)
+		Mesa.botao(papel, Txt.t("nav_reiniciar"), Rect2(16, 169, 306, 32), _confirmar.bind("reiniciar"))
+		Mesa.botao(papel, Txt.t("nav_titulo"), Rect2(16, 227, 306, 32), _confirmar.bind("titulo"))
+		continuar.grab_focus()
+	else:
+		Mesa.texto(papel, Txt.t("nav_reinicio_aviso" if _acao_pausa == "reiniciar" else "nav_saida_aviso"), Rect2(17, 70, 304, 79), 8, UI.cor("tinta"), true)
+		var cancelar := Mesa.botao(papel, Txt.t("nav_cancelar"), Rect2(16, 170, 306, 34), _confirmar.bind(""))
+		Mesa.botao(papel, Txt.t("nav_concluir"), Rect2(16, 214, 306, 34), _executar, true)
+		cancelar.grab_focus()
 
 
-func _set_sens(x: float) -> void:
-	Feel.FEEL["sens"] = x
-	Jogo.sens = x
+func _confirmar(acao: String) -> void:
+	_acao_pausa = acao
+	_pagina_pausa()
 
 
-func _sair() -> void:
-	Jogo.salvar()
-	Jogo.ir("titulo")
+func _executar() -> void:
+	if _acao_pausa == "titulo":
+		Jogo.salvar()
+		Jogo.ir("titulo")
+	else:
+		Jogo.ir("local")
 
 
-func _slider(nome: String, a: float, b: float, passo: float, v: float, cb: Callable) -> Control:
-	var h := HBoxContainer.new()
-	var l := UI.label(nome, 11)
-	l.custom_minimum_size = Vector2(130, 0)
-	h.add_child(l)
-	var s := HSlider.new()
-	s.min_value = a
-	s.max_value = b
-	s.step = passo
-	s.value = v
-	s.custom_minimum_size = Vector2(140, 16)
-	s.value_changed.connect(cb)
-	h.add_child(s)
-	return h
+func _abrir_ajustes() -> void:
+	if is_instance_valid(_ajustes):
+		return
+	_painel_pausa.hide()
+	_ajustes = load("res://scripts/telas/configuracoes.gd").new()
+	_ajustes.connect("fechada", _fechar_ajustes)
+	pausa.add_child(_ajustes)
 
 
-func _clique_pausa(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
-		_despausar()
-
+func _fechar_ajustes() -> void:
+	if is_instance_valid(_ajustes) and not _ajustes.is_queued_for_deletion():
+		_ajustes.queue_free()
+	_ajustes = null
+	local.jog.cam.fov = Jogo.fov
+	local.dicas = Jogo.modo_ajuda or Jogo.run_contratos == 0
+	_tit_pedido.text = Txt.t("pedido_t").to_upper()
+	_tit_parte.text = Txt.t("parte_t").to_upper()
+	_tit_sino.text = Txt.t("sino_curto")
+	atualizar_pistas()
+	_pagina_pausa()
 
 func pausar(motivo: String = "?") -> void:
 	if local.acabou:
 		return
 	pausa.visible = true
+	_acao_pausa = ""
+	_pagina_pausa()
 	_tinha_captura = false
 	_captura_t = 0.0
 	_sem_mouse = 0.0
@@ -691,7 +695,7 @@ func _despausar() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if local == null or local.acabou:
+	if local == null or local.acabou or is_instance_valid(_ajustes):
 		return
 	if not local.iniciado:
 		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
@@ -702,14 +706,18 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pausa"):
-		if pausa.visible:
+		if pausa.visible and not _acao_pausa.is_empty():
+			_confirmar("")
+		elif pausa.visible:
 			_despausar()
 		else:
 			pausar("tecla")
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("restart"):
 		get_viewport().set_input_as_handled()
-		Jogo.ir("local")
+		if not pausa.visible:
+			pausar("reiniciar")
+		_confirmar("reiniciar")
 	elif not pausa.visible and event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
 			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and Jogo.lab.is_empty():
 		# clique recaptura o mouse (a 1ª entrada no navegador precisa de um gesto)

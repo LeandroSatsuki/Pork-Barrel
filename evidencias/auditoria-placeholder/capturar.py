@@ -22,7 +22,7 @@ json.dump({"description": "auditoria " + nome, "steps": steps}, open(sc, "w"))
 log = os.path.join(tmp, "log.txt")
 # Alvo congelado: o pacote exportado que o dono jogou (build/web/index.pck = BUILD r31b, 26/11 02:39).
 # A pasta game/ estava sendo editada por outra sessão durante a auditoria (r32); AUDIT_FONTE=1 roda a pasta viva.
-PACK = os.path.join(JOGO, "build", "web", "index.pck")
+PACK = os.environ.get("AUDIT_PACK") or os.path.join(JOGO, "build", "web", "index.pck")
 alvo = ["--path", JOGO] if os.environ.get("AUDIT_FONTE") else ["--main-pack", PACK]
 args = [GODOT, "--log-file", log] + alvo + ["--write-movie", os.path.join(tmp, "f.png"), "--fixed-fps", str(FPS),
         "--", "--lab-sem-save", "--lab-jump=local", "--lab-cenario=" + cen, "--lab-dia=" + dia, "--lab-contrato-seed=" + seed,

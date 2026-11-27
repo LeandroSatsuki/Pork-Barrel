@@ -12,6 +12,9 @@ Regras em `processes/registro-de-custo.md`. Nunca grave chaves, tokens ou links 
 Saldo do Meshy: 1.264 no início → 1.246 depois das imagens → 1.341 às 17:10 (o saldo subiu; entrou crédito de promoção no meio). Confira no painel antes de cada lote.
 
 ## Sessões de agente
+
+Em 26/11, o ImageGen integrado gerou as duas ilustrações de capa e a tira de diálogo do estudo UI04. O retorno identificou os arquivos por `exec-b639b27c-477e-4be9-8380-28bfd481d6ee` (Barão), `exec-e78ea908-0c48-4ad3-a1ad-a3b41bf77921` (guichê) e `exec-b18c1140-7e06-4115-b6ac-4d425b695604` (tira). Valor e créditos não foram informados. Os três resultados estão em `ui-proto/capas-da-seguradora/arte/`.
+
 | Data | Modelo | Esforço | Fase | Duração | Uso do plano / tokens | Observação |
 |---|---|---|---|---|---|---|
 
@@ -26,3 +29,35 @@ Saldo do Meshy: 1.264 no início → 1.246 depois das imagens → 1.341 às 17:1
 | Níveis | | | |
 | Efeitos (VFX) | | | |
 | Sons | | | |
+
+## UI06 — identificação dos retornos de imagem
+
+Em 26/11 o ImageGen integrado devolveu quatro imagens. O provedor não informou preço ou consumo de créditos. A matriz do brasão e a da moeda foram desenhadas no projeto.
+- `exec-5b3a7c80-ebfa-47fd-ab27-71a434d28123` · primeira tira de objetos de escritório, descartada por D092.
+- `exec-552a3100-22d9-4164-b8f7-29402eb6ac68` · folha de elenco, rejeitada por D092.
+- `exec-0bb9ce4e-f98a-463f-a628-70b43f63bc96` · página da parede, quatro quadros, em `conceito/identidade-agencia/a-parede.webp`.
+- `exec-f616f38b-2c0a-4953-9d16-bd6400cb5b7d` · estudo dos departamentos em `conceito/identidade-agencia/banco-de-horas.webp`.
+
+UI07, 26/11. ImageGen integrado, derivação do Barão a partir da gravura aprovada e do mapa de cor da parede do kit. Identificador de retorno `exec-b9555c0f-c8d4-402b-8367-a72e34882f0b`. Valor e créditos não informados. Resultado tratado em `ui-proto/menu-principal-r2/arte/barao-pixel.png`. Fundo capturado localmente no Godot.
+UI08, 27/11. ImageGen integrado. Uma estampa da apólice de dragão sob o carimbo. Job exec-09868ad6-4aeb-4281-ad2b-11ce11373f4c, gerado e usado em ui-proto/menu-expediente/arte/carimbo.png. Valor e créditos não informados pelo provedor.
+UI09, 27/11. Uma edição no ImageGen integrado da gravura autorizada em UI08. Job exec-4be3e9fa-7f48-45bc-90a8-a3c009fb62ca. Carimbo com monograma PB no papel e na peça, em ui-proto/referencias-de-menu/carimbo-pb.png. Valor e créditos não informados.
+UI09, correção do dono. A tiragem com folha (exec-4be3e9fa-7f48-45bc-90a8-a3c009fb62ca) foi substituída. Nova edição no ImageGen integrado, exec-33f90fa8-7c44-4884-9fdb-738047b48381, referenciada pela matriz vetorial de porco PB; usada em carimbo-porco-pb.png. Valor e créditos não informados.
+UI10, 27/11. ImageGen integrado, edição da ilustração original do carimbo na pose levantada com referência adicional da nova matriz frontal PB. Job exec-927ef054-b2eb-4645-8119-a426e4776871, usado em ui-proto/menu-setores/arte/carimbo.webp. Valor e créditos não informados.
+
+UI11, 27/11. Três gerações do ImageGen integrado, com valor e créditos não informados pelo provedor.
+
+- exec-980d1039-345d-4ce7-aeca-0ca71aaf09e5 · capa com cabo vertical e base voltada para a folha.
+- exec-d873418e-0ea5-4827-9250-a5d516d9dbd8 · edição com papel visível entre base e sombra, final em ui-proto/agencia-pixel/arte/capa.webp.
+- exec-0d03c12f-1a4c-43a0-9d0c-6a85c6c6caa7 · papel ornamentado, convertido para ui-proto/agencia-pixel/arte/papiro.png. As dez fotos das fases vieram do Godot local.
+
+UI12 · 27/11. ImageGen integrado. O provedor não informou o valor monetário nem os créditos.
+
+- exec-0b4e4df7-26b1-4e18-91a9-2f06a48f9eb8 · sala de sinistros com balcão e tubo pneumático.
+- exec-02620b11-0c04-434d-bc3a-a8ee2247104a · quatro salas, recortadas em Pessoal, Suprimentos, Metas e Acervo.
+- exec-0d039445-af01-4b98-9509-6be0a69076fc · cinco gravuras de equipamento e cartola do acervo.
+- exec-3e775b44-82b8-4c3d-b31f-27eb70a652a3 · papel de instrumento formal, com borda impressa.
+- exec-eae676f4-882e-408c-b447-2203150e2a67 · prancha de cinco retratos de plantão.
+- exec-dec4d52e-2c7a-4e8d-b4ed-0bf534e7b700 · intervenção na pintura da capa, chapa limpa.
+- exec-9161a26b-f7be-4f00-928d-a29616811cba · três objetos transparentes para o título.
+- exec-0e149893-d8d6-47f9-9dca-c74d6a9e7e51 · pasta de couro da correspondência.
+- exec-b9917509-fa3e-49de-917c-2858093b8f76 · edição final da capa; placa mais profunda e suspensão visível para a nova impressão PB.

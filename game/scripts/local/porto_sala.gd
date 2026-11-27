@@ -72,7 +72,8 @@ func montar(sala: Node3D) -> void:
 			if _g("cais", Vector3(xm, 0, -1.0)) != null:
 				mods += 1
 		if mods == 4:
-			s.caixa_colisao(Vector3(16, 0.2, 6), Vector3(10, -0.1, 0))
+			# r37 (teste assentar): as tábuas da arte do cais sobem até 5 mm; a panela deitada afundava nelas
+			s.caixa_colisao(Vector3(16, 0.2, 6), Vector3(10, -0.094, 0))
 			if not _ladrilhos("calcada_2x2", [3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0], [2.0], 180.0):
 				_caixa(Vector3(16, 0.2, 2.0), Vector3(10, -0.1, 2.0), Color("#9e9686"), false)   # faixa de terra do cais (z 1..3)
 		else:
@@ -179,7 +180,7 @@ func montar(sala: Node3D) -> void:
 			s.caixa_colisao(Vector3(0.3, 2.0, 0.3), Vector3(16.9, 1.0, 0.7))
 		_sinal(Vector3(17.4, 0, -2.3), 1.2, 3.05)
 		# r32 (P18): o trapiche além da ponta do cais e a coca fundeada ao lado (cenário; fora do alcance, sem colisão)
-		var tr := _g("trapiche", Vector3(19.4, 0, -1.0))
+		var tr := _g("trapiche", Vector3(19.4, -0.006, -1.0))   # r37 (z-fighting): a tábua dele cobria a do cais no mesmo plano
 		if tr:
 			tr.rotation_degrees.y = 90.0
 		# r32b (N1): a coca sai do nível até a arte entregar casco e mastro (só o convés lia como caixote boiando)
@@ -189,6 +190,9 @@ func montar(sala: Node3D) -> void:
 		coca = _g("coca_conves", Vector3(20.6, 0, -4.5))
 		if coca:
 			coca.rotation_degrees.y = -90.0
+			var berco := _g("coca_berco", Vector3(20.6, 0, -4.5))   # r38 (arte r6): os montes de lama e as escoras do casco
+			if berco:
+				berco.rotation_degrees.y = -90.0
 		if not _cais_quente():
 			_caixa(Vector3(3.2, 0.06, 1.4), Vector3(4.5, 2.2, 2.3), COR_CORDA, false)     # toldo
 			_caixa(Vector3(3.0, 0.08, 0.08), Vector3(14.0, 1.9, 2.5), COR_CORDA, false)   # varal de redes
@@ -270,6 +274,13 @@ func montar(sala: Node3D) -> void:
 	agua_rasa.position.z = 0.0
 	_terra_continua()
 	_borda_pedras(py, cz)
+	_orlas_areia(py, cz, vala)
+	if not Jogo.lab.has("sem-vida"):
+		vida = (load("res://scripts/local/porto_vida.gd") as GDScript).new()   # r37 (D078): gaivotas e golfinho
+		vida.name = "vida_mar"
+		vida.set_meta("sem_deco", true)
+		vida.nivel = py
+		s.add_child(vida)
 	_fundo_arte()
 	if _espuma_q.is_empty():
 		_espuma_bordas(cz)
@@ -327,7 +338,8 @@ func montar(sala: Node3D) -> void:
 		# r32b: base no nó "brasa" e chama mais larga que o tacho (1,1 m): as línguas lambem os lados do tacho
 		# (com 0,5 m o tacho escondia a chama inteira e só a ponta saía pela boca)
 		chama.global_position = nbr.global_position + Vector3(0, 0.01, 0)
-		chama.largura = 2.2
+		chama.largura = 1.5   # r37 (D075): "reduza a chama do caldeirão" (era 2,2)
+		chama.altura = 0.65
 	elif bv:
 		chama.global_position = bv.global_position + Vector3(0, 0.02, 0)
 	if nfu:
@@ -396,6 +408,8 @@ func passo(t: float, nivel: float, cheia: bool, frac_fase: float) -> void:
 	var bob: float = [0.0, 0.015, 0.03, 0.015][passo_onda % 4]
 	agua_rasa.position.y = nivel + bob
 	agua_funda.position.y = nivel + bob
+	if vida:
+		vida.set("nivel", nivel)
 	if coca:
 		coca.position.y = 0.0
 	for sg: Dictionary in sinais:   # r29: a bola sobe na cheia e desce na baixa (corre ~1,5 s depois da virada)
@@ -414,7 +428,7 @@ func passo(t: float, nivel: float, cheia: bool, frac_fase: float) -> void:
 		# r32 (D070): a fita deitada segue o nível; os quadros trocam devagar e a franja respira com a onda
 		var mi2: MeshInstance3D = b["no"]
 		mi2.visible = bool(b["canal"]) != cheia
-		mi2.position.y = nivel + bob + 0.015
+		mi2.position.y = nivel + bob + 0.015 + 0.0015 * float(b.get("k", 0))   # r37: duas fitas que se cruzam no canto não brigam
 		var qb: Array = b["quadros"]
 		var mb: StandardMaterial3D = b["mat"]
 		if bool(b.get("arte", false)):
@@ -425,6 +439,22 @@ func passo(t: float, nivel: float, cheia: bool, frac_fase: float) -> void:
 		var onda := 0.5 + 0.5 * sin(t * TAU / 2.4 + float(b["fase"]))
 		mb.alpha_scissor_threshold = lerpf(0.45, 0.55, onda)
 		mb.uv1_offset.x = float(int(t / 0.6)) * 0.03
+	# r37 (D075): a língua de água na beira da areia aparece com a água na altura do patamar; o anel do casco
+	# segue o nível
+	var py_o := float((s.cen.get("mare", {}) as Dictionary).get("patamar_y", -1.0))
+	var onda_o := 0.5 + 0.5 * sin(t * TAU / 2.4)
+	for o: Dictionary in _orlas:
+		var mo: MeshInstance3D = o["no"]
+		if bool(o.get("casco", false)):
+			mo.position.y = nivel + bob + 0.014
+			mo.visible = nivel > py_o - 0.6
+		elif bool(o.get("pe", false)):
+			mo.position.y = nivel + bob + 0.012
+			mo.visible = nivel < py_o - 0.03
+		else:
+			mo.visible = nivel < py_o + 0.04   # na baixa inteira: a beira da areia fica molhada e com a língua de espuma
+			mo.position.y = py_o + 0.008
+		(o["mat"] as ShaderMaterial).set_shader_parameter("forca", onda_o)
 	for an: Dictionary in _aneis:
 		var ma: MeshInstance3D = an["no"]
 		ma.position.y = nivel + bob + 0.012
@@ -621,6 +651,8 @@ func _armazem_arte() -> void:
 			if n3:
 				n3.rotation_degrees.y = -90.0
 				n3.scale.x = float(pz[1]) if n3.name.contains("1x3") else n3.scale.x
+				if float(pz[0]) > 0.0:
+					n3.position.x -= 0.004   # r37 (z-fighting): o pedaço de 0,7 m cobre 10 cm dos vizinhos no mesmo plano
 	var x := -9.0
 	while x <= 1.01:
 		for r: float in [0.0, 180.0]:
@@ -699,6 +731,33 @@ const LOTE3 := ["piso_tabua_2x2", "calcada_2x2", "guindaste", "cabeco", "barril_
 
 
 ## Instancia a peça da arte, se existir (e a arte ligada); senão null (o greybox fica).
+## r37 (D075, "z-fighting nos portais de madeira"): ombreira, padieira, batente, moldura e poste da arte têm as
+## faces de frente e de trás no mesmo plano da parede (a auditoria achou ombreira × pano, padieira × pano e
+## poste do vão de carga × pano a 0 mm). A peça engrossa 8 mm em Z (4 mm para cada lado) e fica na frente.
+const PORTAL_PECAS := ["ombreira", "padieira", "batente", "moldura", "poste", "verga", "frechal"]
+
+
+func _engrossar_portal(raiz: Node3D) -> void:
+	for c: Node in raiz.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		var nm := str(mi.name)
+		var eh := false
+		for pp: String in PORTAL_PECAS:
+			if nm.begins_with(pp):
+				eh = true
+				break
+		if not eh or mi.mesh == null:
+			continue
+		var sc := mi.global_transform.basis.get_scale() if mi.is_inside_tree() else Vector3.ZERO
+		var esp := mi.get_aabb().size.z * absf(sc.z)
+		var lar := mi.get_aabb().size.x * absf(sc.x)
+		if esp <= 0.0 or lar <= 0.0:
+			continue
+		mi.scale.z *= (esp + 0.008) / esp
+		if lar < 0.5:
+			mi.scale.x *= (lar + 0.008) / lar   # poste e ombreira: o lado também encosta na ponta do pano
+
+
 func _g(nome: String, pos: Vector3) -> Node3D:
 	var cam := DIR_PORTO + nome + ".glb"
 	if not bool(Feel.FEEL.get("arte_noct", false)) or not ResourceLoader.exists(cam):
@@ -711,6 +770,7 @@ func _g(nome: String, pos: Vector3) -> Node3D:
 	n.name = "porto_" + nome
 	s.add_child(n)
 	n.position = pos
+	_engrossar_portal(n)
 	if nome == "parede_2x3_maresia":
 		_dessaturar(n, 0.8)   # r35: 0,8 (com a regravação da arte, 0,55 deixava o limo cinza); r32c: o limo verde gritava no sol (a arte ofereceu regravar; aqui é no material)
 	return n
@@ -823,7 +883,7 @@ func _espuma_batida(cz: float) -> void:
 		if Vector2(0, 1).rotated(-mi.rotation.y).dot(nn) < 0.0:
 			mi.scale = Vector3(1, 1, -1)
 		s.add_child(mi)
-		_batidas.append({"no": mi, "mat": m, "canal": l[3], "quadros": quadros, "fase": a.x * 0.37 + a.y * 0.11, "arte": arte})
+		_batidas.append({"no": mi, "mat": m, "canal": l[3], "quadros": quadros, "fase": a.x * 0.37 + a.y * 0.11, "arte": arte, "k": _batidas.size() % 4})
 
 
 ## 4 quadros da fita (128 x 16 px): a borda colada na madeira é cheia; a franja para o mar é ruído (sem degrau).
@@ -906,6 +966,123 @@ func _terra_continua() -> void:
 
 
 ## r32 (D070, P29, arte r4): anel de espuma (1 m) deitado na água no pé de uma estaca ou pedra.
+const ORLA_SHADER := preload("res://scripts/local/orla.gdshader")
+var vida: Node3D
+var _orlas: Array = []
+
+
+## r37 (D075): a língua de água + espuma por cima de cada beira reta da areia (o lado da carreira, a vala do bote
+## e a beira do canal) e o anel de espuma no casco da coca.
+func _orlas_areia(py: float, cz: float, vala: Array) -> void:
+	# [a, b, direção para dentro da areia]
+	var linhas: Array = [
+		[Vector2(-2.0, -4.0), Vector2(-2.0, -7.2), Vector2(-1, 0)], [Vector2(2.0, -4.0), Vector2(2.0, -7.2), Vector2(1, 0)],
+		[Vector2(float(vala[0]), float(vala[1])), Vector2(float(vala[0]), float(vala[3])), Vector2(-1, 0)],
+		[Vector2(float(vala[2]), float(vala[1])), Vector2(float(vala[2]), float(vala[3])), Vector2(1, 0)],
+		[Vector2(-10.0, cz), Vector2(float(vala[0]), cz), Vector2(0, 1)],
+		[Vector2(float(vala[2]), cz), Vector2(30.0, cz), Vector2(0, 1)],
+	]
+	var k := 0
+	var todas: Array = []
+	if _arte("borda_areia_4m"):
+		# r38 (arte r6): a beira de areia da arte (deita 0,45 m no patamar e desce até a água, alcance ondulado)
+		# cobre as arestas retas; a língua de água do shader sai (as duas juntas brigavam)
+		_bordas_areia(linhas, py)
+		linhas = []
+	for l: Array in linhas:
+		todas.append([l[0], l[1], l[2], false])
+		todas.append([l[0], l[1], -(l[2] as Vector2), true])   # "pé": na baixa, a espuma bate no pé do barranco
+	for l: Array in todas:
+		var a: Vector2 = l[0]
+		var b: Vector2 = l[1]
+		var inw: Vector2 = l[2]
+		var pe := bool(l[3])
+		var comp := a.distance_to(b)
+		var larg := 1.1 if not pe else 0.9
+		var mi := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(comp, larg)
+		mi.mesh = pm
+		var m := ShaderMaterial.new()
+		m.shader = ORLA_SHADER
+		m.set_shader_parameter("comp", comp)
+		m.set_shader_parameter("larg", larg)
+		m.set_shader_parameter("semente", float(k) * 3.7)
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.name = "orla_areia"
+		var dx := Vector3(b.x - a.x, 0, b.y - a.y).normalized()
+		var dz := Vector3(inw.x, 0, inw.y)
+		var bs := Basis(dx, Vector3.UP, dz)
+		if bs.determinant() < 0.0:
+			bs = Basis(-dx, Vector3.UP, dz)
+		var mid := (a + b) * 0.5 + inw * larg * 0.5
+		s.add_child(mi)
+		mi.transform = Transform3D(bs, Vector3(mid.x, py + 0.008, mid.y))
+		if pe:
+			m.set_shader_parameter("cor_agua", Color(0.85, 0.95, 1.0, 0.18))
+			m.set_shader_parameter("cor_molhado", Color(0.85, 0.95, 1.0, 0.0))
+		_orlas.append({"no": mi, "mat": m, "pe": pe})
+		k += 1
+	if coca:
+		var bb := AABB()
+		var tem := false
+		for c: Node in coca.find_children("*", "MeshInstance3D", true, false):
+			var mc := c as MeshInstance3D
+			if mc.mesh == null:
+				continue
+			var ab: AABB = mc.global_transform * mc.get_aabb()
+			if ab.size.y > 6.0:
+				continue   # mastro
+			bb = ab if not tem else bb.merge(ab)
+			tem = true
+		if tem:
+			var mi2 := MeshInstance3D.new()
+			var pm2 := PlaneMesh.new()
+			var lx := bb.size.x * 1.25
+			var lz := bb.size.z * 1.25
+			pm2.size = Vector2(lx, lz)
+			mi2.mesh = pm2
+			var m2 := ShaderMaterial.new()
+			m2.shader = ORLA_SHADER
+			m2.set_shader_parameter("anel", true)
+			m2.set_shader_parameter("comp", lx)
+			m2.set_shader_parameter("larg", lz)
+			mi2.material_override = m2
+			mi2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi2.name = "espuma_casco"
+			s.add_child(mi2)
+			mi2.position = Vector3(bb.get_center().x, py, bb.get_center().z)
+			_orlas.append({"no": mi2, "mat": m2, "casco": true})
+
+
+## r38 (arte r6): peças de borda ao longo de cada beira [a, b, direção para dentro da areia]: pivô no meio do
+## comprimento, na aresta do patamar (y −1,0), +X para a água; 4 m, 2 m e a língua alternando, 15 cm de sobra.
+func _bordas_areia(linhas: Array, py: float) -> void:
+	var tipos := [["borda_areia_4m", 4.0], ["borda_areia_lingua", 1.6], ["borda_areia_4m", 4.0], ["borda_areia_2m", 2.0]]
+	var k := 0
+	for l: Array in linhas:
+		var a: Vector2 = l[0]
+		var b: Vector2 = l[1]
+		var agua: Vector2 = -(l[2] as Vector2)
+		var comp := a.distance_to(b)
+		var dir := (b - a).normalized()
+		var giro := atan2(-agua.y, agua.x)
+		var d := 0.0
+		while d < comp - 0.2:
+			var t: Array = tipos[k % tipos.size()]
+			var lg: float = minf(float(t[1]), comp - d + 0.15)
+			var c := a + dir * (d + lg * 0.5)
+			var n := _g(str(t[0]), Vector3(c.x, py, c.y))
+			if n:
+				n.rotation.y = giro
+				n.set_meta("sem_deco", true)   # é chão (a praia que desce para a água), não obstáculo
+				if lg < float(t[1]) - 0.01:
+					n.scale.z = lg / float(t[1])
+			d += lg - 0.15
+			k += 1
+
+
 func _anel(p: Vector3, fase: int) -> void:
 	if _anel_q.is_empty():
 		_anel_q = _carregar(["espuma_anel_0", "espuma_anel_1", "espuma_anel_2", "espuma_anel_3"])
@@ -943,6 +1120,11 @@ func _borda_pedras(py: float, cz: float) -> void:
 		[Vector2(-2.0, -4.0), Vector2(-2.0, -7.0), Vector2(-1, 0)], [Vector2(2.0, -4.0), Vector2(2.0, -7.0), Vector2(1, 0)],
 		[Vector2(-10.0, cz), Vector2(30.0, cz), Vector2(0, 1)],   # beira do canal: as pedras no patamar, de costas para o fundo
 	]
+	# r37b (auditoria: "a vala do bote continua uma faixa reta"): pedras na beira de areia dos 2 lados da vala,
+	# deitadas no patamar e mordendo a borda (quebram a linha reta até a peça de borda da arte chegar)
+	var vala: Array = (s.cen.get("mare", {}) as Dictionary).get("vala", [-0.6, -10.5, 0.6, -7.0])
+	linhas.append([Vector2(float(vala[0]), float(vala[3])), Vector2(float(vala[0]), float(vala[1])), Vector2(-0.5, 0)])
+	linhas.append([Vector2(float(vala[2]), float(vala[3])), Vector2(float(vala[2]), float(vala[1])), Vector2(0.5, 0)])
 	if tem_cais:
 		linhas.append([Vector2(2.6, -3.0), Vector2(18.0, -3.0), Vector2(0, -1)])
 	# r32b (N2, arte r5): o trio pedra_borda_g/m/p em grupos espaçados (vão 1,5–4 m), giro Y livre, escala 0,85–1,15,
@@ -1050,10 +1232,13 @@ func _praca_calcada() -> bool:
 		z += 2.0
 		fila += 1
 	mm.instance_count = pos.size()
+	var xfs: Array = []
 	for i in pos.size():
 		var t := Transform3D(Basis(Vector3.UP, PI if bool(pos[i][1]) else 0.0), pos[i][0]) * base
 		mm.set_instance_transform(i, t)
+		xfs.append(t)
 	var mmi := MultiMeshInstance3D.new()
+	mmi.set_meta("xfs", xfs)   # r37: o teste assentar lê daqui (no servidor de render vazio o MultiMesh não guarda)
 	mmi.multimesh = mm
 	mmi.name = "praca_calcada"
 	if fonte.get_surface_override_material_count() > 0 and fonte.get_surface_override_material(0):

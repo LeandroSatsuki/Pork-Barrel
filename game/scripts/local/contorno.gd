@@ -28,7 +28,7 @@ static func dupla() -> StandardMaterial3D:
 ## Borda escura fina, sempre (a ferramenta de guardar some na tábua clara).
 static func fina() -> StandardMaterial3D:
 	if _fina == null:
-		_fina = _casca(Color(0.07, 0.04, 0.09), 0.012)
+		_fina = _casca(Color(0.07, 0.04, 0.09), 0.006)   # r37: 6 mm (com 12 mm a borda comia a peça de 2,4 cm)
 	return _fina
 
 
@@ -56,7 +56,10 @@ static func cascas(raiz: Node, subir := 0.02) -> Array:
 			h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			h.visible = false
 			mi.add_child(h)
-			h.global_position = mi.global_position + Vector3(0, subir, 0)   # em prova rasa a casca sobe para não sumir no chão
+			# em prova rasa a casca dupla (mirada) sobe para não sumir no chão. r37 (auditoria D075, print 05): a fina
+			# (sempre ligada na ferramenta) fica no lugar: 5 cm acima, as costas dela cobriam o serrote inteiro e ele
+			# lia como uma silhueta preta chapada na tábua
+			h.global_position = mi.global_position + Vector3(0, subir if par[1] == d else 0.0, 0)
 			(par[1] as Array).append(h)
 	return [d, f]
 

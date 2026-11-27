@@ -21,6 +21,7 @@ var voando := 0.0          # janela da ajuda de mira depois de um arremesso
 var parado_t := 0.0
 var engolido := false
 var usado := false         # tapete já escondeu algo
+const ESP_MIN := 0.03          # r37 (teste assentar, fase "cai"): a colisão nunca é mais fina que 3 cm (a malha de 2 cm fica 5 mm acima do chão)
 var grudado := false       # r30 (CR-06): preso numa poça de grude (esfregar a poça ou arrancar)
 var poca: Node = null      # a Mancha da poça
 var _grude_base := Vector3.ZERO
@@ -66,7 +67,7 @@ func setup(dados: Dictionary, loc: Node, cor: Color, tp := "resto") -> void:
 			_mesh.mesh = m
 		"bolha":
 			var sh2 := SphereShape3D.new()
-			sh2.radius = tam.x * 0.5
+			sh2.radius = maxf(tam.x * 0.5, ESP_MIN * 0.5)
 			cs.shape = sh2
 			var m2 := SphereMesh.new()
 			m2.radius = tam.x * 0.5
@@ -84,11 +85,11 @@ func setup(dados: Dictionary, loc: Node, cor: Color, tp := "resto") -> void:
 			_mesh.mesh = mc
 		"modelo", "gosma":
 			var sh4 := BoxShape3D.new()
-			sh4.size = tam
+			sh4.size = tam.max(Vector3.ONE * ESP_MIN)   # r37: caco/escama fina atravessava parede no arremesso
 			cs.shape = sh4
 		_:
 			var sh3 := BoxShape3D.new()
-			sh3.size = tam
+			sh3.size = tam.max(Vector3.ONE * ESP_MIN)
 			cs.shape = sh3
 			var m3 := BoxMesh.new()
 			m3.size = tam
@@ -110,6 +111,12 @@ func setup(dados: Dictionary, loc: Node, cor: Color, tp := "resto") -> void:
 		_mesh.free()  # nó órfão: a arte r05 substitui a malha
 		_mesh = null
 		_mats = _visual_glb("res://assets/modelos/gosma_pedaco.glb", cor, tam)
+	elif forma == "bolha" and d.has("modelo"):
+		# r38 (D084): a bola de sinuca: esfera de colisão (rola) com a peça da arte por cima
+		_mesh.free()
+		_mesh = null
+		_mats = _visual_glb(str(d["modelo"]), Color(0.35, 0.35, 0.35), tam)
+		angular_damp = 0.4
 	elif forma == "modelo":
 		# r9: objeto de guardar da Noct (pivô no centro da base; a caixa de colisão tem o tamanho real)
 		_mesh.free()
@@ -128,6 +135,22 @@ func setup(dados: Dictionary, loc: Node, cor: Color, tp := "resto") -> void:
 	elif tam.x > 0.6:
 		mass = 2.0
 	angular_damp = 1.0
+	if forma == "bolha" and d.has("modelo"):
+		linear_damp = 1.2   # r38 (D084): a bola rola, mas para em ~1 m (no pano de sinuca, não atravessa o salão)
+		angular_damp = 2.0
+		# r38z: a bola tem 5,7 cm; a mira ganha uma esfera de 13 cm (só a mira enxerga áreas), senão o clique passava ao lado
+		var pick := Area3D.new()
+		pick.name = "mira_bola"
+		pick.collision_layer = 4
+		pick.collision_mask = 0
+		pick.monitoring = false
+		pick.set_meta("prova", self)
+		var pcs := CollisionShape3D.new()
+		var psh := SphereShape3D.new()
+		psh.radius = 0.13
+		pcs.shape = psh
+		pick.add_child(pcs)
+		add_child(pick)
 	set_meta("prova", self)
 	if tipo == "artefato":
 		body_entered.connect(_bateu)
@@ -179,7 +202,9 @@ func _process(delta: float) -> void:
 		_contorno_ant = ct
 		if _cascas.is_empty():
 			# r31: prova rasa (até 8 cm) sobe a casca inteira (a borda clara de 4,5 cm ficava enterrada no chão)
-			_cascas = Contorno.cascas(self, 0.05 if float((d["tam"] as Vector3).y) < 0.08 else 0.02)
+			# r37b (auditoria D075, print 05): subir 5 cm punha o fundo da casca escura ACIMA do serrote de 2,4 cm e ele
+			# virava uma silhueta preta. Sobe 1,5 cm (menos que os 2,2 cm da borda escura): a peça continua na frente
+			_cascas = Contorno.cascas(self, 0.015 if float((d["tam"] as Vector3).y) < 0.08 else 0.02)
 		Contorno.mostrar(_cascas, _destaque, tipo == "guardar" and classe == "ferramenta")
 	var e := 0.25
 	if _destaque or _brilho or segurado:

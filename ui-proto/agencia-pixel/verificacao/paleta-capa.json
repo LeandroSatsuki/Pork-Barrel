@@ -1,0 +1,210 @@
+{
+  "width": 480,
+  "height": 270,
+  "filter": "nearest",
+  "dither": false,
+  "job": "exec-d873418e-0ea5-4827-9250-a5d516d9dbd8",
+  "colors": [
+    {
+      "rgb": "0e102b",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "0b0c1f",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "13162e",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "171b36",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "201f3a",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "2c2640",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "363243",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "49465c",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "1e1b23",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "25212a",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "39202b",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "332e35",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "413a40",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "503638",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "64463f",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "7a5c4b",
+      "from": "game/assets/modelos/kit/parede_2x3_0.png"
+    },
+    {
+      "rgb": "5c3438",
+      "from": "game/assets/modelos/provas/mesa_ok_0.png"
+    },
+    {
+      "rgb": "78483c",
+      "from": "game/assets/modelos/provas/mesa_ok_0.png"
+    },
+    {
+      "rgb": "946446",
+      "from": "game/assets/modelos/provas/mesa_ok_0.png"
+    },
+    {
+      "rgb": "492a32",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "743a40",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "98514f",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "b56658",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "917162",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "b9957b",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "d7b697",
+      "from": "ui-proto/menu-principal-r2/arte/barao-pixel.png"
+    },
+    {
+      "rgb": "c09270",
+      "from": "game/assets/modelos/provas/mesa_ok_0.png"
+    },
+    {
+      "rgb": "554f54",
+      "from": "game/assets/modelos/porto/piso_tabua_2x2_0.png"
+    },
+    {
+      "rgb": "7c736e",
+      "from": "game/assets/modelos/porto/piso_tabua_2x2_0.png"
+    },
+    {
+      "rgb": "8d7a5f",
+      "from": "game/assets/modelos/porto/piso_tabua_2x2_0.png"
+    },
+    {
+      "rgb": "a69172",
+      "from": "game/assets/modelos/porto/piso_tabua_2x2_0.png"
+    },
+    {
+      "rgb": "b8a384",
+      "from": "game/assets/modelos/porto/piso_tabua_2x2_0.png"
+    },
+    {
+      "rgb": "e4b288",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "f2c696",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "bc8060",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "8f6761",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "c77e50",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "ffda93",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "635564",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "4d4b5d",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "443950",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "59464b",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "66545f",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "574152",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "ab6454",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "c38667",
+      "from": "ui-proto/menu-principal-r2/arte/forja-godot.png"
+    },
+    {
+      "rgb": "cca484",
+      "from": "meio-tom entre as âncoras nativas d7b697 e c09270"
+    },
+    {
+      "rgb": "c8ad8e",
+      "from": "meio-tom entre as âncoras nativas b8a384 e d7b697"
+    }
+  ],
+  "jobBase": "exec-980d1039-345d-4ce7-aeca-0ca71aaf09e5",
+  "fresta": {
+    "x": 320,
+    "base_termina_y": 156,
+    "papel_inicio_y": 157,
+    "papel_fim_y": 164,
+    "sombra_inicio_y": 165,
+    "altura_px": 8
+  }
+}

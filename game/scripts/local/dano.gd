@@ -105,7 +105,24 @@ func setup(dados: Dictionary, loc: Node, cor: Color) -> void:
 		_modelo(str(d["modelo"]), tam)
 	else:
 		_criar_pregos(int(d.get("pregos", 3)), str(d.get("face", "topo")), tam)
+	_esconder_pregos()
 	_aplicar(0.0)
+
+
+## r37 (D075): "remova os pregos dos objetos para consertar". O anel continua: cada prego vira só um ponto
+## (nó invisível) onde o anel fecha; a malha do prego (nossa e a da arte, prego_N e prego_N_c) não aparece.
+func _esconder_pregos() -> void:
+	for pr: Dictionary in _pregos:
+		var no := pr["no"] as Node3D
+		if no is MeshInstance3D:
+			(no as MeshInstance3D).mesh = null
+		for mi: Node in no.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).visible = false
+	for n: Node in find_children("prego_*", "Node3D", true, false):
+		for mi2: Node in n.find_children("*", "MeshInstance3D", true, false):
+			(mi2 as MeshInstance3D).visible = false
+		if n is MeshInstance3D:
+			(n as MeshInstance3D).visible = false
 
 
 ## r10 (lote 1 da Noct): a peça vira o GLB (pivô no centro da base; goteira: no topo) e os pregos saem
@@ -122,6 +139,17 @@ func _modelo(cam: String, tam: Vector3) -> void:
 	# r32 (arte r4 do Porto): um GLB com os 2 estados como nós irmãos (estado_estragado / estado_consertado).
 	# O estrago já está desenhado: a peça não entorta nem amassa; consertada, troca de estado (sem *_ok.glb)
 	_estados = inst if inst.find_child("estado_estragado", true, false) != null else null
+	if bool(d.get("vao", false)):
+		# r39: no vão de verdade o batente e a padieira são os da parede da arte (o da peça brigava com eles)
+		for nm_b: String in ["batente_0", "batente_1", "padieira", "fundo"]:
+			var nb := inst.find_child(nm_b, true, false) as Node3D
+			if nb:
+				nb.visible = false
+	# r37 (D075, "porta com z-fighting dentro da moldura"): a folha despencada da portinhola gira 13° no plano da
+	# moldura e atravessava o batente; vai 6 cm para a frente, solta da moldura
+	var ge := inst.find_child("giro_est", true, false) as Node3D
+	if ge:
+		ge.position.z += 0.9
 	if _estados:
 		_mostrar_estado(false)
 		_torto = Vector3.ZERO
@@ -195,6 +223,11 @@ func _trocar_por_ok() -> void:
 		if local != null and local.has_method("puf_em"):
 			local.puf_em(global_position)
 		Jogo.log_lab("LAB consertado %s -> estado_consertado" % str(d.get("modelo", "")).get_file())
+		if em_vao() and local != null and "portas_vao" in local:
+			vento = true   # r39 (CR-10): consertada no vão, ela entra no sorteio do vento
+			nome_porta = str(d.get("nome", "porta"))
+			t_vento = float(local.get("t_local")) + randf_range(25.0, 40.0)
+			(local.get("portas_vao") as Array).append(self)
 		return
 	var cam := str(d.get("modelo", ""))
 	if cam == "" or not cam.ends_with(".glb"):
@@ -418,6 +451,61 @@ func pre_pregar() -> void:
 
 func n_pregos() -> int:
 	return _pregos.size()
+
+
+## r37 (D076): consertada, a porta da arte (nó giro_con, dobradiça à esquerda) abre e fecha no clique.
+var _porta_aberta := false
+var _porta_tw: Tween
+
+
+func porta_operavel() -> bool:
+	return fechada and _estados != null and _estados.find_child("giro_con", true, false) != null
+
+
+## r39 (D082 item 4, CR-10): a porta quebrada num vão de verdade (a Mansão: cozinha → serviço). Quebrada, ela
+## fica fechada no vão e tranca a passagem; consertada, abre e fecha no clique (a colisão sai com ela aberta) e
+## entra na lista do vento (local.portas_vao).
+var vento := false
+var aberta := false
+var nome_porta := ""
+var t_passou := -99.0
+var t_vento := 0.0
+
+
+func em_vao() -> bool:
+	return bool(d.get("vao", false))
+
+
+func centro() -> Vector3:
+	return global_position
+
+
+func vento_fecha() -> void:
+	if not aberta:
+		return
+	Som.tocar("pegar", 0.35, -12.0)
+	get_tree().create_timer(0.6).timeout.connect(func() -> void:
+		if aberta:
+			alternar_porta()
+			Som.tocar("martelo", 0.55, -4.0)
+			if local != null and local.has_method("puf_em"):
+				local.puf_em(global_position + Vector3(0, -0.75, 0)))
+
+
+func alternar_porta() -> void:
+	var g := _estados.find_child("giro_con", true, false) as Node3D if _estados else null
+	if g == null:
+		return
+	_porta_aberta = not _porta_aberta
+	aberta = _porta_aberta
+	if em_vao():
+		collision_layer = 0 if aberta else 1   # aberta, a passagem fica livre (a folha vai rente à parede)
+	if _porta_tw and _porta_tw.is_valid():
+		_porta_tw.kill()
+	_porta_tw = create_tween()
+	_porta_tw.tween_property(g, "rotation_degrees:y", -100.0 if _porta_aberta else 0.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	Som.tocar("pegar", 0.6 if _porta_aberta else 0.5, -8.0)
+	Jogo.log_lab("LAB porta %s %s" % [str(d.get("nome", "")), "abriu" if _porta_aberta else "fechou"])
 
 
 func sumir() -> void:

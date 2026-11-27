@@ -1,12 +1,14 @@
 extends Control
 ## Tela 5 — Cláusula: escolher 1 de 3 cartas sorteadas de 6 (GDD §6). Vale até o fim da semana.
 
+const Mesa := preload("res://scripts/telas/mesa_ui.gd")
 var opcoes: Array = []
+var escolhida := false
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	UI.tela_base(self, Color(0.12, 0.10, 0.14))
+	UI.tela_base(self, UI.cor("fundo"))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([Jogo.run_seed, Jogo.semana, Jogo.dia, "clausula"])
 	var livres: Array = Jogo.CLAUSULAS.filter(func(x: String) -> bool: return not Jogo.clausulas.has(x))
@@ -17,49 +19,27 @@ func _ready() -> void:
 		var k: String = livres[rng.randi_range(0, livres.size() - 1)]
 		if not opcoes.has(k):
 			opcoes.append(k)
-	var r := Jogo.resultado
-	var topo := UI.label(Txt.t("escolha_clausula"), 16, UI.PAPEL, HORIZONTAL_ALIGNMENT_CENTER)
-	topo.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	topo.offset_top = 20
-	add_child(topo)
-	if not r.is_empty():
-		var sub := UI.label("%s +%d" % [Txt.t("comissao", [Jogo.comissao_pct()]), r["comissao"]], 12, UI.OURO, HORIZONTAL_ALIGNMENT_CENTER)
-		sub.set_anchors_preset(Control.PRESET_TOP_WIDE)
-		sub.offset_top = 44
-		add_child(sub)
-	var cc := UI.centro(self)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
-	cc.add_child(h)
+	var palco := UI.palco(self)
+	Mesa.cabecalho(palco, Txt.t("escolha_clausula"), Txt.t("semana", Jogo.semana))
+	var largura := int((612 - (opcoes.size()-1)*8)/float(opcoes.size()))
 	for k in opcoes.size():
 		var id: String = opcoes[k]
-		var carta := Button.new()
-		carta.custom_minimum_size = Vector2(150 if opcoes.size() <= 3 else 138, 170)
-		carta.add_theme_stylebox_override("normal", UI.caixa(UI.PAPEL, UI.TINTA, 4))
-		carta.add_theme_stylebox_override("hover", UI.caixa(UI.PAPEL.lightened(0.15), UI.OURO, 4))
-		carta.add_theme_stylebox_override("focus", UI.caixa(UI.PAPEL.lightened(0.15), UI.OURO, 4))
-		carta.add_theme_stylebox_override("pressed", UI.caixa(UI.OURO, UI.TINTA, 4))
-		carta.pressed.connect(_escolher.bind(k))
-		var v := VBoxContainer.new()
-		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		v.offset_left = 8
-		v.offset_right = -8
-		v.offset_top = 10
-		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		carta.add_child(v)
-		v.add_child(UI.label("%d" % (k + 1), 10, UI.TINTA.lightened(0.4), HORIZONTAL_ALIGNMENT_CENTER))
-		var n := UI.label(Txt.t("c_" + id), 15, UI.TINTA, HORIZONTAL_ALIGNMENT_CENTER)
-		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(n)
-		var d := UI.label(Txt.t("c_" + id + "_d"), 11, UI.TINTA.lightened(0.2), HORIZONTAL_ALIGNMENT_CENTER)
-		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(d)
-		h.add_child(carta)
+		var papel := Mesa.folha(palco, Rect2(14 + k * (largura + 8), 63, largura, 234))
+		Mesa.texto(papel, "%02d" % (k + 1), Rect2(10, 7, largura - 20, 21), 8, UI.cor("tinta_fraca"))
+		Mesa.texto(papel, Txt.t("c_"+id), Rect2(10, 34, largura - 20, 54), 16, UI.cor("tinta"), true)
+		Mesa.bloco(papel, Rect2(10, 96, largura - 20, 1), UI.cor("tinta"))
+		Mesa.texto(papel, Txt.t("c_"+id+"_d"), Rect2(10, 102, largura - 20, 78), 8, UI.cor("tinta"), true)
+		var b := Mesa.botao(papel, Txt.t("nav_aplicar"), Rect2(8, 193, largura - 16, 31), _escolher.bind(k))
 		if k == 0:
-			carta.grab_focus()
+			b.grab_focus()
+	if not Jogo.resultado.is_empty():
+		Mesa.texto(palco, Txt.t("comissao", [Jogo.comissao_pct()]) + "   +"+str(Jogo.resultado.get("comissao", 0)), Rect2(16, 311, 610, 30), 8, UI.cor("papel"))
 
 
 func _escolher(k: int) -> void:
+	if escolhida:
+		return
+	escolhida = true
 	Som.tocar("selo")
 	Jogo.escolher_clausula(opcoes[k])
 

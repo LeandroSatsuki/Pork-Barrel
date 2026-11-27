@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10191e">
+<title>Pork Barrel</title>
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="paineis.css">
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Pork Barrel">
+  <canvas class="backdrop" id="world" aria-hidden="true"></canvas>
+  <section class="front" id="front">
+    <h1><img src="arte/titulo-pixel.png" width="292" height="61" alt="Pork Barrel"></h1>
+    <nav id="commands" aria-label="Menu principal">
+      <button id="play" type="button" class="choice" data-selected><i aria-hidden="true"></i><span>Jogar</span></button>
+      <button id="settings" type="button" class="choice"><i aria-hidden="true"></i><span>Configurações</span></button>
+      <button id="credits" type="button" class="choice"><i aria-hidden="true"></i><span>Créditos</span></button>
+    </nav>
+  </section>
+  <footer class="keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> <b id="chooseHint">Selecionar</b></span><span><kbd>↵</kbd> <b id="acceptHint">Confirmar</b></span></footer>
+</main>
+<dialog id="panel"></dialog>
+<dialog id="transition" aria-labelledby="endLabel">
+  <div class="end-wrap"><img src="arte/forja-em-primeira-pessoa.png" alt="" width="640" height="360"><div><p id="endLabel">Forja · Captura do jogo</p><button id="return" type="button">Voltar ao menu</button></div></div>
+</dialog>
+<script src="cenario.js"></script><script src="menu.js"></script><script src="paineis.js"></script>
+</body>
+</html>

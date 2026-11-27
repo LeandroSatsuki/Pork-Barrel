@@ -51,6 +51,9 @@ const TETO_LAB_EMISSAO := 0.08   # r36: o teto do laboratório visto de baixo (s
 var _estante_selo_col: StaticBody3D
 var calha_boca := Vector3.INF  # r20: boca da calha (terraço, só desce; barra quem carrega o artefato)
 var calha_saida := Vector3.INF
+var disco: Node3D = null        # r38 (D087, torre-r4): o disco mágico que desce com o jogador (no lugar da calha)
+var disco_anel: MeshInstance3D = null
+var portas_vao: Array = []     # r39 (CR-10, D082 item 3): PortaVao montadas pela sala (porta da frente da Mansão...)
 var canteiros: Array = []      # r20: [{ang (graus do meio), passagem: Vector3, sebe: StaticBody3D, sebe_vis: Node3D, folhas: Node3D, flores: Array, sino: AudioStreamPlayer3D}]
 var ponteiro: MeshInstance3D          # r18: o canal tem barreira só para o jogador (camada 16)
 var _porta_dx := 0.0
@@ -130,6 +133,11 @@ func montar(cenario: Dictionary = {}) -> void:
 	_carroca()
 	_janelas()
 	_fundo()
+	if str(cen.get("id", "")) == "moinho":
+		_moinho_r38()
+	for tv: Dictionary in cen.get("travas", []):
+		_trava(tv)   # r38 (CR-11, D081): a porta que não abre neste tamanho
+		Jogo.log_lab("LAB trava %s-%s %s em %s" % [tv["a"], tv["b"], tv["tipo"], tv["pos"]])
 	if arte_guardar():
 		_estante_arte(eo)
 		_painel_arte(po)
@@ -177,7 +185,7 @@ static func arte_guardar() -> bool:
 ## Quantos lugares a classe tem (estante e painel da Noct: 10 livros, 3 panelas, 6 potes, 6 ferramentas).
 static func n_lugares(cl: String) -> int:
 	if arte_guardar():
-		return {"livro": 10, "panela": 3, "pote": 6, "ferramenta": 6, "prata": 4, "bengala": 3, "pasta": 4}.get(cl, 0)
+		return {"livro": 10, "panela": 3, "pote": 6, "ferramenta": 6, "prata": 4, "bengala": 3, "pasta": 4, "bola": 7}.get(cl, 0)
 	return (SLOTS.get(cl, []) as Array).size()
 
 
@@ -212,8 +220,52 @@ func _painel_arte(po: Vector3) -> void:
 	p.name = "painel_guardar"   # r24: o armário de ferramentas quebrado da Forja o substitui
 	add_child(p)
 	p.position = Vector3(1.85, 0.9, -3.0) + po
+	if not Jogo.lab.has("painel-sem-encostar"):
+		_encostar_na_parede(p)   # r37 (D075): no Porto ficava 14 cm dentro da parede da arte
 	_ler_lugares(p, ["ferramenta"])
 	caixa_colisao(Vector3(1.3, 0.8, 0.05), p.global_transform * Vector3(0, 0.4, 0.025))
+
+
+## r37 (D075): leva o fundo de uma peça de parede (frente +Z local, fundo em z 0) até a face da parede que está
+## atrás ou na frente dele, 5 mm para fora. A face é a de triângulo grande virado para +Z mais à frente,
+## medida em 6 raios na área da peça (x ±0,5, y 0,1–0,7). Devolve o quanto andou (m).
+func _encostar_na_parede(p: Node3D) -> float:
+	var inv := p.global_transform.affine_inverse()
+	var raios: Array = []
+	for rx: float in [-0.62, -0.3, 0.0, 0.3, 0.62]:
+		for ry: float in [0.15, 0.6]:
+			raios.append(Vector2(rx, ry))
+	var hits: Array = []
+	var zona := AABB(Vector3(-0.7, 0.0, -0.45), Vector3(1.4, 0.8, 0.9))
+	for c: Node in find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.mesh == null or p.is_ancestor_of(mi) or not mi.is_visible_in_tree():
+			continue
+		var xf := inv * mi.global_transform
+		if not (xf * mi.get_aabb()).intersects(zona):
+			continue
+		var f: PackedVector3Array = mi.mesh.get_faces()
+		for t in range(0, f.size(), 3):
+			var a := xf * f[t]
+			var b := xf * f[t + 1]
+			var d := xf * f[t + 2]
+			var cr := (b - a).cross(d - a)
+			if cr.length() * 0.5 < 0.05:
+				continue   # peça pequena (suporte de vela, prego): não é a parede
+			var nrm := cr.normalized()
+			if absf(nrm.z) < 0.7:
+				continue
+			for rp: Vector2 in raios:
+				var h: Variant = Geometry3D.segment_intersects_triangle(Vector3(rp.x, rp.y, -0.45), Vector3(rp.x, rp.y, 0.45), a, b, d)
+				if h != null:
+					hits.append((h as Vector3).z)
+	if hits.is_empty():
+		return 0.0
+	hits.sort()
+	var zf: float = hits[hits.size() - 1]   # a face mais à frente (a da parede que o jogador vê)
+	var dz := zf + 0.005
+	p.global_position += p.global_basis.z.normalized() * dz
+	return dz
 
 
 func _ler_lugares(raiz: Node3D, classes: Array) -> void:
@@ -484,7 +536,9 @@ func _rodape(parede: Node3D, porta := false) -> void:
 		var largura: float = float(t[1]) - x0
 		var r := _peca("rodape_2m", Vector3(x0, 0, 0.2875), 0, parede)
 		r.scale.x = largura / 2.0
-		var s := _peca("piso_sujeira_borda", Vector3(x0, 0, 0.3475), 0, parede)
+		# r38 (z-fighting): nas quinas as faixas de duas paredes se cruzam no mesmo plano; cada orientação 0,8 mm acima
+		var giro_k := int(round(fposmod(parede.rotation_degrees.y, 360.0) / 90.0)) % 4
+		var s := _peca("piso_sujeira_borda", Vector3(x0, 0.0008 * giro_k, 0.3475), 0, parede)
 		s.scale.x = largura / 2.0
 		_sem_sombra(s)
 
@@ -512,7 +566,10 @@ func _sala_kit() -> void:
 			# r8 (M/G): passagem para o depósito (vão em z 1,525–2,5), sem folha de porta
 			_rodape(_peca("parede_porta_2x3", Vector3(3.3, 0, z0), -90), true)
 			continue
-		_kit_parede((_peca(["parede_2x3_c", "parede_2x3", "parede_2x3_b"][int(z0 + 3.0) / 2], Vector3(3.3, 0, z0), -90)))
+		var pl2 := _peca(["parede_2x3_c", "parede_2x3", "parede_2x3_b"][int(z0 + 3.0) / 2], Vector3(3.3, 0, z0), -90)
+		_rodape(pl2)
+		if not _tem_deposito:
+			_casca(pl2)   # r38 (z-fighting): com o depósito, a face leste é parede de dentro dele (a casca de fora brigava com ela)
 	for x0 in [3.0, 1.0, -1.0]:
 		if x0 == 1.0 + _porta_dx:
 			var pp := _peca("parede_porta_2x3", Vector3(x0, 0, 3.3), 180)
@@ -692,6 +749,162 @@ func _exterior() -> void:
 
 
 ## Carroça no lugar do tamanho (fora da porta no P/M, no quintal no G). PLACEHOLDER: carroca (arte por nome).
+## r38 (CR-11, D080/D081): a trava de uma porta fechada neste tamanho. Sólida (colisão de 2,4 m na frente do
+## vão), lida de longe, sem verbo. "carrinho": a carroça está estacionada na porta (cen.carroca) e a parede fica
+## atrás dela, do lado travado, para quem subir na carroça não passar. A arte entra por nome em
+## modelos/travas/<tipo>.glb (pivô no centro do vão, no chão; frente +Z para o lado aberto); sem ela, um greybox.
+func _trava(tv: Dictionary) -> void:
+	var pos: Vector2 = tv["pos"]
+	var nrm: Vector2 = (tv["normal"] as Vector2).normalized()
+	var tipo := str(tv["tipo"])
+	var larg := float(tv.get("largura", 1.2))
+	var y0 := float(tv.get("y", 0.0))
+	# o lado aberto: o da sala que não está travada
+	var sa: Dictionary = cen["salas"].get(str(tv["a"]), {})
+	var lado := 1.0
+	var ca: Vector2 = (sa["rect"] as Rect2).get_center() if not sa.is_empty() else pos
+	if bool(sa.get("travada", false)):
+		lado = -1.0
+	var aberto := (ca - pos).normalized() * lado
+	if tv.get("aberto", Vector2.INF) != Vector2.INF:
+		aberto = ((tv["aberto"] as Vector2) - pos).normalized()
+	if aberto.dot(nrm) < 0.0:
+		nrm = -nrm
+	# nrm agora aponta para o lado aberto
+	var ang := atan2(nrm.x, nrm.y)   # giro Y que leva +Z para o lado aberto
+	var base := Vector3(pos.x, y0, pos.y)
+	var raiz := Node3D.new()
+	raiz.name = "trava_" + tipo
+	add_child(raiz)
+	raiz.position = base
+	raiz.rotation.y = ang
+	var cam := DIR_MODELOS + "travas/" + tipo + ".glb"
+	var arte := bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(cam)
+	# r38 (arte do passeio): as peças de isolamento que já chegaram, por tipo: [glb, posição local, giro Y local]
+	var pecas_t: Dictionary = {
+		"tabuas": [["isolamento/tabuas_porta_1m", Vector3(0, 0, 0.0), 0.0], ["isolamento/cavalete_forja", Vector3(0, 0, 0.6), 0.0]],
+		"fita": [["mansao/isolamento_reforma", Vector3(0, 0, 0.3), 0.0]],
+		# r38b (auditoria r38): à altura da cintura, num vão largo, quem joga tenta pular: duas camadas até ~1,8 m
+		"sacos": [["moinho/props/barreira_sacos", Vector3(0, 0, 0.2), 0.0], ["moinho/props/barreira_sacos", Vector3(0.05, 0.86, 0.22), 7.0]],
+		# r38b (arte, adendo 2): grade com selo (1,3 × 2,0 m, selo em +Z para quem joga) e cordão com boia (1,6 × 1,05 m)
+		"grade": [["torre/barreira_grade_selo", Vector3(0, 0, 0), 0.0]],
+		"cordao": [["porto/barreira_cordao", Vector3(0, 0, 0.1), 0.0]],
+	}
+	if tipo == "carrinho":
+		var atras := raiz.global_transform * Vector3(0, 1.2, -2.0)
+		caixa_colisao(Vector3(maxf(larg + 1.0, 2.4), 2.4, 0.2), atras, rad_to_deg(ang))
+		return
+	caixa_colisao(Vector3(larg + 0.1, 2.4, 0.2), raiz.global_transform * Vector3(0, 1.2, -0.05), rad_to_deg(ang))
+	if arte:
+		raiz.add_child(_glb(cam))
+		return
+	if bool(Feel.FEEL.get("arte_noct", false)) and pecas_t.has(tipo):
+		var achou := false
+		for pt: Array in pecas_t[tipo]:
+			var cp := DIR_MODELOS + str(pt[0]) + ".glb"
+			if ResourceLoader.exists(cp):
+				var pn := _glb(cp)
+				raiz.add_child(pn)
+				pn.position = pt[1]
+				pn.rotation_degrees.y = float(pt[2])
+				var giro_a := float(tv.get("arte_giro", 0.0))
+				if giro_a != 0.0:
+					# r38b (auditoria r38): a peça vai para o outro lado do vão e vira de frente para ele
+					# (o cavalete do pé da escada da Mansão olhava para a lareira e parecia interditar o fogo)
+					pn.position = pn.position.rotated(Vector3.UP, deg_to_rad(giro_a))
+					pn.rotation_degrees.y += giro_a
+				achou = true
+		if achou:
+			if tipo == "grade":
+				# r38b (auditoria r38): no escuro do terraço a grade mal se via: uma luz fria baixa na frente dela
+				var lga := OmniLight3D.new()
+				lga.light_color = Color(0.7, 0.78, 1.0)
+				lga.light_energy = 0.6
+				lga.omni_range = 2.6
+				raiz.add_child(lga)
+				lga.position = Vector3(0, 1.9, 0.6)
+			return
+	var cor_madeira := Color(0.42, 0.29, 0.18)
+	match tipo:
+		"tabuas":   # Forja: tábuas pregadas atravessando o vão e um cavalete na frente
+			for k in 3:
+				var tb := _caixa_no(raiz, Vector3(larg + 0.2, 0.16, 0.04), Vector3(0, 0.5 + 0.6 * k, 0.05), cor_madeira.darkened(0.1 * k))
+				tb.rotation_degrees.z = [11.0, -8.0, 6.0][k]
+			_cavalete(raiz, Vector3(0, 0, 0.55), cor_madeira)
+		"sacos":    # Moinho: sacos de grão empilhados no vão (3-2-1)
+			var cs := Color(0.78, 0.7, 0.52)
+			for fila in 3:
+				var n := 3 - fila
+				for k in n:
+					var x := (float(k) - (n - 1) * 0.5) * 0.42
+					var sc := _caixa_no(raiz, Vector3(0.46, 0.32, 0.36), Vector3(x, 0.17 + 0.3 * fila, 0.12), cs.darkened(0.06 * ((k + fila) % 2)))
+					sc.rotation_degrees.y = [6.0, -9.0, 3.0][(k + fila) % 3]
+		"grade":    # Torre: grade de ferro com selo violeta
+			var fe := Color(0.18, 0.19, 0.24)
+			var nb := int(larg / 0.15)
+			for k in nb + 1:
+				_caixa_no(raiz, Vector3(0.03, 2.2, 0.03), Vector3(-larg * 0.5 + k * larg / nb, 1.1, 0.0), fe)
+			for yb: float in [0.15, 1.1, 2.05]:
+				_caixa_no(raiz, Vector3(larg, 0.05, 0.04), Vector3(0, yb, 0.0), fe)
+			# r38b (auditoria r38): no escuro do terraço a grade mal se via e o selo violeta lia como um quadradinho
+			# magenta: selo de lacre vermelho-escuro e uma luz fria baixa na grade
+			var selo := _caixa_no(raiz, Vector3(0.22, 0.22, 0.05), Vector3(0, 1.1, 0.04), Color(0.45, 0.1, 0.08))
+			for mi_g: Node in raiz.find_children("*", "MeshInstance3D", true, false):
+				var mg := (mi_g as MeshInstance3D).material_override as StandardMaterial3D
+				if mg:
+					mg.emission_enabled = true
+					mg.emission = Color(0.45, 0.5, 0.65)
+					mg.emission_energy_multiplier = 0.25
+			var lg := OmniLight3D.new()
+			lg.light_color = Color(0.7, 0.78, 1.0)
+			lg.light_energy = 0.6
+			lg.omni_range = 2.6
+			lg.shadow_enabled = false
+			raiz.add_child(lg)
+			lg.position = Vector3(0, 1.9, 0.6)
+			var ms := selo.material_override as StandardMaterial3D
+			ms.emission_enabled = true
+			ms.emission = Color(0.6, 0.12, 0.06)
+			ms.emission_energy_multiplier = 0.3
+		"cordao":   # Porto: dois postes, cordão com boia e a placa
+			for sx: float in [-larg * 0.5, larg * 0.5]:
+				_caixa_no(raiz, Vector3(0.1, 1.0, 0.1), Vector3(sx, 0.5, 0.2), Color(0.3, 0.25, 0.2))
+			_caixa_no(raiz, Vector3(larg, 0.04, 0.04), Vector3(0, 0.9, 0.2), Color(0.85, 0.78, 0.6))
+			_caixa_no(raiz, Vector3(larg, 0.04, 0.04), Vector3(0, 0.55, 0.2), Color(0.85, 0.78, 0.6))
+			_caixa_no(raiz, Vector3(0.28, 0.28, 0.12), Vector3(0, 0.72, 0.22), Color(0.9, 0.2, 0.15))
+			_caixa_no(raiz, Vector3(0.6, 0.35, 0.03), Vector3(0, 1.25, 0.2), Color(0.9, 0.85, 0.7))
+		"fita":     # Mansão: fita em X e cavalete "em reforma"
+			var fi := Color(0.95, 0.8, 0.15)
+			for sgn: float in [1.0, -1.0]:
+				var f := _caixa_no(raiz, Vector3(sqrt(larg * larg + 1.8 * 1.8), 0.08, 0.01), Vector3(0, 1.1, 0.04), fi)
+				f.rotation.z = sgn * atan2(1.8, larg)
+			_cavalete(raiz, Vector3(0, 0, 0.6), Color(0.85, 0.85, 0.82))
+		_:
+			_caixa_no(raiz, Vector3(larg, 2.2, 0.08), Vector3(0, 1.1, 0), cor_madeira)
+
+
+func _caixa_no(pai: Node3D, tam: Vector3, pos: Vector3, cor: Color) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = tam
+	mi.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = cor
+	m.roughness = 1.0
+	mi.material_override = m
+	pai.add_child(mi)
+	mi.position = pos
+	return mi
+
+
+func _cavalete(pai: Node3D, pos: Vector3, cor: Color) -> void:
+	_caixa_no(pai, Vector3(1.1, 0.08, 0.1), pos + Vector3(0, 0.9, 0), cor)
+	for sx: float in [-0.45, 0.45]:
+		for sz: float in [-0.18, 0.18]:
+			var p := _caixa_no(pai, Vector3(0.06, 0.95, 0.06), pos + Vector3(sx, 0.45, sz), cor.darkened(0.15))
+			p.rotation_degrees.x = 10.0 if sz > 0.0 else -10.0
+
+
 func _carroca() -> void:
 	var arte := _arte("carroca")
 	if arte != null:
@@ -1118,7 +1331,7 @@ func _casa_da_roda() -> void:
 	if alta:
 		for cx: float in [-3.0, 3.0]:
 			for cz: float in [z0, z1]:
-				var c := _glb(DIR_MODELOS + "moinho/r2/coluna_alta.glb")
+				var c := _glb(DIR_MODELOS + "moinho/r2/coluna_alta.glb")   # (r38: esteios por fora logo abaixo)
 				add_child(c)
 				c.position = Vector3(cx - 0.0375 if cx < 0.0 else cx - 0.3125, 0, cz - 0.0375 if cz < 0.0 else cz - 0.3125)
 	var teto_y := 4.2 if alta else 6.0
@@ -1244,7 +1457,8 @@ func _lote2_torre() -> void:
 	var cor := Color("#ffb83a")
 	var k := 0
 	for th: float in ([] if Jogo.lab.has("sem-velas") else [30.0, 150.0, 210.0, 270.0, 330.0]):
-		var p := _pol(4.42, th, 1.5)
+		# r37 (D075): a de θ 270 subia por dentro do quadro de ferramentas (que vai de 0,9 a 1,7 m): sobe para 2,0 m
+		var p := _pol(4.42, th, 2.0 if th == 270.0 else 1.5)
 		var v := _glb(DIR_TORRE + "vela_parede.glb")
 		add_child(v)
 		v.position = p
@@ -2172,7 +2386,9 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 	for nome_l: String in ["laje_galeria", "laje_laboratorio"]:
 		if _tem_peca(nome_l):
 			_peca_torre(nome_l, Vector3.ZERO, 0.0)   # r23: as lajes vêm no lugar (coordenadas do mundo)
-	if g and _tem_peca("laje_terraco"):
+	if g and _tem_peca("laje_terraco_vao"):
+		_peca_torre("laje_terraco_vao", Vector3.ZERO, 0.0)   # r38 (D087): o vão de 1,4 m no parapeito sul para o disco
+	elif g and _tem_peca("laje_terraco"):
 		_peca_torre("laje_terraco", Vector3.ZERO, 0.0)
 	_peca_torre("poco", Vector3.ZERO, 0.0)
 	# atanor: a boca olha ao longo do anel do laboratório
@@ -2188,7 +2404,9 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 		for i in int(md["n"]):
 			var th := float(md["t"]) + sent * 22.5 * i
 			var y := float(md["y"]) + float(md["sobe"]) * i
-			var nome_m := str(md["nome"]) + ("_mureta" if _tem_peca(str(md["nome"]) + "_mureta") else "")
+			# r38b (arte, adendo 2): com os patamares da arte, as espirais "prontas" sem mureta
+			var com_mureta := _tem_peca(str(md["nome"]) + "_mureta") and not _tem_peca("escada_patamar_s1_topo")
+			var nome_m := str(md["nome"]) + ("_mureta" if com_mureta else "")
 			_peca_torre(nome_m, Vector3(0, y, 0), -th, Vector3(1, 1, sent))
 			if float(md["y"]) < 0.1 and _tem_peca("escada_enchimento"):
 				# r23: o trecho que sai do térreo fecha o vão até o chão (blocos de 0,8 m embaixo de cada módulo)
@@ -2196,11 +2414,31 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 				while yb > -0.79:
 					_peca_torre("escada_enchimento", Vector3(0, yb, 0), -th, Vector3(1, 1, sent))
 					yb -= 0.8
+	# r38b (arte, adendo 2): os patamares das juntas das espirais (altura e ângulo já na peça; sem colisão própria)
+	for nome_p: String in ["escada_patamar_s1_topo", "escada_patamar_s2_base", "escada_patamar_s2s3", "escada_patamar_s3_topo"]:
+		if _tem_peca(nome_p):
+			_peca_torre(nome_p, Vector3.ZERO, 0.0)
 	if g:
-		var tel := _glb(DIR_TORRE + "meshy/telescopio.glb")
+		# r38 (D086): o telescópio novo (tubo sobe 38° para +X) é obstáculo e aponta para a lua: a lua está no azimute
+		# oposto à luz da noite (giro −60°, elevação ~55°)
+		var tel_nome := "jardim/telescopio" if ResourceLoader.exists(DIR_TORRE + "jardim/telescopio.glb") else "meshy/telescopio"
+		var tel := _glb(DIR_TORRE + tel_nome + ".glb")
 		add_child(tel)
 		tel.position = Vector3(1.6, 8.0, -0.95)
-		tel.rotation_degrees.y = 30.0
+		tel.rotation_degrees.y = -60.0 if tel_nome == "jardim/telescopio" else 30.0
+		var stel := StaticBody3D.new()
+		var ctel := CollisionShape3D.new()
+		var cil := CylinderShape3D.new()
+		cil.radius = 0.65
+		cil.height = 1.3
+		ctel.shape = cil
+		stel.add_child(ctel)
+		add_child(stel)
+		stel.position = Vector3(1.6, 8.65, -0.95)
+		# r38 (D085): o teto pontudo sobre 6 colunas (a planta do G vale para os 3 tamanhos, CR-11)
+		if _tem_peca("teto_cone_colunas") and _tem_peca("teto_cone"):
+			_peca_torre("teto_cone_colunas", Vector3(0, 8.0, 0), 0.0)
+			_peca_torre("teto_cone", Vector3(0, 12.45, 0), 0.0)
 		# plantas mágicas nos canteiros (Meshy: a, c, d; Forge: b e e)
 		var plantas := ["meshy/planta_a", "jardim/planta_b", "meshy/planta_c", "meshy/planta_d", "jardim/planta_e"]
 		var j := 0
@@ -2214,6 +2452,61 @@ func _torre_arte(g: bool, at: Vector3, frente: Vector3) -> void:
 
 
 ## Terraço (8 m): parapeito, telescópio, boca do poço, calha de descida e o Relógio de Flores (4 canteiros).
+## r38 (D087, torre-r4 §5): o disco no lugar da boca da calha, o anel de luz embaixo e o anel de pouso no pátio.
+func _disco_montar() -> void:
+	disco = _peca_torre("disco_magico", calha_boca + Vector3(0, 0.03, 0), 0.0)
+	disco_estado("aceso")
+	disco_anel = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(1.3, 1.3)
+	q.orientation = PlaneMesh.FACE_Y
+	disco_anel.mesh = q
+	var m := StandardMaterial3D.new()
+	# r39: o anel novo da arte é opaco ou vazio: sombreado, com o brilho vindo da própria textura (sem sombreamento
+	# ele virava um disco branco de 1,3 m por cima da peça)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	if ResourceLoader.exists(DIR_TORRE + "disco_anel_luz.png"):
+		m.albedo_texture = load(DIR_TORRE + "disco_anel_luz.png")
+		m.emission_texture = m.albedo_texture
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.8, 0.45)
+	m.emission_energy_multiplier = 0.55   # r39: o anel novo da arte é opaco; com 1,5 virava uma mancha branca
+	disco_anel.material_override = m
+	var cr := disco.find_child("cristal", true, false) as MeshInstance3D
+	if cr:
+		_emissivo_leve(cr, 0.6)
+	var lz := OmniLight3D.new()   # r39: o disco aceso ilumina o chão em volta (lê de longe no terraço escuro)
+	lz.light_color = Color(1.0, 0.82, 0.5)
+	lz.light_energy = 0.35
+	lz.omni_range = 2.8
+	lz.shadow_enabled = false
+	disco.add_child(lz)
+	lz.position = Vector3(0, 0.5, 0)
+	disco_anel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	disco.add_child(disco_anel)
+	disco_anel.position = Vector3(0, -0.03, 0)
+	if _tem_peca("disco_pouso"):
+		_peca_torre("disco_pouso", calha_saida + Vector3(0, -0.01, 0), 0.0)
+
+
+## Estados do disco (nós irmãos da arte): "apagado", "aceso" ou "nao" (runas vermelhas: quem carrega o artefato).
+func disco_estado(qual: String) -> void:
+	if disco == null:
+		return
+	for par: Array in [["estado_apagado", "apagado"], ["estado_aceso", "aceso"], ["runa_nao", "nao"]]:
+		var n := disco.find_child(str(par[0]), true, false) as Node3D
+		if n:
+			n.visible = str(par[1]) == qual
+			if str(par[1]) == qual and qual != "apagado" and not n.has_meta("brilho"):
+				# r39: as runas acesas (e as vermelhas do "não") liam fraco à noite: 3,0 (era 0,9 só nas acesas)
+				n.set_meta("brilho", true)
+				for mi: Node in n.find_children("*", "MeshInstance3D", true, false):
+					_emissivo_leve(mi as MeshInstance3D, 0.7)
+	if disco_anel:
+		disco_anel.visible = qual != "apagado"
+
+
 func _terraco() -> void:
 	var y := 8.0
 	var i_ter := get_child_count()
@@ -2224,7 +2517,10 @@ func _terraco() -> void:
 			return false
 		return not (r > 3.3 and t >= 144.5 and t <= 206.0))   # r21: a 2ª espiral chega em θ 146   # a rampa termina rente à 1ª faixa de piso depois de 0°   # o vão da 2ª espiral vai até 4° (o patamar de chegada cobre a emenda)
 	_arco(1.35, 0.0, 360.0, y, 0.9, PEDRA_T.lightened(0.2), 0.2)
-	_arco(R_TORRE + 0.05, 0.0, 360.0, y, 1.0, PEDRA_T)
+	if _tem_peca("laje_terraco_vao") and _tem_peca("disco_magico"):
+		_arco(R_TORRE + 0.05, 89.8, 432.6, y, 1.0, PEDRA_T)   # r38 (D087): o vão de 72,6° a 89,8° para o disco sair
+	else:
+		_arco(R_TORRE + 0.05, 0.0, 360.0, y, 1.0, PEDRA_T)
 	_arco(3.2, 154.0, 206.0, y, 1.0, MADEIRA_T)   # borda do vão da 2ª espiral
 	if _arte_t and _tem_peca("laje_terraco"):
 		_esconder_malhas(i_ter, get_child_count())
@@ -2232,10 +2528,13 @@ func _terraco() -> void:
 		_caixa_visivel(Vector3(0.25, 1.3, 0.25), Vector3(1.6, y + 0.65, -0.95), LATAO, false)   # telescópio (sem colisão: o anel de dentro fica livre)
 		_caixa_visivel(Vector3(0.22, 0.22, 1.3), Vector3(1.6, y + 1.45, -0.55), LATAO.lightened(0.2), false)
 	# calha (só desce): boca no anel de dentro, oeste; sai lá embaixo, ao lado da porta
-	calha_boca = Vector3(-1.8, y, 0.0)
+	calha_boca = Vector3(-2.1, y, 0.0)   # r39b: em r 1,8 o disco (Ø 1,2) entrava 25 cm no parapeito do poço; em 2,1 a borda fica em 1,5, fora da guia rebaixada (r ≤ 1,48)
 	calha_saida = Vector3(0.9, 0.0, 5.8)
-	_caixa_visivel(Vector3(0.9, 0.05, 0.9), calha_boca + Vector3(0, 0.03, 0), Color(0.15, 0.12, 0.3), false)
-	_caixa_visivel(Vector3(1.0, 0.6, 0.08), calha_boca + Vector3(0, 0.3, -0.5), LATAO.darkened(0.3), false)
+	if _arte_t and _tem_peca("disco_magico"):
+		_disco_montar()
+	else:
+		_caixa_visivel(Vector3(0.9, 0.05, 0.9), calha_boca + Vector3(0, 0.03, 0), Color(0.15, 0.12, 0.3), false)
+		_caixa_visivel(Vector3(1.0, 0.6, 0.08), calha_boca + Vector3(0, 0.3, -0.5), LATAO.darkened(0.3), false)
 	var i_jardim := get_child_count()   # r23 (D048): o jardim é montado aqui e depois descido para o pátio
 	# jardim: corredor de chegada da espiral em θ 0; divisórias em 90/180/270; sebe de dentro em r 2,25 com 4 passagens
 	var sebe_cor := Color(0.16, 0.36, 0.26)
@@ -2296,8 +2595,20 @@ func _terraco() -> void:
 				fg.rotation.y = float(j) * 1.7
 				var pt := fg.find_child("petalas", true, false) as Node3D
 				for mi_f: Node in fg.find_children("*", "MeshInstance3D", true, false):
-					_emissivo_leve(mi_f as MeshInstance3D, 0.6)   # de longe o canteiro acordado ainda lê
-				flores.append(pt if pt else fg)
+					_emissivo_leve(mi_f as MeshInstance3D, 0.35)   # de longe o canteiro acordado ainda lê (r38: 0,6 estourava a textura nova)
+				var dorm := DIR_TORRE + nome_fl + "_dormindo.glb"
+				if ResourceLoader.exists(dorm):
+					# r38 (D085, "flores bugadas"): dormir troca a planta pela do botão fechado (não encolhe a corola)
+					var fd := _glb(dorm)
+					add_child(fd)
+					fd.transform = fg.transform
+					fd.visible = false
+					for mi_d: Node in fd.find_children("*", "MeshInstance3D", true, false):
+						_emissivo_leve(mi_d as MeshInstance3D, 0.2)
+					fg.set_meta("dormindo", fd)
+					flores.append(fg)
+				else:
+					flores.append(pt if pt else fg)
 			else:
 				var fl := MeshInstance3D.new()
 				var bf := BoxMesh.new()
@@ -2502,6 +2813,10 @@ func canteiro_folhas(k: int, fechada: bool) -> void:
 
 func canteiro_aviso(k: int, on: bool) -> void:
 	for fl: Node3D in canteiros[k]["flores"]:
+		if fl.has_meta("dormindo"):
+			fl.visible = not on
+			(fl.get_meta("dormindo") as Node3D).visible = on
+			continue
 		var tw := create_tween()
 		tw.tween_property(fl, "scale", Vector3(0.35, 1.0, 0.35) if on else Vector3.ONE, 0.5)
 	if on:
@@ -2536,7 +2851,9 @@ func _patio_torre() -> void:
 	_arte_t = _arte_torre_ok()
 	if _tem_peca("patio_chao"):
 		_esconder_malhas(i_pc, get_child_count())
-		_peca_torre("patio_chao", Vector3.ZERO, 0.0)
+		var pch := _peca_torre("patio_chao", Vector3.ZERO, 0.0)
+		if pch:
+			pch.position.y -= 0.002   # r38b (z-fighting): na soleira (z 4,9) o chão do pátio e o piso do térreo brigavam no mesmo plano
 	var muro := PEDRA_T.darkened(0.2)
 	var i_mu := get_child_count()
 	_caixa_visivel(Vector3(0.3, 2.2, r.size.y), Vector3(r.position.x - 0.15, 1.1, c.y), muro)
@@ -2583,7 +2900,7 @@ func _fora_torre() -> void:
 		mj.uv1_scale = Vector3(5.0 / 8.0, 5.0 / 8.0, 1)
 		mj.roughness = 1.0
 		lj.material_override = mj
-		lj.position = Vector3(0, 0.005, 6.8)
+		lj.position = Vector3(0, 0.001, 6.8)   # r37 (teste assentar): a 5 mm o que caía deitado afundava nele
 		add_child(lj)
 	caixa_colisao(Vector3(0.2, 3.0, 5.0), Vector3(-2.5, 1.5, 6.8))
 	caixa_colisao(Vector3(0.2, 3.0, 5.0), Vector3(2.5, 1.5, 6.8))
@@ -2742,10 +3059,63 @@ func _sem_luz(n: Node) -> void:
 
 
 ## O anel da vila (muro da rua, casas, árvores, morro com o moinho, campo): só no tamanho que tem "fundo".
+## r38 (D079, arte da Forja): módulo de fundo repetido em grade (pivô no canto de baixo, cresce para +X e +Z),
+## um MultiMeshInstance3D por malha do GLB (1 draw call por malha). {glb, x: [x0, x1], z: [z0, z1], passo, giros}
+func _fundo_grade(gd: Dictionary) -> void:
+	var cam := DIR_MODELOS + str(gd["glb"]) + ".glb"
+	if not ResourceLoader.exists(cam):
+		return
+	var modelo := _glb(cam)
+	add_child(modelo)
+	var passo := float(gd.get("passo", 4.0))
+	var xs: Array = gd["x"]
+	var zs: Array = gd["z"]
+	var pos: Array = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(gd["glb"]) + str(xs) + str(zs))
+	var x := float(xs[0])
+	while x < float(xs[1]) - 0.01:
+		var z := float(zs[0])
+		while z < float(zs[1]) - 0.01:
+			# giro de 0 ou 180 (em volta do centro do módulo), para a fileira não repetir igual
+			var gira := bool(gd.get("giros", true)) and rng.randf() < 0.5
+			var t := Transform3D(Basis.IDENTITY, Vector3(x, 0, z))
+			if gira:
+				t = Transform3D(Basis(Vector3.UP, PI), Vector3(x + passo, 0, z + passo))
+			pos.append(t)
+			z += passo
+		x += passo
+	for c: Node in modelo.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var base := modelo.global_transform.affine_inverse() * mi.global_transform
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mi.mesh
+		mm.instance_count = pos.size()
+		var xfs: Array = []
+		for i in pos.size():
+			var ti: Transform3D = (pos[i] as Transform3D) * base
+			mm.set_instance_transform(i, ti)
+			xfs.append(ti)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.name = "grade_" + str(gd["glb"]).get_file()
+		mmi.set_meta("xfs", xfs)
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if mi.get_surface_override_material_count() > 0 and mi.get_surface_override_material(0):
+			mmi.material_override = mi.get_surface_override_material(0)
+		add_child(mmi)
+	modelo.queue_free()
+
+
 func _fundo() -> void:
 	var f: Dictionary = cen.get("fundo", {})
 	if f.is_empty() or not bool(Feel.FEEL.get("arte_noct", false)):
 		return
+	for gd: Dictionary in f.get("grades", []):
+		_fundo_grade(gd)   # r38 (D079): o trigal em módulos de 4 m num MultiMesh por malha
 	for p: Dictionary in f.get("pecas", []):
 		var cam := DIR_MODELOS + str(p["glb"]) + ".glb"
 		if not ResourceLoader.exists(cam):
@@ -2755,6 +3125,7 @@ func _fundo() -> void:
 		n.position = Cenario.v3(p["pos"])
 		var r: Array = p.get("rot", [0, 0, 0])
 		n.rotation_degrees = Vector3(float(r[0]), float(r[1]), float(r[2]))
+		n.set_meta("sem_deco", true)   # r38: o anel do fundo (vila, colinas) fica fora da geração de provas
 		_sem_sombra(n)
 
 
@@ -2889,19 +3260,93 @@ func _props_sala(sid: String) -> bool:
 			var o := OmniLight3D.new()
 			var cc: Array = lz.get("cor", [1, 0.6, 0.3])
 			o.light_color = Color(float(cc[0]), float(cc[1]), float(cc[2]))
+			# r37 (D079, "a iluminação da lanterna está bugando"): colada na parede, a omni de alcance curto
+			# desenhava um disco de borda dura. Agora a queda é mais longa e suave (atenuação 2, alcance +40%),
+			# a luz sai 25 cm para a frente da peça e a sombra fica com borda macia.
+			# r38 (arte do passeio, D079): o disco duro era a omni a 0,2 m da parede saturando no tonemap.
+			# Energia do JSON (0,9 no lampião da Forja), queda suave (0,6), brilho especular baixo, 10 cm mais à frente
 			o.light_energy = float(lz.get("energia", 1.5))
 			o.omni_range = float(lz.get("alcance", 5.0))
+			o.omni_attenuation = 0.6
+			o.light_specular = 0.2
 			o.shadow_enabled = true
+			o.shadow_blur = 2.0
 			_sem_sombra(n)   # o próprio lampião/tocha não pode fazer sombra na chama que está dentro dele
 			# a luz fica na raiz da cena (o nó "luz" pode estar sob um pai escalado), na posição global do nó
 			add_child(o)
-			o.global_position = no.global_position if no != null else n.global_position + Vector3(0, 1.0, 0)
+			o.global_position = (no.global_position if no != null else n.global_position + Vector3(0, 1.0, 0)) + n.global_basis.z.normalized() * 0.1
 			fogos_extra.append(o.global_position)
 	return true
 
 
 ## Chão do quintal: módulos 2x2 (pivô no canto, topo em y = 0), terra e grama misturados por sorteio fixo.
 ## Sobrepõe 1 cm em cada emenda para não aparecer linha.
+var _lama_pontos: Array = []
+
+
+## r38 (D088, arte do passeio): esteios por fora da Casa da Roda, barrancos nas margens do riacho (G) e borbulhas
+## na lama atrás do moinho.
+func _moinho_r38() -> void:
+	if _r2_existe("esteio_moinho"):
+		for ez: Array in [[-3.6, -7.0, -90.0], [-3.6, -3.0, -90.0], [-3.6, 1.0, -90.0], [3.6, -7.0, 90.0], [3.6, -5.0, 90.0]]:
+			_r2("esteio_moinho", Vector3(float(ez[0]), 0, float(ez[1])), float(ez[2]))
+	if (cen["salas"] as Dictionary).has("ponte") and ResourceLoader.exists(DIR_MODELOS + "moinho/exterior/margem_barranco_4m.glb"):
+		# pivô no meio do comprimento, na aresta da terra; +X para a água; corre ao longo de Z
+		for lado: Array in [[-1.6, 0.0], [1.6, 180.0]]:
+			for pz: Array in [["margem_barranco_4m", -11.7], ["margem_barranco_2m", -13.3], ["margem_barranco_2m", -16.65]]:
+				var b := _glb(DIR_MODELOS + "moinho/exterior/" + str(pz[0]) + ".glb")
+				add_child(b)
+				b.position = Vector3(float(lado[0]), 0, float(pz[1]))
+				b.rotation_degrees.y = float(lado[1])
+				b.set_meta("sem_deco", true)
+	_borbulhas()
+
+
+## r38 (D088): borbulhas na lama: 4 quads deitados a 1 cm, 4 quadros em 0,6 s, uma a cada 2–5 s em ponto sorteado.
+func _borbulhas() -> void:
+	if _lama_pontos.is_empty() or not ResourceLoader.exists(DIR_MODELOS + "moinho/exterior/lama_borbulha_0.png"):
+		return
+	var qs: Array = []
+	for k in 4:
+		qs.append(load(DIR_MODELOS + "moinho/exterior/lama_borbulha_%d.png" % k))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 909
+	for b in 4:
+		var mi := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(0.3, 0.3)
+		q.orientation = PlaneMesh.FACE_Y
+		mi.mesh = q
+		var m := StandardMaterial3D.new()
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.albedo_texture = qs[0]
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visible = false
+		mi.set_meta("sem_deco", true)
+		add_child(mi)
+		var tm := Timer.new()
+		tm.one_shot = true
+		tm.wait_time = rng.randf_range(0.5, 4.0)
+		mi.add_child(tm)
+		var estado := {"f": -1}
+		tm.timeout.connect(func() -> void:
+			estado["f"] = int(estado["f"]) + 1
+			if int(estado["f"]) == 0:
+				var p: Vector3 = _lama_pontos[rng.randi_range(0, _lama_pontos.size() - 1)]
+				mi.position = p + Vector3(rng.randf_range(-0.8, 0.8), 0.01, rng.randf_range(-0.8, 0.8))
+				mi.visible = true
+			if int(estado["f"]) >= 4:
+				mi.visible = false
+				estado["f"] = -1
+				tm.start(rng.randf_range(2.0, 5.0))
+				return
+			m.albedo_texture = qs[int(estado["f"])]
+			tm.start(0.15))
+		tm.autostart = true
+
+
 func _chao_tiles(ch: Dictionary) -> void:
 	# r15: a costura escura vinha da borda do atlas (o topo do módulo encosta nas laterais escuras na textura;
 	# com nearest, a borda do UV pega a lateral). Agora o topo de cada GLB vira uma textura própria (recorte
@@ -2909,13 +3354,27 @@ func _chao_tiles(ch: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
 	var mats := {}
-	for nome: String in [str(ch["terra"]), str(ch["grama"])]:
+	var lm: Dictionary = ch.get("lama", {})
+	var nomes_m: Array = [str(ch["terra"]), str(ch["grama"])]
+	if not lm.is_empty() and ResourceLoader.exists(DIR_MODELOS + str(lm["glb"]) + ".glb"):
+		nomes_m.append_array([str(lm["glb"]), str(lm["seca"])])
+	else:
+		lm = {}
+	for nome: String in nomes_m:
 		mats[nome] = _topo_material(DIR_MODELOS + nome + ".glb")
 	var x := float(ch["x"][0])
 	while x < float(ch["x"][1]) - 0.01:
 		var z := float(ch["z"][0])
 		while z < float(ch["z"][1]) - 0.01:
 			var nome := str(ch["grama"] if rng.randf() < float(ch.get("grama_frac", 0.4)) else ch["terra"])
+			if not lm.is_empty():
+				# r38 (D088, arte do passeio): a faixa de lama atrás do moinho, com a fiada de lama seca em volta
+				var lz: Array = lm["z"]
+				if z >= float(lz[0]) - 0.01 and z < float(lz[1]) - 0.01:
+					nome = str(lm["glb"])
+					_lama_pontos.append(Vector3(x + 1.0, 0.0, z + 1.0))
+				elif z >= float(lz[0]) - 2.01 and z < float(lz[0]) - 0.01:
+					nome = str(lm["seca"])
 			var mt: Material = mats[nome]
 			if mt == null:
 				var t := _glb(DIR_MODELOS + nome + ".glb")

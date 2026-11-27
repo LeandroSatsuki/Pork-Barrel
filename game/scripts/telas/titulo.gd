@@ -1,188 +1,140 @@
 extends Control
-## Tela 1 — Título (r4, D021): menu temático. Fundo = a mesa do escritório (textura pixel, do protótipo);
-## as opções ficam dentro de um contrato. Ao escolher uma opção que muda de página, o contrato se fecha
-## (os rolos se encontram no meio) e reabre com as novas opções.
-## Páginas: principal (Jogar, Opções, Idioma, Modo ajuda, Créditos), jogar, opções, créditos.
-
-const X := 196
-const Y := 40
-const W := 248
-const H := 278
-
-var palco: Control
-var _doc: Control            # papel + conteúdo (fecha/abre)
-var _conteudo: Control
-var _rolo_c: TextureRect
-var _rolo_b: TextureRect
-var _pagina := "principal"
-var _ocupado := false
-
+## Menu de título. O primeiro Jogar entra no prólogo; o restante da sessão volta à agência.
+const CONFIG := preload("res://scripts/telas/configuracoes.gd")
+var acoes: VBoxContainer
+var pagina: Control
+var configs: Button
+var creditos: Button
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var f := TextureRect.new()
-	f.texture = UI.spr("mesa")
-	f.stretch_mode = TextureRect.STRETCH_TILE
-	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(f)
-	palco = UI.palco(self)
-	_doc = Control.new()
-	_doc.position = Vector2(X, Y)
-	_doc.size = Vector2(W, H)
-	_doc.clip_contents = true
-	_doc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	palco.add_child(_doc)
-	UI.img("papel_contrato", Vector2.ZERO, _doc)
-	_rolo_c = UI.img("rolo", Vector2(X - 8, Y - 5), palco)
-	_rolo_b = UI.img("rolo", Vector2(X - 8, Y + H - 5), palco)
-	_montar_pagina()
-	add_child(DicaHover.new())
+	UI.tela_base(self)
+	pagina = UI.palco(self)
+	# A pintura inteira é o lado esquerdo. Na direita, a folha azul da instituição.
+	var fundo := ColorRect.new()
+	fundo.color = UI.cor("azul")
+	fundo.size = Vector2(640,360)
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pagina.add_child(fundo)
+	_arte("res://assets/identidade/barao.webp",Rect2(0,0,288,360))
+	_cunhagem()
+	_regua(Rect2(288,0,3,360),"contorno")
+	_regua(Rect2(291,0,2,360),"cera_2")
+	_regua(Rect2(294,0,1,360),"papel_3")
+	# O brasão identifica a companhia mesmo sem legenda ou subtítulo.
+	UI.selo_empresa(pagina,Vector2(468,42),27)
+	_regua(Rect2(351,41,67,1),"frio_2")
+	_regua(Rect2(518,41,67,1),"frio_2")
+	_arte("res://assets/identidade/titulo.png",Rect2(350,76,236,114))
+	acoes = VBoxContainer.new()
+	acoes.position = Vector2(373,211)
+	acoes.size = Vector2(190,121)
+	acoes.add_theme_constant_override("separation",7)
+	pagina.add_child(acoes)
+	var jogar := _acao("m_jogar",_jogar,true)
+	configs = _acao("configuracoes",_configuracoes)
+	creditos = _acao("m_creditos",_creditos)
+	jogar.grab_focus()
 
+func _regua(rect: Rect2, cor: String) -> void:
+	var linha := ColorRect.new()
+	linha.position = rect.position
+	linha.size = rect.size
+	linha.color = UI.cor(cor)
+	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pagina.add_child(linha)
 
-func _montar_pagina() -> void:
-	if _conteudo != null:
-		_conteudo.queue_free()
-	_conteudo = Control.new()
-	_conteudo.size = Vector2(W, H)
-	_conteudo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_doc.add_child(_conteudo)
-	# cabeçalho de todo contrato: a empresa do protagonista
-	UI.selo_empresa(_conteudo, Vector2(W - 22, 18), 9)
-	var emp := UI.txt(Txt.t("empresa").to_upper(), "Texto10Fraco", Vector2(14, 8), _conteudo)
-	emp.size = Vector2(W - 50, 12)
-	var t := UI.txt("PORK BARREL", "Display40", Vector2(0, 22), _conteudo)
-	t.size = Vector2(W, 40)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# Sem subtítulo: o dono quer só "Pork Barrel" (23/11).
-	UI.img("divisor", Vector2(14, 80), _conteudo)
-	var y := 94
-	match _pagina:
-		"principal":
-			_opcao(Txt.t("m_jogar"), y, func() -> void: _ir_pagina("jogar"))
-			_opcao(Txt.t("m_opcoes"), y + 30, func() -> void: _ir_pagina("opcoes"))
-			_opcao("%s: %s" % [Txt.t("m_idioma"), Txt.t("m_lingua_atual")], y + 60, _trocar_idioma)
-			var aj := _opcao("%s: %s" % [Txt.t("modo_ajuda"), Txt.t("ligado" if Jogo.modo_ajuda else "desligado")], y + 90, _trocar_ajuda)
-			UI.dica(aj, Txt.t("modo_ajuda"), Txt.t("modo_ajuda_d"))
-			_opcao(Txt.t("m_creditos"), y + 120, func() -> void: _ir_pagina("creditos"))
-		"jogar":
-			_linha_info(Txt.t("economias", Jogo.economias), y)
-			_linha_info(Jogo.capitulo_txt(), y + 18)
-			_opcao(Txt.t("m_semana"), y + 48, func() -> void: _fechar_e(func() -> void: Jogo.ir("escritorio" if Jogo.abertura_vista else "abertura")))
-			_opcao(Txt.t("m_voltar"), y + 140, func() -> void: _ir_pagina("principal"))
-		"opcoes":
-			_linha_info(Txt.t("volume"), y)
-			var s := HSlider.new()
-			s.min_value = 0.0
-			s.max_value = 1.0
-			s.step = 0.05
-			s.value = Jogo.volume
-			s.position = Vector2(24, y + 18)
-			s.size = Vector2(W - 48, 16)
-			s.value_changed.connect(func(x: float) -> void:
-				Jogo.set_volume(x)
-				Som.tocar("bip"))
-			s.drag_ended.connect(func(_c: bool) -> void: Jogo.salvar())
-			_conteudo.add_child(s)
-			_opcao("%s: %s" % [Txt.t("balanco"), Txt.t("ligado" if Jogo.balanco else "desligado")], y + 48, func() -> void:
-				Jogo.balanco = not Jogo.balanco
-				Jogo.salvar()
-				_montar_pagina())
-			_opcao(Txt.t("m_voltar"), y + 140, func() -> void: _ir_pagina("principal"))
-		"creditos":
-			var c := UI.txt(Txt.t("creditos_txt"), "Texto10", Vector2(18, y), _conteudo)
-			c.size = Vector2(W - 36, 120)
-			c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			_opcao(Txt.t("m_voltar"), y + 140, func() -> void: _ir_pagina("principal"))
+func _arte(caminho: String, rect: Rect2) -> void:
+	var img := TextureRect.new()
+	img.texture = load(caminho)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	img.position = rect.position
+	img.size = rect.size
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pagina.add_child(img)
 
+## A estampa da instituição ocupa só a face visível da moeda pintada. O casco
+## passa à frente dela; borda, espessura e riscos exteriores continuam na gravura.
+func _cunhagem() -> void:
+	var selo := Polygon2D.new()
+	var recorte := PackedVector2Array([
+		Vector2(418,1254),Vector2(433,1233),Vector2(449,1231),Vector2(503,1235),
+		Vector2(553,1240),Vector2(577,1245),Vector2(600,1247),Vector2(653,1244),
+		Vector2(692,1240),Vector2(738,1234),Vector2(744,1244),Vector2(738,1261),
+		Vector2(717,1280),Vector2(679,1299),Vector2(622,1316),Vector2(561,1324),
+		Vector2(504,1324),Vector2(461,1311),Vector2(433,1294),Vector2(420,1273)])
+	var matriz := load("res://assets/identidade/moeda.png") as Texture2D
+	selo.texture = matriz
+	selo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	selo.polygon = recorte
+	var uvs := PackedVector2Array()
+	for pos in recorte:
+		var u := (pos.x - 410.0) / 344.0
+		var v := (pos.y - 1180.0 + (pos.x - 571.0) * 0.07) / 149.0
+		uvs.append(Vector2(0.12 + u * 0.76,0.08 + v * 0.82) * matriz.get_size())
+	selo.uv = uvs
+	selo.scale = Vector2(288.0/1122.0,360.0/1402.0)
+	pagina.add_child(selo)
 
-func _linha_info(texto: String, y: int) -> void:
-	var l := UI.txt(texto, "Texto12Fraco", Vector2(0, y), _conteudo)
-	l.size = Vector2(W, 14)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+func _acao(chave: String, cb: Callable, principal := false) -> Button:
+	var b := UI.botao(Txt.t(chave), cb, 10)
+	b.name = chave
+	b.theme_type_variation = "Navegacao"
+	var seta := Polygon2D.new()
+	seta.polygon = PackedVector2Array([Vector2(-13,9),Vector2(-5,14),Vector2(-13,19)])
+	seta.color = UI.OURO
+	seta.visible = false
+	b.add_child(seta)
+	b.focus_entered.connect(func() -> void: seta.show())
+	b.focus_exited.connect(func() -> void: seta.hide())
+	b.custom_minimum_size.y = 35 if principal else 27
+	if principal:
+		b.add_theme_font_size_override("font_size",16)
+	acoes.add_child(b)
+	return b
 
+func _jogar() -> void:
+	Jogo.ir("escritorio" if Jogo.abertura_vista else "abertura")
 
-## Uma opção do contrato: texto display; no hover, sobe 1 px e ganha a seta ▸ (como os botões de papel).
-func _opcao(texto: String, y: int, acao: Callable) -> Control:
-	var l := UI.txt(texto, "Display20", Vector2(0, y), _conteudo)
-	l.size = Vector2(W, 22)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_STOP
-	l.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	l.mouse_entered.connect(func() -> void:
-		l.text = "▸ " + texto + " ◂"
-		l.add_theme_color_override("font_color", UI.cor("cera_2"))
-		l.position.y = y - 1)
-	l.mouse_exited.connect(func() -> void:
-		l.text = texto
-		l.remove_theme_color_override("font_color")
-		l.position.y = y)
-	l.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _ocupado:
-			Som.tocar("clique")
-			acao.call())
-	return l
+func _configuracoes() -> void:
+	pagina.hide()
+	var painel := CONFIG.new()
+	add_child(painel)
+	painel.fechada.connect(func() -> void:
+		configs.text = Txt.t("configuracoes")
+		creditos.text = Txt.t("m_creditos")
+		(acoes.get_node("m_jogar") as Button).text = Txt.t("m_jogar")
+		pagina.show()
+		configs.grab_focus())
 
+func _creditos() -> void:
+	pagina.hide()
+	var painel := UI.palco(self)
+	var folha := UI.painel(UI.PAPEL, UI.TINTA)
+	folha.position = Vector2(110,69)
+	folha.size = Vector2(420,222)
+	painel.add_child(folha)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation",16)
+	folha.add_child(col)
+	col.add_child(UI.label(Txt.t("m_creditos"),24,UI.TINTA))
+	var texto := UI.label(Txt.t("creditos_txt"),8,UI.TINTA)
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(texto)
+	var voltar := UI.botao(Txt.t("m_voltar"),func() -> void: _voltar_creditos(painel),10)
+	col.add_child(voltar)
+	painel.name = "Creditos"
+	voltar.grab_focus()
 
-func _trocar_idioma() -> void:
-	Txt.alternar()
-	Jogo.salvar()
-	_montar_pagina()
-
-
-func _trocar_ajuda() -> void:
-	Jogo.modo_ajuda = not Jogo.modo_ajuda
-	Jogo.salvar()
-	_montar_pagina()
-
-
-# ---------- o contrato fecha (os rolos se encontram) e reabre ----------
-func _ir_pagina(p: String) -> void:
-	_fechar_e(func() -> void:
-		_pagina = p
-		_montar_pagina()
-		_abrir())
-
-
-func _fechar_e(depois: Callable) -> void:
-	if _ocupado:
-		return
-	_ocupado = true
-	Som.tocar("selo", 1.2, -8.0)
-	var meio := Y + H / 2.0 - 5
-	var tw := create_tween()
-	for k in range(1, 7):   # em passos, como pixel art
-		var f := k / 6.0
-		tw.tween_callback(func() -> void:
-			_rolo_c.position.y = roundf(lerpf(Y - 5, meio, f))
-			_rolo_b.position.y = roundf(lerpf(Y + H - 5, meio, f))
-			_doc.position.y = roundf(lerpf(Y, meio + 5, f))
-			_doc.size.y = roundf(lerpf(H, 0, f)))
-		tw.tween_interval(0.03)
-	tw.tween_callback(func() -> void:
-		_ocupado = false
-		depois.call())
-
-
-func _abrir() -> void:
-	_ocupado = true
-	var meio := Y + H / 2.0 - 5
-	var tw := create_tween()
-	for k in range(1, 7):
-		var f := k / 6.0
-		tw.tween_callback(func() -> void:
-			_rolo_c.position.y = roundf(lerpf(meio, Y - 5, f))
-			_rolo_b.position.y = roundf(lerpf(meio, Y + H - 5, f))
-			_doc.position.y = roundf(lerpf(meio + 5, Y, f))
-			_doc.size.y = roundf(lerpf(0, H, f)))
-		tw.tween_interval(0.03)
-	tw.tween_callback(func() -> void: _ocupado = false)
-
+func _voltar_creditos(painel: Control) -> void:
+	painel.queue_free()
+	pagina.show()
+	creditos.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("confirmar") and not _ocupado:
-		if _pagina == "principal":
-			_ir_pagina("jogar")
-		elif _pagina == "jogar":
-			_fechar_e(func() -> void: Jogo.ir("escritorio" if Jogo.abertura_vista else "abertura"))
+	if event.is_action_pressed("ui_cancel") and has_node("Creditos"):
+		get_viewport().set_input_as_handled()
+		_voltar_creditos(get_node("Creditos"))

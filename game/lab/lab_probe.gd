@@ -147,6 +147,9 @@ func _physics_process(delta: float) -> void:
 
 # ---------- passos sequenciais (piloto automático) ----------
 
+var _pulou_levar := false
+
+
 func _run_steps(delta: float) -> void:
 	for action: String in _holds.keys():
 		if _t >= float(_holds[action]):
@@ -167,6 +170,18 @@ func _run_steps(delta: float) -> void:
 		if float(_mouse_held[b]) >= 0.0 and _t >= float(_mouse_held[b]):
 			_mouse_held.erase(b)
 			_mouse_button(b, false)
+	# r39c: o alvo pode pedir para largar o que está fazendo e ir levar o artefato (relógio curto; local.lab_urgente_agora)
+	if not _pulou_levar and _target != null and is_instance_valid(_target) and _target.has_method("lab_urgente_agora") 			and bool(_target.call("lab_urgente_agora")):
+		for k in range(_step_i, _steps.size()):
+			if str((_steps[k] as Dictionary).get("log", "")) == "levar ao carro":
+				_pulou_levar = true
+				for b: int in _mouse_held.keys():
+					_mouse_button(b, false)
+				_mouse_held.clear()
+				print("LAB pula para levar ao carro (passo %d -> %d) t=%.2f" % [_step_i, k, _t])
+				_step_i = k
+				_step_t = 0.0
+				break
 	var st: Dictionary = _steps[_step_i]
 	var precisa_alvo: bool = st.has("goto") or st.has("aim") or st.has("wiggle") or st.has("wait_until") or st.has("se_tem")
 	if precisa_alvo and (_target == null or not is_instance_valid(_target)):

@@ -123,6 +123,44 @@ func _arvore_passo(delta: float) -> void:
 		_rato_passo(delta)
 
 
+## r39 (CR-10 = D077, D082 item 3): portas de vão de passagem. O vento fecha uma porta aberta a cada 25–40 s
+## (sorteio por porta), no máximo 2 no M e 3 no G (nenhuma no P), nunca nos 10 s depois de uma passagem do jogador.
+## O robô abre a porta fechada no caminho como uma ação de 0,45 s.
+var portas_vao: Array = []
+var _vento_fechou := 0
+
+
+func _portas_vao(delta: float) -> void:
+	if portas_vao.is_empty() or jog == null:
+		return
+	var teto := {"P": 0, "M": 2, "G": 3}.get(str(c.get("tamanho", "P")), 0) as int
+	var robo := Jogo.lab.has("scenario")
+	for pv in portas_vao:
+		if not is_instance_valid(pv):
+			continue
+		var d := Vector2(jog.global_position.x - pv.centro().x, jog.global_position.z - pv.centro().z).length()
+		if d < 1.0 and absf(jog.global_position.y - pv.centro().y) < 1.5:
+			pv.t_passou = t_local
+		if robo and not pv.aberta and d < 1.6 and jog.segurado == null and t_local >= jog.parado_ate:
+			pv.alternar_porta()
+			jog.parado_ate = t_local + PortaVao.T_ABRIR
+			Jogo.log_lab("LAB robo abriu porta %s t=%.2f" % [str(pv.get("nome") if pv is PortaVao else pv.get("nome_porta")), t_local])
+		elif robo and not pv.aberta and d < 1.6 and jog.segurado != null:
+			# com algo na mão: larga, abre e pega de novo (~1,5 s)
+			var r_m: Resto = jog.segurado
+			jog.largar_para_porta()
+			pv.alternar_porta()
+			jog.parado_ate = t_local + 1.5
+			get_tree().create_timer(1.2).timeout.connect(func() -> void: jog.repegar(r_m))
+			Jogo.log_lab("LAB robo larga, abre e pega %s t=%.2f" % [str(pv.get("nome") if pv is PortaVao else pv.get("nome_porta")), t_local])
+		if pv.vento and pv.aberta and t_local >= pv.t_vento:
+			pv.t_vento = t_local + randf_range(25.0, 40.0)
+			if _vento_fechou < teto and t_local - pv.t_passou >= 10.0:
+				_vento_fechou += 1
+				pv.vento_fecha()
+				Jogo.log_lab("LAB vento fecha %s (%d/%d) t=%.2f" % [str(pv.get("nome") if pv is PortaVao else pv.get("nome_porta")), _vento_fechou, teto, t_local])
+
+
 func puf_em(p: Vector3) -> void:
 	_particulas(p + Vector3(0, 0.2, 0), Color(0.85, 0.8, 0.72), 14, 1.6)
 	Som.tocar("puf", 0.9)
@@ -284,6 +322,9 @@ func _ready() -> void:
 	add_child(sala)
 	Cenario.atual = Cenario.de(str(c.get("cenario", "forja")), str(c["tamanho"]))
 	sala.montar(Cenario.atual)
+	portas_vao = sala.portas_vao   # r39 (CR-10)
+	for pv in portas_vao:
+		pv.set("local", self)
 	_mat_espuma = StandardMaterial3D.new()
 	_mat_espuma.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_mat_espuma.albedo_color = Color(0.9, 0.95, 1.0)
@@ -334,7 +375,12 @@ func _ready() -> void:
 		get_tree().create_timer(float(Jogo.lab.get("consertar-tudo", "0.8")) if str(Jogo.lab.get("consertar-tudo", "")).is_valid_float() else 0.8).timeout.connect(func() -> void:
 			for p: Node in provas.duplicate():
 				if p is Dano and (p as Dano).tipo == "dano" and not p.fechada:
-					fechar(p, "primo"))
+					fechar(p, "primo")
+			if Jogo.lab.has("abrir-portas"):   # lab r37 (D076): abre as portas consertadas (captura)
+				get_tree().create_timer(0.3).timeout.connect(func() -> void:
+					for d2: Node in find_children("*", "StaticBody3D", true, false):
+						if d2 is Dano and (d2 as Dano).porta_operavel():
+							(d2 as Dano).alternar_porta()))
 	if Jogo.lab.has("encaixar-tudo"):
 		# lab r9 (capturas): põe cada objeto de guardar no seu lugar
 		get_tree().create_timer(0.8).timeout.connect(func() -> void:
@@ -361,12 +407,14 @@ func _ready() -> void:
 	add_child(jog)
 	if sala.barreira:
 		jog.floor_max_angle = deg_to_rad(55.0)   # r18: escada de moinho (sobe 1,8 m em 1,5 m)
+		# r38 (D088, "a escada do mezanino não funciona"): a rampa da escada está na camada 32 e a borda do canal na 16,
+		# mas a máscara do jogador no Moinho tinha ficado só na 1 (a linha do r18 caiu no bloco da Torre): sem subir
+		jog.collision_mask = 1 | 16 | 32   # r18: a borda do canal segura o jogador, não os restos
 	if sala.porto != null or sala.mansao != null:
 		jog.collision_mask = 1 | 16 | 32   # r28: guarda-corpos e estacas do Porto seguram o jogador, não os restos; r29: escadaria
 	if not sala.pocos.is_empty():
 		jog.floor_max_angle = deg_to_rad(55.0)   # r20: espiral e escadinha
 		jog.collision_mask = 1 | 16 | 32
-		jog.collision_mask = 1 | 16 | 32   # r18: a borda do canal segura o jogador, não os restos
 	hud = Hud.new()
 	hud.local = self
 	add_child(hud)
@@ -1001,6 +1049,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_onboarding()
 	t_local += delta
+	_portas_vao(delta)
 	if cha_rest > 0.0:
 		cha_rest -= delta
 	elif not Passeio.ativo():   # r34b: no passeio o relógio não anda
@@ -1405,6 +1454,11 @@ func _torre_process(delta: float) -> void:
 				if fora.length() < 0.1:
 					fora = Vector3(1, 0, 0)
 				jog.global_position = Vector3(b.x, jp.y, b.z) + fora * 0.75
+				if sala.disco != null and not _disco_fora:
+					sala.disco_estado("nao")
+					get_tree().create_timer(1.2).timeout.connect(func() -> void:
+						if not _disco_fora:
+							sala.disco_estado("aceso"))
 				if t_local - _aviso_calha > 1.5:
 					_aviso_calha = t_local
 					hud.avisar(Txt.t("calha_artefato"), Color(1, 0.6, 0.3), 1.4)
@@ -1469,7 +1523,56 @@ func _canteiro_acorda(k: int) -> void:
 	Jogo.log_lab("LAB relogio acorda canteiro=%d t=%.2f" % [k, t_local])
 
 
+## r38 (D087, torre-r4): o disco mágico. Acende 0,4 s, sobe 0,3 m e desliza por cima do parapeito sul (0,6 s), desce
+## reto pela face de fora até o pátio (2,0 s, com freio) e pousa; volta vazio em 6 s. Leva o que está na mão.
+var _disco_fora := false
+
+
+func _disco_descer() -> void:
+	_deslizando = true
+	_disco_fora = true
+	jog.set_physics_process(false)
+	var dk: Node3D = sala.disco
+	var b := sala.calha_boca
+	var s0 := sala.calha_saida
+	var sobe := Vector3(b.x, b.y + 0.33, b.z)
+	var fora := Vector3(s0.x, b.y + 0.33, s0.z)
+	var chao := Vector3(s0.x, s0.y + 0.03, s0.z)
+	var acima := Vector3(0, 0.18 + 0.9, 0)
+	var tw := create_tween()
+	tw.tween_interval(0.4)
+	tw.tween_property(dk, "global_position", sobe, 0.3).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(dk, "global_position", fora, 0.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(dk, "global_position", chao, 2.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void:
+		jog.set_physics_process(true)
+		_deslizando = false
+		sala.disco_estado("apagado")
+		Som.tocar("puf", 1.4, -6.0)
+		Jogo.log_lab("LAB disco desceu t=%.2f" % t_local))
+	tw.tween_interval(0.8)
+	tw.tween_property(dk, "global_position", fora, 3.0).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(dk, "global_position", sobe, 1.2)
+	tw.tween_property(dk, "global_position", b + Vector3(0, 0.03, 0), 1.0)
+	tw.tween_callback(func() -> void:
+		_disco_fora = false
+		sala.disco_estado("aceso")
+		Jogo.log_lab("LAB disco voltou t=%.2f" % t_local))
+	# o jogador vai em cima do disco enquanto ele desce
+	var segue := func(_v: float) -> void:
+		if _deslizando and is_instance_valid(dk):
+			jog.global_position = dk.global_position + acima
+	var tw2 := create_tween()
+	tw2.tween_method(segue, 0.0, 1.0, 3.3)
+	Som.tocar("puf", 0.6)
+	Jogo.log_lab("LAB disco entrou t=%.2f" % t_local)
+
+
 func _deslizar() -> void:
+	if sala.disco != null:
+		if not _disco_fora:
+			_disco_descer()
+		return
 	_deslizando = true
 	jog.set_physics_process(false)
 	var b := sala.calha_boca
@@ -1486,8 +1589,309 @@ func _deslizar() -> void:
 	Jogo.log_lab("LAB calha entrou t=%.2f" % t_local)
 
 
+# ---------- r37 (D075): item assentado não fica dentro do chão nem dentro de decoração ----------
+## --lab-teste=assentar --lab-cenario=X [--lab-assentar-n=200] [--lab-assentar-dias=0,1]: para cada contrato
+## (seed a seed, até N por ataque × tamanho), espera a física assentar e confere cada objeto solto (Resto):
+## 1) a forma de colisão não entra mais de 3 cm em nada do mundo; 2) a caixa visual (encolhida) não corta
+## nenhum triângulo do cenário (chão, móvel, decoração). Ao fim imprime TESTE assentar OK|FALHOU.
+static var _as_tri: Dictionary = {}
+static var _as_conta: Dictionary = {}
+static var _as_seed := 0
+static var _as_total := 0
+static var _as_falhas := 0
+static var _as_cat: Dictionary = {}
+static var _as_ex: Array = []
+static var _as_dia_i := 0
+const AS_CEL := 0.5
+
+
+func _as_triangulos() -> Dictionary:
+	var k := "%s/%s" % [str(c.get("cenario", "")), str(c["tamanho"])]
+	if _as_tri.has(k):
+		return _as_tri[k]
+	var grade := {}
+	var grandes := PackedVector3Array()
+	var donos := {}
+	var donos_g: Array = []
+	var fontes: Array = []   # [dono, faces, xf]
+	for n: Node in sala.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		fontes.append([str(sala.get_path_to(mi)), mi.mesh.get_faces(), mi.global_transform])
+	for n: Node in sala.find_children("*", "MultiMeshInstance3D", true, false):
+		var mm := n as MultiMeshInstance3D
+		if mm.multimesh == null or mm.multimesh.mesh == null or not mm.is_visible_in_tree():
+			continue
+		var fm: PackedVector3Array = mm.multimesh.mesh.get_faces()
+		var xfs: Array = mm.get_meta("xfs", [])
+		for ki in mm.multimesh.instance_count:
+			var xi: Transform3D = xfs[ki] if ki < xfs.size() else mm.multimesh.get_instance_transform(ki)
+			fontes.append([str(sala.get_path_to(mm)), fm, mm.global_transform * xi])
+	for fo: Array in fontes:
+		var dono: String = fo[0]
+		var f: PackedVector3Array = fo[1]
+		var xf: Transform3D = fo[2]
+		for t in range(0, f.size(), 3):
+			var v0 := xf * f[t]
+			var v1 := xf * f[t + 1]
+			var v2 := xf * f[t + 2]
+			var mn := v0.min(v1).min(v2)
+			var mx := v0.max(v1).max(v2)
+			if mx.x - mn.x > 4.0 or mx.z - mn.z > 4.0:
+				grandes.append_array([v0, v1, v2])
+				donos_g.append(dono)
+				continue
+			for ix in range(floori(mn.x / AS_CEL), floori(mx.x / AS_CEL) + 1):
+				for iz in range(floori(mn.z / AS_CEL), floori(mx.z / AS_CEL) + 1):
+					var ck := Vector2i(ix, iz)
+					if not grade.has(ck):
+						grade[ck] = PackedVector3Array()
+						donos[ck] = []
+					(grade[ck] as PackedVector3Array).append_array([v0, v1, v2])
+					(donos[ck] as Array).append(dono)
+	_as_tri[k] = {"grade": grade, "grandes": grandes, "donos": donos, "donos_g": donos_g}
+	return _as_tri[k]
+
+
+static func _as_tri_corta(caixa: AABB, a: Vector3, b: Vector3, cc: Vector3) -> bool:
+	var ta := AABB(a, Vector3.ZERO).expand(b).expand(cc)
+	if not ta.intersects(caixa.grow(0.001)):
+		return false
+	for v: Vector3 in [a, b, cc]:
+		if caixa.has_point(v):
+			return true
+	for e: Array in [[a, b], [b, cc], [cc, a]]:
+		if caixa.intersects_segment(e[0], e[1]):
+			return true
+	var p0 := caixa.position
+	var s := caixa.size
+	var cantos: Array = []
+	for i in 8:
+		cantos.append(p0 + Vector3(s.x * (i & 1), s.y * ((i >> 1) & 1), s.z * ((i >> 2) & 1)))
+	for par: Array in [[0, 7], [1, 6], [2, 5], [3, 4], [0, 2], [1, 3], [4, 6], [5, 7], [0, 1], [2, 3], [4, 5], [6, 7], [0, 4], [1, 5], [2, 6], [3, 7]]:
+		if Geometry3D.segment_intersects_triangle(cantos[par[0]], cantos[par[1]], a, b, cc) != null:
+			return true
+	return false
+
+
+func _as_aabb(r: Node3D) -> AABB:
+	# r37: pelos vértices de verdade (a caixa da malha girada passa do objeto e acusava chão inexistente)
+	var out := AABB()
+	var tem := false
+	for n: Node in r.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		var xf := mi.global_transform
+		var f: PackedVector3Array = mi.mesh.get_faces()
+		for v: Vector3 in f:
+			var w := xf * v
+			if not tem:
+				out = AABB(w, Vector3.ZERO)
+				tem = true
+			else:
+				out = out.expand(w)
+	return out if tem else AABB(r.global_position, Vector3.ZERO)
+
+
+func _as_falha(r: Resto, motivo: String, dono: String) -> void:
+	_as_falhas += 1
+	var nm := str(r.d.get("nome", r.tipo))
+	var kk := "%s/%s/%s" % [str(c["tamanho"]), motivo.get_slice("_", 0), dono.get_slice("/", 0)]
+	_as_cat[kk] = int(_as_cat.get(kk, 0)) + 1
+	if _as_ex.size() < int(Jogo.lab.get("assentar-ex", "30")):
+		_as_ex.append("%s seed=%d %s %s pos=%s %s" % [str(c["tamanho"]), int(c["seed"]), nm, motivo, r.global_position.snapped(Vector3.ONE * 0.01), dono])
+
+
+func _teste_assentar() -> void:
+	# r37 (reforço do dono: "o item do chão não fica dentro nem cai dentro de estruturas"), 3 fases por contrato:
+	#  nasce   = no quadro em que nasce (antes da física): caixa visual e colisão fora de tudo; nenhuma prova
+	#            (nem decalque de sujeira) dentro de vão de porta;
+	#  assenta = depois de a física assentar (1,2 s);
+	#  cai     = cada objeto solto sobe 1,5 m e é arremessado a 6 m/s numa direção sorteada (contra parede,
+	#            móvel, mureta, cais); 1,6 s depois, nada atravessado, enterrado, dentro de estrutura ou em vão.
+	var tri := _as_triangulos()
+	Engine.time_scale = float(Jogo.lab.get("assentar-vel", "4"))   # a física roda nos mesmos passos de 1/60 s, em menos quadros
+	await get_tree().physics_frame
+	_as_fase("nasce", tri)
+	for p: Node in provas:
+		if p is Mancha and is_instance_valid(p):
+			var vm := _as_vao((p as Node3D).global_position)
+			if vm != "":
+				_as_total += 1
+				_as_falhas += 1
+				_as_reg("nasce", "vao_" + vm, str((p as Mancha).d.get("nome", "mancha")), (p as Node3D).global_position, "decalque")
+	await get_tree().create_timer(float(Jogo.lab.get("assentar-t", "1.2")) + 1.0).timeout
+	_as_fase("assenta", tri)
+	if not Jogo.lab.has("assentar-sem-queda"):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(c["seed"])
+		for r: Resto in restos_vivos.duplicate():
+			if not is_instance_valid(r) or r == tapete or r.grudado or r.freeze:
+				continue
+			r.global_position += Vector3(0, 1.5, 0)
+			var a := rng.randf_range(0.0, TAU)
+			r.linear_velocity = Vector3(cos(a), 0.4, sin(a)) * 6.0
+			r.sleeping = false
+		await get_tree().create_timer(2.5).timeout   # a medição só vale parado (em movimento o contato entra uns cm)
+		_as_fase("cai", tri)
+	await _as_proximo()
+
+
+## O vão de porta (x/z) onde cai o ponto, ou "" (vão de 1,2 m, 0,35 m para cada lado do plano da parede).
+func _as_vao(p: Vector3) -> String:
+	for po: Dictionary in Cenario.atual.get("portas", []):
+		var pp: Vector2 = po["pos"]
+		var nn: Vector2 = po["normal"]
+		var d := Vector2(p.x, p.z) - pp
+		var ao_longo := absf(d.dot(Vector2(-nn.y, nn.x)))
+		var atraves := absf(d.dot(nn))
+		if ao_longo < 0.6 and atraves < 0.35 and p.y < 2.2:
+			return "%s-%s" % [po["a"], po["b"]]
+	return ""
+
+
+func _as_reg(fase: String, motivo: String, nm: String, pos: Vector3, dono: String) -> void:
+	var kk := "%s/%s/%s/%s" % [str(c["tamanho"]), fase, motivo.get_slice("_", 0), dono.get_slice("/", 0)]
+	_as_cat[kk] = int(_as_cat.get(kk, 0)) + 1
+	if _as_ex.size() < int(Jogo.lab.get("assentar-ex", "30")):
+		_as_ex.append("%s seed=%d %s %s %s pos=%s %s" % [str(c["tamanho"]), int(c["seed"]), fase, nm, motivo, pos.snapped(Vector3.ONE * 0.01), dono])
+
+
+func _as_fase(fase: String, tri: Dictionary) -> void:
+	var esp := get_world_3d().direct_space_state
+	var todos: Array = restos_vivos.filter(func(x: Variant) -> bool: return is_instance_valid(x))
+	var rids: Array = []
+	for x: Resto in todos:
+		rids.append(x.get_rid())
+	if jog:
+		rids.append(jog.get_rid())
+	for r: Resto in todos:
+		if r == tapete or r.grudado or r.engolido or r.no_fogo or not r.is_inside_tree() or r == jog.segurado:
+			continue   # grudado: meio afundado na gosma de propósito (Resto.grudar)
+		if fase == "cai" and (r.global_position.y < -0.3 and local_agua_ok(r)):
+			continue   # caiu na água/canal/vala de propósito (o mar leva, o canal carrega): não é estrutura
+		if fase != "nasce" and r.linear_velocity.length() > 0.15:
+			continue   # ainda rolando: não é estado final
+		_as_total += 1
+		var nm := str(r.d.get("nome", r.tipo))
+		var falha := ""
+		var dono := ""
+		# 0) caiu para fora do mundo
+		if r.global_position.y < -6.0:
+			falha = "fora_do_mundo"
+		# 1) colisão: penetração no mundo
+		if falha == "":
+			var pen := 0.0
+			for cs: Node in r.find_children("*", "CollisionShape3D", false, false):
+				var q := PhysicsShapeQueryParameters3D.new()
+				q.shape = (cs as CollisionShape3D).shape
+				q.transform = (cs as CollisionShape3D).global_transform
+				q.collision_mask = r.collision_mask
+				q.exclude = rids
+				q.margin = 0.0
+				var pares: Array = esp.collide_shape(q, 16)
+				for i in range(0, pares.size() - 1, 2):
+					pen = maxf(pen, (pares[i] as Vector3).distance_to(pares[i + 1]))
+				if pen > 0.08 and dono == "":
+					for h: Dictionary in esp.intersect_shape(q, 4):
+						dono = str((h["collider"] as Node).name) + "<" + str((h["collider"] as Node).get_parent().name) + "@" + str(snappedf((h["collider"] as Node3D).global_position.x, 0.01)) + "," + str(snappedf((h["collider"] as Node3D).global_position.z, 0.01))   # r38b: de quem é a colisão
+						break
+			# r37: a colisão de 3 cm é mais grossa que a malha de um caco: o que o dono vê é a caixa visual (abaixo).
+			# A penetração só reprova sozinha quando é funda (> 8 cm, o objeto está mesmo atravessado)
+			if pen > 0.08:
+				falha = "colisao_%.2f" % pen
+		# 2) visual: a caixa encolhida não corta o cenário
+		if falha == "":
+			var bx := _as_aabb(r)
+			var g := Vector3(maxf(0.015, bx.size.x * 0.1), maxf(0.015, bx.size.y * 0.1), maxf(0.015, bx.size.z * 0.1))
+			bx.position += g
+			bx.size -= g * 2.0
+			if bx.size.x > 0.0 and bx.size.y > 0.0 and bx.size.z > 0.0:
+				var gr: Dictionary = tri["grade"]
+				var dn: Dictionary = tri["donos"]
+				for ix in range(floori(bx.position.x / AS_CEL), floori(bx.end.x / AS_CEL) + 1):
+					for iz in range(floori(bx.position.z / AS_CEL), floori(bx.end.z / AS_CEL) + 1):
+						var ck := Vector2i(ix, iz)
+						if dono != "" or not gr.has(ck):
+							continue
+						var arr: PackedVector3Array = gr[ck]
+						for t in range(0, arr.size(), 3):
+							if _as_tri_corta(bx, arr[t], arr[t + 1], arr[t + 2]):
+								dono = str((dn[ck] as Array)[t / 3])
+								if Jogo.lab.has("assentar-dbg"):
+									print("ASDBG %s %s tri=%s %s %s caixa=%s" % [fase, nm, arr[t], arr[t + 1], arr[t + 2], bx])
+								break
+				if dono == "":
+					var gg: PackedVector3Array = tri["grandes"]
+					for t in range(0, gg.size(), 3):
+						if _as_tri_corta(bx, gg[t], gg[t + 1], gg[t + 2]):
+							dono = str((tri["donos_g"] as Array)[t / 3])
+							break
+				if dono != "":
+					falha = "visual"
+		# 3) vão de porta (só no nascimento e no assentar: o arremesso pode passar pela porta)
+		if falha == "" and fase != "cai":
+			var vv := _as_vao(r.global_position)
+			if vv != "":
+				falha = "vao_" + vv
+				dono = "vao"
+		if falha != "":
+			_as_falhas += 1
+			_as_reg(fase, falha, nm, r.global_position, dono)
+
+
+## Na fase "cai", o objeto que foi parar na água (mar do Porto, canal do Moinho, poço da Torre) está onde o nível
+## manda: não conta como atravessado.
+func local_agua_ok(r: Resto) -> bool:
+	return sala.porto != null or sala.barreira or not sala.pocos.is_empty()
+
+
+func _as_proximo() -> void:
+	if FileAccess.file_exists(str(Jogo.lab.get("assentar-parar", "user://assentar_parar"))):
+		_as_dia_i = 99   # lab: um arquivo de parada encerra o teste e imprime o que já mediu
+	# próximo contrato
+	var dias: Array = []
+	for x: String in str(Jogo.lab.get("assentar-dias", "0,1")).split(","):
+		dias.append(int(x))
+	var alvo := int(Jogo.lab.get("assentar-n", "200"))
+	var cen := str(c.get("cenario", "forja"))
+	var kc := "%d/%s" % [int(Jogo.dia), str(c["sinistro"])]
+	_as_conta[kc] = int(_as_conta.get(kc, 0)) + 1
+	while _as_dia_i < dias.size():
+		var dia_v: int = dias[_as_dia_i]
+		var falta := false
+		for at: String in ["slime", "dragao", "roubo"]:
+			if int(_as_conta.get("%d/%s" % [dia_v, at], 0)) < alvo:
+				falta = true
+		if not falta or _as_seed > 4000:
+			_as_dia_i += 1
+			_as_seed = 0
+			continue
+		while true:
+			_as_seed += 1
+			var cn := Gerador.gerar_seed(hash([cen, dia_v, _as_seed, "assentar"]), dia_v, [], cen)
+			if int(_as_conta.get("%d/%s" % [dia_v, str(cn["sinistro"])], 0)) < alvo or _as_seed > 4000:
+				Jogo.dia = dia_v
+				Jogo.contrato = cn
+				Jogo.contrato_novo = false
+				if _as_seed % 25 == 0:
+					print("ASSENTAR progresso itens=%d falhas=%d conta=%s" % [_as_total, _as_falhas, JSON.stringify(_as_conta)])
+				Jogo.ir("local")
+				return
+	print("TESTE assentar %s itens=%d falhas=%d contratos=%s" % ["OK" if _as_falhas == 0 else "FALHOU", _as_total, _as_falhas, JSON.stringify(_as_conta)])
+	print("ASSENTAR_CAT %s" % JSON.stringify(_as_cat))
+	for e: String in _as_ex:
+		print("ASSENTAR_EX %s" % e)
+	get_tree().quit()
+
+
 # ---------- r20: testes de laboratório da Torre (--lab-teste=<nome>); cada um imprime TESTE <nome> OK|FALHOU ----------
 func _teste_lab(nome: String) -> void:
+	if nome == "assentar":
+		await _teste_assentar()   # r37: a 1ª conferência é no quadro do nascimento
+		return
 	await get_tree().create_timer(1.0).timeout
 	match nome:
 		"grade":
@@ -1595,7 +1999,11 @@ func _teste_lab(nome: String) -> void:
 			# r23 (crítica D3): coleta os triângulos da cena para a auditoria godot-z-fighting
 			var Zf: GDScript = load("res://lab/zfight_export.gd")
 			var saida := str(Jogo.lab.get("zfight-out", "user://zfight.json"))
-			var err: int = Zf.write_scene(self, AABB(Vector3(-6, -1, -6), Vector3(12, 11, 23)), saida)
+			var cx := AABB(Vector3(-6, -1, -6), Vector3(12, 11, 23))
+			if Jogo.lab.has("zfight-aabb"):   # r37: x,y,z,sx,sy,sz (o Porto é mais comprido)
+				var vv := str(Jogo.lab["zfight-aabb"]).split(",")
+				cx = AABB(Vector3(float(vv[0]), float(vv[1]), float(vv[2])), Vector3(float(vv[3]), float(vv[4]), float(vv[5])))
+			var err: int = Zf.write_scene(self, cx, saida)
 			print("TESTE zfight coletado=%s em %s" % [err == OK, saida])
 		"danos_ancorados":
 			# r23 (D046): em 3 cenários × P/M/G × 12 sementes, todo dano tem suporte e fica a no máximo 0,3 m dele
@@ -1784,7 +2192,7 @@ func _teste_lab(nome: String) -> void:
 			# da borda voltam ao ponto mais perto de onde saíram (≤ 2,5 m); o de fogo volta molhado (o dobro de bombadas);
 			# o salvado quebra e volta ao mesmo ponto.
 			var origens := [Vector3(-7.5, 0, -4.5), Vector3(-4.2, 0, -4.5), Vector3(0.0, -0.5, -6.0), Vector3(1.6, 0, -3.3)]
-			if (Cenario.atual["salas"] as Dictionary).has("cais"):
+			if Cenario.aberta(Cenario.atual, "cais"):
 				origens.append_array([Vector3(4.0, 0, -2.6), Vector3(16.0, 0, -2.6)])
 			var ok := true
 			var pior := 0.0
@@ -2929,6 +3337,8 @@ func _livre_grade(c: Vector2i) -> bool:
 			if Rect2(float(q[0]), float(q[1]), float(q[2]) - float(q[0]), float(q[3]) - float(q[1])).grow(0.05).has_point(p):
 				dentro = true
 	for sid: String in ([] if _andar_grade > 0 else Cenario.atual["ordem"]):
+		if bool(Cenario.atual["salas"][sid].get("travada", false)):
+			continue   # r38 (CR-11): sala travada não é chão para o robô (o "perto da carroça" caía do lado de fora)
 		if (Cenario.atual["salas"][sid]["rect"] as Rect2).grow(0.2).has_point(p):
 			dentro = true
 			break
@@ -3160,7 +3570,43 @@ func _coberta(m: Node) -> bool:
 
 
 ## r21: o LabProbe pergunta se ainda há tarefa desse tipo que valha agora (o passo "se_tem" pula o bloco se não).
+## r39c: o robô deixava o artefato para o fim e às vezes o relógio acabava com ele ainda na sala (quem joga entrega
+## antes). Quando o relógio restante fica menor que a ida estimada até a carroça + 15 s, as tarefas que faltam são
+## puladas e ele vai ao passo "levar ao carro".
+var _lab_urgente_log := false
+
+
+func _lab_urgente() -> bool:
+	if artefato_entregue or artefato == null or not is_instance_valid(artefato) or artefato.engolido:
+		return false
+	if _deslizando or not jog.is_on_floor():
+		return false   # no disco (ou no ar) a conta da ida não vale: espera pousar
+	var a := artefato.global_position
+	var car := sala.carroca
+	# a rota de portas e a escada custam mais que a reta: 2,2× a distância carregando e 5 s por metro de altura
+	# (na Torre G o artefato nasce na biblioteca, a 4 m; com 1,6× o robô ainda chegava atrasado)
+	# a parte que depende de onde o robô está (escada, disco) inflava a conta e disparava cedo demais: 10 s fixos até
+	# o artefato, mais a ida carregando
+	var ida := 10.0 + Vector2(a.x - car.x, a.z - car.z).length() * 2.6 / Feel.f("artefato_vel") + absf(a.y - car.y) * 5.0
+	var urg := tempo < ida + 15.0
+	if urg and not _lab_urgente_log:
+		_lab_urgente_log = true
+		Jogo.log_lab("LAB urgente: leva o artefato (restam %.1f s, ida ~%.1f s) t=%.2f" % [tempo, ida, t_local])
+	return urg
+
+
+## r39c: o LabProbe pergunta a cada quadro; verdadeiro uma vez quando o relógio fica curto (larga o que tem na mão).
+func lab_urgente_agora() -> bool:
+	if not Jogo.lab.has("scenario") or not _lab_urgente():
+		return false
+	if jog.segurado != null and jog.segurado != artefato:
+		jog.largar_para_porta()
+	return true
+
+
 func lab_tem(n: String) -> bool:
+	if n not in ["fogo_aceso", "esfregando", "arrancar", "mao_vazia", "segurando_guardar", "balde_cabe", "onda_fechada"] 			and Jogo.lab.has("scenario") and _lab_urgente():
+		return false
 	if n == "fogo_aceso":
 		return queimando != null and is_instance_valid(queimando)   # r28: ainda há prova no fogo (o breu pede o dobro)
 	if n == "esfregando":
@@ -3264,6 +3710,15 @@ func lab_point(nome: String, de: Vector3) -> Vector3:
 			# chega pelo lado de onde o jogador vem
 			var dc := Vector3(de.x - alvo.x, 0, de.z - alvo.z)
 			normal = dc.normalized() if dc.length() > 0.1 else Vector3(0, 0, -1)
+			# r39: com o carrinho estacionado na porta (CR-11), a carroça só se alcança por dentro da porta. Chegar
+			# "pelo lado de onde vem" mandava o robô do lado oeste do Moinho para fora da casa: sem caminho, ele
+			# tentava em linha reta, entalava na beira do canal e o artefato caía na água
+			for tv: Dictionary in Cenario.atual.get("travas", []):
+				if str(tv["tipo"]) == "carrinho":
+					var pt: Vector2 = tv["pos"]
+					var dv := Vector3(pt.x - alvo.x, 0, pt.y - alvo.z)
+					if dv.length() < 3.0:
+						normal = dv.normalized()
 		"artefato":
 			achou = artefato
 			if artefato == null or artefato.engolido:

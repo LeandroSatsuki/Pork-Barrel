@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b29"><title>Pork Barrel · Agência de sinistros</title><link rel="stylesheet" href="agencia.css"><link rel="stylesheet" href="armario.css"></head>
+<body>
+<main id="title">
+  <div class="cover-art" aria-hidden="true"></div>
+  <section class="title-actions" aria-label="Pork Barrel">
+    <h1><img src="arte/titulo.png" alt="Pork Barrel" width="292" height="61"></h1>
+    <nav class="cover-menu">
+      <button id="play"><span aria-hidden="true">▸</span><b data-pt="Jogar" data-en="Play">Jogar</b></button>
+      <button data-settings><img width="24" height="24" src="arte/settings.png" alt=""><b data-pt="Configurações" data-en="Settings">Configurações</b></button>
+      <button data-credits><span aria-hidden="true">§</span><b data-pt="Créditos" data-en="Credits">Créditos</b></button>
+    </nav>
+  </section>
+</main>
+<main id="office" hidden>
+  <header class="mast"><img class="mast-crest" src="arte/brasao.png" alt=""><div class="mast-brand"><b>Pork Barrel Assurance</b><span data-pt="Agência de sinistros" data-en="Claims office">Agência de sinistros</span></div>
+    <div class="mast-actions"><button data-settings class="gear" aria-label="Configurações"><img width="22" height="22" src="arte/settings.png" alt=""></button><button id="back" class="return"><span aria-hidden="true">‹ </span><span data-pt="Título" data-en="Title">Título</span></button></div>
+  </header>
+  <div class="counter"><nav id="tabs" role="tablist" aria-label="Setores"></nav><section id="file" role="tabpanel"><div id="content"></div></section></div>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<script src="apolices.js"></script><script src="contratos.js"></script><script src="armario.js"></script><script src="agencia.js"></script>
+</body></html>

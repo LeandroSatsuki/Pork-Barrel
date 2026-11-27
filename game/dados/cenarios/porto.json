@@ -556,6 +556,10 @@
      [
       0.2,
       2.6
+     ],
+     [
+      -2.6,
+      -1.4
      ]
     ],
     "n": [
@@ -563,8 +567,15 @@
       -3.7,
       -2.0
      ]
+    ],
+    "o": [
+     [
+      -2.6,
+      -1.6
+     ]
     ]
-   }
+   },
+   "_sobre_excl_r37": "r37: com o lampião a 2,0 m, a parede leste do P entre z −2,6 e −1,4 fica sem visada (o deco_livre não acha de onde ver): sem dano de parede ali"
   },
   "armazem_m": {
    "estante_off": [
@@ -604,6 +615,12 @@
       -3.7,
       -2.0
      ]
+    ],
+    "o": [
+     [
+      -2.6,
+      -1.6
+     ]
     ]
    }
   }
@@ -614,6 +631,7 @@
     "armazem",
     "varanda",
     "carreira",
+    "cais",
     "fora"
    ],
    "carroca": [
@@ -666,6 +684,21 @@
      1.55,
      -3.7
     ]
+   ],
+   "travadas": [
+    "cais"
+   ],
+   "travas": [
+    {
+     "a": "armazem",
+     "b": "cais",
+     "tipo": "cordao"
+    },
+    {
+     "a": "cais",
+     "b": "fora",
+     "tipo": "cordao"
+    }
    ]
   },
   "M": {
@@ -1121,7 +1154,8 @@
     0.6,
     0.3
    ],
-   "parede": true
+   "parede": true,
+   "y": 2.0
   },
   {
    "tipo": "dano",
@@ -1304,27 +1338,49 @@
   "_sobre": "r32: o roubo M nao tem restos: com a base acabava em 56% do relogio, com guardar .95 em 99%, com .7 em 86%; P igual a base",
   "mancha": [
    0.4,
-   0.85,
+   0.782,
    0.25
   ],
   "guardar": [
    0.4,
-   0.6,
+   0.552,
    0.25
-  ]
+  ],
+  "resto": [
+   0.7,
+   0.35,
+   0.45
+  ],
+  "queimar": [
+   1.0,
+   0.92,
+   0.5
+  ],
+  "_sobre_r38": "r38e: roubo M x0.92;"
  },
  "densidade_dragao": {
   "_sobre": "r32/r32b: o dragao M passava de 85% do relogio; menos restos e manchas so no dragao M",
   "resto": [
-   0.7,
-   0.3,
+   0.63,
+   0.27,
    0.45
   ],
   "mancha": [
-   0.4,
-   0.4,
+   0.36,
+   0.36,
    0.25
-  ]
+  ],
+  "guardar": [
+   0.36,
+   0.495,
+   0.25
+  ],
+  "queimar": [
+   0.9,
+   0.9,
+   0.5
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): dragao P x0.90; r38 (CR-11, recalibragem): dragao M x0.90;"
  },
  "_sobre_janelas": "r32 (P26): as janelas (s em x -9 e -3; o em z 0) ficam fora das provas de parede",
  "densidade_slime": {
@@ -1339,5 +1395,6 @@
    0.35,
    0.25
   ]
- }
+ },
+ "_sobre_r38": "r38 (CR-11): planta do M nos 2 tamanhos. P: o cais fechado com cordão, boia e placa (vão do armazém e portão da rua)"
 }

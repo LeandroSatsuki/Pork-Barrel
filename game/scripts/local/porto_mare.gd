@@ -258,7 +258,7 @@ func alvo_robo(de: Vector3) -> Dictionary:
 	if cheia():
 		cands.append({"pe": Vector3(clampf(de.x, -8.0, -4.1), 0, -4.45), "dir": Vector3(0, 0, -1), "ok": grade_aberta})
 		cands.append({"pe": Vector3(0, -0.55, -6.2), "dir": Vector3(0, 0, -1), "ok": true})
-		if (cen()["salas"] as Dictionary).has("cais"):
+		if Cenario.aberta(cen(), "cais"):
 			cands.append({"pe": Vector3(clampf(de.x, 2.6, 17.4), 0, -2.45), "dir": Vector3(0, 0, -1), "ok": true})
 	else:
 		cands.append({"pe": Vector3(clampf(de.x, -8.0, -4.1), 0, -4.45), "dir": Vector3(0, 0, -1), "ok": grade_aberta})

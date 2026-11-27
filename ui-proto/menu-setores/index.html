@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#273744"><title>Pork Barrel · Agência</title><link rel="stylesheet" href="agencia.css"></head>
+<body>
+<main id="title">
+  <div class="cover-art" aria-hidden="true"></div>
+  <section class="title-actions" aria-label="Pork Barrel">
+    <h1><img src="arte/titulo.png" alt="Pork Barrel" width="292" height="61"></h1>
+    <button class="play" id="play"><span data-icon="play"></span><b data-pt="Jogar" data-en="Play">Jogar</b></button>
+    <nav class="utility"><button data-settings><span data-icon="settings"></span><b data-pt="Configurações" data-en="Settings">Configurações</b></button><button data-credits><span data-icon="credits"></span><b data-pt="Créditos" data-en="Credits">Créditos</b></button></nav>
+  </section>
+</main>
+<main id="office" hidden>
+  <header class="mast"><button id="back" class="return" aria-label="Voltar ao título" title="Voltar ao título"><span data-icon="back"></span></button><span class="company">Pork Barrel Assurance</span><span class="mast-right"><span id="week"></span><button data-settings class="gear" aria-label="Configurações" title="Configurações"><span data-icon="settings"></span></button></span></header>
+  <div class="folder">
+    <nav id="tabs" role="tablist" aria-label="Setores"></nav>
+    <section id="file" role="tabpanel"><header class="dept-title"><div><div id="officer"></div><h1 id="sectorTitle"></h1></div><span id="sectionBadge"></span></header><div id="content"></div></section>
+  </div>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<script src="contratos.js"></script><script src="agencia.js"></script>
+</body></html>

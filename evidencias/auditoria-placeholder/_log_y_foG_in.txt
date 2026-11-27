@@ -1,0 +1,71 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r38-ui1
+COTA semana=1 soma_pedidos=1698 frac=0.64 cota=1087
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=636 provas=34 tempo=180 cenario=forja segurado=gertrude
+CONTAGEM {"brasa":4,"dano":4,"guardar":9,"mancha":8,"queimar":2,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LAB conserto armario trava o guardar de ferramenta t=0.00
+LAB slot ferramenta pos=(5.0875, 0.513, -0.7675)
+LAB slot ferramenta pos=(5.4, 0.512, -0.7675)
+LAB slot ferramenta pos=(5.7125, 0.5185, -0.7675)
+LAB slot ferramenta pos=(5.0875, 0.913, -0.7675)
+LAB slot ferramenta pos=(5.4, 0.912, -0.7675)
+LAB slot ferramenta pos=(5.7125, 0.9185, -0.7675)
+LAB slot livro pos=(7.09, 1.07, -0.13)
+LAB slot livro pos=(7.09, 1.07, -0.05)
+LAB slot livro pos=(7.09, 1.07, 0.03)
+LAB artefato inicial (4.679717, 0.13, 0.491766) sala=deposito
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=34 pedido=636 tempo=180 seed=2
+LAB prova dano p_dano_porta sup=s pos=(-1.911668, 0.92, 2.94) tam=(0.9, 1.8, 0.106) modelo=porta_chamuscada.glb
+LAB prova dano p_dano_mesa sup=chao pos=(-2.68, 0.2195, -1.9) tam=(1.0, 0.439, 0.6) modelo=mesa_achatada.glb
+LAB prova mancha p_mancha_dragao sup=l pos=(3.0, 1.365095, -1.902078) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=n pos=(-1.751766, 1.437978, -3.0) tam=(1.026038, 1.026038, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=l pos=(3.0, 1.195031, 0.191357) tam=(0.895661, 0.895661, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=l pos=(3.0, 0.945716, -0.914097) tam=(1.007282, 1.007282, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=o pos=(-3.0, 1.19573, 1.575903) tam=(1.008438, 1.008438, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=chao pos=(-1.07416, 0.0, 1.221403) tam=(0.829458, 0.829458, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=n pos=(1.719099, 1.138482, -3.0) tam=(0.989146, 0.989146, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=o pos=(-3.0, 1.251086, -1.850538) tam=(0.930905, 0.930905, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-1.533279, 0.0, 5.195427) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(0.095787, 0.0, 0.647921) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(0.606986, 0.0, 0.218149) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(2.246643, 0.0, -1.903306) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_dragao sup=chao pos=(-2.14139, 0.3, 1.426361) tam=(0.28, 0.05, 0.224) modelo=escama_pequena_a.glb
+LAB prova resto p_resto_dragao sup=chao pos=(0.843095, 0.3, 7.256986) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova resto p_resto_dragao sup=chao pos=(0.582339, 0.3, 5.58576) tam=(0.268, 0.05, 0.24) modelo=escama_pequena_c.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-2.047658, 0.3, 0.649387) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova resto p_resto_dragao sup=chao pos=(1.910723, 0.3, 0.103088) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova resto p_resto_dragao sup=chao pos=(1.122838, 0.3, 6.267594) tam=(0.268, 0.05, 0.24) modelo=escama_pequena_c.glb
+LAB prova resto p_resto_dragao sup=chao pos=(1.134636, 0.3, 7.913979) tam=(0.268, 0.05, 0.24) modelo=escama_pequena_c.glb
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(1.488043, 0.3, -0.919594) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-1.267487, 0.3, 7.635208) tam=(0.344, 0.024, 0.088) modelo=serrote
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(5.442848, 0.3, 0.428937) tam=(0.3, 0.037, 0.037) modelo=lima
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(1.861567, 0.3, 6.27303) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-1.712533, 0.3, 1.885659) tam=(0.344, 0.024, 0.088) modelo=serrote
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-2.298699, 0.3, 5.778582) tam=(0.3, 0.037, 0.037) modelo=lima
+LAB prova guardar p_guardar_livro sup=chao pos=(1.140239, 0.3, 1.767388) tam=(0.26, 0.067, 0.194) modelo=livro_azul
+LAB prova guardar p_guardar_livro sup=chao pos=(-1.980266, 0.3, 0.110603) tam=(0.26, 0.067, 0.194) modelo=livro_azul
+LAB prova guardar p_guardar_livro sup=chao pos=(2.080433, 0.3, -0.878958) tam=(0.26, 0.067, 0.194) modelo=livro_azul
+LAB prova queimar p_queimar_escama sup=chao pos=(1.143319, 0.3, -0.220479) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova queimar p_queimar_escama sup=chao pos=(0.597214, 0.3, 1.450307) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova dano p_dano_tocha sup=s pos=(1.480746, 1.3, 2.755) tam=(0.25, 1.0, 0.45) modelo=
+LAB prova dano p_dano_armario sup=chao pos=(5.4, 0.83, -0.78) tam=(1.0, 1.66, 0.4) modelo=
+TELA local t=6.59 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LabProbe: 17 passos concluídos em 4.87 s
+LabProbe: concluído em 5.38 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_y_foG_in\f.png
+54 frames at 10 FPS (movie length: 00:00:05:04), recorded in 00:00:17 (29% of real-time speed).
+CPU render time: 1.27 seconds (average: 23.51 ms/frame)
+GPU render time: 0.97 seconds (average: 18.00 ms/frame)
+Encoding time: 3.20 seconds (average: 59.19 ms/frame)
+--------------------------------------------------------------------------------

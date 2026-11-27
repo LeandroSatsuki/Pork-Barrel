@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24191a"><title>Pork Barrel · Repartição de sinistros</title>
+<link rel="stylesheet" href="agencia.css"><link rel="stylesheet" href="setores.css"></head>
+<body>
+<main id="title">
+  <div class="cover-paint" aria-hidden="true"></div>
+  <div class="title-actions"><h1><img src="arte/titulo.png" alt="Pork Barrel"></h1>
+    <nav class="objects" aria-label="Pork Barrel">
+      <button id="play"><img src="arte/acao-jogar.png" alt=""><b data-pt="Jogar" data-en="Play">Jogar</b></button>
+      <button data-settings><img src="arte/acao-ajustes.png" alt=""><b data-pt="Ajustes" data-en="Settings">Ajustes</b></button>
+      <button data-credits><img src="arte/acao-creditos.png" alt=""><b data-pt="Créditos" data-en="Credits">Créditos</b></button>
+    </nav>
+  </div>
+</main>
+<main id="office" hidden>
+  <div class="location" aria-hidden="true"></div>
+  <header class="beam"><div class="employer"><img src="arte/brasao.png" alt=""><div>Pork Barrel <strong>Assurance</strong></div></div>
+    <nav id="tabs" aria-label="Setores" role="tablist"></nav>
+    <div class="utilities"><button class="gear" data-settings aria-label="Ajustes"><img src="arte/acao-ajustes.png" alt=""></button>
+    <button id="back"><span aria-hidden="true">↶</span><span data-pt="Título" data-en="Title">Título</span></button></div>
+  </header>
+  <div id="workspace" role="tabpanel">
+    <aside class="place"><div id="evidence"></div><div class="counter-sign"><div class="staff-picture"><img id="portrait" alt=""></div>
+      <div><span class="smallprint" id="service"></span><h1 id="room"></h1><p id="agent"></p></div></div></aside>
+    <section id="station"></section>
+  </div>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<script src="apolices.js"></script><script src="setores.js"></script><script src="agencia.js"></script>
+</body></html>

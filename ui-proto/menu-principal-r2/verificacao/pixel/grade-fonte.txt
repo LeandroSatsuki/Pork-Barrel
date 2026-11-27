@@ -1,0 +1,25 @@
+{
+ "pixel_x": 8.5,
+ "pixel_y": 1.0,
+ "pixel": 1.0,
+ "fase_x": 2.75,
+ "fase_y": 0.0,
+ "autocorr_x": 0.36,
+ "autocorr_y": 0.0,
+ "confianca": 0.0,
+ "grade_real": [
+  132,
+  757
+ ],
+ "deriva_celula": [
+  5,
+  13,
+  1,
+  3
+ ],
+ "pixel_falso": {
+  "celulas": 84887,
+  "celulas_com_mais_de_uma_cor": 18636,
+  "pct_pixel_falso": 22.0
+ }
+}

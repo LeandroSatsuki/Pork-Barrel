@@ -1,0 +1,51 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r38-ui1
+LAB canteiros provas=[1, 1, 0, 0]
+COTA semana=1 soma_pedidos=1589 frac=0.64 cota=1017
+LabProbe: ativo | eventos=0 | passos=12 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=667 provas=17 tempo=140 cenario=torre segurado=ambrosio
+CONTAGEM {"brasa":1,"dano":2,"guardar":3,"mancha":5,"queimar":2,"resto":4} pregos=[5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5]
+LAB trava biblioteca-patio carrinho em (0.0, 4.5)
+LAB trava laboratorio-terraco grade em (-2.463, -3.152)
+LAB slot pote pos=(1.916051, 3.028, 2.439135)
+LAB slot pote pos=(1.64, 2.508, 2.841)
+LAB slot livro pos=(1.64, 2.53, 2.841)
+LAB artefato inicial (-1.739254, 0.13, -3.150263) sala=biblioteca
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=17 pedido=667 tempo=140 seed=2
+LAB prova dano p_dano_aro sup=chao pos=(-1.131, 0.2195, 1.131) tam=(1.0, 0.439, 0.6) modelo=dano_aro.glb
+LAB prova mancha p_mancha_dragao sup=chao pos=(1.530569, 0.0, -3.25059) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=chao pos=(1.465786, 0.0, 1.822983) tam=(1.026038, 1.026038, 0.0) modelo=
+LAB prova mancha p_mancha_dragao sup=chao pos=(3.061096, 0.0, -1.403932) tam=(0.895661, 0.895661, 0.0) modelo=
+LAB prova mancha p_mancha_oleo sup=chao pos=(0.647444, 0.0, -2.345632) tam=(0.828653, 0.828653, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(0.227293, 0.0, -2.933781) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_cacos sup=chao pos=(2.038859, 0.3, -0.043278) tam=(0.481, 0.037, 0.388) modelo=cacos_ceramica.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-1.15313, 4.3, -2.101243) tam=(0.268, 0.05, 0.24) modelo=escama_pequena_c.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-1.122161, 0.3, -2.98198) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova guardar p_guardar_pote sup=chao pos=(1.829686, 0.3, 2.836042) tam=(0.171, 0.216, 0.18) modelo=pote_barro
+LAB prova guardar p_guardar_pote sup=chao pos=(-0.040041, 0.3, 2.658925) tam=(0.171, 0.216, 0.18) modelo=pote_barro
+LAB prova queimar p_queimar_escama sup=chao pos=(1.807639, 0.3, -1.50945) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova mancha p_mancha_pocao sup=chao pos=(0.302994, 4.0, -2.331647) tam=(0.564516, 0.47043, 0.0) modelo=
+LAB prova resto p_resto_frasco sup=chao pos=(0.947658, 0.3, 2.809457) tam=(0.33, 0.06, 0.33) modelo=frasco_quebrado.glb
+LAB prova queimar p_queimar_pergaminho sup=chao pos=(-2.55188, 0.3, -1.278494) tam=(0.57, 0.09, 0.3) modelo=pergaminho_chamuscado.glb
+LAB prova guardar p_guardar_livro_selo sup=chao pos=(-1.225302, 0.3, 1.860912) tam=(0.26, 0.067, 0.194) modelo=livro_vermelho
+LAB prova dano p_dano_degrau_pedra sup=chao pos=(-1.864, 0.1, 2.662) tam=(0.9, 0.2, 0.5) modelo=dano_degrau_pedra.glb
+TELA local t=7.77 quadro=0
+LAB relogio dorme canteiro=0 t=0.00
+LAB relogio sebe fechou canteiro=0 t=0.00
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LabProbe: 12 passos concluídos em 3.75 s
+LabProbe: concluído em 4.27 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_y_toM_bib\f.png
+43 frames at 10 FPS (movie length: 00:00:04:03), recorded in 00:00:13 (30% of real-time speed).
+CPU render time: 0.76 seconds (average: 17.75 ms/frame)
+GPU render time: 0.51 seconds (average: 11.92 ms/frame)
+Encoding time: 2.31 seconds (average: 53.81 ms/frame)
+--------------------------------------------------------------------------------

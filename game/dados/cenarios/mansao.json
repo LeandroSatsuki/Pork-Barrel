@@ -126,6 +126,14 @@
       [
        2.0,
        3.0
+      ],
+      [
+       -4.0,
+       -1.6
+      ],
+      [
+       1.6,
+       4.0
       ]
      ]
     },
@@ -152,6 +160,10 @@
       [
        1.8,
        2.6
+      ],
+      [
+       1.0,
+       3.5
       ]
      ]
     },
@@ -252,6 +264,13 @@
       0.25
      ],
      0.5
+    ],
+    [
+     [
+      -8.1,
+      -1.75
+     ],
+     0.9
     ]
    ],
    "sem_provas": [
@@ -282,6 +301,18 @@
       [
        -7.5,
        -5.5
+      ],
+      [
+       -8.8,
+       -7.2
+      ],
+      [
+       -11.2,
+       -10.6
+      ],
+      [
+       -5.7,
+       -5.1
       ]
      ]
     },
@@ -318,6 +349,10 @@
       [
        -0.4,
        0.9
+      ],
+      [
+       -1.6,
+       -0.4
       ]
      ]
     },
@@ -474,17 +509,52 @@
     ],
     [
      [
-      -1.5,
-      4.7
+      -1.9,
+      5.0
      ],
      0.3
     ],
     [
      [
-      1.5,
-      4.7
+      1.9,
+      5.0
      ],
      0.3
+    ],
+    [
+     [
+      0.2,
+      7.5
+     ],
+     1.0
+    ],
+    [
+     [
+      1.6,
+      7.5
+     ],
+     1.0
+    ],
+    [
+     [
+      3.0,
+      7.5
+     ],
+     1.0
+    ],
+    [
+     [
+      2.9,
+      4.6
+     ],
+     0.6
+    ],
+    [
+     [
+      -6.9,
+      8.4
+     ],
+     0.6
     ]
    ],
    "paredes": {},
@@ -581,6 +651,8 @@
    "salas": [
     "salao",
     "cozinha",
+    "galeria",
+    "escritorio",
     "servico",
     "fora"
    ],
@@ -620,7 +692,49 @@
      1.4
     ]
    ],
-   "luz": "gala"
+   "luz": "gala",
+   "travadas": [
+    "galeria",
+    "escritorio"
+   ],
+   "travas": [
+    {
+     "tipo": "fita",
+     "pos": [
+      1.35,
+      -2.35
+     ],
+     "normal": [
+      1,
+      0
+     ],
+     "aberto": [
+      3.0,
+      -2.35
+     ],
+     "largura": 1.4,
+     "arte_giro": 180.0,
+     "_sobre_r38b": "r38b (auditoria r38): o cavalete fica do lado da escada, de frente para ela (olhava para a lareira)"
+    },
+    {
+     "tipo": "fita",
+     "pos": [
+      -6.6,
+      -3.15
+     ],
+     "normal": [
+      0,
+      1
+     ],
+     "aberto": [
+      -6.6,
+      -2.0
+     ],
+     "y": 3.0,
+     "largura": 1.2,
+     "_sobre": "r38 (D083): a porta da Sala de Bilhar (no G ela abre consertando o dano de porta)"
+    }
+   ]
   },
   "M": {
    "salas": [
@@ -727,6 +841,26 @@
       "escritorio"
      ]
     }
+   ],
+   "travas": [
+    {
+     "tipo": "fita",
+     "pos": [
+      -6.6,
+      -3.15
+     ],
+     "normal": [
+      0,
+      1
+     ],
+     "aberto": [
+      -6.6,
+      -2.0
+     ],
+     "y": 3.0,
+     "largura": 1.2,
+     "_sobre": "r38 (D083): a porta da Sala de Bilhar (no G ela abre consertando o dano de porta)"
+    }
    ]
   }
  },
@@ -794,25 +928,26 @@
  "densidade": {
   "_sobre": "mansao-r2 §12: fração por verbo para 12 / 17 (P / M), contando as provas próprias",
   "mancha": [
-   0.2,
-   0.2,
+   0.164,
+   0.164,
    0.2
   ],
   "resto": [
-   0.3,
-   0.2,
+   0.246,
+   0.164,
    0.3
   ],
   "guardar": [
-   0.15,
-   0.1,
+   0.122,
+   0.082,
    0.2
   ],
   "queimar": [
-   0.6,
-   0.5,
+   0.492,
+   0.41,
    0.5
-  ]
+  ],
+  "_sobre_r38": "r38 (D084): as bolas de sinuca (3 no P, 5 no M) somaram ~15% de relógio; o resto da carga desce x0,82 no P e no M"
  },
  "trocar_danos": {
   "p_dano_mesa": {
@@ -858,7 +993,12 @@
     0.3,
     0.22
    ],
-   "modelo": "res://assets/modelos/mansao/dano_porta_mansao.glb"
+   "modelo": "res://assets/modelos/mansao/dano_porta_servico.glb",
+   "tam": [
+    0.95,
+    1.94,
+    0.08
+   ]
   },
   "p_dano_prateleira": {
    "nome": "p_dano_prateleira_mansao",
@@ -883,16 +1023,6 @@
   "mesa": [
    {
     "parede": [
-     -1.8,
-     3.5
-    ],
-    "normal": [
-     0,
-     -1
-    ]
-   },
-   {
-    "parede": [
      -11.5,
      -1.8
     ],
@@ -910,6 +1040,16 @@
      0,
      -1
     ]
+   },
+   {
+    "parede": [
+     -4.0,
+     2.2
+    ],
+    "normal": [
+     1,
+     0
+    ]
    }
   ],
   "cadeira": [
@@ -918,21 +1058,21 @@
    },
    {
     "parede": [
-     3.4,
-     3.5
-    ],
-    "normal": [
-     0,
-     -1
-    ]
-   },
-   {
-    "parede": [
      -11.5,
      1.6
     ],
     "normal": [
      1,
+     0
+    ]
+   },
+   {
+    "parede": [
+     4.0,
+     0.3
+    ],
+    "normal": [
+     -1,
      0
     ]
    }
@@ -1188,7 +1328,13 @@
     0.525,
     0.05,
     0.525
-   ]
+   ],
+   "n_roubo": [
+    0,
+    1,
+    1
+   ],
+   "_sobre_r38b": "r38b: sem prato no roubo P (o robô fechava em 93%: o artefato leva ~20 s até a carroça)"
   },
   {
    "tipo": "guardar",
@@ -1254,7 +1400,13 @@
     0.175,
     0.2688,
     0.175
-   ]
+   ],
+   "n_dragao": [
+    0,
+    0,
+    1
+   ],
+   "_sobre_r39": "r39: sem castiçal no dragão M (a porta quebrada no vão da cozinha e o vento custam ~10 s; o robô foi a 92–95%)"
   },
   {
    "tipo": "guardar",
@@ -1321,6 +1473,39 @@
     0.075,
     0.075
    ]
+  },
+  {
+   "tipo": "guardar",
+   "classe": "bola",
+   "nome": "p_guardar_bola",
+   "n": [
+    1,
+    1,
+    7
+   ],
+   "modelos": [
+    "mansao/bola_sinuca_1",
+    "mansao/bola_sinuca_2",
+    "mansao/bola_sinuca_3",
+    "mansao/bola_sinuca_4",
+    "mansao/bola_sinuca_5",
+    "mansao/bola_sinuca_6",
+    "mansao/bola_sinuca_7"
+   ],
+   "cor": [
+    0.95,
+    0.8,
+    0.2
+   ],
+   "_sobre": "r38 (D084, mansao-r3 §2): bolas de sinuca espalhadas pela casa; o lugar é o triângulo da mesa de sinuca do salão (7 lugares, sem ordem)",
+   "_sobre_r38": "r38 (calibragem): 3/5 bolas punham o robô no relógio no P e no M (o guardar ia de 3 para 6 e de 5 para 10; o mínimo do kit é 1 por classe). Ficou 2/3/7 até o dono decidir",
+   "alas": [
+    "cozinha",
+    "galeria",
+    "escritorio"
+   ],
+   "_sobre_r38z": "r38z: 1 bola no P e 2 no M (com 2 e 3 o robô batia no relógio no roubo P e no dragão M; a densidade não desce de 1 por verbo)",
+   "_sobre_r39": "r39: 1 bola no M (as portas da frente e da cozinha com o vento custam ~8 s ao robô; o M foi a 84–92%)"
   }
  ],
  "pecas": {
@@ -1357,5 +1542,98 @@
    ],
    "nome": "art_apolice"
   }
+ },
+ "_sobre_r38": "r38 (CR-11): planta do M nos 2 tamanhos. P: o andar de cima fechado com fita e cavalete no pé da escadaria",
+ "densidade_slime": {
+  "mancha": [
+   0.262,
+   0.151,
+   0.2
+  ],
+  "resto": [
+   0.393,
+   0.151,
+   0.3
+  ],
+  "guardar": [
+   0.197,
+   0.075,
+   0.2
+  ],
+  "queimar": [
+   0.788,
+   0.377,
+   0.5
+  ],
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.15; r38c: slime P x1.12 (3 rodadas seguidas fora da faixa); r38d: slime P x1.35; r38z: slime P x0.92; r38z: slime M x0.92;"
+ },
+ "_sobre_ancoras_r38": "r38 (D082, 'móveis tapados pela cortina'): a mesa e a cadeira que encostavam nas janelas altas do salão (sul e leste) foram para paredes sem janela; as faixas das janelas e as peças novas da cozinha (prateleiras, réstias) ficam fora do sorteio de dano de parede",
+ "densidade_roubo": {
+  "mancha": [
+   0.118,
+   0.122,
+   0.2
+  ],
+  "resto": [
+   0.178,
+   0.122,
+   0.3
+  ],
+  "guardar": [
+   0.075,
+   0.055,
+   0.2
+  ],
+  "queimar": [
+   0.355,
+   0.306,
+   0.5
+  ],
+  "_sobre_r38": "r38i: roubo P/M x0,85 (bolas de sinuca no kit); r38z: roubo P x0.85; r38z: roubo M x0.88; r38w: roubo guardar P 0,075 e M 0,055 (o artefato do roubo custa ~20 s de carregar até a carroça);"
+ },
+ "densidade_dragao": {
+  "mancha": [
+   0.128,
+   0.114,
+   0.2
+  ],
+  "resto": [
+   0.192,
+   0.114,
+   0.3
+  ],
+  "guardar": [
+   0.096,
+   0.057,
+   0.2
+  ],
+  "queimar": [
+   0.385,
+   0.285,
+   0.5
+  ],
+  "_sobre_r38": "r38i: dragao P/M x0,85 (bolas de sinuca no kit); r38z: dragao P x0.92; r38z: dragao M x0.82;"
+ },
+ "porta_vao_dano": {
+  "pos": [
+   -9.0,
+   2.62
+  ],
+  "normal": [
+   0,
+   -1
+  ],
+  "salas": [
+   "cozinha",
+   "servico"
+  ],
+  "sup": "s",
+  "_sobre": "r39 (D082 item 4, mansao-r3 §3): o dano de porta do dragão nasce no vão cozinha → serviço (1,0 × 1,96 m; 0,95 m entre batentes, medido pela arte), fechado e trancando a passagem até o conserto; consertado, abre e fecha (D076) e o vento o fecha (CR-10). r39c: peça dano_porta_servico (0,95 × 1,94)",
+  "tam": [
+   0.95,
+   1.94,
+   0.08
+  ],
+  "y": 0.97
  }
 }

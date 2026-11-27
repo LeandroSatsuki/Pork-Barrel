@@ -5,13 +5,13 @@ Fase atual: **2 Greybox** (aguardando o dono jogar) · Estado geral: em andament
 ## Briefing (fase 0)
 | Campo | Valor |
 |---|---|
-| Ideia / tema da jam | Corretor de seguros medieval nega sinistros cômicos apagando provas; roguelite de limpeza com árvore incremental. Tema da jam: livre |
+| Ideia / tema da jam | Perito de uma seguradora do Reino Mágico nega sinistros cômicos apagando provas; roguelite de limpeza com árvore incremental. Tema da jam: livre |
 | Prazo (entrega) | 18/12/2026 23:59 PT (19/12 04:59 BRT) |
 | Engine e linguagem | Godot 4.6 (tools/godot) · GDScript · export Web single-thread, sem PWA |
 | Pasta de assets | projetos/frame-and-deny-jam/game/assets |
 | Unidade (1 un = ?) | 1 un = 1 m (a confirmar no FEEL.md) |
 | Escopo | prototype / vertical_slice / small_complete |
-| Estilo de arte / referências | 3D facetado com texturas de pixel grande e sombreado pintado (referencias/dono/01–07), Delver; menus em pixel art como contratos. Estilo NOVO na Noct AssetForge (nada reaproveitado) |
+| Estilo de arte / referências | 3D facetado com texturas de pixel grande e sombreado pintado (referencias/dono/01–07), Delver; capa pixelada, direção dos setores em revisão com D101; gravura do Barão como referência aprovada (D091, design.md). Estilo NOVO na Noct AssetForge (nada reaproveitado) |
 | Plataforma de entrega | OpenGame (navegador desktop, mouse + teclado, responde a redimensionar) |
 | Time | solo (regra da jam) |
 | Orçamento de geração paga | R$ 100 |
@@ -38,6 +38,16 @@ Estados: proposta → implementado → verificado-agente → verificado-no-jogo 
 | G01 | Greybox jogável (GDD §2–§10: título → escritório → local → laudo → cláusula → fim da semana → árvore) | código | verificado-agente | `evidencias/greybox/` (capturas, logs `contrato_p_seed*.log`, feel_*.md) | 2026-11-22 |
 | G02 | Cenário de entrada que joga um contrato (`game/lab/scenarios/contrato_p.json`, cópia em `tools/godot-lab/scenarios/frame_and_deny_contrato_p.json`) | ferramenta | verificado-agente | `evidencias/greybox/contrato_p_run.log` | 2026-11-22 |
 | G03 | Export Web de teste (single-thread, sem PWA, sem extensões) em `game/build/web` (37 MB, wasm 36 MB, pck 0,4 MB) | build | implementado (não aberto em navegador) | `game/export_presets.cfg` | 2026-11-22 |
+| UI04 | Duas composições de menu do estudo inicial; a pintura retida está registrada em UI05 | conceito de UI | rejeitado | D091, `ui-proto/capas-da-seguradora/index.html` | 2026-11-26 |
+| UI05 | Pintura do Barão como referência de estilo para a agência | direção de arte | aceito | D091, `design.md` | 2026-11-26 |
+| UI06 | Menu, configurações, mesa de sinistros e departamentos; abertura da parede em quatro quadros, brasão e cunhagem | UI de jogo | rejeitado | D093; execução anterior em `evidencias/ui-agencia/` | 2026-11-26 |
+
+| UI07 | Menu de título com retrato e três comandos. O dono gostou da figura e da fonte, pediu outra capa e recusou os botões | proposta navegável | rejeitado | `ui-proto/menu-principal-r2/proposta.md` | 2026-11-27 |
+| UI08 | Capa e Mesa do perito. O dono aprovou a paleta e a estética do carimbo. Recusou o menu, a emenda azul e o tom de investigação criminal | proposta navegável | rejeitado | `ui-proto/menu-expediente/proposta.md`, D097 | 2026-11-27 |
+| UI09 | Carimbo da seguradora com matriz em silhueta de porco e PB vazado. Quatro telas de outros jogos para discussão | arte e referências | proposta | `ui-proto/referencias-de-menu/index.html`, D098 | 2026-11-27 |
+| UI10 | Capa com carimbo levantado e rosto PB, setores do escritório e aba de contratos assináveis, em PT/EN | proposta navegável | rejeitado | `ui-proto/menu-setores/proposta.md`, D099 | 2026-11-27 |
+| UI11 | Capa apreciada; botões, sombra, proporção da estampa e direção interna devolvidos pelo dono | proposta navegável | rejeitado | ui-proto/agencia-pixel/index.html, ui-proto/agencia-pixel/auditoria.md, D100 | 2026-11-27 |
+| UI12 | Repartição ilustrada, cinco responsáveis, instrumento de mandato e catálogo de oficina | proposta navegável | proposta | ui-proto/agencia-ilustrada/index.html, D101 | 2026-11-27 |
 
 ## Decisões
 | Data | Decisão | Motivo | Quem |

@@ -15,6 +15,7 @@ var cor_fumaca := Color(0.2, 0.18, 0.16, 0.55)
 var fumaca_ligada := false
 var fumaca_base := 1.1      # m acima da base da chama (o nó "fumaca" da caldeira)
 var chama_ligada := true
+var altura := 1.0          # r37 (D075): a chama do caldeirão do Porto ficou menor
 var largura := 1.0          # r32b: escala da largura das línguas (o tacho do Porto é mais largo que 0,5 m)    # r32 (arte r4): na cheia a chama some e fica só a brasa
 var _quadros_fumaca: Array = []
 var sem_brasa := false      # r36: só a fumaça (a chaminé da Mansão)
@@ -151,7 +152,7 @@ func _process(delta: float) -> void:
 	for c: Node in get_children():
 		if c is MeshInstance3D and (c as MeshInstance3D).material_override in _mats:
 			(c as MeshInstance3D).visible = chama_ligada
-			(c as MeshInstance3D).scale = Vector3(s * largura, s * (0.9 + 0.1 * sin(_t * 9.0)), s * largura)
+			(c as MeshInstance3D).scale = Vector3(s * largura, s * altura * (0.9 + 0.1 * sin(_t * 9.0)), s * largura)
 	for b: Dictionary in _baforadas:
 		var no: MeshInstance3D = b["no"]
 		no.visible = fumaca_ligada

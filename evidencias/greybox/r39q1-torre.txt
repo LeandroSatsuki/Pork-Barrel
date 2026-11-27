@@ -1,0 +1,6 @@
+r39q1to_limpa_dragao_G 2 {'mancha': 4, 'resto': 2, 'dano': [5, 5], 'goteira': [], 'guardar': 4, 'queimar': 2, 'brasa': 1, 'grudado': 0}
+r39q1to_limpa_roubo_G 5 {'mancha': 5, 'resto': 2, 'dano': [5], 'goteira': [], 'guardar': 4, 'queimar': 2, 'brasa': 0, 'grudado': 0}
+r39q1to_limpa_slime_G 1 {'mancha': 4, 'resto': 4, 'dano': [5, 5], 'goteira': [], 'guardar': 4, 'queimar': 1, 'brasa': 0, 'grudado': 1}
+r39q1to_limpa_dragao_G {"erros": 0, "falhas_rota": 1, "rotas": 16, "entregue": true, "quebrou": false, "encerrar": ["sino", "135.58", "44.4", "5"], "laudo": ["615", "619", "216"]}
+r39q1to_limpa_roubo_G {"erros": 0, "falhas_rota": 0, "rotas": 19, "entregue": true, "quebrou": false, "encerrar": ["sino", "149.97", "30.0", "3"], "laudo": ["460", "451", "123"]}
+r39q1to_limpa_slime_G {"erros": 0, "falhas_rota": 1, "rotas": 20, "entregue": true, "quebrou": false, "encerrar": ["sino", "137.50", "42.5", "2"], "laudo": ["638", "535", "86"]}

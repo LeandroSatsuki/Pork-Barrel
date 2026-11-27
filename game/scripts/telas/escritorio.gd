@@ -1,17 +1,13 @@
 extends Control
-## Tela 2 — Escritório (UI r1, D020): porte do contrato.html variação A ("pergaminho em pé").
-## Fundo: o local escurecido. Calendário da semana e cota no canto, quadro da árvore na parede,
-## economias embaixo. Contrato: acontecimento + motivo, retrato preso por tacha, valor/tempo/sala,
-## as 5 ações sempre no mesmo lugar (a ausente apagada, descrição só no hover), assinatura × e selo com fita
-## que racha no clique. Coordenadas no palco 640x360 iguais às do protótipo.
-
+## Mesa de sinistros e departamentos da agência.
+const Mesa := preload("res://scripts/telas/mesa_ui.gd")
 const ACOES := ["esfregar", "consertar", "guardar", "queimar", "levar"]
-const ICONE_EVENTO := {"slime": "mancha16", "dragao": "chama16", "roubo": "bota16", "gigante": "cacos16"}
-
+static var ultimo_departamento := ""
 var c: Dictionary
 var palco: Control
+var _botoes: Array[Button] = []
+var _indice := 0
 var _pc: Control            # pergaminho aberto (r4)
-var _meta: Control          # r13: o bilhete da meta (some com o contrato aberto, para não ficar por baixo dele)
 var _mesa: Control          # os 2 contratos sobre a mesa (r4)
 var _selo: Control
 var _selo_e: TextureRect
@@ -24,20 +20,18 @@ var _t := 0.0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	UI.fundo_local(self)
+	UI.tela_base(self, UI.cor("fundo"))
 	palco = UI.palco(self)
-	_moveis()
 	_montar_mesa()
 	var dh := DicaHover.new()
 	add_child(dh)
 	_gato()
-	# r12: o que a árvore comprou aparece no escritório
-	if Jogo.tem("cafe"):
-		var cf := UI.img("cafeteira", Vector2(128, 322), palco)
-		UI.dica(cf, Txt.t("n_cafe"), Txt.t("n_cafe_d"))
-	if Jogo.tem("lareira"):
-		var lr := UI.img("lareira", Vector2(166, 322), palco)
-		UI.dica(lr, Txt.t("n_lareira"), Txt.t("n_lareira_d"))
+	var instalacoes: Array[String] = []
+	for id: String in ["cafe", "lareira"]:
+		if Jogo.tem(id):
+			instalacoes.append(Txt.t("n_" + id))
+	if not instalacoes.is_empty():
+		Mesa.texto(_mesa, " / ".join(instalacoes), Rect2(240, 307, 175, 42), 8, UI.cor("papel"), true)
 	# r7: na volta, os interrogatórios dos artefatos com dono entregues; r6: o episódio do capítulo novo
 	var ep: Array = []
 	var ints: Dictionary = Narrativa.d().get("interrogatorios", {})
@@ -50,425 +44,162 @@ func _ready() -> void:
 		Jogo.log_lab("LAB episodio %s" % Jogo.episodio_pendente)
 		Jogo.episodio_pendente = ""
 	if not ep.is_empty():
-		add_child(Dialogo.cena(ep))
+		var dl := Dialogo.cena(ep)
+		_mesa.hide()
+		dl.terminou.connect(func() -> void:
+			_mesa.show()
+			_botoes[0].grab_focus())
+		add_child(dl)
 
 
-# ---------- mesa: calendário, meta, cofrinho, quadro (r13: peças de papel pixel, texto reto e no grid) ----------
-## Papel desenhado: contorno de 1 px, fundo creme, faixa de cor no topo e sombra de 1 px. Nada girado (fonte pixel
-## girada ou em escala fracionária fica borrada).
-func _papel(r: Rect2, topo := Color(0, 0, 0, 0), pai: Control = null) -> Control:
-	var p := Control.new()
-	p.position = r.position.round()
-	p.size = r.size.round()
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var cor_topo := topo
-	p.draw.connect(func() -> void:
-		var t := p.size
-		p.draw_rect(Rect2(Vector2(1, 1), t), UI.cor("contorno") * Color(1, 1, 1, 0.45))
-		p.draw_rect(Rect2(Vector2.ZERO, t), UI.cor("contorno"))
-		p.draw_rect(Rect2(Vector2(1, 1), t - Vector2(2, 2)), UI.cor("papel"))
-		p.draw_rect(Rect2(Vector2(1, t.y - 3), Vector2(t.x - 2, 2)), UI.cor("papel_3"))
-		if cor_topo.a > 0.0:
-			p.draw_rect(Rect2(Vector2(1, 1), Vector2(t.x - 2, 9)), cor_topo)
-			p.draw_rect(Rect2(Vector2(1, 10), Vector2(t.x - 2, 1)), UI.cor("contorno")))
-	(pai if pai != null else palco).add_child(p)
-	return p
 
-
-func _moveis() -> void:
-	# calendário de parede: argolas, faixa vermelha, a semana e os 3 dias (os feitos riscados com X)
-	var cal := _papel(Rect2(8, 6, 152, 62), UI.cor("cera_2"))
-	for ax: int in [30, 122]:
-		var arg := ColorRect.new()
-		arg.color = UI.cor("ferro_2")
-		arg.position = Vector2(ax, -3)
-		arg.size = Vector2(3, 7)
-		cal.add_child(arg)
-	var ts := UI.txt(Txt.t("semana", Jogo.semana).to_upper(), "Display20", Vector2(0, 8), cal)
-	ts.size = Vector2(152, 20)
-	ts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var nomes: Array = Txt.lista("dias")
-	var tams: Array = Txt.lista("tam_letra")
-	for k in 3:
-		var feito := k < Jogo.comissoes.size()
-		var atual := k == Jogo.dia and not feito
-		var cx := 6 + k * 48
-		var dia := Control.new()
-		dia.position = Vector2(cx, 32)
-		dia.size = Vector2(44, 24)
-		dia.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		dia.draw.connect(func() -> void:
-			dia.draw_rect(Rect2(Vector2.ZERO, dia.size), UI.cor("contorno"))
-			dia.draw_rect(Rect2(Vector2(1, 1), dia.size - Vector2(2, 2)), UI.cor("ouro_1") if atual else UI.cor("papel_2"))
-			if feito:
-				for d in 22:
-					dia.draw_rect(Rect2(Vector2(11 + d, 1 + d), Vector2(2, 1)), UI.cor("cera_2"))
-					dia.draw_rect(Rect2(Vector2(32 - d, 1 + d), Vector2(2, 1)), UI.cor("cera_2")))
-		cal.add_child(dia)
-		var ld := UI.txt("%s %s" % [nomes[k], tams[k]], "Texto12", Vector2(0, 4), dia)
-		ld.size = Vector2(44, 14)
-		ld.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UI.dica(cal, Txt.t("semana", Jogo.semana), Jogo.capitulo_txt())
-	cal.mouse_filter = Control.MOUSE_FILTER_PASS
-	# capítulo, logo abaixo, em texto claro com sombra
-	UI.txt(Jogo.capitulo_txt(), "Claro12", Vector2(10, 72), palco)
-	# a meta do Barão: bilhete preso com o carimbo PB
-	var meta := _papel(Rect2(168, 6, 150, 40))   # r26: 22 px a mais, para a cota de 4 dígitos não ficar sob o brasão
-	_meta = meta
-	UI.txt(Txt.t("meta"), "Display20", Vector2(8, 2), meta)
-	var mv := UI.caber_em(UI.txt("%d/%d" % [Jogo.total_semana(), Jogo.cota], "Display20", Vector2(8, 18), meta), 104)
-	mv.add_theme_color_override("font_color", UI.cor("gosma_2") if Jogo.total_semana() >= Jogo.cota else UI.cor("tinta"))
-	UI.img("brasao", Vector2(112, 2), meta)
-	UI.img("pino", Vector2(71, -4), meta)
-	meta.mouse_filter = Control.MOUSE_FILTER_PASS
-	UI.dica(meta, Txt.t("d_cota_t"), Txt.t("d_cota"))
-	# cofrinho de porco com as economias
-	var ec := _papel(Rect2(546, 322, 86, 32))
-	UI.img("cofrinho", Vector2(2, 2), ec)
-	var ev := UI.txt(str(Jogo.economias), "Display20", Vector2(38, 6), ec)
-	ev.size = Vector2(44, 20)
-	ev.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	ec.mouse_filter = Control.MOUSE_FILTER_PASS
-	UI.dica(ec, Txt.t("d_econ_t"), Txt.t("d_econ"))
-	# o quadro da parede (atalho para a árvore), com plaquinha e brilho no hover
-	var q := Control.new()
-	q.position = Vector2(570, 6)
-	q.size = Vector2(62, 50)
-	q.mouse_filter = Control.MOUSE_FILTER_STOP
-	q.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	palco.add_child(q)
-	var qi := UI.img("quadro_mini", Vector2(7, 0), q)
-	var pl := _papel(Rect2(0, 32, 62, 16), Color(0, 0, 0, 0), q)
-	var lq := UI.txt(Txt.t("quadro_placa"), "Display10", Vector2(0, 2), pl)
-	lq.size = Vector2(62, 12)
-	lq.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	q.gui_input.connect(func(ev2: InputEvent) -> void:
-		if ev2 is InputEventMouseButton and (ev2 as InputEventMouseButton).pressed and not _indo:
-			Som.tocar("clique")
-			Jogo.ir("arvore"))
-	q.mouse_entered.connect(func() -> void:
-		qi.modulate = Color(1.2, 1.2, 1.2)
-		q.position.y = 5)
-	q.mouse_exited.connect(func() -> void:
-		qi.modulate = Color.WHITE
-		q.position.y = 6)
-	UI.dica(q, Txt.t("d_quadro_t"), Txt.t("d_quadro"))
-	# r25 (D057/D058): o Armário de Equipamentos (loja de ferramentas). Botão provisório (D056), sem arte
-	var ba := UI.botao(Txt.t("armario_placa"), func() -> void:
-		if not _indo:
-			Jogo.ir("armario"), 8)
-	ba.name = "Armario"
-	ba.position = Vector2(436, 8)
-	ba.size = Vector2(92, 24)
-	palco.add_child(ba)
-	ba.reset_size()
-	ba.position.x = 562 - ba.size.x   # r27: "VENDA DA EDNA" é mais largo; encosta no quadro
-	# r27 (D060): as metas do Coach Max; botão provisório
-	var bc := UI.botao(Txt.t("coach_placa"), func() -> void:
-		if not _indo:
-			Jogo.ir("coach"), 8)
-	bc.name = "Coach"
-	palco.add_child(bc)
-	bc.reset_size()
-	bc.position = Vector2(ba.position.x - bc.size.x - 6, 8)
-	# r27: o banco de horas aparece no escritório (nunca no HUD da fase)
-	var bh := _papel(Rect2(430, 322, 110, 32))
-	bh.name = "BancoHoras"
-	UI.img("relogio16", Vector2(4, 8), bh)
-	var bv := UI.txt(Txt.t("banco_v", Jogo.horas), "Display20", Vector2(22, 6), bh)
-	bv.size = Vector2(84, 20)
-	bv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	bh.mouse_filter = Control.MOUSE_FILTER_PASS
-	UI.dica(bh, Txt.t("d_horas_t"), Txt.t("d_horas"))
-	# r27: o Coach reporta a fatia das metas e os 100% (painel liso; clique fecha)
-	if not Jogo.coach_relato.is_empty():
-		var pr := UI.painel(Color("#16202a"), Color("#5a7088"))
-		pr.name = "RelatoCoach"
-		pr.position = Vector2(150, 50)
-		pr.custom_minimum_size = Vector2(340, 0)
-		pr.mouse_filter = Control.MOUSE_FILTER_STOP
-		var vr := VBoxContainer.new()
-		pr.add_child(vr)
-		for linha: String in Jogo.coach_relato:
-			var l := UI.label(linha, 8, Color("#e8e0d0"))
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.custom_minimum_size = Vector2(324, 0)
-			vr.add_child(l)
-		palco.add_child(pr)
-		pr.z_index = 20
-		Jogo.coach_relato.clear()
-		pr.gui_input.connect(func(e: InputEvent) -> void:
-			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-				pr.queue_free())
-
-
-# ---------- r4: a mesa com 2 contratos (o 2º é arriscado) ----------
 func _montar_mesa() -> void:
 	_mesa = Control.new()
 	_mesa.size = Vector2(640, 360)
 	_mesa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	palco.add_child(_mesa)
-	var t := UI.txt(Txt.t("mesa_escolha"), "Claro20Ouro", Vector2(0, 86), _mesa)
-	t.size = Vector2(640, 20)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# r13: cartões maiores, retos (texto nítido), ocupando a mesa; a "bagunça" é só um degrau de altura
-	var ops := Jogo.contratos_da_mesa()
-	# r25 (M1): 3 chamados (4 com o Contrato Duplo)
-	var w := 196 if ops.size() <= 2 else (180 if ops.size() == 3 else 154)   # r26: 154 cabe o ARRISCADO a 16 px
-	var gap := 24 if ops.size() <= 2 else (10 if ops.size() == 3 else 4)
-	var x0 := int((640 - ops.size() * w - (ops.size() - 1) * gap) / 2)
-	for i in ops.size():
-		_cartao_mesa(ops[i], i, Vector2(x0 + i * (w + gap), 108 + (3 if i % 2 else 0)), w)
+	var dia := str(Txt.lista("dias")[clampi(Jogo.dia, 0, 2)])
+	Mesa.cabecalho(_mesa, Txt.t("escritorio"), "%s  /  %s" % [Txt.t("semana", Jogo.semana), dia])
+	var livro := Mesa.folha(_mesa, Rect2(14, 45, 419, 246))
+	Mesa.texto(livro, Txt.t("mesa_escolha"), Rect2(12, 8, 395, 23), 16, UI.cor("tinta"))
+	var ofertas := Jogo.contratos_da_mesa()
+	for i in ofertas.size():
+		var cc: Dictionary = ofertas[i]
+		var sin := Txt.t("sin_" + str(cc["sinistro"]))
+		if cc.get("duplo", false):
+			sin += " / " + Txt.t("sin_" + str(cc["sinistro2"]))
+		var local_nome := Txt.t("local_" + str(cc["cenario"]))
+		var y := 35 + i * 51
+		var b := Mesa.botao(livro, "%s   /   %s" % [local_nome, sin], Rect2(10, y, 399, 29), _abrir.bind(i), i == 0)
+		b.add_theme_stylebox_override("normal", _estilo_chamado(bool(cc.get("arriscado", false))))
+		b.add_theme_constant_override("h_separation", 8)
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 46)
+		b.clip_text = true
+		b.icon = _foto_local(cc)
+		b.name = "Contrato%d" % (i + 1)
+		_botoes.append(b)
+		var tam := str(Txt.lista("tam_letra")[clampi(int(cc["dia"]), 0, 2)])
+		var risco := "   "+Txt.t("arriscado") if cc.get("arriscado", false) else ""
+		Mesa.texto(livro, "%s  %d   /   %s   /   %s%s" % [Txt.t("d_valor_t"), int(cc["pedido"])*Jogo.EMPRESA_X, UI.mmss(cc["tempo"]), tam, risco], Rect2(18, y + 29, 395, 17), 8, UI.cor("tinta"))
+	if ofertas.size() < 4:
+		Mesa.texto(livro, Jogo.capitulo_txt(), Rect2(12, 204, 395, 35), 8, UI.cor("tinta_fraca"), true)
+	var barra := Mesa.bloco(_mesa, Rect2(445, 45, 181, 246), UI.cor("azul"))
+	Mesa.texto(barra, Txt.t("nav_departamentos"), Rect2(8, 6, 168, 20), 8, UI.cor("papel"))
+	Mesa.botao(barra, Txt.t("nav_equipamentos"), Rect2(7, 32, 167, 30), _visitar.bind("armario", "Armario")).name = "Armario"
+	Mesa.botao(barra, Txt.t("nav_metas") + (" *" if not Jogo.coach_relato.is_empty() else ""), Rect2(7, 66, 167, 30), _visitar.bind("coach", "Coach")).name = "Coach"
+	Mesa.botao(barra, Txt.t("nav_carreira"), Rect2(7, 100, 167, 30), _visitar.bind("arvore", "Carreira")).name = "Carreira"
+	Mesa.botao(barra, Txt.t("nav_anotacoes"), Rect2(7, 134, 167, 28), _visitar.bind("arquivo", "Arquivo")).name = "Arquivo"
+	Mesa.bloco(barra, Rect2(8, 170, 165, 1), UI.cor("papel_3"))
+	Mesa.texto(barra, Txt.t("meta") + "   %d/%d" % [Jogo.total_semana(), Jogo.cota], Rect2(8, 174, 165, 16), 8, UI.cor("creme"))
+	UI.img("moeda16", Vector2(9, 196), barra)
+	Mesa.texto(barra, Txt.t("economias", Jogo.economias), Rect2(28, 192, 145, 24), 8, UI.cor("papel"))
+	Mesa.texto(barra, Txt.t("banco_t") + "   "+Txt.t("banco_v", Jogo.horas), Rect2(8, 213, 165, 31), 8, UI.cor("papel"), true)
+	Mesa.botao(_mesa, Txt.t("nav_titulo"), Rect2(507, 311, 119, 30), _titulo)
+	if ultimo_departamento.is_empty():
+		_botoes[0].grab_focus()
+	else:
+		(barra.get_node(ultimo_departamento) as Button).grab_focus()
+		ultimo_departamento = ""
 
 
-func _cartao_mesa(cc: Dictionary, i: int, pos: Vector2, w := 196) -> void:
-	var h := 206   # r25: + a linha do lugar (cenário) do chamado e a do carimbo de arriscado
-	var card := _papel(Rect2(pos, Vector2(w, h)), Color(0, 0, 0, 0), _mesa)
-	card.mouse_filter = Control.MOUSE_FILTER_STOP
-	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var sin: String = cc["sinistro"]
-	# topo: ícone + acontecimento + brasão
-	UI.img(ICONE_EVENTO.get(sin, "mancha16"), Vector2(8, 14), card)
-	UI.caber_em(UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(28, 6), card), w - 28 - 42)   # r23c: até o brasão
-	UI.img("brasao", Vector2(w - 40, 4), card)
-	var y := 38
-	if cc.get("duplo", false):
-		var du := UI.txt(Txt.t("duplo") + " + " + Txt.t("sin_" + str(cc["sinistro2"])).to_upper(), "Display20Ouro", Vector2(8, y - 6), card)
-		du.size = Vector2(w - 50, 20)
-		du.clip_text = true
-		y += 14
-	# motivo: 2 linhas em Pixelify 12 (tamanho em que o traço fica de 1 px)
-	var mot := UI.txt(Txt.t("mot_%s_%d" % [sin, cc["motivo"]]), "Texto12Fraco", Vector2(8, y), card)
-	mot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	mot.max_lines_visible = 1   # r26: a 2ª linha agora é do ataque
-	mot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	mot.custom_minimum_size = Vector2(w - 16, 0)
-	mot.size = Vector2(w - 16, 12)
-	# r26 (D055): na ficha, o lugar do motivo vai para o que o ataque exige (por enquanto, o que o gerador já faz).
-	# O motivo continua no contrato aberto, na fala do segurado.
-	mot.visible = false
-	var ex := UI.txt(Txt.t("exige_" + sin), "Texto12", Vector2(8, y), card)
-	ex.name = "Ataque"
-	ex.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ex.max_lines_visible = 2 if cc.get("duplo", false) else 3
-	ex.custom_minimum_size = Vector2(w - 16, 0)
-	ex.size = Vector2(w - 16, 30)
-	ex.add_theme_constant_override("line_spacing", 1)
-	ex.add_theme_color_override("font_color", UI.cor("cera_2"))
-	if sin == "slime" or str(cc.get("sinistro2", "")) == "slime":
-		# r30 (CR-06): os 2 caminhos do Grudado na ficha (esfregar a poça ou arrancar)
-		UI.img("esfregar16", Vector2(w - 44, 54), card)
-		UI.img("puxar16", Vector2(w - 26, 54), card)
-	_clausulas(card, Vector2(8, 72), w - 16, 1)
-	# números: valor grande, tempo e tamanho
-	UI.img("moeda16", Vector2(8, 88), card)   # r26: a linha de números desce 4 px (o ataque tem até 3 linhas)
-	UI.caber_em(UI.txt(str(int(cc["pedido"]) * Jogo.EMPRESA_X), "Display30", Vector2(28, 74), card), w - 36)   # r27: valor da empresa
-	UI.img("relogio16", Vector2(8, 114), card)
-	UI.txt(UI.mmss(cc["tempo"]), "Display20", Vector2(28, 106), card)
-	var tam: String = (Txt.lista("tam_letra") as Array)[clampi(int(cc["dia"]), 0, 2)]
-	UI.img("sala16", Vector2(86, 114), card)
-	UI.txt(tam, "Display20", Vector2(106, 106), card)
-	if cc.get("arriscado", false):
-		# carimbo reto (texto pixel não gira): moldura dupla em cera
-		var cb := PanelContainer.new()
-		cb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0, 0, 0, 0)
-		sb.border_color = UI.cor("cera_2")
-		sb.set_border_width_all(2)
-		sb.content_margin_left = 5 if w > 160 else 1
-		sb.content_margin_right = 5 if w > 160 else 1
-		sb.content_margin_top = 0
-		sb.content_margin_bottom = 1
-		cb.add_theme_stylebox_override("panel", sb)
-		# r26: o carimbo tem linha própria, então volta aos 16 px (a 8 px ficava ilegível)
-		var la := UI.txt(Txt.t("arriscado"), "Display20Cera")
-		la.add_theme_font_size_override("font_size", 16)
-		cb.add_child(UI.encolher(la, w - 8.0))
-		card.add_child(cb)
-		cb.reset_size()
-		cb.position = Vector2(maxi(2, w - int(cb.size.x) - 8), 144)   # r25: numa linha própria (não cobre o pedido)
-		UI.dica(card, Txt.t("arriscado"), Txt.t("arriscado_d"))
-	# as 5 ações (as ausentes apagadas), legíveis a 1x
-	var n := Gerador.acoes(cc)
-	var mapa := {"esfregar": "esfregar", "consertar": "consertar", "guardar": "guardar", "queimar": "queimar", "levar": "levar"}
-	var passo := mini(34, int((w - 8) / 5))
-	var ix := int((w - 5 * passo) / 2)
-	for k in ACOES.size():
-		var a: String = ACOES[k]
-		var tem := n.has(a)
-		UI.img(mapa[a] if tem else a + "_silhueta", Vector2(ix + k * passo, h - 42), card)
-	# r25 (M1): o lugar do chamado (os cenários abertos continuam na mesa)
-	var cen := str(cc.get("cenario", "forja"))
-	var lc := UI.txt(Txt.t("local_" + cen).to_upper(), "Texto10", Vector2(8, 130), card)
-	lc.name = "Lugar"
-	lc.size = Vector2(w - 16, 10)
-	lc.clip_text = true
-	card.mouse_entered.connect(func() -> void: card.position.y = pos.y - 2)
-	card.mouse_exited.connect(func() -> void: card.position.y = pos.y)
-	card.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and not _indo:
-			Som.tocar("clique")
-			_abrir(i))
+func _visitar(tela: String, origem: String) -> void:
+	ultimo_departamento = origem
+	Jogo.ir(tela)
+
+
+func _foto_local(contrato: Dictionary) -> Texture2D:
+	return load("res://assets/identidade/locais/%s.webp" % contrato["cenario"])
+
+
+func _estilo_chamado(arriscado: bool) -> StyleBoxFlat:
+	var estilo := UI.caixa(UI.cor("fundo"), UI.cor("contorno"), 0)
+	if arriscado:
+		estilo.border_color = UI.cor("cera_2")
+		estilo.border_width_left = 5
+	estilo.content_margin_top = 2
+	estilo.content_margin_bottom = 2
+	return estilo
+
+
+func _titulo() -> void:
+	Jogo.salvar()
+	Jogo.ir("titulo")
 
 
 func _abrir(i: int) -> void:
-	Jogo.escolher_contrato(i)
-	c = Jogo.contrato_do_dia()
-	_mesa.visible = false
-	if _meta != null:
-		_meta.visible = false
+	if _indo or _pc != null:
+		return
+	_indice = i
+	c = Jogo.contratos_da_mesa()[i]
+	_mesa.hide()
 	_pc = Control.new()
 	_pc.size = Vector2(640, 360)
 	_pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	palco.add_child(_pc)
-	_contrato()
-	# r5: o segurado fala (narrativa.json, aberturas_contrato), com a palavra-chave da pista destacada
-	if c.has("fala"):
-		var f: Dictionary = c["fala"]
-		var dl := Dialogo.new()
-		dl.modo = "balao"
-		dl.area = Rect2(8, 156, 182, 116)
-		dl.falas = [Dialogo.fala(str(f["segurado"]), "preocupado", f["fala"])]
-		_pc.add_child(dl)
-	_postit_bonus()
-	_talvez_dica()
-	# o pergaminho desenrola: entra de baixo em passos
-	_pc.position.y = 40
-	_pc.modulate.a = 0.0
-	var tw := create_tween()
-	tw.tween_property(_pc, "position:y", 0.0, 0.18).set_trans(Tween.TRANS_QUAD)
-	tw.parallel().tween_property(_pc, "modulate:a", 1.0, 0.12)
-	var v := UI.papel9(Rect2(470, 300, 70, 20), "papel9", _pc)
-	var lv := UI.txt(Txt.t("mesa_voltar"), "Display20", Vector2(0, -4), v)
-	lv.size = Vector2(70, 20)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.mouse_filter = Control.MOUSE_FILTER_STOP
-	v.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and not _indo:
-			Som.tocar("clique")
-			_pc.queue_free()
-			_pc = null
-			_selo = null
-			_mesa.visible = true
-			if _meta != null:
-				_meta.visible = true)
-
-
-# ---------- o contrato (variação A) ----------
-func _contrato() -> void:
-	var X := 196
-	var Y := 40
-	var W := 248
-	var H := 278
-	UI.img("papel_contrato", Vector2(X, Y), _pc)
-	UI.img("rolo", Vector2(X - 8, Y - 5), _pc)
-	UI.img("rolo", Vector2(X - 8, Y + H - 5), _pc)
-	# r4: nome e selo da empresa do protagonista no topo de todo contrato
-	UI.img("brasao", Vector2(X + W - 46, Y + 6), _pc)   # r6 (D027): brasão no topo do contrato
-	var emp := UI.txt(Txt.t("empresa").to_upper(), "Texto10Fraco", Vector2(X + 14, Y + H - 16), _pc)
-	emp.size = Vector2(W - 28, 12)
-	var sin: String = c["sinistro"]
-	UI.img(ICONE_EVENTO.get(sin, "mancha16"), Vector2(X + 14, Y + 15), _pc)
-	UI.caber_em(UI.txt(Txt.t("sin_" + sin).to_upper(), "Display30", Vector2(X + 34, Y + 4), _pc), W - 34 - 50)   # r23c: até o brasão
-	var mt := UI.txt(Txt.t("mot_%s_%d" % [sin, c["motivo"]]), "Texto12Fraco", Vector2(X + 14, Y + 37), _pc)
-	mt.size = Vector2(W - 64, 14)
-	mt.clip_text = true
-	mt.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	# retrato (provisório, o mesmo para todos) preso por tacha
-	var seg: PackedStringArray = PackedStringArray([Narrativa.seg_nome(c), Narrativa.seg_oficio(c)])
-	var ret := UI.img("moldura_retrato", Vector2(X + 14, Y + 58), _pc)
-	var id_seg: String = Narrativa.seg_id(c)
-	var rt := UI.img("retrato", Vector2(3, 3), ret)
-	if ResourceLoader.exists("res://ui/retratos/%s_preocupado.png" % id_seg):
-		rt.texture = load("res://ui/retratos/%s_preocupado.png" % id_seg)
-	UI.dica(ret, seg[0], Txt.t("d_retrato"))
-	UI.img("pino", Vector2(X + 45, Y + 55), _pc)
-	UI.txt(seg[0], "Display20", Vector2(X + 92, Y + 58), _pc)
-	UI.txt(seg[1] if seg.size() > 1 else "", "Texto10Fraco", Vector2(X + 92, Y + 79), _pc)
-	# números ao lado do retrato
-	_stat("moeda16", Vector2(X + 92, Y + 96), str(int(c["pedido"]) * Jogo.EMPRESA_X), "Display30", Txt.t("d_valor_t"), Txt.t("d_valor"))
-	_stat("relogio16", Vector2(X + 92, Y + 124), UI.mmss(c["tempo"]), "Display20", Txt.t("d_tempo_t"), Txt.t("d_tempo", UI.mmss(c["tempo"])))
-	var tam: String = (Txt.lista("tam_letra") as Array)[clampi(int(c["dia"]), 0, 2)]
-	_stat("sala16", Vector2(X + 160, Y + 124), tam, "Display20", Txt.t("d_sala_t", tam), Txt.t("d_sala"))
-	UI.img("divisor", Vector2(X + 14, Y + 146), _pc)
-	# as 5 ações, sempre no mesmo lugar
-	var n := _contagem()
-	for i in ACOES.size():
-		_slot(ACOES[i], int(n.get(ACOES[i], 0)), Vector2(X + 18 + i * 44, Y + 158))
-	# r6 (D027): cláusulas em linhas finas e o campo de assinatura
-	_clausulas(_pc, Vector2(X + 14, Y + 204), W - 28, 5)
-	UI.txt(Txt.t("assinatura"), "Texto10Fraco", Vector2(X + 30, Y + H - 38), _pc)
+	Mesa.cabecalho(_pc, Txt.t("nav_apolice"), "%s / %02d" % [Txt.t("semana", Jogo.semana), i + 1])
+	var folha := Mesa.folha(_pc, Rect2(14, 45, 383, 296))
+	UI.img("brasao", Vector2(9, 9), folha)
+	Mesa.texto(folha, Txt.t("empresa"), Rect2(56, 9, 315, 27), 16, UI.cor("tinta"))
+	Mesa.bloco(folha, Rect2(12, 48, 359, 1), UI.cor("tinta"))
+	var sin := Txt.t("sin_"+str(c["sinistro"]))
+	if c.get("duplo", false):
+		sin += " / " + Txt.t("sin_"+str(c["sinistro2"]))
+	Mesa.texto(folha, sin, Rect2(12, 55, 359, 24), 16, UI.cor("tinta"))
+	Mesa.texto(folha, Txt.t("local_"+str(c["cenario"])), Rect2(12, 83, 181, 18), 8, UI.cor("tinta"))
+	Mesa.texto(folha, Txt.t("tempo", UI.mmss(c["tempo"])) + " / "+Txt.t("tamanho", str(Txt.lista("tam_letra")[int(c["dia"])])), Rect2(190, 83, 180, 18), 8, UI.cor("tinta"))
+	Mesa.texto(folha, Txt.t("d_valor_t"), Rect2(12, 115, 147, 16), 8, UI.cor("tinta_fraca"))
+	UI.img("moeda16", Vector2(12, 136), folha)
+	Mesa.texto(folha, str(int(c["pedido"])*Jogo.EMPRESA_X), Rect2(36, 131, 145, 26), 16, UI.cor("tinta"))
+	Mesa.texto(folha, Txt.t("segurado"), Rect2(194, 115, 177, 16), 8, UI.cor("tinta_fraca"))
+	Mesa.texto(folha, Narrativa.seg_nome(c), Rect2(194, 131, 177, 26), 8, UI.cor("tinta"))
+	var atividades := Gerador.acoes(c)
+	for k in ACOES.size():
+		var a: String = ACOES[k]
+		var ic := UI.img(a if atividades.has(a) else a+"_silhueta", Vector2(12 + k * 39, 172), folha)
+		UI.dica(ic, Txt.t("v_"+str({"consertar":"martelar", "levar":"carregar"}.get(a, a))))
+	Mesa.fotografia(folha, _foto_local(c), Rect2(232, 166, 140, 72))
+	Mesa.texto(folha, Txt.t("exige_"+str(c["sinistro"])), Rect2(12, 202, 213, 40), 8, UI.cor("tinta"), true)
+	Mesa.bloco(folha, Rect2(12, 247, 359, 1), UI.cor("tinta"))
 	_ass = Control.new()
-	_ass.position = Vector2(X + 72, Y + H - 44)
+	_ass.position = Vector2(26, 252)
 	_ass.size = Vector2(88, 22)
 	_ass.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ass.draw.connect(_desenhar_assinatura)
-	_pc.add_child(_ass)
-	_ass_pos = Vector2(X + 100, Y + H - 50)
-	# assinatura × e selo com fita
-	var linha := ColorRect.new()
-	linha.color = UI.cor("papel_3")
-	linha.position = Vector2(X + 18, Y + H - 24)
-	linha.size = Vector2(140, 1)
-	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pc.add_child(linha)
-	UI.txt("×", "Display16Fraco", Vector2(X + 18, Y + H - 41), _pc)
-	UI.img("fita", Vector2(X + W - 52, Y + H - 30), _pc)
-	_criar_selo(Vector2(X + W - 65, Y + H - 58))
+	folha.add_child(_ass)
+	_ass_prog = 0
+	_ass_pos = Vector2(237, 308)
+	Mesa.texto(folha, Txt.t("assinatura"), Rect2(12, 272, 150, 15), 8, UI.cor("tinta_fraca"))
+	_criar_selo(Vector2(341, 288))
+	var lat := Mesa.bloco(_pc, Rect2(409, 45, 217, 296), UI.cor("azul"))
+	Mesa.texto(lat, Txt.t("nav_depoimento"), Rect2(10, 8, 196, 21), 8, UI.cor("papel"))
+	var fala := Narrativa.t((c.get("fala", {}) as Dictionary).get("fala", ""))
+	if fala.is_empty():
+		fala = Txt.t("mot_%s_%d" % [c["sinistro"], c["motivo"]])
+	Mesa.texto(lat, fala.replace("{", "").replace("}", ""), Rect2(10, 32, 197, 84), 8, UI.cor("creme"), true)
+	_dica_texto = Mesa.texto(lat, "", Rect2(10, 122, 197, 68), 8, UI.cor("papel"), true)
+	_bonus_texto = Mesa.texto(lat, "", Rect2(10, 192, 197, 30), 8, UI.cor("ouro_1"), true)
+	_postit_bonus()
+	_talvez_dica()
+	var assinar := Mesa.botao(lat, Txt.t("assinar"), Rect2(8, 225, 201, 29), _quebrar, true)
+	assinar.name = "Assinar"
+	Mesa.botao(lat, Txt.t("nav_chamados"), Rect2(8, 258, 201, 28), _fechar)
+	assinar.grab_focus()
 
 
-func _stat(sprite: String, pos: Vector2, valor: String, variacao: String, titulo: String, desc: String) -> void:
-	var w := Control.new()
-	w.position = pos
-	w.size = Vector2(70, 22)
-	_pc.add_child(w)
-	UI.img(sprite, Vector2(0, 2), w)
-	UI.txt(valor, variacao, Vector2(18, -8 if variacao == "Display30" else -5), w)
-	UI.dica(w, titulo, desc)
+func _fechar() -> void:
+	if _indo or _pc == null:
+		return
+	_pc.hide()
+	_pc.queue_free()
+	_pc = null
+	_selo = null
+	_mesa.show()
+	_botoes[_indice].grab_focus()
 
-
-func _contagem() -> Dictionary:
-	var n := {"levar": 1}
-	for p: Dictionary in c["provas"]:
-		var a := ""
-		match str(p["tipo"]):
-			"mancha", "brasa": a = "esfregar"
-			"dano", "goteira": a = "consertar"
-			"guardar": a = "guardar"
-			"queimar": a = "queimar"
-		if a != "":
-			n[a] = int(n.get(a, 0)) + 1
-	return n
-
-
-func _slot(acao: String, n: int, pos: Vector2) -> void:
-	var s := Control.new()
-	s.position = pos
-	s.size = Vector2(36, 36)
-	_pc.add_child(s)
-	UI.img(acao if n > 0 else acao + "_silhueta", Vector2(2, 2), s)
-	if n > 1:
-		var q := PanelContainer.new()
-		q.theme_type_variation = "Qtd"
-		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var l := UI.txt("×%d" % n, "Display14")
-		l.add_theme_color_override("font_color", UI.cor("creme"))
-		q.add_child(l)
-		s.add_child(q)
-		q.position = Vector2(20, 26)
-	var titulo := Txt.t("a_" + acao) + ((" ×%d" % n) if n > 0 else "")
-	var desc := Txt.t("d_" + acao) if n > 0 else Txt.t("d_queimar_nada" if acao == "queimar" else "d_" + acao)
-	UI.dica(s, titulo, desc)
-	s.mouse_entered.connect(func() -> void: s.position.y = pos.y - 1)
-	s.mouse_exited.connect(func() -> void: s.position.y = pos.y)
-
-
-# ---------- selo: respira, brilha no hover e racha no clique ----------
 var _ass: Control
-
-
-# ---------- r7 (D030): dica de quem passa pela mesa, com bônus (no máximo 1 por contrato) ----------
+var _dica_texto: Label
+var _bonus_texto: Label
 func _talvez_dica() -> void:
 	if c.has("bonus"):
 		return   # já ouvida (o post-it já está no contrato)
@@ -498,164 +229,34 @@ func _talvez_dica() -> void:
 
 func _dica_entra() -> void:
 	var dd: Dictionary = (Narrativa.d().get("escritorio", {}) as Dictionary).get("dicas", [])[int(c["dica"])]
-	var dl := Dialogo.new()
-	dl.modo = "balao"
-	dl.area = Rect2(452, 132, 182, 104)
-	dl.falas = [Dialogo.fala(str(dd["quem"]), str(dd["expr"]), dd["fala"])]
-	_pc.add_child(dl)
-	# entra pela direita, como quem passa pela mesa
-	dl.position.x = 200
-	var tw := create_tween()
-	tw.tween_property(dl, "position:x", 0.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	Som.tocar("papel", 1.2, -8.0)
+	_dica_texto.text = Narrativa.t(dd.get("fala", ""))
 	c["bonus"] = str(dd.get("bonus", ""))
 	Jogo.log_lab("LAB dica quem=%s bonus=%s" % [dd["quem"], c["bonus"]])
-	tw.tween_callback(_postit_bonus)
+	_postit_bonus()
+	Som.tocar("papel", 1.2, -8.0)
 
 
 func _postit_bonus() -> void:
 	var b := str(c.get("bonus", ""))
-	if b == "" or _pc == null:
-		return
-	var txts: Dictionary = (Narrativa.d().get("escritorio", {}) as Dictionary).get("bonus_texto", {})
-	var p := Control.new()
-	p.position = Vector2(196 + 248 - 24, 40 + 200)   # preso na borda direita do contrato, ao lado do selo
-	p.size = Vector2(86, 52)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.draw.connect(func() -> void:
-		p.draw_rect(Rect2(Vector2(1, 2), p.size), UI.cor("contorno") * Color(1, 1, 1, 0.35))
-		p.draw_rect(Rect2(Vector2.ZERO, p.size), Color("#ffe27a"))
-		p.draw_rect(Rect2(Vector2(0, p.size.y - 3), Vector2(p.size.x, 3)), Color("#f0aa3a")))
-	_pc.add_child(p)
-	var l := UI.txt(Narrativa.t(txts.get(b, b)), "Texto12", Vector2(5, 4), p)   # r13: Pixelify 12 (nítida)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_constant_override("line_spacing", -3)
-	l.custom_minimum_size = Vector2(78, 0)
-	l.size = Vector2(78, 44)
-	l.max_lines_visible = 4
-	l.add_theme_color_override("font_color", UI.cor("tinta"))
-	UI.img("pino", Vector2(38, -4), p)
-	# aparece como papel colado: pequeno pulo de escala
-	p.pivot_offset = p.size / 2
-	p.scale = Vector2(1.3, 1.3)
-	create_tween().tween_property(p, "scale", Vector2.ONE, 0.12)
-
-
-# ---------- r7 (D030): o Gato do escritório (sem texto) ----------
-const GATO_Y := 330.0
-const GATO_X := [40.0, 470.0]
-const ALMOFADA := Vector2(486, 326)
-const MESA_JUNINHO := Vector2(30, 324)
-var _gato_no: TextureRect
-var _gato_estado := "anda"
-var _gato_dir := 1.0
-var _gato_t := 0.0
-var _gato_rng := RandomNumberGenerator.new()
-
+	if not b.is_empty():
+		var textos: Dictionary = (Narrativa.d().get("escritorio", {}) as Dictionary).get("bonus_texto", {})
+		_bonus_texto.text = Narrativa.t(textos.get(b, b))
 
 func _gato() -> void:
-	_gato_rng.seed = hash([Jogo.run_seed, Jogo.semana, Jogo.dia, Jogo.run_contratos, "gato"])
-	UI.img("almofada_chefe", ALMOFADA, palco)
-	UI.img("mesa_juninho", MESA_JUNINHO, palco)
-	_gato_no = TextureRect.new()
-	_gato_no.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_gato_no.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	palco.add_child(_gato_no)
-	var r := _gato_rng.randf()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([Jogo.run_seed, Jogo.semana, Jogo.dia, Jogo.run_contratos, "gato"])
+	var sorte := rng.randf()
+	var lugar := "juninho" if sorte < 0.25 else ("almofada" if sorte < 0.60 else "anda")
 	if Jogo.lab.has("gato"):
-		r = {"juninho": 0.1, "almofada": 0.5, "anda": 0.9}.get(str(Jogo.lab["gato"]), r)
-	if r < 0.25:
-		_gato_deita(MESA_JUNINHO + Vector2(4, -5))   # raro: deitado sobre o crachá e a caneca
-		_gato_estado = "juninho"
-	elif r < 0.6:
-		_gato_deita(ALMOFADA + Vector2(3, -9))
-	else:
-		_gato_no.texture = UI.spr("gato_anda1")
-		_gato_no.position = Vector2(_gato_rng.randf_range(GATO_X[0], GATO_X[1]), GATO_Y - 18)
-		_gato_estado = "anda"
-	Jogo.log_lab("LAB gato %s" % _gato_estado)
+		lugar = str(Jogo.lab["gato"])
+	var x := 25 if lugar == "juninho" else (426 if lugar == "almofada" else 180)
+	var moldura := Mesa.bloco(_mesa, Rect2(x, 298, 62, 58), UI.cor("papel_3"))
+	var foto := Mesa.fotografia(moldura, Dialogo.retrato("gato"), Rect2(3, 3, 56, 51))
+	foto.mouse_filter = Control.MOUSE_FILTER_PASS
+	UI.dica(foto, Txt.t("n_gato"), Txt.t("gato_local_" + lugar))
+	Jogo.log_lab("LAB gato %s" % lugar)
 
 
-## r14 (lote 4): deitado, o gato é o modelo 3D (gato.glb) desenhado num SubViewport pequeno e nítido.
-var _gato_vp: SubViewportContainer
-
-
-func _gato3d() -> SubViewportContainer:
-	var cam_glb := "res://assets/modelos/figuras/gato.glb"
-	if not bool(Feel.FEEL.get("arte_noct", false)) or not ResourceLoader.exists(cam_glb):
-		return null
-	var cont := SubViewportContainer.new()
-	cont.size = Vector2(48, 30)
-	cont.stretch = true
-	cont.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cont.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var vp := SubViewport.new()
-	vp.size = Vector2i(48, 30)
-	vp.transparent_bg = true
-	vp.own_world_3d = true
-	cont.add_child(vp)
-	var g: Node3D = (load(cam_glb) as PackedScene).instantiate()
-	g.rotation_degrees.y = -30.0
-	vp.add_child(g)
-	var c3 := Camera3D.new()
-	c3.projection = Camera3D.PROJECTION_ORTHOGONAL
-	c3.size = 0.42
-	c3.position = Vector3(0.0, 0.32, 0.9)
-	c3.look_at_from_position(c3.position, Vector3(0, 0.14, 0))
-	vp.add_child(c3)
-	var luz := DirectionalLight3D.new()
-	luz.rotation_degrees = Vector3(-40, 30, 0)
-	luz.light_energy = 1.2
-	vp.add_child(luz)
-	var amb := WorldEnvironment.new()
-	var env := Environment.new()
-	env.background_mode = Environment.BG_CLEAR_COLOR
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.7, 0.62, 0.7)
-	env.ambient_light_energy = 0.6
-	amb.environment = env
-	vp.add_child(amb)
-	palco.add_child(cont)
-	return cont
-
-
-func _gato_deita(pos: Vector2) -> void:
-	_gato_no.texture = UI.spr("gato_deitado")
-	_gato_no.position = pos
-	if _gato_vp == null:
-		_gato_vp = _gato3d()
-	if _gato_vp != null:
-		_gato_vp.position = (pos + Vector2(-10, -14)).round()
-		_gato_vp.visible = true
-		_gato_no.visible = false
-	_gato_no.flip_h = false
-	_gato_estado = "deitado"
-	_gato_t = _gato_rng.randf_range(6.0, 12.0)
-
-
-func _gato_passo(delta: float) -> void:
-	if _gato_no == null:
-		return
-	match _gato_estado:
-		"anda":
-			_gato_no.position.x += _gato_dir * 14.0 * delta
-			_gato_no.position.x = roundf(_gato_no.position.x * 2.0) / 2.0
-			_gato_no.flip_h = _gato_dir < 0.0
-			_gato_no.texture = UI.spr("gato_anda1" if fmod(_t, 0.5) < 0.25 else "gato_anda2")
-			if _gato_no.position.x > GATO_X[1]:
-				# chegou ao cantinho do chefe: deita um pouco
-				_gato_deita(ALMOFADA + Vector2(3, -9))
-			elif _gato_no.position.x < GATO_X[0]:
-				_gato_dir = 1.0
-		"deitado":
-			_gato_t -= delta
-			if _gato_t <= 0.0:
-				if _gato_vp != null:
-					_gato_vp.visible = false
-				_gato_no.visible = true
-				_gato_estado = "anda"
-				_gato_dir = -1.0
-				_gato_no.position.y = GATO_Y - 18
 var _ass_prog := 0.0
 var _ass_pts := PackedVector2Array()
 var _ass_pos := Vector2.ZERO
@@ -700,7 +301,6 @@ func _criar_selo(pos: Vector2) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	_gato_passo(delta)
 	if _selo != null and is_instance_valid(_selo) and not _indo:
 		# respira: sobe 1 px por um instante a cada 1,6 s
 		var f := fmod(_t, 1.6) / 1.6
@@ -715,6 +315,7 @@ func _quebrar() -> void:
 	if _indo:
 		return
 	_indo = true
+	Jogo.escolher_contrato(_indice)
 	_brilho.visible = false
 	Som.tocar("papel", 1.6, -6.0)
 	var tw := create_tween()
@@ -728,8 +329,7 @@ func _quebrar() -> void:
 
 
 func _bater_carimbo() -> void:
-	var cb := UI.carimbo([Txt.t("empresa").to_upper(), Txt.t("empresa_slogan")], "Texto10", UI.cor("cera_2"), 11)
-	cb.get_child(0).get_child(1).get_child(0).theme_type_variation = "Display16"
+	var cb := UI.carimbo([Txt.t("assinar_concluido")], "Texto10", UI.cor("cera_2"), 11)
 	_pc.add_child(cb)
 	UI.ajustar_carimbo(cb)
 	cb.position = _ass_pos - (cb.size / 2).round()
@@ -745,19 +345,6 @@ func _bater_carimbo() -> void:
 			tt.tween_property(palco, "position", palco.position + Vector2(-2, 1), 0.04)
 			tt.tween_property(palco, "position", palco.position, 0.04))
 	tw.tween_property(cb, "scale", Vector2.ONE, 0.08)
-
-
-func _clausulas(pai: Control, pos: Vector2, larg: float, n: int) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(pos.x * 31 + pos.y)
-	for k in n:
-		var l := ColorRect.new()
-		l.color = UI.cor("papel_3")
-		l.color.a = 0.7
-		l.position = pos + Vector2(0, k * 5)
-		l.size = Vector2(round(larg * (0.55 if k == n - 1 else rng.randf_range(0.8, 1.0))), 1)
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pai.add_child(l)
 
 
 func _desenhar_assinatura() -> void:
@@ -828,8 +415,11 @@ func _quebrar_selo() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("confirmar"):
-		if _pc == null:
-			_abrir(0)
-		elif _selo != null:
+	if _pc != null and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_fechar()
+	elif event.is_action_pressed("confirmar") and get_viewport().gui_get_focus_owner() == null:
+		if _pc != null:
 			_quebrar()
+		elif _mesa.visible:
+			_abrir(0)

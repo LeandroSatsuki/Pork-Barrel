@@ -1,0 +1,30 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r37
+COTA semana=1 soma_pedidos=1717 frac=0.64 cota=1099
+LabProbe: ativo | eventos=0 | passos=12 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=613 provas=32 tempo=140 cenario=forja segurado=ulrich
+CONTAGEM {"brasa":4,"dano":4,"guardar":8,"mancha":8,"queimar":1,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LAB artefato inicial (5.081614, 0.13, 0.454861) sala=deposito
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=32 pedido=613 tempo=140 seed=2
+TELA local t=17.77 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LabProbe: 12 passos concluídos em 3.75 s
+LabProbe: concluído em 4.27 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder\_tmp_r37_forja02_janela\f.png
+43 frames at 10 FPS (movie length: 00:00:04:03), recorded in 00:00:28 (14% of real-time speed).
+CPU render time: 0.31 seconds (average: 7.19 ms/frame)
+GPU render time: 0.18 seconds (average: 4.18 ms/frame)
+Encoding time: 2.58 seconds (average: 59.99 ms/frame)
+--------------------------------------------------------------------------------
+ERROR: Texture with GL ID of 119: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 120: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)

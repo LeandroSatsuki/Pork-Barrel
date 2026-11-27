@@ -35,9 +35,9 @@ func montar(sala: Node3D) -> void:
 	# --- chão ---
 	_chao(Vector3(8.0, 0.2, 6.5), Vector3(0, -0.1, 0.25), COR_PISO, "piso_parquet_2x2", Rect2(-4.0, -3.0, 8.0, 6.5))
 	_chao(Vector3(7.0, 0.2, 5.5), Vector3(-8.0, -0.1, -0.25), COR_ARDOSIA, "piso_ardosia_2x2", Rect2(-11.5, -3.0, 7.0, 5.5))
-	_caixa(Vector3(0.5, 0.2, 5.5), Vector3(-4.25, -0.1, -0.25), COR_PISO)       # soleira da porta salão–cozinha
-	_caixa(Vector3(2.0, 0.2, 1.0), Vector3(-9.0, -0.1, 3.0), COR_PEDRA)         # vestíbulo de serviço
-	_caixa(Vector3(16.0, 0.2, 5.5), Vector3(-3.5, -0.1, 6.25), COR_PEDRA)       # pátio da chegada
+	_caixa_recuada(Vector3(0.5, 0.2, 5.5), Vector3(-4.25, -0.1, -0.25), COR_PISO)       # soleira da porta salão–cozinha
+	_caixa_recuada(Vector3(2.0, 0.2, 1.0), Vector3(-9.0, -0.1, 3.0), COR_PEDRA)         # vestíbulo de serviço
+	_caixa_recuada(Vector3(16.0, 0.2, 5.5), Vector3(-3.5, -0.1, 6.25), COR_PEDRA)       # pátio da chegada
 	# --- paredes do salão (5,5 m) ---
 	var hs := 5.5
 	_parede(Vector3(8.6, hs, 0.3), Vector3(0, hs / 2, -3.15), COR_PAREDE)                 # norte
@@ -56,7 +56,8 @@ func montar(sala: Node3D) -> void:
 	# --- cozinha (2,8 m; laje em 2,8..3,0) ---
 	var hc := 2.8
 	var htopo := 5.5 if tem_cima else 3.0
-	_parede(Vector3(7.3, htopo, 0.3), Vector3(-8.0, htopo / 2, -3.15), COR_COZINHA)          # norte (+ andar de cima)
+	if not _parede_norte_com_bilhar(htopo):
+		_parede(Vector3(7.3, htopo, 0.3), Vector3(-8.0, htopo / 2, -3.15), COR_COZINHA)          # norte (+ andar de cima)
 	if _arte_m("fachada_ala_oeste"):
 		s.caixa_colisao(Vector3(0.3, htopo, 5.8), Vector3(-11.65, htopo / 2, -0.25))   # r36: a peça da arte veste (e vira chaminé em cima)
 	else:
@@ -65,7 +66,7 @@ func montar(sala: Node3D) -> void:
 	_parede(Vector3(4.0, hc, 0.3), Vector3(-6.5, hc / 2, 2.65), COR_COZINHA)                 # sul, leste
 	_parede(Vector3(1.0, 0.6, 0.3), Vector3(-9.0, 2.5, 2.65), COR_COZINHA)                   # verga
 	if tem_cima and bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(DIR + "laje_cima.glb"):
-		s.caixa_colisao(Vector3(7.0, 0.2, 5.5), Vector3(-8.0, 2.9, -0.25))   # r30: a laje_cima da arte cobre (topo em 3,0)
+		s.caixa_colisao(Vector3(7.0, 0.2, 5.5), Vector3(-8.0, 2.906, -0.25))   # r30: a laje_cima da arte cobre; r38b: topo em 3,006, 1 mm acima do parquet novo (a papelada, de 4 cm, afundava nele)
 	else:
 		_caixa(Vector3(7.0, 0.2, 5.5), Vector3(-8.0, 2.9, -0.25), COR_MADEIRA)                   # laje: teto da cozinha e piso de cima
 	_caixa(Vector3(0.5, 0.2, 1.3), Vector3(-4.25, 2.9, -2.35), COR_MADEIRA)                   # piso do vão no alto da escadaria
@@ -139,7 +140,7 @@ func montar(sala: Node3D) -> void:
 		var nb := lr.find_child("boca", true, false) as Node3D
 		if nb:
 			s.boca = nb.global_position
-		s.caixa_colisao(Vector3(2.4, 0.3, 0.4), Vector3(2.0, 0.15, -2.8))
+		s.caixa_colisao(Vector3(2.6, 0.3, 0.4), Vector3(2.0, 0.15, -2.8))   # r38 (arte do passeio): 2,6 m de largura (a soleira de 0,65 m fica sem colisão: com ela o que se joga na boca parava em cima)
 	else:
 		_caixa(Vector3(2.4, 0.3, 0.5), Vector3(2.0, 0.15, -2.75), COR_PEDRA.lightened(0.2))
 		_caixa(Vector3(0.4, 1.4, 0.5), Vector3(0.95, 0.7, -2.75), COR_PEDRA.lightened(0.2))
@@ -159,8 +160,18 @@ func montar(sala: Node3D) -> void:
 	fogo.position = s.boca + Vector3(0, 0.4, 0.6)
 	s.add_child(fogo)
 	s.fogo = fogo
-	# --- mesa do banquete ---
-	if _g("mesa_banquete", Vector3(0, 0.375, 0.8)):
+	# --- mesa do banquete; r38 (D084, mansao-r3 §2): a mesa de sinuca no lugar dela, com o triângulo de 7 lugares ---
+	var sinuca := _g("mesa_sinuca", Vector3(0, 0, 0.8))
+	if sinuca:
+		s.caixa_colisao(Vector3(2.6, 0.85, 1.4), Vector3(0, 0.425, 0.8))
+		var lug_b: Array = []
+		for kb in 7:
+			var nbola := sinuca.find_child("lugar_bola_%d" % kb, true, false) as Node3D
+			if nbola:
+				# a "frente" do lugar é o lado sul da mesa (o salão aberto): é de lá que se alcança o triângulo
+				lug_b.append({"xf": nbola.global_transform, "forma": "*", "base": true, "normal": Vector3(0, 0, 1)})
+		s.slots["bola"] = lug_b
+	elif _g("mesa_banquete", Vector3(0, 0.375, 0.8)):
 		s.caixa_colisao(Vector3(4.0, 0.75, 1.2), Vector3(0, 0.375, 0.8))
 	else:
 		_caixa(Vector3(4.0, 0.75, 1.2), Vector3(0, 0.375, 0.8), COR_MADEIRA)
@@ -177,6 +188,22 @@ func montar(sala: Node3D) -> void:
 			ag.position = p + Vector3(0, t.y + 0.01, 0)
 	if _g("fogao_fechado", Vector3(-9.7, 0, -2.55)) != null:
 		s.caixa_colisao(Vector3(1.65, 1.0, 0.85), Vector3(-9.7, 0.5, -2.55))
+		# r38 (D082, "cozinha legível"): o fogão é o ponto focal: prateleira de cobre e réstias na parede norte,
+		# louça na parede oeste, a mesa de trabalho com comida no meio
+		var pc := _g("prateleira_cobre", Vector3(-8.0, 0.9, -2.98))   # (em −7,6 entrava no quadro de ferramentas)
+		var pl2 := _g("prateleira_louca", Vector3(-11.48, 1.0, -1.0))
+		if pl2:
+			pl2.rotation_degrees.y = 90.0
+		# r38z: a mesa ia em x −6,6, na frente do quadro de ferramentas (x −7,15..−5,85): o quadro ficava atrás dela.
+		# Desceu para a frente do fogão, que é o ponto focal; o corredor da pia (z −1,15..−0,2) continua livre.
+		# r38b: em (−8,3; −1,55) o corredor até a pia ficava com 0,95 m e o robô com o artefato no colo entalava;
+		# encostada no fogão (z −2,15..−1,35) ele volta a ter 1,15 m
+		if _g("mesa_trabalho", Vector3(-8.1, 0, -1.75)):
+			s.caixa_colisao(Vector3(1.6, 0.85, 0.8), Vector3(-8.1, 0.425, -1.75))
+		for rx: float in [-10.9, -5.4]:
+			_g("restia", Vector3(rx, 2.1, -2.97))
+		if pc == null:
+			pass
 	else:
 		_caixa(Vector3(1.65, 1.0, 0.85), Vector3(-9.7, 0.5, -2.55), Color("#2a2a2e"))
 	var mp := _g("monta_pratos", Vector3(-11.1, 0, 0.25))
@@ -213,6 +240,11 @@ func montar(sala: Node3D) -> void:
 	lk.light_energy = 1.1
 	lk.omni_range = 6.0
 	lk.position = Vector3(-8.0, 2.5, 0.0)
+	if _arte_m("prateleira_cobre"):
+		# r38 (D082): a luz da cozinha desce para cima do fogão e esquenta (a mesma omni, mudada de lugar)
+		lk.light_color = Color(1.0, 0.74, 0.45)
+		lk.light_energy = 1.3
+		lk.position = Vector3(-9.0, 2.2, -1.6)
 	s.add_child(lk)
 	_kit_paredes()
 	var lua := DirectionalLight3D.new()
@@ -301,7 +333,8 @@ func _kit_paredes() -> void:
 	# andar de cima (M): papel de parede de 2,5 m e parquet
 	if tem_cima:
 		for m4: Array in [[Vector2(-11.5, -3), Vector2(-9.75, -3), Vector2(0, 1)], [Vector2(-9.75, -3), Vector2(-8, -3), Vector2(0, 1)],
-				[Vector2(-8, -3), Vector2(-6.25, -3), Vector2(0, 1)], [Vector2(-6.25, -3), Vector2(-4.5, -3), Vector2(0, 1)],
+				] + ([[Vector2(-8, -3), Vector2(-7.2, -3), Vector2(0, 1)], [Vector2(-6.0, -3), Vector2(-4.5, -3), Vector2(0, 1)]] if _arte_m("parede_bilhar_2x3") else
+				[[Vector2(-8, -3), Vector2(-6.25, -3), Vector2(0, 1)], [Vector2(-6.25, -3), Vector2(-4.5, -3), Vector2(0, 1)]]) + [
 				[Vector2(-11.5, 0.5), Vector2(-11.5, -3), Vector2(1, 0)]] + ([] if _arte_m("parede_cima_2x25") else [
 				[Vector2(-4.5, 0.5), Vector2(-6.25, 0.5), Vector2(0, -1)], [Vector2(-6.25, 0.5), Vector2(-8, 0.5), Vector2(0, -1)],
 				[Vector2(-8, 0.5), Vector2(-9.75, 0.5), Vector2(0, -1)], [Vector2(-9.75, 0.5), Vector2(-11.5, 0.5), Vector2(0, -1)]]):
@@ -321,6 +354,9 @@ func _kit_paredes() -> void:
 			if vg:
 				vg.rotation_degrees.y = 90.0
 		_g("laje_cima", Vector3(-11.5, 3.0, -3.0))   # parquet em cima e caixotão embaixo (galeria + escritório)
+		if _arte_m("parede_bilhar_2x3"):
+			_modulo("parede_sup_2x25", Vector2(-7.2, -3), Vector2(-6.0, -3), Vector2(0, 1), 5.2, 0.12)   # verga da porta do bilhar
+			_bilhar()
 		# r33 (Mansão): o parquet de cima da laje_cima é o vermelho antigo; o piso novo (escuro) por cima, 5 mm acima
 		var xp := -11.5
 		while xp < -4.51:
@@ -419,6 +455,7 @@ func _pecas_soltas() -> void:
 				pz += 2.0
 			px += 2.0
 	_mundo_fora()
+	_estrelas()
 	var cr := _g("carruagem", Vector3(-10.3, 0, 7.6))
 	if cr:
 		s.caixa_colisao(Vector3(3.85, 1.9, 1.5), Vector3(-10.3 + 0.88, 0.95, 7.6))
@@ -427,6 +464,7 @@ func _pecas_soltas() -> void:
 	if lu:
 		_estado(lu, true)
 		_emissivo(lu, ["chama_"], 3.0)
+	_porta_frente()
 	# bengaleiro junto da porta da frente (por dentro)
 	var bg := _g("bengaleiro", Vector3(-1.5, 0, 3.2))
 	if bg:
@@ -454,11 +492,18 @@ func _pecas_soltas() -> void:
 	var pt := _g("portao", Vector3(-4.5, 0, 8.9))
 	if pt:
 		pt.rotation_degrees.y = 180.0
-	for xl: float in [-1.5, 1.5]:
-		var la := _g("lampiao", Vector3(xl, 0, 4.7))
+	# r38 (arte do passeio): a fachada nova tem degraus até z 4,72; os lampiões saem de cima deles
+	for xl: float in [-1.9, 1.9]:
+		var la := _g("lampiao", Vector3(xl, 0, 5.0))
 		if la:
 			_emissivo(la, ["vidro"], 2.0)
-			s.caixa_colisao(Vector3(0.3, 2.7, 0.3), Vector3(xl, 1.35, 4.7))
+			s.caixa_colisao(Vector3(0.3, 2.7, 0.3), Vector3(xl, 1.35, 5.0))
+	# r38 (arte do passeio): limusine parada no pátio leste e canteiros de buxo (ladeando a porta e ao pé do muro sul)
+	if _g("limusine", Vector3(1.6, 0, 7.5)):
+		s.caixa_colisao(Vector3(6.2, 1.62, 1.8), Vector3(1.6, 0.81, 7.5))   # r38b: medidas da limusine refeita (6,2 × 1,8 × 1,62 m)
+	for cp2: Vector3 in [Vector3(2.9, 0, 4.6), Vector3(-6.9, 0, 8.4)]:   # (o de oeste da porta fechava o caminho até a carroça)
+		if _g("canteiro_2m", cp2):
+			s.caixa_colisao(Vector3(2.0, 0.64, 0.76), cp2 + Vector3(0, 0.32, 0))
 	# o quadro de campainhas e a porta de onda: lâmpadas e fresta emissivas
 	var qc := s.get_node_or_null("mansao_quadro_campainhas")
 	if qc:
@@ -558,6 +603,16 @@ func _mundo_fora() -> void:
 			m.rotation_degrees.y = float(mu[1])
 			m.scale.x = float(mu[2])
 			s.caixa_colisao(Vector3(4.06 * float(mu[2]), 2.4, 0.66) if float(mu[1]) == 0.0 else Vector3(0.66, 2.4, 4.06 * float(mu[2])), (mu[0] as Vector3) + Vector3(0, 1.2, 0))
+	# r38 (D082, "feche o muro e coloque colisão"): o lado oeste do pátio era aberto (dava no lago e no vazio), o vão do
+	# portão e a fresta de 0,75 m entre a casa e o muro leste também. Muro oeste da arte; portão e fresta com colisão
+	var mo := _g("muro_jardim_4m", Vector3(-11.75, 0, 6.25))
+	if mo:
+		mo.rotation_degrees.y = 90.0
+		mo.scale.x = 1.38
+	s.caixa_colisao(Vector3(0.66, 2.4, 5.8), Vector3(-11.75, 1.2, 6.25))
+	s.caixa_colisao(Vector3(3.7, 2.4, 0.4), Vector3(-4.5, 1.2, 9.0))     # o portão (fechado; a carroça entra antes do contrato)
+	s.caixa_colisao(Vector3(0.9, 2.4, 0.4), Vector3(4.4, 1.2, 3.4))      # fresta entre a casa e o muro leste
+	s.caixa_colisao(Vector3(0.4, 2.4, 0.9), Vector3(-11.75, 1.2, 3.3))   # quina da ala da cozinha com o muro oeste
 	var k := 0
 	for cp: Vector3 in [Vector3(-13, 0, 11.2), Vector3(-10, 0, 12.0), Vector3(-7, 0, 11.5), Vector3(-1.5, 0, 12.2), Vector3(1.5, 0, 11.0),
 			Vector3(4.5, 0, 11.8), Vector3(7.5, 0, 11.4), Vector3(8, 0, 7), Vector3(7.6, 0, 3.5)]:
@@ -576,6 +631,157 @@ func _mundo_fora() -> void:
 			t.rotation_degrees.y = float(tv[1])
 			t.scale = Vector3.ONE * float(tv[2])
 			_emissivo(t, ["janela_"], 0.3)
+
+
+## r38 (D083, conceito/mansao-r3.md §6, arte D090): a Sala de Bilhar, ala nova a norte da galeria, no 2º andar.
+## A arte desenhou a sala em z −8..−3; como a parede norte da casa ocupa z −3,3..−3,0, a sala inteira desce 0,3 m
+## (BILHAR_DZ): o interior fica em z −8,3..−3,3 e a parede sul dela encosta na da casa. A porta da galeria fica
+## centrada em x −6,6 (decisão do r38: em −6,0 entraria na parede leste). No P e no M a sala fica travada (fita).
+const BILHAR_DZ := -0.3
+
+
+## r38 (D082, "deixe algumas estrelas brilhando às vezes"): 36 estrelas em quads no alto do céu, pequenas, que
+## cintilam: a cada 0,15 s umas 3 trocam de brilho (sem luz, sem sombra; um material por estrela).
+func _estrelas() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	var mats: Array = []
+	var raiz := Node3D.new()
+	raiz.name = "estrelas"
+	raiz.set_meta("sem_deco", true)
+	s.add_child(raiz)
+	for k in 36:
+		var az := rng.randf_range(0.0, TAU)
+		var el := rng.randf_range(deg_to_rad(18.0), deg_to_rad(70.0))
+		var r := 110.0
+		var p := Vector3(cos(el) * cos(az), sin(el), cos(el) * sin(az)) * r + Vector3(-3.5, 0, 0)
+		var mi := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		var tam := rng.randf_range(0.35, 0.8)
+		q.size = Vector2(tam, tam)
+		mi.mesh = q
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.95, 0.95, 1.0, rng.randf_range(0.25, 0.7))
+		m.disable_fog = true
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		raiz.add_child(mi)
+		mi.position = p
+		mats.append(m)
+	var tm := Timer.new()
+	tm.wait_time = 0.15
+	tm.autostart = true
+	raiz.add_child(tm)
+	tm.timeout.connect(func() -> void:
+		for i in 3:
+			var mt: StandardMaterial3D = mats[rng.randi_range(0, mats.size() - 1)]
+			mt.albedo_color.a = 1.0 if rng.randf() < 0.25 else rng.randf_range(0.2, 0.6))
+
+
+func _bilhar() -> void:
+	if not _arte_m("parede_bilhar_2x3"):
+		return
+	var dz := BILHAR_DZ
+	var y0 := 3.0
+	# piso (parquet, pivô no canto) e teto
+	for ix in 3:
+		for iz in 3:
+			var px := -11.5 + 2.0 * ix
+			var pz := -8.0 + 2.0 * iz + dz
+			var sz := 0.5 if iz == 2 else 1.0
+			var pq := _g("piso_parquet_2x2", Vector3(px, y0, pz))
+			if pq:
+				pq.scale = Vector3(1, 1, sz)
+			var tt := _g("teto_2x2", Vector3(px, 6.0, pz))
+			if tt:
+				tt.scale = Vector3(1, 1, sz)
+	s.caixa_colisao(Vector3(6.0, 0.2, 5.0), Vector3(-8.5, y0 - 0.1, -5.5 + dz))
+	s.caixa_colisao(Vector3(6.5, 0.2, 5.5), Vector3(-8.5, 6.1, -5.5 + dz))
+	# paredes de dentro: [peça, pivô x, pivô z, giro, escala X]
+	var dentro: Array = [
+		["parede_bilhar_1x3", -11.5, -8.25, 0.0, 0.5], ["parede_bilhar_janela_2x3", -11.0, -8.25, 0.0, 1.0],
+		["parede_bilhar_1x3", -9.0, -8.25, 0.0, 1.0], ["parede_bilhar_janela_2x3", -8.0, -8.25, 0.0, 1.0],
+		["parede_bilhar_1x3", -6.0, -8.25, 0.0, 0.5],
+		["parede_bilhar_15x3", -11.75, -3.0, 90.0, 1.0], ["parede_bilhar_janela_2x3", -11.75, -4.5, 90.0, 1.0],
+		["parede_bilhar_15x3", -11.75, -6.5, 90.0, 1.0],
+		["parede_bilhar_2x3", -5.25, -8.0, -90.0, 1.0], ["parede_bilhar_2x3", -5.25, -6.0, -90.0, 1.0],
+		["parede_bilhar_1x3", -5.25, -4.0, -90.0, 1.0],
+		["parede_bilhar_2x3", -9.5, -2.75, 180.0, 1.0], ["parede_bilhar_2x3", -7.5, -2.75, 180.0, 1.0],
+		["parede_bilhar_porta_2x3", -5.5, -2.75, 180.0, 1.0],
+	]
+	for pd: Array in dentro:
+		var n := _g(str(pd[0]), Vector3(float(pd[1]), y0, float(pd[2]) + dz))
+		if n:
+			n.rotation_degrees.y = float(pd[3])
+			n.scale.x = float(pd[4])
+	# colisão das paredes (a sul é a da casa, com o vão da porta)
+	s.caixa_colisao(Vector3(6.5, 3.0, 0.25), Vector3(-8.5, y0 + 1.5, -8.125 + dz))
+	s.caixa_colisao(Vector3(0.25, 3.0, 5.5), Vector3(-11.625, y0 + 1.5, -5.5 + dz))
+	s.caixa_colisao(Vector3(0.25, 3.0, 5.5), Vector3(-5.375, y0 + 1.5, -5.5 + dz))
+	# por fora: cascas do 2º andar e o alpendre fechado embaixo; a oeste começa em z −8,35 (fecha a fresta da quina)
+	var fora: Array = [
+		["fachada_bilhar_1x3", -11.0, -8.25, 180.0, 0.75, y0], ["fachada_bilhar_janela_2x3", -9.0, -8.25, 180.0, 1.0, y0],
+		["fachada_bilhar_1x3", -8.0, -8.25, 180.0, 1.0, y0], ["fachada_bilhar_janela_2x3", -6.0, -8.25, 180.0, 1.0, y0],
+		["fachada_bilhar_1x3", -5.25, -8.25, 180.0, 0.75, y0],
+		["fachada_ala_2x3", -9.5, -8.25, 180.0, 1.125, 0.0], ["fachada_ala_2x3", -7.5, -8.25, 180.0, 1.0, 0.0],
+		["fachada_ala_2x3", -5.25, -8.25, 180.0, 1.125, 0.0],
+		["fachada_bilhar_15x3", -11.75, -8.35, -90.0, 1.85 / 1.5, y0], ["fachada_bilhar_janela_2x3", -11.75, -6.5, -90.0, 1.0, y0],
+		["fachada_bilhar_15x3", -11.75, -4.5, -90.0, 1.0, y0],
+		["fachada_ala_2x3", -11.75, -8.35, -90.0, 2.35 / 2.0, 0.0], ["fachada_ala_2x3", -11.75, -6.0, -90.0, 1.0, 0.0],
+		["fachada_ala_1x3", -11.75, -4.0, -90.0, 1.0, 0.0],
+		["fachada_bilhar_2x3", -5.25, -3.0, 90.0, 1.0, y0], ["fachada_bilhar_2x3", -5.25, -5.0, 90.0, 1.0, y0],
+		["fachada_bilhar_1x3", -5.25, -7.0, 90.0, 1.0, y0],
+		["fachada_ala_2x3", -5.25, -3.0, 90.0, 1.0, 0.0], ["fachada_ala_2x3", -5.25, -5.0, 90.0, 1.0, 0.0],
+		["fachada_ala_1x3", -5.25, -7.0, 90.0, 1.0, 0.0],
+	]
+	for pf: Array in fora:
+		var nf := _g(str(pf[0]), Vector3(float(pf[1]), float(pf[5]), float(pf[2]) + dz))
+		if nf:
+			nf.rotation_degrees.y = float(pf[3])
+			nf.scale.x = float(pf[4])
+			_emissivo(nf, ["janela_"], 0.2)
+	s.caixa_colisao(Vector3(6.6, 3.0, 5.6), Vector3(-8.5, 1.5, -5.6 + dz))   # o alpendre fechado (maciço por fora)
+	var tl := _g("telhado_bilhar", Vector3(-11.75, 6.0, -2.75 + dz))
+	if tl:
+		tl.rotation_degrees.y = 0.0
+	# móveis (pivô no centro da base, frente +Z)
+	var moveis: Array = [
+		["mesa_bilhar", Vector3(-8.5, y0, -5.5), 0.0, Vector3(1.4, 0.85, 2.6)],
+		["porta_tacos", Vector3(-5.6, y0 + 0.1, -5.5), -90.0, Vector3.ZERO],
+		["poltrona_couro", Vector3(-10.7, y0, -3.8), 90.0, Vector3(0.8, 0.9, 0.8)],
+		["poltrona_couro", Vector3(-10.7, y0, -7.2), 90.0, Vector3(0.8, 0.9, 0.8)],
+		["aparador_bebidas", Vector3(-5.8, y0, -7.2), -90.0, Vector3(0.45, 0.9, 1.4)],
+		["cinzeiro_pe", Vector3(-9.6, y0, -3.6), 0.0, Vector3(0.3, 0.7, 0.3)],
+		["luminaria_bilhar", Vector3(-8.5, 5.05, -5.5), 90.0, Vector3.ZERO],
+		["quadro_caca", Vector3(-8.5, 4.6, -7.98), 0.0, Vector3.ZERO],
+		["quadro_caca", Vector3(-11.48, 4.6, -7.2), 90.0, Vector3.ZERO],
+		["quadro_caca", Vector3(-9.5, 4.6, -3.02), 180.0, Vector3.ZERO],
+	]
+	for mv: Array in moveis:
+		var pos: Vector3 = (mv[1] as Vector3) + Vector3(0, 0, dz)
+		var nm := _g(str(mv[0]), pos)
+		if nm:
+			nm.rotation_degrees.y = float(mv[2])
+			var tc: Vector3 = mv[3]
+			if tc != Vector3.ZERO:
+				s.caixa_colisao(tc, pos + Vector3(0, tc.y * 0.5, 0))   # tamanho já no mundo
+			if str(mv[0]) == "luminaria_bilhar":
+				_emissivo(nm, ["lampada_"], 1.4)
+
+
+## r38 (D083): abre o vão da porta da Sala de Bilhar na parede norte da casa, no andar de cima (x −7,2..−6,0;
+## y 3,0..5,2). Troca a caixa única da parede norte por 4 pedaços em volta do vão.
+func _parede_norte_com_bilhar(htopo: float) -> bool:
+	if not (tem_cima and _arte_m("parede_bilhar_2x3")):
+		return false
+	_parede(Vector3(7.3, 3.0, 0.3), Vector3(-8.0, 1.5, -3.15), COR_COZINHA)                       # térreo inteiro
+	_parede(Vector3(4.45, htopo - 3.0, 0.3), Vector3(-9.425, 3.0 + (htopo - 3.0) / 2, -3.15), COR_COZINHA)   # x −11,65..−7,2
+	_parede(Vector3(1.65, htopo - 3.0, 0.3), Vector3(-5.175, 3.0 + (htopo - 3.0) / 2, -3.15), COR_COZINHA)   # x −6,0..−4,35
+	_parede(Vector3(1.2, htopo - 5.2, 0.3), Vector3(-6.6, 5.2 + (htopo - 5.2) / 2, -3.15), COR_COZINHA)      # verga
+	return true
 
 
 func _arte_m(nome: String) -> bool:
@@ -639,7 +845,18 @@ func _caixa(tam: Vector3, pos: Vector3, cor: Color, colide := true) -> void:
 
 
 func _parede(tam: Vector3, pos: Vector3, cor: Color) -> void:
-	_caixa(tam, pos, cor)
+	_caixa_recuada(tam, pos, cor)
+
+
+## r38 (z-fighting, skill godot-z-fighting): a caixa de greybox atrás da arte tinha a face no mesmo plano da peça
+## (paredes, pisos e soleiras). A colisão continua inteira; a malha encolhe 3 cm em cada face e só aparece onde a
+## arte não cobre.
+func _caixa_recuada(tam: Vector3, pos: Vector3, cor: Color) -> void:
+	if not bool(Feel.FEEL.get("arte_noct", false)):
+		_caixa(tam, pos, cor)
+		return
+	s.caixa_colisao(tam, pos)
+	s._caixa_visivel((tam - Vector3.ONE * 0.06).max(Vector3.ONE * 0.01), pos, cor, false)
 
 
 ## Chão: a arte em ladrilhos de 2 m (se houver) sobre a colisão da caixa.
@@ -656,8 +873,47 @@ func _chao(tam: Vector3, pos: Vector3, cor: Color, peca: String, r: Rect2) -> vo
 			# r30: o último ladrilho encolhe até a borda (antes passava da parede e aparecia no pátio)
 			var sx := minf(2.0, r.end.x - x) / 2.0
 			var sz := minf(2.0, r.end.y - z) / 2.0
-			var t := _g(peca, Vector3(x + sx, 0, z + sz))
+			# r38 (z-fighting, skill godot-z-fighting): o módulo tem o pivô no canto (0..2 m). Com o "+ sx" ele começava
+			# 1 m adiante e o último ladrilho (encolhido) se sobrepunha ao vizinho no mesmo plano: 10 m² de briga
+			var t := _g(peca, Vector3(x, 0, z))
 			if t:
 				t.scale = Vector3(sx, 1.0, sz)
 			z += 2.0
 		x += 2.0
+
+
+## r39 (D082 item 3, CR-10): a porta da frente, de duas folhas, começa aberta, abre e fecha no clique e o vento
+## a fecha (M). r39c: as folhas da arte (porta_frente_folha_e/d, pivô na dobradiça, x ±0,75; z 3,965); as folhas
+## fixas da fachada e o painel escuro atrás delas somem (a bandeira de cima fica).
+func _porta_frente() -> void:
+	var fa := s.get_node_or_null("mansao_fachada") as Node3D
+	if fa == null:
+		return
+	var pv := PortaVao.new()
+	pv.name = "porta_frente"
+	pv.nome = "porta_frente"
+	s.add_child(pv)
+	pv.position = Vector3(0, 0, 3.965)
+	var larg := 0.71
+	var alt := 2.58
+	var arte := ResourceLoader.exists(DIR + "porta_frente_folha_e.glb") and ResourceLoader.exists(DIR + "porta_frente_folha_d.glb")
+	for nm: String in ["porta_vao", "porta_folha_0", "porta_folha_1", "porta_almofada_0_0", "porta_almofada_0_1",
+			"porta_almofada_1_0", "porta_almofada_1_1", "porta_aldraba_0", "porta_aldraba_1"]:
+		var no := fa.find_child(nm, true, false) as Node3D
+		if no and arte:
+			no.visible = false
+	for k in 2:
+		var lado := -1.0 if k == 0 else 1.0
+		var piv := Node3D.new()
+		piv.position = Vector3(lado * 0.75, 0, 0)
+		var vis: Node3D = s._glb(DIR + ("porta_frente_folha_e.glb" if k == 0 else "porta_frente_folha_d.glb")) if arte else null
+		pv.folha(piv, vis, Vector3(larg, alt, 0.06), Vector3(-lado * larg * 0.5, 0.29 + alt * 0.5, 0), -lado * 90.0)
+		if not arte:
+			# sem a arte nova: as folhas fixas da fachada vão para os pivôs (r39)
+			piv.rotation_degrees.y = 0.0
+			for nm: String in ["porta_folha_%d" % k, "porta_almofada_%d_0" % k, "porta_almofada_%d_1" % k, "porta_aldraba_%d" % k]:
+				var no2 := fa.find_child(nm, true, false) as Node3D
+				if no2:
+					no2.reparent(piv, true)
+			piv.rotation_degrees.y = -lado * 90.0
+	s.portas_vao.append(pv)

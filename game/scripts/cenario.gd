@@ -75,6 +75,8 @@ static func de(id: String, tam: String) -> Dictionary:
 	var mob: Dictionary = (b.get("mobilia", {}) as Dictionary).get(str(t.get("mobilia", "")), {})
 	var salas := {}
 	var ordem: Array = []
+	# r38 (CR-11, D080): a planta é uma só (a do maior tamanho); o tamanho só diz que salas ficam travadas
+	var travadas: Array = t.get("travadas", [])
 	for sid: String in t.get("salas", []):
 		var s: Dictionary = ((b["salas"] as Dictionary)[sid] as Dictionary).duplicate(true)
 		var r: Array = s["ret"]
@@ -106,17 +108,45 @@ static func de(id: String, tam: String) -> Dictionary:
 		for k: String in (s.get("marcos", {}) as Dictionary).keys():
 			mc[k] = v2(s["marcos"][k])
 		s["marcos"] = mc
+		if travadas.has(sid):
+			s["provas"] = false
+			s["danos_chao"] = false
+			s["paredes"] = {}
+			s["travada"] = true
 		salas[sid] = s
 		ordem.append(sid)
 	var portas: Array = []
+	var travas: Array = []
 	for p: Dictionary in b.get("portas", []):
 		if salas.has(p["a"]) and salas.has(p["b"]):
+			var tipo := ""
+			for tv: Dictionary in t.get("travas", []):
+				if tv.has("pos"):
+					continue   # trava com posição própria (não é desta porta)
+				if (tv.get("a", "") == p["a"] and tv.get("b", "") == p["b"]) or (tv.get("a", "") == p["b"] and tv.get("b", "") == p["a"]):
+					tipo = str(tv.get("tipo", "tabuas"))
+			if tipo != "":
+				travas.append({"a": p["a"], "b": p["b"], "pos": v2(p["pos"]), "normal": v2(p["normal"]), "tipo": tipo,
+					"y": float(p.get("y", 0.0)), "largura": float(p.get("largura", 1.2))})
+				continue   # porta travada: não é caminho (o robô e a rota não passam)
 			portas.append({"a": p["a"], "b": p["b"], "pos": v2(p["pos"]), "normal": v2(p["normal"])})
+	for tv: Dictionary in t.get("travas", []):
+		if tv.has("pos"):   # trava fora da lista de portas (pé de escada, alçapão): posição e lado aberto explícitos
+			travas.append({"a": str(tv.get("a", "")), "b": str(tv.get("b", "")), "pos": v2(tv["pos"]), "normal": v2(tv["normal"]),
+				"tipo": str(tv.get("tipo", "tabuas")), "y": float(tv.get("y", 0.0)), "largura": float(tv.get("largura", 1.2)),
+				"aberto": v2(tv["aberto"]) if tv.has("aberto") else Vector2.INF, "arte_giro": float(tv.get("arte_giro", 0.0))})
 	var trilha: Array = []
 	for q: Array in t.get("trilha_roubo", []):
-		trilha.append(v2(q))
+		var qp := v2(q)
+		var em_travada := false
+		for sid2: String in salas.keys():
+			var sl2: Dictionary = salas[sid2]
+			if bool(sl2.get("travada", false)) and (sl2["rect"] as Rect2).has_point(qp):
+				em_travada = true
+		if not em_travada:
+			trilha.append(qp)   # r38 (CR-11): o rastro do roubo não passa por sala travada
 	return {
-		"id": id, "tamanho": tam, "salas": salas, "ordem": ordem, "portas": portas,
+		"id": id, "tamanho": tam, "salas": salas, "ordem": ordem, "portas": portas, "travas": travas,
 		"carroca": v3(t.get("carroca", [0, 0, 4.6])), "estante_off": v3(mob.get("estante_off", [0, 0, 0])),
 		"painel_off": v3(mob.get("painel_off", [0, 0, 0])), "mobilia": str(t.get("mobilia", "oficina")),
 		"estante_pos": mob.get("estante_pos", []), "estante_rot": float(mob.get("estante_rot", -90.0)),
@@ -163,6 +193,11 @@ static func deco_lista(id: String, tam: String) -> Array:
 
 
 ## Salas onde o gerador pode pôr provas (com área para sorteio).
+## r38 (CR-11): a sala existe na planta e está aberta neste tamanho (a planta é a mesma nos 3; a trava fecha).
+static func aberta(cen: Dictionary, sid: String) -> bool:
+	return (cen.get("salas", {}) as Dictionary).has(sid) and not bool((cen["salas"][sid] as Dictionary).get("travada", false))
+
+
 static func salas_provas(cen: Dictionary, so_teto := false) -> Array:
 	var out: Array = []
 	for sid: String in cen["ordem"]:

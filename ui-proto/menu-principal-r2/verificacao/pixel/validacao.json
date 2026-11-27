@@ -1,0 +1,46 @@
+{
+  "tamanho_arquivo": [
+    300,
+    340
+  ],
+  "fora_da_grade": {
+    "escala": 1,
+    "blocos": 0,
+    "blocos_fora": 0,
+    "pct": 0.0
+  },
+  "tamanho_arte": [
+    300,
+    340
+  ],
+  "alfa_parcial_px": 0,
+  "pixels_opacos": 81661,
+  "cores": 19,
+  "pares_quase_iguais": 0,
+  "cores_fora_da_paleta": 0,
+  "pct_px_fora_da_paleta": 0.0,
+  "orfaos": 37,
+  "orfaos_pct": 0.05,
+  "orfaos_baixo_contraste": 25,
+  "orfaos_alto_contraste": 12,
+  "clusters": 1952,
+  "cluster_medio_px": 41.8,
+  "cluster_1_2_pct": 21.7,
+  "faixa_1px_pct": 7.6,
+  "silhueta_espinhos": 1,
+  "silhueta_dentes": 0,
+  "contorno_L": 5.0,
+  "dentro_L": 36.1,
+  "contorno_dL": 31.1,
+  "contorno_cores": 6,
+  "contorno_escuro_pct": 97.5,
+  "pillow_r": 0.01,
+  "luz_cima_esquerda_r": -0.01,
+  "L_mediana": 32.1,
+  "C_mediana": 16.7,
+  "pct_C_acima_30": 28.3,
+  "pct_laranja": 18.4,
+  "familia": "retrato",
+  "falhas": [],
+  "passa_pre_filtro": true
+}

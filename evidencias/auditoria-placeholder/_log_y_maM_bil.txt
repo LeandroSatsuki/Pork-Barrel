@@ -1,0 +1,56 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r38-ui1
+COTA semana=1 soma_pedidos=1637 frac=0.64 cota=1048
+LabProbe: ativo | eventos=0 | passos=27 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=632 provas=19 tempo=140 cenario=mansao segurado=ulrich
+CONTAGEM {"brasa":1,"dano":4,"guardar":7,"mancha":2,"queimar":3,"resto":2} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+LAB trava - fita em (-6.6, -3.15)
+LAB slot ferramenta pos=(-6.920001, 1.46, -2.982)
+LAB slot pote pos=(3.78, 0.545, -0.04)
+LAB slot prata pos=(3.76, 1.3344, -2.1)
+LAB slot pasta pos=(-11.3, 3.6844, -1.45)
+LAB slot bengala pos=(-1.65, 0.1125, 3.2)
+LAB slot bola pos=(0.45, 0.8185, 0.8)
+LAB slot bola pos=(0.500086, 0.8185, 0.771215)
+LAB artefato inicial (2.660452, 0.195, -1.127947) sala=salao
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=19 pedido=632 tempo=140 seed=2
+LAB prova dano p_dano_mesa_jantar sup=chao pos=(-6.4, 0.2195, 2.18) tam=(1.0, 0.439, 0.6) modelo=dano_mesa_jantar.glb
+LAB prova dano p_dano_cadeira_torneada sup=chao pos=(-7.29, 0.4505, 2.18) tam=(0.477, 0.901, 0.526) modelo=dano_cadeira_torneada.glb
+LAB prova mancha p_mancha_dragao sup=chao pos=(-5.984222, 3.0, -1.350453) tam=(1.047216, 1.047216, 0.0) modelo=
+LAB prova brasa p_brasa sup=chao pos=(-5.830966, 0.0, -0.931628) tam=(0.42, 0.42, 0.0) modelo=
+LAB prova resto p_resto_cacos sup=chao pos=(-2.885678, 0.3, 1.498379) tam=(0.481, 0.037, 0.388) modelo=cacos_ceramica.glb
+LAB prova resto p_resto_dragao sup=chao pos=(-2.210806, 0.3, 2.228169) tam=(0.25, 0.05, 0.22) modelo=escama_pequena_b.glb
+LAB prova guardar p_guardar_ferramenta sup=chao pos=(-1.568448, 0.3, 2.172722) tam=(0.347, 0.026, 0.102) modelo=tenaz
+LAB prova queimar p_queimar_escama sup=chao pos=(-8.455321, 0.3, 1.623767) tam=(0.5, 0.081, 0.428) modelo=escama_grande.glb
+LAB prova dano p_dano_aparador sup=l pos=(3.71, 0.95, -1.7) tam=(1.85, 1.9, 0.54) modelo=
+LAB prova dano p_dano_relogio sup=l pos=(3.755, 0.9, 2.2) tam=(0.65, 1.8, 0.45) modelo=
+LAB prova mancha p_mancha_vinho_mansao sup=chao pos=(-2.972176, 0.0, -0.847602) tam=(0.65263, 0.512781, 0.0) modelo=
+LAB prova queimar p_queimar_pano sup=chao pos=(-6.679665, 0.03125, -0.958921) tam=(0.4, 0.0225, 0.3) modelo=pano_chamuscado.glb
+LAB prova queimar p_queimar_papelada sup=chao pos=(-8.734772, 3.04125, -0.721243) tam=(0.475, 0.0425, 0.25) modelo=papelada.glb
+LAB prova guardar p_guardar_prato sup=chao pos=(-10.06032, 0.045, 1.62043) tam=(0.525, 0.05, 0.525) modelo=prato.glb
+LAB prova guardar p_guardar_castical sup=chao pos=(-6.896142, 0.1544, 1.552959) tam=(0.175, 0.2688, 0.175) modelo=castical.glb
+LAB prova guardar p_guardar_pasta sup=chao pos=(-6.414543, 3.0544, -0.652749) tam=(0.325, 0.0688, 0.2438) modelo=pasta_apolices.glb
+LAB prova guardar p_guardar_bengala sup=chao pos=(-10.35041, 0.0575, -1.179897) tam=(0.95, 0.075, 0.075) modelo=bengala.glb
+LAB prova guardar p_guardar_bola sup=chao pos=(-5.986963, 0.3, 1.50652) tam=(0.057, 0.057, 0.057) modelo=bola_sinuca_1.glb
+LAB prova guardar p_guardar_bola sup=chao pos=(-6.786018, 0.3, -1.722677) tam=(0.057, 0.057, 0.057) modelo=bola_sinuca_2.glb
+TELA local t=8.07 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LAB passo: mira2 t=4.55
+LAB passo: mira3 t=5.67
+LAB passo: mira4 t=6.78
+LabProbe: 27 passos concluídos em 7.10 s
+LabProbe: concluído em 7.62 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:\Laboratory Game\projetos\frame-and-deny-jam\evidencias\auditoria-placeholder\_tmp_y_maM_bil\f.png
+77 frames at 10 FPS (movie length: 00:00:07:07), recorded in 00:00:15 (46% of real-time speed).
+CPU render time: 0.99 seconds (average: 12.88 ms/frame)
+GPU render time: 0.64 seconds (average: 8.31 ms/frame)
+Encoding time: 2.69 seconds (average: 34.93 ms/frame)
+--------------------------------------------------------------------------------

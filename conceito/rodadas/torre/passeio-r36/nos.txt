@@ -1,0 +1,32 @@
+atanor                 928 tri  boca(0.0, 0.475, 0.475)  boca_content(0.0, 0.0, 0.0)
+dano_aro               500 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[4]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[15]  prego_0(0.02, 0.41, 0.27)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.02, 0.41, -0.27)  prego_1_content(0.0, 0.0, 0.0)
+dano_bau               444 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[3]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[4]  prego_0(-0.24, 0.33, -0.2)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.24, 0.33, -0.2)  prego_1_content(0.0, 0.0, 0.0)
+dano_degrau_pedra      108 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[3]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[3]  prego_0(-0.12, 0.11, -0.015)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.2, 0.11, 0.015)  prego_1_content(0.0, 0.0, 0.0)
+dano_dobradica         348 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[2]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[1]  prego_0(-0.36, 1.34, 0.06)  prego_0_content(0.0, 0.0, 0.0)  prego_1(-0.36, 0.3, 0.06)  prego_1_content(0.0, 0.0, 0.0)
+dano_grade             484 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[8]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[8]  prego_0(0.2, 0.72, 0.02)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.0, 0.45, 0.02)  prego_1_content(0.0, 0.0, 0.0)
+dano_suporte_latao     196 tri  estado_estragado(0.0, 0.0, 0.0)[1]  estado_estragado_content(0.0, 0.0, 0.0)[2]  estado_consertado(0.0, 0.0, 0.0)[1]  estado_consertado_content(0.0, 0.0, 0.0)[5]  prego_0(0.33, 0.17, -0.12)  prego_0_content(0.0, 0.0, 0.0)  prego_1(0.33, 0.19, 0.1)  prego_1_content(0.0, 0.0, 0.0)
+disco_magico           684 tri  estado_apagado(0.0, 0.0, 0.0)[1]  estado_apagado_content(0.0, 0.0, 0.0)[12]  estado_aceso(0.0, 0.0, 0.0)[1]  estado_aceso_content(0.0, 0.0, 0.0)[12]
+disco_pouso            120 tri  
+escada_enchimento       68 tri  
+escada_espiral_08_mureta   312 tri  
+escada_espiral_mureta   312 tri  
+escada_espiral_suave_mureta   256 tri  
+escada_patamar_mureta   172 tri  
+estante_selo_giro      832 tri  
+flor_ciano             496 tri  petalas(0.0, 0.54, 0.0)[1]  petalas_content(0.0, 0.0, 0.0)[13]
+flor_ciano_dormindo    240 tri  petalas(0.0, 0.54, 0.0)[1]  petalas_content(0.0, 0.0, 0.0)[5]
+flor_magenta           496 tri  petalas(0.0, 0.54, 0.0)[1]  petalas_content(0.0, 0.0, 0.0)[13]
+flor_magenta_dormindo   240 tri  petalas(0.0, 0.54, 0.0)[1]  petalas_content(0.0, 0.0, 0.0)[5]
+laje_terraco_vao      4198 tri  
+muro_patio_2m          116 tri  
+parapeito_vao_disco     92 tri  
+patio_chao            2424 tri  
+patio_sebe_portao       20 tri  
+patio_sebes           2180 tri  
+relogio_numeros        708 tri  
+relogio_ponteiro       220 tri  
+sebe_remate            224 tri  
+telescopio             784 tri  
+teto_cone              472 tri  
+teto_cone_colunas     1392 tri  
+teto_laboratorio       952 tri  

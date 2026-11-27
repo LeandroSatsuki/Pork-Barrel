@@ -12,6 +12,7 @@ const FORMA_GUARDAR := {
 	"panela": ["cilindro", Vector3(0.3, 0.16, 0.3)], "pote": ["cilindro", Vector3(0.18, 0.22, 0.18)],
 	"prata": ["cilindro", Vector3(0.16, 0.2, 0.16)],   # r30: a prata da Mansão (vai ao aparador consertado)
 	"bengala": ["caixa", Vector3(0.95, 0.075, 0.075)], "pasta": ["caixa", Vector3(0.33, 0.07, 0.24)],   # r31b: bengaleiro e estante de pastas
+	"bola": ["bolha", Vector3(0.057, 0.057, 0.057)],   # r38 (D084, mansao-r3): bola de sinuca, rola; o lugar é o triângulo da mesa
 }
 # r10 (lote 1 da Noct): nome da prova no gerador -> GLB(s) em res://assets/modelos/provas/ e tamanho medido
 # (X x Y x Z, pivô no centro da base; decais: X x Z no chão). Trocar a arte = mudar o nome aqui.
@@ -75,7 +76,7 @@ const MODELOS_GUARDAR := {
 	"panela": [["panela", Vector3(0.236, 0.134, 0.341)], ["caldeirao", Vector3(0.316, 0.17, 0.276)]],
 	"pote": [["pote_barro", Vector3(0.171, 0.216, 0.18)], ["pote_vidrado", Vector3(0.163, 0.226, 0.163)]],
 }
-const COR_GUARDAR := {"livro": Color(0.25, 0.45, 0.95), "ferramenta": Color(0.75, 0.78, 0.85), "panela": Color(0.85, 0.45, 0.2), "pote": Color(0.55, 0.85, 0.75), "prata": Color(0.82, 0.84, 0.88), "bengala": Color(0.55, 0.36, 0.2), "pasta": Color(0.9, 0.86, 0.72)}
+const COR_GUARDAR := {"livro": Color(0.25, 0.45, 0.95), "ferramenta": Color(0.75, 0.78, 0.85), "panela": Color(0.85, 0.45, 0.2), "pote": Color(0.55, 0.85, 0.75), "prata": Color(0.82, 0.84, 0.88), "bengala": Color(0.55, 0.36, 0.2), "pasta": Color(0.9, 0.86, 0.72), "bola": Color(0.95, 0.8, 0.2)}
 const COR_QUEIMAR := Color(0.8, 0.1, 0.55)
 const TAMANHOS := ["P", "M", "G"]
 
@@ -152,7 +153,19 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 			provas.append({"tipo": "dano", "nome": "p_dano_viga", "pos": Vector3(rng.randf_range(0.4, 1.2), 2.45, zv), "tam": Vector3(1.6, 0.2, 0.22), "normal": Vector3.UP, "sup": "teto", "face": "baixo"})
 			_anexar(provas, _dano_chao(rng, "p_dano_mesa", Vector3(1.0, 0.45, 0.6), ocupados))
 		"dragao":
-			var dp := _dano_parede(rng, "p_dano_porta", Vector3(0.9, 1.8, 0.08), 0.92, paredes_ocup, "s")
+			var dp := {}
+			var pvd: Dictionary = _cen_bruto.get("porta_vao_dano", {})
+			if not pvd.is_empty() and (pvd.get("salas", []) as Array).all(func(sid: String) -> bool: return Cenario.aberta(_cen, sid)):
+				# r39 (D082 item 4): a porta quebrada num vão de verdade (Mansão: cozinha → serviço), fechada e trancando
+				# a passagem até o conserto; consertada, abre e fecha e entra no sorteio do vento (CR-10)
+				var pp := Cenario.v2(pvd["pos"])
+				var nn := Cenario.v2(pvd["normal"])
+				var tp := Cenario.v3(pvd.get("tam", [0.9, 1.8, 0.08]))
+				var yp := float(pvd.get("y", 0.92))
+				dp = {"tipo": "dano", "nome": "p_dano_porta", "pos": Vector3(pp.x, yp, pp.y), "tam": tp,
+					"normal": Vector3(nn.x, 0, nn.y), "sup": str(pvd.get("sup", "s")), "suporte": Vector3(pp.x, yp, pp.y), "vao": true}
+			else:
+				dp = _dano_parede(rng, "p_dano_porta", Vector3(0.9, 1.8, 0.08), 0.92, paredes_ocup, "s")
 			if not dp.is_empty():
 				dp["face"] = "frente"
 				_anexar(provas, dp)
@@ -336,10 +349,20 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 	# r16 (D037): provas do cenário ("ambiente"), independentes do acontecimento: somam ao kit
 	for a: Dictionary in _cen.get("ambiente", []):
 		var na: int = int((a["n"] as Array)[ti])
+		if a.has("n_" + sin):
+			na = int((a["n_" + sin] as Array)[ti])   # r38b: contagem própria de um ataque (o prato some no roubo P da Mansão)
 		for k in na:
 			var t2: Array = a.get("tam", [0.3, 0.3, 0.3])
 			var pa: Dictionary = {}
 			_so_sala = str(a.get("sala", ""))
+			if a.has("alas"):
+				# r38 (D084): sorteia a ala entre as abertas da lista (as bolas nascem fora do salão, onde fica a mesa)
+				var abertas_a: Array = []
+				for sa: Dictionary in Cenario.salas_provas(_cen):
+					if (a["alas"] as Array).has(str(sa.get("id", ""))):
+						abertas_a.append(str(sa["id"]))
+				if not abertas_a.is_empty():
+					_so_sala = str(abertas_a[rng.randi_range(0, abertas_a.size() - 1)])
 			match str(a["tipo"]):
 				"queimar":
 					var pq2: Vector2 = _ponto_chao(rng, 0.35, ocupados, 0.4)
@@ -364,13 +387,25 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 				"guardar":
 					# r23 (D048): guardar do Observatório (cartas estelares na classe livro, lentes na classe pote)
 					var cl_g := str(a.get("classe", "livro"))
-					var pg2: Vector2 = _ponto_chao(rng, 0.25, ocupados, 0.4)
-					ocupados.append([pg2, 0.25])
+					# r38b (teste assentar): o raio vem da maior meia-medida (o prato de 52 cm e a bengala de 95 cm nasciam
+					# encostados em outro objeto com o raio fixo de 0,25)
+					var tg_g: Vector3 = Cenario.v3(a["tam_modelo"]) if a.has("tam_modelo") else (FORMA_GUARDAR[cl_g][1] as Vector3)
+					if ARTE_PROVA.has(str(a["nome"])):
+						tg_g = ((ARTE_PROVA[str(a["nome"])] as Array)[0] as Array)[1]   # a peça da arte (o prato tem 52 cm)
+					var rg_g := maxf(0.25, maxf(tg_g.x, tg_g.z) * 0.55)
+					var pg2: Vector2 = _ponto_chao(rng, rg_g, ocupados, 0.4)
+					ocupados.append([pg2, rg_g])
 					pa = {"tipo": "guardar", "classe": cl_g, "forma": FORMA_GUARDAR[cl_g][0], "tam": FORMA_GUARDAR[cl_g][1],
 						"pos": Vector3(pg2.x, 0.3, pg2.y), "sup": "chao", "rot": rng.randf_range(0.0, TAU), "forma_lugar": cl_g,
 						"cor": a.get("cor", [0.6, 0.6, 0.6])}
 					var mod_g := "res://assets/modelos/torre/%s.glb" % str(a.get("modelo", ""))
-					if a.has("modelo") and bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(mod_g):
+					if a.has("modelos"):
+						# r38 (D084): uma peça da lista por objeto (as bolas 1..7, em ordem), mantendo a forma (a bola rola)
+						var ml: Array = a["modelos"]
+						var mod_l := "res://assets/modelos/%s.glb" % str(ml[k % ml.size()])
+						if bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(mod_l):
+							pa["modelo"] = mod_l
+					elif a.has("modelo") and bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists(mod_g):
 						pa["modelo"] = mod_g   # r23: lente e carta estelar da arte r3
 						pa["forma"] = "modelo"
 						pa["tam"] = Cenario.v3(a["tam_modelo"])
@@ -387,7 +422,9 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 						"tam": Vector3(float(t2[0]), float(t2[1]), float(t2[2])), "sup": "chao", "rot": rng.randf_range(0.0, TAU)}
 				"dano":
 					var td2 := Vector3(float(t2[0]), float(t2[1]), float(t2[2]))
-					if a.has("fixo"):
+					if a.has("fixo") and not Cenario.todas_paredes(_cen).has(str(a["fixo"]["parede"])):
+						pa = {}   # r38 (CR-11): a parede do ponto fixo é de sala travada neste tamanho
+					elif a.has("fixo"):
 						# r30: dano de chão encostado num ponto fixo da parede (o aparador da Mansão)
 						var pdf: Dictionary = Cenario.todas_paredes(_cen)[str(a["fixo"]["parede"])]
 						var nf: Vector3 = pdf["normal"]
@@ -400,7 +437,7 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 					elif bool(a.get("parede", false)):
 						# r32b: o dano de parede não nasce em cima de um móvel-dano de chão (o relógio da Mansão
 						# atravessava a mesa de jantar e o robô perdia 22 s sem achar o prego)
-						pa = _dano_parede(rng, str(a["nome"]), td2, 1.3, paredes_ocup, "", provas)
+						pa = _dano_parede(rng, str(a["nome"]), td2, float(a.get("y", 1.3)), paredes_ocup, "", provas)   # r37 (D075): o lampião do Porto sobe para 2,2 m
 						if not pa.is_empty():
 							pa["face"] = "frente"
 					else:
@@ -533,7 +570,7 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 		if pb2.distance_to(carro) > pa.distance_to(carro):
 			pa = pb2
 	_so_sala = ""
-	if str(_cen.get("id", "")) == "torre" and (_cen["salas"] as Dictionary).has("terraco"):
+	if str(_cen.get("id", "")) == "torre" and Cenario.aberta(_cen, "terraco"):
 		# r21c (D043): no G da Torre o artefato nasce no laboratório, no lado oeste (θ 224°, r 2,45),
 		# fora do caminho do atanor (θ 335°) e da escadinha (θ 214°, r 2,0); o terraço fica com o jardim e o telescópio
 		var lab: Dictionary = (_cen["salas"] as Dictionary).get("laboratorio", {})
@@ -648,6 +685,8 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 				p.erase("modelo")
 			elif mt != "manter" and ResourceLoader.exists(mt):
 				p["modelo"] = mt
+			if t.has("tam"):
+				p["tam"] = Cenario.v3(t["tam"])   # r39c: a peça trocada tem medida própria (a porta de serviço da Mansão)
 	var t_base: float = Feel.f("tempo_" + tam)
 	if clausulas.has("contrato_relampago"):
 		t_base -= Feel.f("relampago_tempo")
@@ -853,8 +892,8 @@ static func _dano_chao(rng: RandomNumberGenerator, nome: String, tam: Vector3, o
 		var xz := Vector2((c["pos"] as Vector3).x, (c["pos"] as Vector3).z)
 		var dentro := false
 		for sid: String in _cen["ordem"]:
-			if (_cen["salas"][sid]["rect"] as Rect2).has_point(xz):
-				dentro = true
+			if bool(_cen["salas"][sid].get("provas", true)) and (_cen["salas"][sid]["rect"] as Rect2).has_point(xz):
+				dentro = true   # r38 (CR-11): sala travada não recebe móvel-dano
 		if not dentro:
 			continue
 		var ok := true
@@ -973,8 +1012,11 @@ static func _desvirtualizar(provas: Array, art: Dictionary) -> void:
 		var p: Dictionary = no_terraco[i]
 		var k := i % 4
 		var fx: Array = faixas[k]
-		var t := deg_to_rad(rng.randf_range(float(fx[0]), float(fx[1])))
-		var r := rng.randf_range(3.05, 4.05) if k != 0 else rng.randf_range(2.95, 3.15)   # o canteiro 0 perde a faixa de fora para a espiral
+		var r := rng.randf_range(3.12, 4.05) if k != 0 else rng.randf_range(3.1, 3.2)   # o canteiro 0 perde a faixa de fora para a espiral (r38b: a sebe de dentro vai até 2,75; a erva tem 25 cm de meia-largura)
+		# r38b (teste assentar): a sebe que divide os canteiros entrava no objeto da borda da faixa (até 47 cm);
+		# a faixa encolhe 0,7 m de arco de cada lado
+		var dl := minf(rad_to_deg(0.7 / r), (float(fx[1]) - float(fx[0])) * 0.5 - 1.0)
+		var t := deg_to_rad(rng.randf_range(float(fx[0]) + dl, float(fx[1]) - dl))
 		var y0: float = (p["pos"] as Vector3).y
 		p["pos"] = Vector3(r * cos(t + deg_to_rad(rot_j)), y0, r * sin(t + deg_to_rad(rot_j))) + centro_j
 		p["canteiro"] = k

@@ -1,0 +1,28 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+Movie Maker mode enabled, recording movie in 640×360 @ 10 FPS...
+BUILD r38-ui1
+COTA semana=1 soma_pedidos=1583 frac=0.64 cota=1013
+LabProbe: ativo | eventos=0 | passos=12 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=0 sinistro=dragao tamanho=P seed=2 pedido=477 provas=16 tempo=100 cenario=porto segurado=ulrich
+CONTAGEM {"brasa":1,"dano":3,"guardar":2,"mancha":4,"queimar":3,"resto":3} pregos=[4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0]
+LAB trava armazem-cais cordao em (2.0, -1.9)
+LAB trava cais-fora cordao em (12.0, 3.0)
+LAB artefato inicial (-0.603245, 0.13, 0.462985) sala=armazem
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=P provas=16 pedido=477 tempo=100 seed=2
+TELA local t=8.37 quadro=0
+LAB aquecimento ok t=0.77
+LAB passo: mira0 t=2.32
+LAB passo: mira1 t=3.43
+LabProbe: 12 passos concluídos em 3.75 s
+LabProbe: concluído em 4.27 s
+--------------------------------------------------------------------------------
+Done recording movie at path: E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder\_tmp_r38_portoP_cordao\f.png
+43 frames at 10 FPS (movie length: 00:00:04:03), recorded in 00:00:15 (26% of real-time speed).
+CPU render time: 2.04 seconds (average: 47.43 ms/frame)
+GPU render time: 1.77 seconds (average: 41.20 ms/frame)
+Encoding time: 2.32 seconds (average: 53.98 ms/frame)
+--------------------------------------------------------------------------------

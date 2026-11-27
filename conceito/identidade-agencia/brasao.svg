@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+<title>Insígnia da Pork Barrel Assurance</title>
+<g fill="#e8d8ab" stroke="#171d20" stroke-width="2.6" stroke-linejoin="round">
+<path d="M13 27 34 35 37 47 16 39 12 33ZM17 44 36 51 39 62 21 54ZM22 59 40 66 43 76 28 68ZM115 27 94 35 91 47 112 39 116 33ZM111 44 92 51 89 62 107 54ZM106 59 88 66 85 76 100 68Z"/>
+<path d="m64 6 12 9 24 7-4 44c-2 21-14 37-32 49C46 103 34 87 32 66l-4-44 24-7Z"/>
+</g>
+<path fill="#17384a" stroke="#171d20" stroke-width="2" d="m64 13 11 8 19 6-4 39c-2 17-12 32-26 42-14-10-24-25-26-42l-4-39 19-6Z"/>
+<path fill="#a64335" d="m64 18 22 13-22 33-22-33Z"/>
+<g fill="#f0dfb8"><path d="m64 23 3 8 7 3-7 3-3 8-3-8-7-3 7-3Z"/>
+<path d="m64 42 11 16-11 25-11-25Z"/><path d="M43 57q10 0 16 7l4 12q-11-7-20-7ZM85 57q-10 0-16 7l-4 12q11-7 20-7Z"/>
+<path d="M43 72q11 1 20 8v6q-10-6-19-7ZM85 72q-11 1-20 8v6q10-6 19-7Z"/><path d="m58 91 6 8 6-8-6 3Z"/></g>
+<g fill="#17384a"><circle cx="64" cy="56" r="2.6"/><path d="M63 56h2v22h-2Z"/></g>
+</svg>

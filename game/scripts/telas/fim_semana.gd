@@ -1,29 +1,26 @@
 extends Control
 ## Tela 5b — Fim da semana: cota conferida; promovido (continua) ou demitido (fim da run).
 
+const Mesa := preload("res://scripts/telas/mesa_ui.gd")
 var _carimbo: Label
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	UI.tela_base(self, Color(0.10, 0.09, 0.08))
+	UI.tela_base(self, UI.cor("fundo"))
 	var f := Jogo.fim
-	var cc := UI.centro(self)
-	var papel := UI.painel(UI.PAPEL, UI.TINTA)
-	papel.custom_minimum_size = Vector2(320, 200)
-	cc.add_child(papel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	papel.add_child(v)
-	v.add_child(UI.label(Txt.t("fim_semana", f.get("semana", 1)), 16, UI.TINTA, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UI.label(Txt.t("total_semana", [f.get("total", 0), f.get("cota", 0)]), 14, UI.TINTA, HORIZONTAL_ALIGNMENT_CENTER))
+	var palco := UI.palco(self)
+	Mesa.cabecalho(palco, Txt.t("fim_semana", f.get("semana", 1)), Txt.t("empresa"))
 	var prom: bool = f.get("promovido", false)
-	_carimbo = UI.label(Txt.t("promovido" if prom else "demitido"), 30, UI.VERDE.darkened(0.2) if prom else UI.VERMELHO, HORIZONTAL_ALIGNMENT_CENTER)
-	v.add_child(_carimbo)
-	v.add_child(UI.label(Txt.t("promovido_d" if prom else "demitido_d"), 12, UI.TINTA, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UI.label(Txt.t("para_economias", f.get("ganho", 0)), 14, UI.OURO.darkened(0.3), HORIZONTAL_ALIGNMENT_CENTER))
-	var b := UI.botao(Txt.t("quadro"), func() -> void: Jogo.ir("arvore"), 14)
-	v.add_child(b)
+	var folha := Mesa.folha(palco, Rect2(58, 54, 524, 239))
+	UI.img("brasao", Vector2(13, 11), folha)
+	Mesa.texto(folha, Txt.t("total_semana", [f.get("total", 0), f.get("cota", 0)]), Rect2(61, 15, 447, 30), 8, UI.cor("tinta"))
+	Mesa.bloco(folha, Rect2(14, 55, 496, 1), UI.cor("tinta"))
+	_carimbo = Mesa.texto(folha, Txt.t("promovido" if prom else "demitido"), Rect2(15, 66, 490, 43), 24, UI.cor("cera_2"))
+	Mesa.texto(folha, Txt.t("promovido_d" if prom else "demitido_d"), Rect2(16, 113, 484, 50), 8, UI.cor("tinta"), true)
+	Mesa.texto(folha, Txt.t("para_economias", f.get("ganho", 0)), Rect2(16, 170, 485, 39), 16, UI.cor("tinta"))
+	var b := Mesa.botao(palco, Txt.t("voltar"), Rect2(370, 306, 212, 32), Jogo.ir.bind("escritorio"), true)
+	var rh := Mesa.botao(palco, Txt.t("nav_carreira"), Rect2(58, 306, 200, 32), Jogo.ir.bind("arvore"))
 	b.grab_focus()
 	_carimbo.pivot_offset = Vector2(150, 18)
 	_carimbo.scale = Vector2(2.5, 2.5)
@@ -40,10 +37,11 @@ func _ready() -> void:
 	var falas: Array = Narrativa.para_dialogo(lista, Jogo.pistas.size())
 	if not falas.is_empty():
 		var dl := Dialogo.cena(falas)
+		b.disabled = true
+		rh.disabled = true
+		dl.terminou.connect(func() -> void:
+			b.disabled = false
+			rh.disabled = false
+			b.grab_focus())
 		add_child(dl)
 		Jogo.log_lab("LAB fim_semana dialogo %d falas" % falas.size())
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("confirmar"):
-		Jogo.ir("arvore")

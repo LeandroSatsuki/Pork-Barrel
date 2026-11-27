@@ -46,6 +46,43 @@ Valor de cada prova: mancha 15–25, resto 10–20, dano 30–45. Valor pedido n
 - **Invariante do gerador:** toda prova da onda N tem ralo, fogo e lugar de guardar numa ala aberta até N; o artefato nasce no térreo; nenhuma prova no pátio (só a chegada) nem numa ala já entregue.
 - Entrega 1: P (salão + cozinha) e M (+ o andar de cima). O G e a narrativa do Barão esperam o dono.
 
+### 4.4 Portas consertadas (D076 implementada no r37; D077 = CR-10, aprovado pelo dono em 26/11, D090; implementado no r39)
+- **D076 (r37):** depois de consertada, a porta da arte abre e fecha no clique (0,45 s), como a porta da casa. Nada muda na contagem.
+- **CR-10 (aprovado, D090), para a D077 ("de vez em quando essas portas se fecham"):**
+  - **Regra:** uma corrente de ar fecha sozinha uma porta consertada que está aberta. Cada porta tem o seu sorteio, a cada 25–40 s. Antes, 0,6 s de aviso: a folha balança e range. A batida faz som e levanta um puf de pó.
+  - **O que custa:** a porta fechada não tranca. Ela abre no clique (0,45 s), mas só com a mão livre: quem carrega precisa largar, abrir e pegar de novo (~1,5 s). O arremesso bate na folha e cai ali. Nunca quebra nada nem desfaz o conserto.
+  - **Onde vale:** só nas portas que ficam num vão de passagem (D080: as portas que destravam salas). A portinhola do Porto encostada na parede só abre e fecha, sem o vento.
+  - **Teto:** no máximo 2 fechamentos por contrato no M e 3 no G; nenhum no P. Uma porta não fecha nos 10 s seguintes a uma passagem do jogador.
+  - **Leitura:** o vento aparece antes (cortina e papéis mexem na sala da porta), para o fechamento não parecer bug.
+  - **Robô:** abre a porta como uma ação de 0,45 s antes de atravessar. A recalibragem entra com a da D080.
+
+### 4.5 Níveis: um mapa por cenário, portas travadas por tamanho (D080/D081 = CR-11, aprovado pelo dono em 26/11, D090; implementado no r38)
+- **Regra:** cada cenário tem uma planta só, a do maior tamanho. O tamanho do contrato decide quais portas abrem. As provas só nascem nas salas abertas; ralo, fogo e lugar de guardar ficam sempre numa sala aberta. Os tempos 100/140/180 s continuam pinados. Depois da troca, o robô recalibra a densidade para 70–85% do relógio.
+- **Como a porta trava (D081):**
+  - **O carrinho:** fica estacionado na frente da porta da rua e vira a barreira dela. Ele é o destino do artefato, então precisa estar ali.
+  - **As outras portas** recebem uma trava do cenário:
+    - Forja: tábuas pregadas e cavalete;
+    - Moinho: sacos empilhados;
+    - Torre: grade de ferro com selo;
+    - Porto: cordão com boia e placa;
+    - Mansão: fita e cavalete "em reforma".
+  - A trava é sólida (colisão), lê-se de longe e não tem verbo.
+- **Portas que fecham, por cenário:**
+
+| Cenário (planta) | P | M | G |
+|---|---|---|---|
+| Forja (oficina, depósito, quintal) | depósito: tábuas e cavalete; quintal: carrinho na porta da oficina | quintal: carrinho na porta | tudo aberto; carrinho no quintal |
+| Moinho (moenda, celeiro, terreiro, ponte, margem, rua) | celeiro: sacos; fundos (moenda → terreiro): sacos; rua: carrinho na porta sul | fundos: sacos; carrinho na porta sul | tudo aberto |
+| Torre (biblioteca, laboratório, terraço, pátio) | laboratório aberto e sem prova (o atanor, único fogo da Torre, mora nele; D095); alçapão do terraço: grade com selo; pátio: carrinho na porta | terraço: grade com selo; pátio: carrinho na porta | tudo aberto; o teto pontudo e o alto existem nos 3 tamanhos |
+| Porto (armazém, varanda, carreira, cais, rua) | cais: cordão com boia e placa no vão armazém → cais e na rua depois do armazém | tudo aberto | (sem G) |
+| Mansão (salão, cozinha, serviço, galeria, escritório + a sala nova da D083) | andar de cima: fita e cavalete no pé da escada | andar de cima abre na onda (como hoje); a sala nova: fita | tudo aberto (a definir com a D083) |
+
+- **Coerência:** a porta consertada da D076 pode ser uma das que destravam (Mansão, item 4 da D082).
+- **Custo:**
+  - Uma planta por cenário substitui as 2–3 de hoje no JSON.
+  - O gerador ganha "salas abertas" por tamanho.
+  - A arte entrega 5 travas (uma por cenário), e o carrinho melhorado vai junto com a D081.
+
 ### 4.3 Ataque do slime: Grudado (CR-06, `conceito/ataques-r2.md` §2 e a seção r2 da crítica)
 - **Ficção:** "derrubou e grudou". No contrato de slime, todo objeto de guardar do kit nasce preso numa poça de grude de 0,35 m: inclinado, afundado 1/4, com 3–4 fios verdes até o chão.
 - **Duas respostas com custo à vista:**
@@ -132,4 +169,9 @@ Comissão (por contrato) → soma na semana contra a cota → economias (entre r
 | 2026-11-25 | CR-07 (D063, `conceito/porto-r2.md`): cenário 4, o Porto. A maré vira preço e alcance (não tranca nada; começa na cheia; debaixo d'água custa o dobro); o mar só leva restos e devolve o resto ao remetente, molhado | Crítica `critica-porto-r1.md` (veto: o mar não pode ser correio); CR-06 fica reservado ao Grudado |
 | 2026-11-26 | CR-08 (D063, `conceito/mansao-r2.md`): cenário 5, a Mansão. Um fogo (a lareira) e uma água (a pia) para a casa inteira; o que se guarda e o que se queima cruzam as alas; a onda do M (progresso ou 85 s, sem cordão); invariante do gerador | Crítica `critica-mansao-r1.md` (as 8 mudanças obrigatórias) |
 | 2026-11-26 | CR-06 (D055, `conceito/ataques-r2.md` §1–§2): o slime ganha o Grudado (esfregar a poça ou arrancar e espalhar 2 pedaços), a carga do slime em fração e a ficha com 2 ícones. Exceção escrita: arrancar é escolha, não erro | `critica-ataques-r1.md` r2: "Grudado com arrancar: ENTRA"; o coordenador liberou só o Grudado |
+| 2026-11-26 | §4.5: Torre P, o laboratório fica aberto e sem prova; travam só o terraço e o pátio | D095 ("Sim, deixa aberto") |
+| 2026-11-26 | Aprovados pelo dono (D090, "Aprovo os quatro"): CR-10 (§4.4, a porta ao vento), CR-11 (§4.5), `conceito/mansao-r3.md` (Sala de Bilhar e sinuca) e `conceito/torre-r4.md` (o disco) | D090 |
+| 2026-11-26 | §4.5: CR-11 (D080/D081) proposto, não implementado: uma planta por cenário (a do maior tamanho) e portas travadas por tamanho (carrinho na porta da rua; trava do cenário nas outras) | Passeio do dono na Forja (r36) |
+| 2026-11-26 | §4.4: D076 implementada (porta consertada abre e fecha); CR-10 (D077) proposto, não implementado: o vento fecha a porta aberta a cada 25–40 s, só nas portas de passagem, teto de 2 (M) e 3 (G) por contrato | Passeio do dono no Porto (r36), D076–D077 |
 | 2026-11-26 | CR-09 (D067): ramo "Folha" no Plano de Carreira, comissão 10 → 11 → 12% (25 h e 45 h); 15% recusado pelo simulador (coroas paradas +39%) | Pedido do dono (D067) e `evidencias/pacing-r31/` |
+| 2026-11-27 | §4.4: CR-10 implementado no r39. A porta da frente da Mansão (duas folhas, começa aberta; D082 item 3) e a porta quebrada no vão cozinha → serviço (dragão; tranca até o conserto; D082 item 4) entram no sorteio do vento (25–40 s por porta, aviso de 0,6 s, teto 2 no M e 3 no G, nada no P, 10 s depois de uma passagem). O robô abre em 0,45 s, ou larga, abre e pega (~1,5 s) | Pedido do coordenador (r39), D077/D082/D090 |

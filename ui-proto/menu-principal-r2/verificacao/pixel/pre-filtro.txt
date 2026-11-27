@@ -1,0 +1,5 @@
+== ui-proto/menu-principal-r2/arte/barao-pixel.png
+arte 300x340 (arquivo 300x340, escala 1) | cores 19 | quase iguais 0 | fora da paleta 0
+órfãos 37 (0.05%; baixo 25, alto 12) | cluster médio 41.8 px, 1-2 px 21.7% | faixa 1 px 7.6% | espinhos 1 dentes 0
+contorno dL 31.1 (6 cores, 97.5% escuro) | pillow r 0.01, luz c-e r -0.01 | L* 32.1 C* 16.7, laranja 18.4%
+PASSA no pré-filtro

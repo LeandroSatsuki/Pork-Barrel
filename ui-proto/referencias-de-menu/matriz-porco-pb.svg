@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="64" viewBox="0 0 100 64" shape-rendering="crispEdges">
+  <title>Matriz de tinta · silhueta de porco com PB vazado</title>
+  <defs>
+    <mask id="marca" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="64">
+      <!-- Uma máscara preserva os vazios das letras em ambas as faces. -->
+      <path fill="white" d="M4 26h12v-6h6v-5h5V5h5v3h4v5h9v-2h22v2h9v3h6v5h5v5h4v-6h-3v-4h7v3h2v10h-3v3h-6v9h-4v7h-3v10H70v-9h-6v-3H42v3h-3v9H28V47h-6v-5h-7v-6H4Z"/>
+      <path fill="black" d="M22 22h3v3h-3zM7 28h2v4H7z"/>
+      <path fill="black" fill-rule="evenodd" d="M35 20h13v2h3v2h2v8h-2v2h-3v2h-8v6h-5ZM40 25v6h7v-1h1v-4h-1v-1ZM57 20h13v2h3v2h1v5h-2v2h2v2h1v5h-2v2h-3v2H57ZM62 25v4h6v-1h1v-2h-1v-1ZM62 34v4h7v-1h1v-2h-1v-1Z"/>
+    </mask>
+  </defs>
+  <path fill="#ae322c" mask="url(#marca)" d="M0 0h100v64H0z"/>
+</svg>

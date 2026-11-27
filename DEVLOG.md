@@ -192,6 +192,240 @@ Feito para mostrar no fim da jam como o jogo foi construído: as ferramentas, as
   - **Moinho e Torre:** entraram a parede caiada, os sacos, a cortina azul, as bandeirolas e a polia no Moinho, e as velas (uma omni só), o estandarte (na parede, θ 270), o tapete do poço e a ânfora na Torre.
   - **Lição:** `material_override` numa malha de GLB (as chamas das velas) dava "material is null" no renderizador dummy, e o robô contava como erro. `set_surface_override_material` resolve.
 
+- **r38: CR-11 (D080/D081), o mesmo mapa nos 3 tamanhos** (em andamento; export em `game/build/web-r38`, não publicado).
+  - **JSON:** cada tamanho lista as salas da planta maior, mais `travadas` (sem prova, sem parede de prova, sem móvel-dano) e `travas` (porta e tipo, ou posição própria para pé de escada e alçapão).
+  - **`Cenario.de`:** a porta travada sai da lista de portas, e o robô e a rota não passam por ela. Função nova `Cenario.aberta(cen, sid)`.
+  - **`Sala._trava()`:** colisão de 2,4 m no vão e um greybox por tipo, até a arte chegar em `modelos/travas/<tipo>.glb`:
+    - tábuas e cavalete (Forja);
+    - sacos (Moinho);
+    - grade com selo (Torre);
+    - cordão com boia e placa (Porto);
+    - fita em X e cavalete (Mansão);
+    - carrinho: a carroça estacionada na porta, com a parede atrás dela.
+  - **Portas por cenário (tabela do GDD §4.5):**
+    - **Forja:** P com depósito e quintal travados; M com o quintal travado.
+    - **Moinho:** P com celeiro, fundos e rua travados; M com fundos e rua.
+    - **Torre:** P com a chegada ao laboratório, o terraço e o pátio travados; M com o terraço e o pátio. O alto e a 3ª espiral existem nos 3 tamanhos.
+    - **Porto:** P com o cais travado.
+    - **Mansão:** P com o andar de cima travado (fita no pé da escadaria).
+  - **Ajustes que a planta nova pediu:**
+    - no Moinho P, o quadro saiu da parede norte (agora tem a porta dos fundos);
+    - no Porto M, mais uma faixa sem visada para o lampião.
+
+- **r39c: portas da arte na Mansão, robô levando o artefato a tempo e calibragem pela média de 3 sementes** (export em `game/build/web-r39c`, BUILD r39c; não publicado).
+  - **Portas da Mansão:**
+    - **Da frente:** a porta_frente_folha_e/d da arte entra como visual das folhas da `PortaVao`. As folhas fixas da fachada e o painel escuro somem; a bandeira fica.
+    - **Cozinha → serviço:** `dano_porta_servico` (0,95 × 1,94 m, nó em y 0,97), para o vão real de 1,0 × 1,96 m. A anotação de "1,4 m" estava errada e foi corrigida no JSON.
+    - **`trocar_danos`** aceita `tam`.
+  - **Robô e o artefato** (o "100% sem entregar" era estratégia do robô, não do jogo):
+    - O LabProbe pergunta a cada quadro (`lab_urgente_agora`, encaminhado pelo Jogador). Quando o relógio restante é menor que a ida estimada até a carroça + 15 s, o robô larga o que tem na mão e pula para "levar ao carro".
+    - **A ida estimada** são 10 s até o artefato, mais a distância carregando × 2,6 / 2,7 m/s, mais 5 s por metro de altura.
+    - **Como cheguei a essa conta:** contar de onde o robô está inflava a conta na escada e no disco e disparava cedo demais. No disco ou no ar a conta espera o pouso.
+    - **Novo no lab:** `gerar_cenarios_r8.py` ganhou `R8_SEED0`, para rodar outras sementes.
+  - **Média de 3 sementes** (1, 20, 40):
+    - **Mansão** P 69,5–82,2% e M 75,1–84,7%: todas entregam.
+    - **Torre G** (dragão ×0,85 e roubo ×0,85): dragão 83,0%, roubo 82,5%, slime 85,2%. Todas entregam.
+    - **Moinho G:**
+      - roubo 82,7% e slime 81,1%;
+      - dragão 86–88%, com ou sem a pá e com densidade ×0,90 ou ×1,0: o ruído de layout entre sementes é maior que o efeito;
+      - a pá ficou (o dono gosta de cenário cheio) e a densidade voltou;
+      - numa das sementes o dragão ainda vai ao relógio sem entregar.
+  - **Testes OK:** `deco_livre` (156 326), `dano_giro`, `painel_parede` e `mansao_onda_fechavel`.
+
+- **r39b: adendo 3c da Torre** (export em `game/build/web-r39b`, BUILD r39b; não publicado).
+  - **Z-fighting:** `patio_canteiros` e o par portão × sebes zeraram na análise. Ficam `laje_laboratorio` 0,022 m² e `laje_terraco_vao` 0,011 m².
+  - **Disco:**
+    - O disco sai de r 1,8 para r 2,1. A borda dele fica em 1,5, fora da guia rebaixada do parapeito (r ≤ 1,48, topo em 8,10), e não atravessa mais.
+    - A colisão do parapeito fica: o disco não passa por ali.
+    - Ligação `calha` e obstáculo do gerador atualizados.
+    - Aparece aceso visto do lado leste pelo rebaixo.
+  - **Robô, rodada final no build novo:**
+    - Forja G 77–83%;
+    - Moinho G 79–86%;
+    - Porto P 77–82%, M 67–78%;
+    - Torre G 81–86%;
+    - todos entregando o artefato.
+  - **A porta de duas folhas e a de 1,4 m da cozinha da Mansão** ainda não chegaram da arte.
+
+- **r39: CR-10 (porta ao vento), as portas da Mansão, a entrega do Moinho e o disco** (export em `game/build/web-r39`, BUILD r39; não publicado).
+  - **Moinho dragão P/M terminava sem entregar o artefato. Era defeito do robô, não do jogo:**
+    - O robô chegava à carroça "pelo lado de onde vem". Com o carrinho na porta (CR-11), esse lado fica fora da casa.
+    - Saindo do lado oeste do canal, ele não achava caminho, tentava em linha reta, entalava na beira do canal e o artefato caía na água.
+    - Agora, com uma trava de carrinho a menos de 3 m, ele chega por dentro da porta.
+    - Uma pessoa sempre conseguiu: larga o artefato no carrinho de dentro da porta.
+    - Com a entrega funcionando, o Moinho P/M ficou rápido (61–70%), e a densidade subiu ×1,15.
+  - **CR-10 (D077) e D082 itens 3 e 4:**
+    - **`PortaVao`, classe nova:**
+      - folha com pivô na dobradiça e colisão que gira junto (AnimatableBody3D);
+      - abre e fecha no clique em 0,45 s, só com a mão livre;
+      - o vento avisa por 0,6 s (balança e range), bate com som e puf de pó.
+    - **O sorteio do vento** fica no `local.gd`: 25–40 s por porta, teto de 2 no M e 3 no G, nada no P, nunca nos 10 s depois de uma passagem.
+    - **Porta da frente da Mansão:**
+      - As folhas são as da fachada da arte, que eram fixas e tinham um painel escuro atrás (de dentro, o vão lia preto).
+      - Elas passam para pivôs nas dobradiças (x ±0,75), começam abertas e abrem 90° para dentro.
+    - **Porta quebrada num vão de verdade:**
+      - O dano de porta do dragão nasce no vão cozinha → serviço (`porta_vao_dano` no JSON), fechado e trancando a passagem até o conserto.
+      - Nesse vão, o batente da peça some, porque fica o da parede.
+      - Consertada, a porta abre e fecha (a colisão sai com ela aberta) e entra no sorteio do vento.
+    - **Robô:** abre a porta fechada em 0,45 s (`jog.parado_ate`). Com algo na mão, larga, abre e pega de novo (~1,5 s).
+    - **Recalibragem:** 1 bola no M e nenhum castiçal no dragão M.
+  - **Disco:**
+    - Com o anel novo da arte (opaco), o brilho que eu tinha subido deixava a peça branca.
+    - O anel agora é sombreado, com o brilho vindo da textura; as runas ficam em 0,7, e há uma luz baixa (0,35).
+    - O disco fica no corredor entre o parapeito e o anel do vão, e o anel o esconde da maior parte do terraço.
+  - **Patamares da Torre:** os arcos fecham pelas medidas dos GLB. s1 topo 174–184°, s2 base 354–10°, s2/s3 236–241,5° e s3 topo 144,5–146,3°, todos com r 3,55–4,45 e 1,2 cm acima do piso.
+  - **Z-fighting da Torre depois do adendo 3:**
+    - `laje_terraco_vao` foi de 0,95 para 0,011 m²;
+    - `laje_laboratorio` foi de 0,30 para 0,022 m²;
+    - ficam `patio_canteiros` 0,12 m² e `patio_sebe_portao` × `patio_sebes` 0,08 m².
+  - **Ressalto de 8 mm da espiral suave:** o robô sobe sem falha (Torre P/M/G com 0 erros).
+
+- **r38b: calibragem, assentar, auditoria r38 e arte do adendo 2** (export em `game/build/web-r38b`, BUILD r38b; não publicado).
+  - **Calibragem (D063):**
+    - **Mansão roubo P:** sem o prato. O ambiente aceita `n_<ataque>`, a contagem própria de um ataque.
+    - **Moinho dragão G:** densidade ×1,30, de 63% para 86%. Com ×1,22 deu 93%: a contagem inteira pula com o layout.
+  - **A mesa da cozinha mudou duas vezes:**
+    - (−8,3; −1,55) deixava o corredor da pia com 0,95 m, e o robô com o artefato no colo entalava;
+    - agora fica encostada no fogão (−8,1; −1,75), com 1,15 m de corredor.
+  - **Objeto da mão preso do outro lado da parede:**
+    - O artefato seguia por velocidade e, girando rente à quina da porta da cozinha, ficava na parede. O robô chegava à carroça de mãos vazias.
+    - Agora, se o objeto passa de 2 m da mão por 0,4 s, ele volta para a mão quando o lugar está livre.
+    - Na primeira versão ele caía, e isso derrubava a escama no meio da espiral da Torre.
+  - **Assentar:**
+    - **Erva e outras provas do pátio da Torre G:** nasciam na sebe que divide os canteiros. A faixa de cada canteiro encolhe 0,7 m de arco de cada lado.
+    - **Objetos de guardar:** o raio de nascer vem da maior meia-medida. O prato tem 52 cm e a bengala 95 cm.
+    - **Laje de cima da Mansão:** a colisão sobe para 3,006 m, acima do parquet novo.
+  - **Textos:** os marcos `lareira`, `pia`, `breu`, `varanda`, `regua_leste`, `perto_mesa_cartas` e `perto_relogio` não tinham tradução e apareciam no lugar da prova no laudo.
+  - **Z-fighting:**
+    - Moinho limpo (0,002 m²).
+    - Torre: o chão do pátio desce 2 mm na soleira. Ficam sobreposições dentro das peças da arte, para a arte: `laje_terraco_vao`, `patio_sebes` e `laje_laboratorio` × espiral suave.
+  - **Auditoria r38:**
+    - cavalete da Mansão P do lado da escada (`arte_giro`);
+    - sacos do Moinho em duas camadas (~1,8 m);
+    - grade da Torre com luz fria baixa e selo de lacre (sem o magenta);
+    - grade e cordão da arte (adendo 2).
+  - **Arte do adendo 2:**
+    - patamares das espirais e espirais sem mureta;
+    - escadinha em arco refeita;
+    - gnômon, trigal, céu, lustre e limusine (colisão 6,2 × 1,62 × 1,8 m).
+  - **Fica para uma rodada própria:** CR-10 (porta ao vento) e, na Mansão, a porta principal e a porta quebrada num vão real. Mudam a rota e o robô, que precisa abrir porta.
+
+- **r38 (fechamento): robô nos 5 cenários, teste assentar e export em `game/build/web-r38`** (27/11, 00:36; não publicado).
+  - **Robô (r38z, 1 seed por ataque, % do relógio):**
+    - Forja: P 76–79; M 72–78; G 75–83.
+    - Porto: P 77–83; M 67–77.
+    - Moinho: P 70–87; M 68–80; G 63–81.
+    - Torre: P 68–81; M 70–84; G 76–85, e o dragão G no relógio (o limite conhecido dos canteiros).
+    - Mansão: P 78–93; M 83–88 (r38w e r38v, depois das correções abaixo).
+  - **A Mansão ia ao relógio por dois defeitos, não pela carga:**
+    - **A mesa de trabalho da cozinha (D082) estava na frente do quadro de ferramentas.** O robô parava a 0,69 m e perdia 16 s. Agora ela fica na frente do fogão (−8,3; −1,55), e o obstáculo do gerador e o `deco_dump` foram atualizados.
+    - **A bola de sinuca tem 5,7 cm, e o clique passava ao lado.** O robô tentava 3 vezes e perdia 15 s. Ela ganhou uma esfera de mira de 13 cm, uma área que só o raio da mira enxerga.
+    - Com isso, o dragão M desceu de 100% para 84%.
+    - As bolas ficaram 1/2/7 (P/M/G).
+  - **A densidade não desce de 1 por verbo.** Os multiplicadores do r38z não mudaram a contagem do roubo da Mansão nem a do dragão G do Moinho. O roubo da Mansão fica em 88–93% porque leva ~20 s carregando o artefato da cozinha até a carroça.
+  - **Textos que faltavam:** `p_guardar_bola`, `p_guardar_carta`, `p_guardar_lente`, `p_mancha_poeira_estrela` e `l_patio_jardim`. Os quatro últimos vinham de antes do r38.
+  - **Teste assentar (60 contratos por ataque, 200 no Porto):**
+    - Forja 0,2%, 0,2% e 0,1%;
+    - Moinho 0,4%, 0,4% e 0,6%;
+    - Torre 0,1%, 0,3% e 1,1% (G);
+    - Porto 0,3% e 0,4%;
+    - Mansão 0,7% e 1,0%.
+  - **Correções do assentar:**
+    - Na Torre G, carta e lente nasciam em cima dos degraus da chegada ao terraço. Entraram obstáculos na beira de dentro da escada e nas 6 colunas do cone (61 → 42 falhas).
+    - Na Mansão, o artefato caía na mesa nova porque o `deco_dump` estava velho (47 → 25 no P).
+    - Fica de fora a erva do pátio da Torre G, que nasce num ponto fixo dentro do canteiro (11 casos).
+  - **Testes OK:** `deco_livre` (152 921), `dano_giro` (2 014), `painel_parede` (13/13) e `mansao_onda_fechavel` (72 contratos).
+
+- **r38 (continuação 2): Torre, Porto r6 e Moinho, com a arte do passeio.**
+  - **Torre (D085–D087):**
+    - teto em cone sobre 6 colunas nos 3 tamanhos;
+    - telescópio novo com colisão (cilindro de 0,65 m), girado −60° para a lua;
+    - o disco no lugar da calha: sobe, sai pelo vão do parapeito (72,6°–89,8°, laje com vão), desce 2 s com o jogador em cima e volta vazio em ~6 s, com as runas acesas, apagadas ou vermelhas;
+    - flores trocam pela versão de botão fechado ao dormir (brilho 0,35);
+    - escadas sem mureta da arte copiadas (a montagem usa as com mureta);
+    - escadinha marcada como obstáculo no gerador do laboratório.
+    - **D095:** o laboratório do P fica aberto e sem prova.
+  - **Porto r6:**
+    - bordas de areia da arte em todas as beiras retas (a língua do shader sai onde a borda entra);
+    - berço da coca;
+    - gaivotas (4 quadros) e golfinho (salto em 8 quadros) da arte;
+    - o resto é reimport.
+  - **Moinho (D088):**
+    - **A escada do mezanino:** a máscara de colisão do jogador no Moinho tinha ficado só na camada 1, porque a linha do r18 caiu no bloco da Torre. Agora o jogador colide com a rampa (camada 32) e com a borda do canal (camada 16). Testado andando: chega a y 1,80 no P, no M e no G.
+    - lama atrás do moinho (faixa de lama e lama seca) com borbulhas (4 quadros);
+    - 5 esteios por fora;
+    - barrancos nas margens do riacho (G);
+    - trava de sacos da arte.
+  - **Mansão:** bolas 2/3/7 (P/M/G) pela calibragem; com 3/5 o robô ia ao relógio. Elas nascem fora do salão (cozinha, galeria, escritório). O `mansao_onda_fechavel` voltou a OK.
+
+- **r38 (continuação): Forja e Mansão do passeio, montadas com a arte nova.**
+  - **Forja (D079):**
+    - **Fazenda:** trigal de 4 m em grade, com um MultiMesh por malha. A função nova `_fundo_grade` lê as `grades` do fundo do JSON: oeste, leste e norte, ~210 módulos.
+    - **Horizonte:** trigal ao longe em anel de 50–60 m, colinas a 80–110 m e duas casas altas na vila.
+    - **Peças refeitas:** céu, parede de fora, casas, árvores e carroça.
+    - **Lampião:** energia 0,9, queda 0,6, especular 0,2 e luz 10 cm à frente, como a arte sugeriu.
+    - **Trava de tábuas:** usa `isolamento/tabuas_porta_1m` com o `cavalete_forja`.
+    - **Z-fighting:**
+      - a casca de fora saiu da parede leste quando ela é parede de dentro do depósito;
+      - as faixas de sujeira das quinas ficam 0,8 mm acima uma da outra.
+    - O fundo leva a meta `sem_deco`: as colinas eram 12 mil caixas no `deco_dump`.
+  - **Mansão (D082/D084, Sala de Bilhar da D083):**
+    - **Lareira:** colisão de 2,6 m com soleira de 0,65 m.
+    - **Sinuca:** a mesa de sinuca fica no lugar da do banquete, com os 7 lugares de bola. A classe nova `bola` vem do ambiente da Mansão (3 no P, 5 no M, 7 no G): esfera que rola, com a bola da arte.
+    - **Cozinha legível:** prateleira de cobre, louça, mesa de trabalho e réstias, e a luz quente desceu para cima do fogão.
+    - **Muro fechado com colisão:** muro oeste, portão, fresta da casa e quina.
+    - **Pátio:** lampiões fora dos degraus novos; limusine e canteiros com colisão.
+    - **Estrelas que piscam:** 36 quads no céu, 3 trocam de brilho a cada 0,15 s.
+    - **Móveis longe das janelas com cortina:** âncoras e faixas de parede.
+    - **Greybox atrás da arte:** colisão inteira, malha 3 cm menor (z-fighting).
+    - **Sala de Bilhar:** completa (kit, cascas, telhado, móveis). A sala desce 0,3 m porque a parede da casa ocupa z −3,3..−3,0. A porta fica em x −6,6 e a casca oeste começa em z −8,35. Travada com a fita no P e no M.
+    - **Fica para depois:** a porta principal que abre e fecha e a porta quebrada num vão real. As duas dependem do G da Mansão, que ainda não existe.
+
+- **r37b (correção da auditoria do r37, 83/100; export em `game/build/web-r37b`).**
+  - **O "marcador" do print 05 era o serrote do cais.** A casca do contorno subia 5 cm nas provas rasas, e o fundo escuro dela ficava acima da peça de 2,4 cm, que virava uma silhueta preta.
+    - Agora a casca sobe 1,5 cm (menos que os 2,2 cm da borda escura), a casca fina fica no lugar e afinou para 6 mm.
+    - A peça mostra a própria cor (`_f_r37b_RESUMO.png`). Vale para toda prova rasa dos 5 cenários.
+  - **Vala do bote:** as pedras de borda entram nos 2 lados (quebram a faixa reta até a peça da arte chegar).
+  - **Golfinho:** o 1º salto sai em 3–8 s e os seguintes a cada 15–45 s, mais perto (22–45 m) e maior (3 m). O crítico não viu nenhum nas janelas curtas.
+  - **Objetos finos:** a colisão nunca é mais fina que 3 cm (`Resto.ESP_MIN`), porque cacos arremessados entravam na parede.
+  - **Teste `assentar`:** a penetração só reprova sozinha acima de 8 cm; o que conta é a caixa visual.
+    - Na amostra do Porto, P 2/665 e M 2/764.
+    - A rodada longa do r37 (código anterior) ficou em P 43/8900 e M 34/7034.
+  - **Aprovados pelo dono (D090):** CR-10, CR-11, `mansao-r3` e `torre-r4`. As medidas para a arte da Sala de Bilhar estão em `mansao-r3` §6 e as do disco em `torre-r4` §5.
+
+- **r37 (Porto, passeio do dono D075–D078; export em `game/build/web-r37`, não publicado).**
+  - **Quadro de ferramentas:** ficava 10–14 cm dentro da parede da arte. Agora `_encostar_na_parede()` mede a face da parede com 10 raios e encosta o fundo do quadro nela, 5 mm para fora (vale para os 5 cenários).
+    - O teste novo `painel_parede` deu 13/13 OK.
+    - Na Torre, a vela de θ 270 atravessava o quadro e subiu para 2,0 m.
+  - **Teste novo `assentar`** (5 cenários, 3 fases por contrato):
+    - **nasce:** no quadro do nascimento;
+    - **assenta:** depois de a física assentar;
+    - **cai:** cada objeto sobe 1,5 m e é arremessado a 6 m/s.
+    - Confere a colisão (mais de 3 cm dentro do mundo), a caixa visual contra cada triângulo do cenário (incluindo o MultiMesh da calçada) e o vão de porta, para provas e decalques.
+    - **Porto antes:** P 0/4489 e M 8/5117 (panela afundando 2 cm nas tábuas do cais). Correção: a colisão do cais subiu 6 mm.
+  - **Pregos:** saíram de todos os danos dos 5 cenários. O anel continua no ponto do prego, que agora é um nó invisível.
+  - **Mancha:** o shader puxa a mancha 3 cm para a câmera ao longo do raio, e ela não afunda mais na tábua irregular.
+  - **Portinhola:**
+    - a folha despencada atravessava o batente e foi 6 cm para a frente;
+    - consertada, a porta abre e fecha no clique (D076);
+    - a D077 virou o CR-10 proposto no GDD §4.4.
+  - **Z-fighting (skill godot-z-fighting, Porto inteiro):**
+    - os portais da arte (ombreira, padieira, batente, moldura, poste, verga e frechal) engrossam 8 mm;
+    - o pedaço de parede de 0,7 m sai 4 mm do plano;
+    - o trapiche fica 6 mm abaixo do cais;
+    - as fitas de espuma que se cruzam ganham 1,5 mm de diferença.
+  - **Lampião a 2,0 m** (ambiente `"y"`), com 2 faixas de parede do P excluídas por falta de visada (deco_livre).
+  - **Chama do caldeirão menor:** largura de 2,2 para 1,5 e altura ×0,65.
+  - **Borda da areia (shader `orla.gdshader`):**
+    - uma língua de água irregular com espuma na ponta, que vai e volta sobre cada beira reta (carreira, vala e canal);
+    - na baixa, a espuma bate no pé do barranco;
+    - um anel de espuma acompanha o casco da coca.
+  - **Vida no mar (provisório até a arte):** 3 bandos de gaivotas em silhueta e um golfinho que salta a cada 20–60 s, com espirro (`porto_vida.gd`).
+  - **Forja (D079, adiantado):**
+    - saiu o cartão `janela_vista` (a casa pintada que boiava fora da janela);
+    - as lanternas de prop ganharam queda suave, alcance maior e a luz 25 cm à frente;
+    - o campo de trigo desceu 5 cm (cortava objetos deitados no chão).
+
 - **r36 (pronto, não publicado; export em `game/build/web-r36`).** A 8124 continua com o r35.
   - **Mansão r2:**
     - o cofre do escritório refeito entrou por reimport;
@@ -468,3 +702,22 @@ Feito para mostrar no fim da jam como o jogo foi construído: as ferramentas, as
 - **26/11, arte, r2 do lote placeholder (Forge, 0 creditos), depois da auditoria r34:** Moinho: mezanino refeito outra vez (no jogo a estrutura ficava na altura dos olhos e virava bloco preto: borda fina, frestas, maos-francesas compridas, madeira mais clara), guarda-corpo com cruzes, `casca_2x3` e `casca_alta` para a face de fora das paredes (mesmo contrato da casca da Forja) e `telhado_celeiro` com oitoes no lugar da meia-agua emprestada. Torre: `teto_laboratorio` (abobada de nervuras em 12 gomos para o P e o M) e `estante_selo_giro` (a estante que gira era uma caixa; agora tem livros de um lado e verso almofadado do outro). Secao "r2" nos dois RELATORIO-ARTE.md de r-placeholder. Nada visto no jogo ainda.
 
 - **26/11, r36 publicado na 8124** a pedido do dono (pecas r2 de Mansao, Forja, Moinho e Torre; luz de dentro da Forja P/M de volta ao r34).
+
+- **26/11, r37b publicado na 8124** (Porto com as correcoes do passeio do dono; critico 83/100).
+- **26/11, arte do Porto, lote r6 (passeio do dono no r36, D075-D078; Forge, 0 creditos):** telhado por dentro refeito para as madeiras se encontrarem (a linha da tesoura e a viga mestra furavam o ripado; as maos-francesas do pilar nao chegavam na viga) e madeira escura (`madeira_breu`); umidade subindo nas 6 paredes de cal; janela com umbral de pedra, caixilho grosso e vidro em pixel grande; cartoes da cidade redesenhados (reboco gasto, beiral, persianas, varais, toldos, fila recuada); casco da coca com tabuas e linha d'agua, mais `coca_berco` (lama e escoras); `borda_areia_4m/2m/lingua` para a aresta reta do patamar; lanternas com 4 vidros e telhadinho; gaivota (4 quadros) e golfinho (8 quadros). Tentativa de casco em 4 ou 5 fiadas nao coube no atlas. Relatorio: `conceito/rodadas/porto/r6/RELATORIO-ARTE.md`.
+- **26/11, arte da Torre, passeio do dono no r36 (D085-D087, D090; Forge, 0 creditos):** `atanor.glb` virou fogao de alquimista (cupula de cobre, pescoco de cisne, retorta, fole, brasa em pixels) no mesmo contrato; `teto_cone` de ardosia com cata-vento e `teto_cone_colunas` para o G; escadas com piso de pedra clara, nariz e espelho escuro, mais `escada_patamar_mureta`; chao do patio com guias e relva; sebes com tufos nos encontros; flores refeitas com versao dormindo; ponteiro de relogio de torre e `relogio_numeros` (12 romanos); telescopio de latao em tripe; disco magico da D090 (Ø 1,2 m, nos `estado_apagado`/`estado_aceso`/`runa_nao`), `disco_pouso`, `disco_anel_luz.png`, `laje_terraco_vao` com o vao de 1,4 m. Relatorio: `conceito/rodadas/torre/passeio-r36/RELATORIO-ARTE.md`.
+- **26/11, arte do Moinho, passeio do dono no r36 (D088; Forge, sem Meshy):** paredes e cal 2 passos mais escuras, escadas mais escuras e sacos/feno sem mancha branca por RETINTA da textura embutida (sem refazer modelo); `chao_lama` e `chao_lama_seca` no contrato do chao do quintal, sprite de borbulha (4 quadros); `arvoredo.png` em massas de folha; `ponte.glb` com cerca, `cerca_ponte_3m`, `cais_2x2`; `margem_barranco_4m/2m`; `esteio_moinho` (pilar de sustentacao por fora); `barreira_sacos` (isolamento de porta, D080/D081). Relatorio: `conceito/rodadas/moinho/passeio-r36/RELATORIO-ARTE.md`.
+- **Ferramentas novas (regra 12, correcao que se repetiu):** `glb_retinta.py` (desce tons na propria rampa, tira ponto claro isolado, poe teto de luminancia, direto na textura embutida do GLB) e `glb_cores.py` (diz a que material/tom cada cor de um GLB pertence); `retinta_moinho_r36.sh`; `torre_passeio.py` e `moinho_passeio.py` (pecas diretas); `porto_vida.py`; `poe_glb.py`, `foto_montado_porto.sh`, `lineup_porto_avulso.sh`, `porto_montagem_telhado.py` (cenas de teste no lineup).
+
+- **26/11, arte do passeio (Forge, 0 creditos):** Forja: parede de fora com reboco, fazenda em 3 camadas, vila e arvores menos cartoon, ceu novo, lampiao novo, carrinho refeito, isolamentos de porta. Mansao: lareira e espelho de luxo, lustre de cristal, moveis com veio e entalhe, janela alta, fachada com porta imponente, cozinha legivel, limusine e canteiros. D090: mesa de sinuca com 7 bolas e Sala de Bilhar completa. Montagem com o CR-11.
+
+- **26/11, arte do passeio (Forge, 0 creditos):** Porto r6 (telhado com encaixe e madeira escura, umidade, janela, casario, casco pintado e berco de lama, borda de areia, lampioes, gaivotas e golfinho); Torre (fogao de alquimista, teto conico, escadas com mureta, jardim, flores acordada/dormindo, relogio com numeros romanos, disco magico e pouso, telescopio); Moinho (retinta de 15 pecas com ferramenta nova `glb_retinta.py`, lama com borbulhas, arvoredo, ponte com cerca, cais, barranco, esteios, barreira de sacos). Montagem na fila do r38.
+- **26/11, Torre, adendo:** tubo do telescopio a 55 graus (elevacao da lua medida pelo programador), mesmo arquivo e pivo; escadas sem mureta no estilo novo deixadas prontas em `conceito/rodadas/torre/passeio-r36/prontas/` (fora do jogo, a espera da lista do programador); receita em `torre_escadas_prontas.py`.
+- **27/11, arte para o r38 (Forge, 0 creditos):** Torre: 4 patamares de conexao das espirais sem mureta (pecas no mundo, `torre_patamares.py`) mais um generico, escadinha do atalho em arco (150 a 206 graus, 8 degraus), ponteiro do relogio refeito como gnomon em pe com faixa clara no chao; isolamentos de porta do CR-11 que faltavam (`torre/barreira_grade_selo.glb`, `porto/barreira_cordao.glb`). Moinho: tabua das paredes passa para a rampa do piso, um tom acima (3 passos na propria rampa juntavam os tons e foi descartado). Mezanino e tremonha a espera da confirmacao do programador. Nada visto no jogo.
+- **27/11, Torre, z-fighting e disco (Forge, 0 creditos):** ferramenta nova `glb_zfight.py` mede z-fighting no GLB com o auditor da skill `godot-z-fighting` (mesmos numeros do jogo). Corrigidos `laje_terraco_vao` (0,95 para 0,011 m2), `patio_sebes` (0,58 para 0), a espiral suave sobre a laje do laboratorio (0,22 para 0) e a celula dobrada das espirais (0,13 e 0,09 para 0). Disco magico com runas grandes, dois aneis e fundo escuro para o emissivo; `disco_anel_luz.png` opaco (a borda de alpha 90 sumia no recorte). Nada visto no jogo.
+- **27/11, Torre, laje do laboratorio:** muretas retas 6 mm mais altas no `torre_lajes.py` (aros coplanares com os das curvas, 0,28 m2 para 0); so a `laje_laboratorio.glb` foi regerada, versao anterior guardada em `passeio-r36/antes/zfight/`.
+- **27/11, Torre, canteiros, portao e rebaixo:** `patio_canteiros` sem z-fighting (0,12 m2 para 0; cabeceiras 6 mm mais altas, terra termina dentro delas), `patio_sebe_portao` 6 mm mais baixo que as sebes, e rebaixo de 160 a 200 graus no parapeito do poco do terraco para o disco magico aparecer de longe (guia de 10 cm entre 2 pilaretes). Nada visto no jogo.
+
+- **27/11, r39b publicado na 8124** a pedido do dono ("Publica o r39"): mesmo mapa P/M/G, arte do passeio, portas que abrem e porta ao vento, disco e z-fighting da Torre. Leva junto a interface da frente de UI.
+
+- **27/11, r39c publicado na 8124** a pedido do dono: portas novas da Mansao e robo entregando o artefato antes do fim.

@@ -17,6 +17,8 @@ var estado := "livre"            # livre | esfregando | arrancando (r30: Grudado
 var _arr_alvo: Resto = null      # r30 (CR-06): objeto grudado sendo arrancado
 var _arr_t := 0.0
 var alvo: Node = null
+var parado_ate := -1.0         # r39 (CR-10): o robô para 0,45 s abrindo uma porta
+var porta_mira: Node = null     # r37 (D076): porta consertada sob a mira (abre e fecha no clique)
 var segurado: Resto = null
 var mancha: Mancha = null
 var cursor := Vector2.ZERO       # cursor do esfregão (px do viewport)
@@ -136,6 +138,8 @@ func _clique() -> void:
 		local.bombear()  # fole: perto da fornalha, cada clique é uma bombada
 		return
 	if alvo == null:
+		if porta_mira != null and is_instance_valid(porta_mira):
+			porta_mira.call("alternar_porta")   # r37 (D076); r39: também a porta de vão (PortaVao)
 		return
 	if alvo is Resto and (alvo as Resto).no_fogo:
 		local.bombear()  # fole: cada clique é uma bombada
@@ -200,6 +204,48 @@ func _arremessar_mira() -> void:
 		_arremessar(dir * vel)
 	else:
 		_arremessar(fwd * Feel.f("arremesso_reto"))
+
+
+## r38b: o objeto da mão segue por velocidade; girando rente a uma quina ele podia ficar preso do outro lado da
+## parede e o jogador ia embora "carregando" nada (o robô levou o artefato da Mansão até a carroça e ele ficou na
+## quina da cozinha). Longe da mão (> 2 m) por 0,4 s: volta para a mão se o lugar estiver livre; senão segue tentando
+## (largar no chão derrubava a escama no meio da espiral da Torre).
+var _preso_t := 0.0
+
+
+func _preso_na_parede(alvo_m: Vector3) -> void:
+	if segurado.global_position.distance_to(alvo_m) < 2.0:
+		_preso_t = 0.0
+		return
+	_preso_t += get_physics_process_delta_time()
+	if _preso_t < 0.4:
+		return
+	_preso_t = 0.0
+	var livre := true
+	for cs: Node in segurado.find_children("*", "CollisionShape3D", false, false):
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = (cs as CollisionShape3D).shape
+		q.transform = Transform3D(segurado.global_basis, alvo_m) * (cs as CollisionShape3D).transform
+		q.collision_mask = segurado.collision_mask
+		q.exclude = [get_rid(), segurado.get_rid()]
+		if not get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+			livre = false
+	Jogo.log_lab("LAB preso_na_parede %s %s" % [str(segurado.d.get("nome", segurado.tipo)), "volta" if livre else "segue"])
+	if livre:
+		segurado.global_position = alvo_m
+		segurado.linear_velocity = Vector3.ZERO
+
+
+## r39 (CR-10, robô): larga o que tem na mão para abrir uma porta e pega de novo depois.
+func largar_para_porta() -> void:
+	if segurado != null:
+		_largar()
+
+
+func repegar(r: Resto) -> void:
+	if segurado == null and is_instance_valid(r) and not r.engolido and not r.fechada 			and r.global_position.distance_to(global_position) < 2.5:
+		segurado = r
+		r.pegar()
 
 
 ## Clique direito: larga suavemente.
@@ -579,6 +625,8 @@ func _physics_process(delta: float) -> void:
 		_mouse_hist.pop_front()
 	# movimento (FEEL §1): rampa linear até a vel. máx. em t_acel; parada em t_parar
 	var inp := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if local.t_local < parado_ate:
+		inp = Vector2.ZERO
 	_correndo = Input.is_action_pressed("run") and inp.length() > 0.1
 	var vmax := Feel.f("correr") if _correndo else Feel.f("andar")
 	if _correndo and local.tem_no("cafe") and local.t_local < Feel.f("cafe_t"):
@@ -639,12 +687,15 @@ func _physics_process(delta: float) -> void:
 		if not is_instance_valid(segurado) or segurado.engolido:
 			segurado = null
 		else:
+			var alvo_m: Vector3
 			if segurado.tipo == "artefato":
 				# nos braços: baixo e à frente, sem seguir a inclinação da câmera (a câmera não oscila)
 				var fr := Vector3(-sin(yaw), 0, -cos(yaw))
-				segurado.seguir(global_position + fr * Feel.f("artefato_frente") + Vector3.UP * Feel.f("artefato_altura"), delta)
+				alvo_m = global_position + fr * Feel.f("artefato_frente") + Vector3.UP * Feel.f("artefato_altura")
 			else:
-				segurado.seguir(cam.global_position - cam.global_basis.z * Feel.f("segurar_dist"), delta)
+				alvo_m = cam.global_position - cam.global_basis.z * Feel.f("segurar_dist")
+			segurado.seguir(alvo_m, delta)
+			_preso_na_parede(alvo_m)
 	# esfregão: som pela velocidade
 	if estado == "esfregando":
 		Som.chiado(clampf(_esf_vel / 40.0, 0.0, 1.0))
@@ -786,10 +837,15 @@ func _mirar() -> void:
 	q.exclude = [get_rid(), segurado.get_rid()] if segurado != null else [get_rid()]   # r12: com o balde, mira através do resto da mão
 	var r := get_world_3d().direct_space_state.intersect_ray(q)
 	var novo: Node = null
+	porta_mira = null
 	if not r.is_empty():
 		var col: Object = r["collider"]
-		if col != null and col.has_meta("prova"):
+		if col != null and col.has_meta("porta"):
+			porta_mira = col.get_meta("porta")   # r39: porta de vão (abre e fecha no clique, sem ser prova)
+		elif col != null and col.has_meta("prova"):
 			var p: Node = col.get_meta("prova")
+			if is_instance_valid(p) and p is Dano and (p as Dano).porta_operavel():
+				porta_mira = p
 			if is_instance_valid(p) and not p.fechada and not (p is Resto and ((p as Resto).engolido or ((p as Resto).tipo == "tapete" and (p as Resto).usado))):
 				novo = p
 	_trocar_alvo(novo)
@@ -859,6 +915,10 @@ func lab_point(nome: String) -> Vector3:
 ## r21: ainda há tarefa desse tipo que valha agora? (passo "se_tem" do LabProbe)
 func lab_tem(n: String) -> bool:
 	return local.lab_tem(n)
+
+
+func lab_urgente_agora() -> bool:
+	return local.lab_urgente_agora()   # r39c: relógio curto, vai levar o artefato
 
 
 ## Pixels de mouse que viram a câmera para o ponto (entrada real pelo InputEventMouseMotion).
