@@ -507,7 +507,7 @@ func _physics_process(delta: float) -> void:
 func lugar_valido() -> bool:
 	var p := global_position
 	if tipo == "artefato" and bool(d.get("no_barril", false)):
-		var b: Vector3 = Sala.MODELOS["barril"][0]
+		var b: Vector3 = Sala.barril_pos(Cenario.atual)
 		if Vector2(p.x - b.x, p.z - b.z).length() < 0.6:
 			return true   # o "tesouro roubado" mora em cima do barril
 	if not (Cenario.atual.get("pocos", []) as Array).is_empty() or not (Cenario.atual.get("ondas", []) as Array).is_empty():

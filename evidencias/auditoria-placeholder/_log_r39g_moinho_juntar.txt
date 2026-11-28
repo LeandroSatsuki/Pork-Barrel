@@ -1,0 +1,25 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+BUILD r41d
+COTA semana=1 soma_pedidos=1564 frac=0.64 cota=1001
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=1 sinistro=dragao tamanho=M seed=2 pedido=738 provas=27 tempo=140 cenario=moinho segurado=grao
+CONTAGEM {"brasa":3,"dano":3,"guardar":5,"mancha":8,"queimar":1,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5]
+LAB trava moenda-fora carrinho em (2.0, 3.15)
+LAB trava moenda-terreiro sacos em (2.0, -9.15)
+LAB juntar_estaticos malhas=844 grupos=95 candidatos=1476 chaves=606 total=1703
+LAB artefato inicial (0.223171, 0.13, -4.252149) sala=moenda
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=M provas=27 pedido=738 tempo=140 seed=2
+TELA local t=5.49 quadro=0
+LAB canal entrou art_dragao tipo=artefato em=(0.0, -0.02, -4.252149) t=0.02
+LAB aquecimento ok t=0.37
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r39g_moinho_juntar_0.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r39g_moinho_juntar_1.png
+LAB mira=mancha t=4.75 pos=(1.1, 0.0, 0.5) yaw=-75.2 pitch=-2.9
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r39g_moinho_juntar_2.png
+LabProbe: 17 passos concluídos em 6.28 s
+LAB roda devolveu art_dragao tipo=artefato t=6.53
+LabProbe: concluído em 10.60 s

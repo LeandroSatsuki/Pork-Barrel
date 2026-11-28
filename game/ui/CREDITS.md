@@ -3,6 +3,9 @@
 ## Fontes (Google Fonts, SIL Open Font License 1.1)
 | Uso | Fonte | Autor | Arquivo esperado |
 |---|---|---|---|
+| Anotações de campo do perito | Patrick Hand | Patrick Wagesreiter | `res://ui/fontes/PatrickHand-Regular.ttf` e `OFL-patrickhand.txt` |
+| Ficha de vistoria, títulos e categorias | Barlow Condensed Bold | Jeremy Tribby | `res://ui/fontes/BarlowCondensed-Bold.ttf` e `OFL-barlowcondensed.txt` |
+| Ficha de vistoria, porcentagens e cifras | Courier Prime Regular | The Courier Prime Project Authors | `res://ui/fontes/CourierPrime-Regular.ttf` e `OFL-courierprime.txt` |
 | Display: títulos, números, carimbo, relógio | Jersey 10 | Sarah Cadigan-Fried | `res://ui/fontes/Jersey10-Regular.ttf` + `OFL_Jersey10.txt` (baixado de github.com/google/fonts em 22/11, autorizado pelo dono) |
 | Texto: rótulos, linhas do laudo, dicas | Pixelify Sans | Stefie Justprince | `res://ui/fontes/PixelifySans-Variable.ttf` + `OFL_PixelifySans.txt` (idem) |
 

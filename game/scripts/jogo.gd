@@ -62,7 +62,8 @@ var fim: Dictionary = {}         # do fim da semana
 # telas
 var tela: Node = null
 var lab := {}
-const BUILD := "r39c"
+var vis := {}   # r45 (D104): o visual (look, noite, aa, mip): padrão look=1 e noite=1; ?look=0 / ?noite=0 desligam
+const BUILD := "r45d"
 var _hitstop := 0.0
 
 
@@ -83,6 +84,37 @@ func _ready() -> void:
 		var qp: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('passeio') || ''", true)
 		if typeof(qp) == TYPE_STRING and str(qp) in ["1", "true", "sim"]:
 			lab["passeio"] = "true"
+		# r39d (teste do dono, 27/11): ?res=800 ou ?res=960 sobe a resolução-base (padrão 640x360) para comparar o pixelado
+		var qr: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('res') || ''", true)
+		if typeof(qr) == TYPE_STRING and str(qr).is_valid_int():
+			lab["res"] = str(qr)
+		# r39e (teste do dono, serrilhado): ?aa=2|4 liga MSAA 3D; ?mip=1 dá mipmaps (nearest) às texturas dos modelos
+		for ch: String in ["aa", "mip", "look", "noite"]:
+			var qv: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('%s') || ''" % ch, true)
+			if typeof(qv) == TYPE_STRING and str(qv).is_valid_int():
+				vis[ch] = str(qv)
+	# r45 (D104): look e noite são o padrão; ficam fora de "lab" (lab vazio = jogador de verdade: captura do mouse,
+	# HUD, logs). ?look=0 / ?noite=0 (ou --lab-look=0 / --lab-noite=0) voltam ao teste antigo.
+	for ch2: String in ["aa", "mip", "look", "noite"]:
+		if lab.has(ch2):
+			vis[ch2] = str(lab[ch2])
+			lab.erase(ch2)
+	if vis.get("look", "1") == "1":
+		# r40 (D096): ?look=1 traz junto MSAA 4x e o mipmap anisotrópico; o 3D vai à resolução da janela
+		# (modo canvas_items: a HUD fica no layout de 640x360, escalada inteira, no lugar de sempre)
+		if not vis.has("aa"):
+			vis["aa"] = "4"
+		if not vis.has("mip"):
+			vis["mip"] = "2"
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		print("LOOK 1: canvas_items, aa=%s mip=%s" % [vis["aa"], vis["mip"]])
+	_teste_aliasing()
+	if lab.has("res"):
+		var w := clampi(int(lab["res"]), 320, 1920)
+		get_tree().root.content_scale_size = Vector2i(w, int(round(w * 9.0 / 16.0)))
+		# com escala inteira, 960 numa tela de 1280 ficava em 1x com bordas pretas; no teste a escala é fracionária
+		get_tree().root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		print("RESOLUCAO-BASE ", get_tree().root.content_scale_size)
 	if lab.has("passeio"):
 		var cen_p := str(lab.get("cenario", "forja")) if Cenario.existe(str(lab.get("cenario", ""))) else "forja"
 		Passeio.preparar(cen_p, int(lab["dia"]) if lab.has("dia") else Passeio.dia_de(cen_p))
@@ -91,6 +123,91 @@ func _ready() -> void:
 	run_seed = int(lab.get("seed", str(randi() % 100000)))
 	cota = calcular_cota()
 	get_tree().root.size_changed.connect(func() -> void: print("JANELA ", get_tree().root.size))
+
+
+## r39e (teste do dono, 27/11: "de longe eu vejo tudo serrilhado... detalhes brancos piscando"). Dois problemas:
+## - bordas de geometria fina: MSAA 3D (?aa=2 ou 4), na janela e em toda SubViewport que aparecer;
+## - textura pixel-art amostrada com nearest sem mipmap: de longe cada quadro pega um texel diferente e o branco
+##   pisca. ?mip=1 troca o filtro de todo material 3D para "nearest com mipmaps" (perto fica igual, longe faz média);
+##   ?mip=2, o mesmo com anisotrópico. Feito em tempo de execução, uma vez por material (o recurso é compartilhado
+##   entre as cópias): as texturas dos GLB já são importadas com mipmaps, só o filtro do material era "nearest".
+## Medida: --lab-fps=N (r26) com --lab-aa= e --lab-mip=.
+var _aa_msaa := Viewport.MSAA_DISABLED
+var _mip_filtro := -1
+var _mats_feitos := {}
+
+
+func _teste_aliasing() -> void:
+	if lab.has("sem-vsync"):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)   # medida do custo de quadro sem o teto de 60
+	var aa := int(vis.get("aa", "0"))
+	_aa_msaa = Viewport.MSAA_4X if aa >= 4 else (Viewport.MSAA_2X if aa >= 2 else Viewport.MSAA_DISABLED)
+	var mip := int(vis.get("mip", "0"))
+	if mip == 1:
+		_mip_filtro = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	elif mip >= 2:
+		_mip_filtro = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+	if _aa_msaa != Viewport.MSAA_DISABLED:
+		get_tree().root.msaa_3d = _aa_msaa
+	if _aa_msaa != Viewport.MSAA_DISABLED or _mip_filtro >= 0:
+		get_tree().node_added.connect(_aliasing_no)
+		print("ALIASING aa=%d mip=%d" % [aa, mip])
+
+
+func _aliasing_no(n: Node) -> void:
+	if n is SubViewport and _aa_msaa != Viewport.MSAA_DISABLED:
+		(n as SubViewport).msaa_3d = _aa_msaa
+	if _mip_filtro < 0:
+		return
+	if n is GeometryInstance3D:
+		_aliasing_mat((n as GeometryInstance3D).material_override)
+	if n is MeshInstance3D:
+		var mi := n as MeshInstance3D
+		if mi.mesh:
+			for i in mi.mesh.get_surface_count():
+				_aliasing_mat(mi.mesh.surface_get_material(i))
+				_aliasing_mat(mi.get_surface_override_material(i))
+	elif n is MultiMeshInstance3D:
+		var mm := (n as MultiMeshInstance3D).multimesh
+		if mm and mm.mesh:
+			for i in mm.mesh.get_surface_count():
+				_aliasing_mat(mm.mesh.surface_get_material(i))
+
+
+func _aliasing_mat(m: Material) -> void:
+	if m == null or not (m is BaseMaterial3D) or _mats_feitos.has(m.get_instance_id()):
+		return
+	_mats_feitos[m.get_instance_id()] = true
+	var b := m as BaseMaterial3D
+	if b.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		return   # recorte por alfa (fumaça, folhas, cartões): o mipmap faz média do alfa e o recorte vira borrão
+	if b.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST or b.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR:
+		b.texture_filter = _mip_filtro
+
+
+## r39e: --lab-gpu-ms mede o tempo de GPU e de CPU do render da janela (RenderingServer), 300 quadros depois de 5 s.
+## O FPS da janela oscilava com o foco e o resto da máquina; o tempo medido do render não depende disso.
+var _gpu_q: Array = []
+var _cpu_q: Array = []
+
+
+func _medir_gpu() -> void:
+	if not lab.has("gpu-ms") or _gpu_q.size() >= 300:
+		return
+	var vp := get_tree().root.get_viewport_rid()
+	if Time.get_ticks_msec() < 5000:
+		RenderingServer.viewport_set_measure_render_time(vp, true)
+		return
+	_gpu_q.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+	_cpu_q.append(RenderingServer.viewport_get_measured_render_time_cpu(vp))
+	if _gpu_q.size() == 300:
+		for par: Array in [["gpu", _gpu_q], ["cpu", _cpu_q]]:
+			var s: Array = (par[1] as Array).duplicate()
+			s.sort()
+			var soma := 0.0
+			for v: float in s:
+				soma += v
+			print("RENDER %s_ms media=%.2f p95=%.2f aa=%s mip=%s" % [par[0], soma / s.size(), s[284], vis.get("aa", "0"), vis.get("mip", "0")])
 
 
 func iniciar() -> void:
@@ -689,6 +806,7 @@ var _fps_dts: Array = []
 
 
 func _process(delta: float) -> void:
+	_medir_gpu()
 	if lab.has("fps") and Time.get_ticks_msec() > 4000:
 		# lab r26: --lab-fps=N mede N s de quadros (tempo real) a partir de 4 s e imprime a média e o p95
 		_fps_dts.append(delta)
@@ -698,6 +816,36 @@ func _process(delta: float) -> void:
 		if soma >= float(lab["fps"]):
 			var o := _fps_dts.duplicate()
 			o.sort()
+			var rb := get_tree().root.find_children("*", "RigidBody3D", true, false)
+			var acordados := rb.filter(func(b: Node) -> bool: return not (b as RigidBody3D).sleeping)
+			var cs := get_tree().root.find_children("*", "CollisionShape3D", true, false).size()
+			var proc_nos := 0
+			var fis_nos := 0
+			for n2: Node in get_tree().root.find_children("*", "", true, false):
+				if n2.is_processing():
+					proc_nos += 1
+				if n2.is_physics_processing():
+					fis_nos += 1
+			var lc := get_tree().root.find_child("Local", true, false)
+			if lc and lc.get("perf_us") is Dictionary:
+				var pu: Dictionary = lc.get("perf_us")
+				var nn := maxi(1, int(pu.get("n", 1)))
+				print("PERF3 " + " ".join(pu.keys().filter(func(k: String) -> bool: return k != "n").map(func(k: String) -> String: return "%s=%.2fms" % [k, float(pu[k]) / nn / 1000.0])))
+			if lab.has("perf-malhas"):
+				var cont := {}
+				for mi3: Node in get_tree().root.find_children("*", "MeshInstance3D", true, false):
+					var no3: Node = mi3
+					while no3.get_parent() and no3.get_parent().get_parent() and str(no3.get_parent().get_parent().name) != "Local":
+						no3 = no3.get_parent()
+					var chave := str(no3.name).rstrip("0123456789").trim_prefix("@").trim_suffix("@")
+					cont[chave] = int(cont.get(chave, 0)) + 1
+				var ks := cont.keys()
+				ks.sort_custom(func(a: String, b: String) -> bool: return int(cont[a]) > int(cont[b]))
+				print("PERF-MALHAS " + " ".join(ks.slice(0, 25).map(func(k: String) -> String: return "%s=%d" % [k, cont[k]])))
+			print("PERF2 rigidos=%d acordados=%d formas=%d nos_process=%d nos_physics=%d" % [rb.size(), acordados.size(), cs, proc_nos, fis_nos])
+			print("PERF process_ms=%.2f physics_ms=%.2f draw_calls=%d prims=%d objetos=%d" % [Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+				Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+				Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
 			print("FPS media=%.1f quadro_ms=%.2f p95_ms=%.2f n=%d" % [o.size() / soma, soma / o.size() * 1000.0, float(o[int(o.size() * 0.95)]) * 1000.0, o.size()])
 			lab.erase("fps")
 	_caber_t -= delta
@@ -1334,6 +1482,7 @@ func _input_map() -> void:
 	_acao("interact", [KEY_E])
 	_acao("cha", [KEY_T])
 	_acao("lupa", [KEY_F])
+	_acao("tarefas", [KEY_TAB])
 	_acao("restart", [KEY_R])
 	_acao("debug", [KEY_F3])
 	_acao("pausa", [KEY_ESCAPE, KEY_P])

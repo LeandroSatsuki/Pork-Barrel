@@ -347,14 +347,14 @@ var _cascas: Array = []
 
 func _process(delta: float) -> void:
 	_t += delta
-	var ct := 1 if _destaque else 0
+	var ct := 1 if (_destaque and not fechada) else 0   # r41 (D099): consertado, o contorno de prova some (mesmo mirado)
 	if ct != _contorno_ant:
 		_contorno_ant = ct
 		if _cascas.is_empty():
 			_cascas = Contorno.cascas(self)
 		Contorno.mostrar(_cascas, _destaque)   # r30: borda dupla na peça mirada
 	var e := 0.25
-	if _destaque or _brilho:
+	if (_destaque or _brilho) and not fechada:
 		e = 0.25 + 1.0 * (0.5 + 0.5 * sin(_t * TAU * Feel.f("pulso_hz")))
 	if tipo == "goteira":
 		e += 0.3 * sin(_t * 4.0)

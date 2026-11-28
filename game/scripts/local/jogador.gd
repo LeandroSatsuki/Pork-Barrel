@@ -213,12 +213,33 @@ func _arremessar_mira() -> void:
 var _preso_t := 0.0
 
 
+## r45c: o lugar da mão recua para antes da parede (raio do olho até a mão). Na espiral da Torre a mão ficava do
+## outro lado da quina da parede curva e o objeto carregado prendia nela (a erva soltava e caía no poço).
+func _mao_livre(alvo_m: Vector3) -> Vector3:
+	if Vector2(velocity.x, velocity.z).length() < 0.8 or Jogo.lab.has("sem-mao-livre"):
+		return alvo_m   # parado (mirando a carroça, a estante, o fogo) a mão fica onde está: largar cai no lugar certo
+	var de := cam.global_position
+	var q := PhysicsRayQueryParameters3D.create(de, alvo_m, 1)
+	q.exclude = [get_rid(), segurado.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return alvo_m
+	var dirm := (alvo_m - de)
+	var d := dirm.length()
+	if d < 0.01:
+		return alvo_m
+	var dist_ok := maxf((hit["position"] as Vector3).distance_to(de) - 0.22, 0.35)
+	return de + dirm / d * minf(dist_ok, d)
+
+
 func _preso_na_parede(alvo_m: Vector3) -> void:
-	if segurado.global_position.distance_to(alvo_m) < 2.0:
+	# r45c: 0,9 m e 0,25 s (era 2 m e 0,4 s): na espiral da Torre a erva presa numa quina ficava para trás, se
+	# soltava da mão e caía no poço; agora volta para a mão assim que o lugar da mão está livre
+	if segurado.global_position.distance_to(alvo_m) < 0.9:
 		_preso_t = 0.0
 		return
 	_preso_t += get_physics_process_delta_time()
-	if _preso_t < 0.4:
+	if _preso_t < 0.25:
 		return
 	_preso_t = 0.0
 	var livre := true
@@ -255,6 +276,7 @@ func _largar() -> void:
 	r.soltar(r.linear_velocity * 0.3)
 	if r.tipo == "artefato":
 		Jogo.log_lab("LAB artefato solto em %s (carroca %s)" % [r.global_position, local.sala.carroca])
+		local.puxar_para_carroca(r)
 	Som.tocar("soltar")
 	acao.emit("soltar", {})
 
@@ -694,6 +716,7 @@ func _physics_process(delta: float) -> void:
 				alvo_m = global_position + fr * Feel.f("artefato_frente") + Vector3.UP * Feel.f("artefato_altura")
 			else:
 				alvo_m = cam.global_position - cam.global_basis.z * Feel.f("segurar_dist")
+			alvo_m = _mao_livre(alvo_m)
 			segurado.seguir(alvo_m, delta)
 			_preso_na_parede(alvo_m)
 	# esfregão: som pela velocidade

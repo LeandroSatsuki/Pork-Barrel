@@ -61,3 +61,26 @@ UI12 · 27/11. ImageGen integrado. O provedor não informou o valor monetário n
 - exec-9161a26b-f7be-4f00-928d-a29616811cba · três objetos transparentes para o título.
 - exec-0e149893-d8d6-47f9-9dca-c74d6a9e7e51 · pasta de couro da correspondência.
 - exec-b9917509-fa3e-49de-917c-2858093b8f76 · edição final da capa; placa mais profunda e suspensão visível para a nova impressão PB.
+
+### 27/11/2026 · UI13 · Via do perito
+
+ImageGen integrado ao Codex. A ferramenta devolveu os IDs e os arquivos. Preço por job em aberto.
+
+| Job | Imagem | Resultado |
+|---|---|---|
+| exec-d26d5c9a-59c4-46e4-b85c-bb34bcdaafc3 | Primeiro estudo da pausa com carteira | Arquivado após correção da referência, docs/ui_prototype/caderno-de-campo/arquivo-primeiro-estudo.png |
+| exec-00a0e70a-082a-4963-8338-3d9490addef6 | Laudo após execução de menu_3d_cena1.html | Proposta, docs/ui_prototype/caderno-de-campo/laudo-conceito.png |
+| exec-7d74f1a0-6f48-4582-8e74-787a7f4e98f9 | Campo e pausa com a pasta de Arthur | Proposta, docs/ui_prototype/caderno-de-campo/campo-e-pausa.png |
+
+### 27/11/2026 · UI14 · Brasões da seguradora
+
+ImageGen integrado ao Codex. Valor individual não informado pela ferramenta.
+
+| Job | Pedido | Resultado |
+|---|---|---|
+| exec-f8630307-5fd1-4b99-be97-3d040f229237 | Prancha com quatro direções de brasão | O dono escolheu desenvolver o Monóculo do Barão. docs/ui_prototype/brasoes-da-firma/quatro-brasoes.png |
+| exec-bc023e85-7ece-40b5-b729-1f5b43fc2e8e | Quatro variantes do Monóculo, duas com PB | Proposta. docs/ui_prototype/brasoes-da-firma/variantes-monoculo.png |
+
+### 27/11/2026 · UI15 · Brasão PB
+
+ImageGen integrado · exec-c13d1fe5-9a2a-4e83-8241-fecba149d4eb · síntese do Monóculo do Barão em uma tinta com PB na base · proposta em docs/ui_prototype/brasoes-da-firma/barao-pb.png. Preço individual em aberto.

@@ -4995,21 +4995,21 @@
  "densidade_slime": {
   "mancha": [
    1.048,
-   0.828,
+   0.927,
    0.43
   ],
   "resto": [
    1.221,
-   0.897,
+   1.005,
    0.47
   ],
   "guardar": [
    1.048,
-   0.747,
+   0.837,
    0.43
   ],
   "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.15; r38c: slime P x1.20 (3 rodadas seguidas fora da faixa);",
-  "_sobre_r39": "r39: P e M x1,15 (com a carroça alcançada por dentro da porta, o robô passou a entregar e ficou em 61–70%)"
+  "_sobre_r39": "r39: P e M x1,15 (com a carroça alcançada por dentro da porta, o robô passou a entregar e ficou em 61–70%) r44 (robô só encerra depois de entregar; 3 sementes, média 66,8%): slime M x1,12;"
  },
  "densidade_dragao": {
   "mancha": [

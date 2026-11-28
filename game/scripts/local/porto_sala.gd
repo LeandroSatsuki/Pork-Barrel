@@ -537,6 +537,8 @@ func _quadros(nomes: Array, rampa: Array) -> Array:
 		for y in img.get_height():
 			for x in img.get_width():
 				img.set_pixel(x, y, mapa[img.get_pixel(x, y).to_html(false)])
+		if Jogo.vis.has("mip"):
+			img.generate_mipmaps()   # r39e (?mip): de longe o pixel branco piscava; com mipmap ele faz média
 		out.append(ImageTexture.create_from_image(img))
 	return out
 
@@ -826,6 +828,8 @@ func _carregar(nomes: Array) -> Array:
 		else:
 			var img := Image.load_from_file(ProjectSettings.globalize_path(cam)) if FileAccess.file_exists(cam) else null
 			if img != null:
+				if Jogo.vis.has("mip"):
+					img.generate_mipmaps()   # r39e (?mip): de longe o pixel branco piscava; com mipmap ele faz média
 				out.append(ImageTexture.create_from_image(img))
 	return out if out.size() == nomes.size() else []
 
@@ -903,6 +907,8 @@ func _fita_quadros() -> Array:
 				if dentro or ilha:
 					var c := Color("#f4f1e6") if dentro and float(y) < prof - 1.5 else Color("#d9e8ec")
 					img.set_pixel(x, y, c)
+		if Jogo.vis.has("mip"):
+			img.generate_mipmaps()   # r39e (?mip): de longe o pixel branco piscava; com mipmap ele faz média
 		out.append(ImageTexture.create_from_image(img))
 	return out
 

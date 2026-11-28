@@ -1565,7 +1565,8 @@
    0.377,
    0.5
   ],
-  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.15; r38c: slime P x1.12 (3 rodadas seguidas fora da faixa); r38d: slime P x1.35; r38z: slime P x0.92; r38z: slime M x0.92;"
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.15; r38c: slime P x1.12 (3 rodadas seguidas fora da faixa); r38d: slime P x1.35; r38z: slime P x0.92; r38z: slime M x0.92;",
+  "_sobre_r44": "r44: slime P testado x1,08 e x1,15 sem mudar contagem; desfeito (média 69,6–69,7%, na borda da faixa)."
  },
  "_sobre_ancoras_r38": "r38 (D082, 'móveis tapados pela cortina'): a mesa e a cadeira que encostavam nas janelas altas do salão (sul e leste) foram para paredes sem janela; as faixas das janelas e as peças novas da cozinha (prateleiras, réstias) ficam fora do sorteio de dano de parede",
  "densidade_roubo": {

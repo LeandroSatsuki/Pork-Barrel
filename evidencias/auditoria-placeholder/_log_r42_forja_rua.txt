@@ -1,0 +1,28 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+BUILD r41d
+LOOK 1: canvas_items, aa=4 mip=2
+ALIASING aa=4 mip=2
+COTA semana=1 soma_pedidos=1604 frac=0.64 cota=1027
+LabProbe: ativo | eventos=0 | passos=12 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=636 provas=34 tempo=180 cenario=forja segurado=gertrude
+CONTAGEM {"brasa":4,"dano":4,"guardar":9,"mancha":8,"queimar":2,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LOOK contato faixas=24 manchas=32
+NOITE sub-bosque: 613 peças em volta de 160 pinheiros
+NOITE: Forja à noite (céu e floresta da arte + pinheiros perto)
+LAB conserto armario trava o guardar de ferramenta t=0.00
+LAB artefato inicial (4.679717, 0.13, 0.491766) sala=deposito
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=34 pedido=636 tempo=180 seed=2
+TELA local t=5.81 quadro=0
+LAB aquecimento ok t=0.40
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42_forja_rua_0.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42_forja_rua_1.png
+LabProbe: 12 passos concluídos em 4.97 s
+LabProbe: concluído em 8.42 s
+ERROR: Texture with GL ID of 141: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 142: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)

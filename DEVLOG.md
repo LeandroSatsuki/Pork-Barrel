@@ -212,6 +212,103 @@ Feito para mostrar no fim da jam como o jogo foi construído: as ferramentas, as
     - no Moinho P, o quadro saiu da parede norte (agora tem a porta dos fundos);
     - no Porto M, mais uma faixa sem visada para o lampião.
 
+- **r41c: retoque da noite da Forja (D100)** (export em `game/build/web-r41c`, BUILD r41c; não publicado).
+  - **Sombras e raio das luzes:**
+    - sombra da lua com blur 3,0; luzes de fogo com blur 2,5;
+    - fogo: alcance 6,2 m, queda 1,1;
+    - preenchimento: 5,0 m, 0,4; rebote: 8,0 m, 0,12;
+    - lampiões e tochas acesas: raio ×1,4 e queda 0,9.
+  - **Pinheiros:** 160 pinheiros de verdade (MultiMesh por malha) a 38–54 m, fora do trigal e da vila, entre o quintal e os cartões da arte.
+  - **Noite mais escura:** lua 0,8 → 0,65, ambiente 0,34 → 0,26, céu com `energy_multiplier` 0,6.
+  - **Chão de fora:** `campo_120m` tem uma textura de 1024×512 esticada uma vez sobre 120 m, ~8,5 px/m (1 texel ≈ 12 cm), sem repetir. Os ladrilhos do quintal usam um atlas de 256×128.
+  - **Custo:** Forja look+noite ~55 fps (18 ms) sem vsync, 1280×720.
+
+- **r41b: a noite da Forja com o céu e a floresta da arte** (export em `game/build/web-r41b`, BUILD r41b; não publicado).
+  - **Céu e floresta da arte:**
+    - céu `fundo/ceu_noite_forja.png` em panorama;
+    - floresta em 3 anéis de cartões (56, 68 e 84 m; centro (0; 4)), sem névoa (silhueta contra o céu);
+    - à noite somem `trigal_longe_40m`, `colinas_90m` e `morro_moinho`;
+    - os provisórios (estrelas, lua e pinheiros) só entram se faltar a arte.
+  - **Luz:**
+    - **Lua:** recorta os volumes: 0,8, fria, na direção da arte (−32, 45, 0), sombra com blur 1,5.
+    - **Ambiente:** 0,34 no azul.
+    - **Névoa:** de 14 a 48 m, na cor do horizonte do céu (#23304f).
+  - **Dentro:**
+    - A luz do fogo mora dentro da fornalha, e a sombra dela escurecia a chaminé e a coifa.
+    - Entraram uma luz quente de preenchimento na frente da boca (0,55; 3,6 m; sem sombra) e o rebote quente da oficina (0,3; 6,5 m; sem sombra). Antes, o canto da porta ficava preto.
+  - **Custo:** Forja com look=1 de 70–80 para 60–62 fps (sem vsync, 1280×720).
+
+- **r41: teste `?noite=1` na Forja (D097), tochas que iluminam (D098) e o contorno que some depois do conserto (D099)** (export em `game/build/web-r41`, BUILD r41; não publicado).
+  - **Noite (só Forja; combina com `look=1`):**
+    - **Lua:** é a luz principal: fria (0,58/0,66/1,0), fraca (0,28), alta (−62°), com sombra suave (blur 2); as outras direcionais se apagam.
+    - **Ambiente e névoa:** ambiente azulado baixo (0,16/0,19/0,34 × 0,3); névoa de profundidade escura de 7 a 32 m (94%).
+    - **Fogo da forja:** quente, 4,6 m.
+    - **Céu provisório:** degradê escuro, 140 estrelas que piscam (1 MultiMesh com shader) e a lua (disco).
+    - **Floresta provisória:** anel de 70 pinheiros escuros a 28–42 m (`fundo/pinheiro`, um MultiMesh por malha).
+    - **Custo:** ~2 ms por quadro (Forja 67–70 → 60 fps sem vsync, 1280×720).
+  - **D098 (padrão):** a tocha e o lampião consertados acendem uma OmniLight quente, pequena e sem sombra, no nó da chama do estado consertado. O teste `conserto_tocha_acende` agora confere a luz.
+  - **D099 (padrão):** o dano consertado não mostra mais o contorno nem o pulso de brilho, mesmo mirado.
+
+- **r40: teste `?look=1` com as dicas de look do dono (D096)** (export em `game/build/web-r40`, BUILD r40; não publicado). Sem a chave, nada muda.
+  - **Resolução, MSAA e mipmap:**
+    - O 3D vai à resolução da janela pelo modo `canvas_items` com 640×360.
+    - A HUD fica no mesmo layout, escalada inteira, sem sair dos cantos.
+    - MSAA 4x e mipmap anisotrópico nas texturas opacas (`mip=2`).
+  - **Glow e névoa:** glow 0,35 com limiar 1,3 e sem bloom; névoa de profundidade começando em 35 m (onde já havia, começa em 30 m ou mais).
+  - **Forja (entardecer):**
+    - sol baixo (−14°), fraco (≤ 0,35) e frio;
+    - ambiente e névoa em azul-púrpura;
+    - fogo da fornalha mais focado (alcance 4,2 m, atenuação 1,8).
+  - **Sombra de contato** (o Compatibility não tem SSAO):
+    - faixas de gradiente escuro na base das paredes, por dentro e por fora (o beiral), e manchas sob os objetos grandes no chão;
+    - tudo em 2 MultiMesh (2 chamadas de desenho).
+  - **Dither de Bayer 4×4:** só na faixa de luminância da penumbra, num passe de tela (CanvasLayer abaixo da HUD).
+  - **Custo, do pck nativo, janela 1280×720, sem vsync:** +0,6 a 3 ms por quadro.
+    - Forja 72 → 67–69 fps;
+    - Moinho 29,5 → 27,2;
+    - Torre 66,6 → 58,8;
+    - Porto e Mansão dentro do ruído.
+  - **Capturas:**
+    - **Lab:** passo `shot` no LabProbe e `capturar_hd.py`, porque o Movie Maker só grava em 640×360.
+    - **Arquivos:** `evidencias/auditoria-placeholder/_f_r40_*.png` (Forja de dentro e de fora, look=0 ao lado de look=1; os outros cenários com look=1).
+
+- **r39f: desempenho e o mar que pisca** (export em `game/build/web-r39f`, BUILD r39f; não publicado).
+  - **A Forja estava presa na CPU por uma checagem de arquivo por quadro:**
+    - `Sala.arte_guardar()` fazia dois `ResourceLoader.exists` e era chamada por objeto de guardar, por lugar e por quadro (`local._checar_slot` → `_forma_ok`), só onde existe o painel de ferramentas (Forja e Moinho).
+    - Agora o resultado fica em cache.
+    - **Efeito no `_restos`:** 11–13 ms → 0,4–0,7 ms.
+    - **Efeito no physics:** Forja 20 → 1,6 ms, Moinho 15 → 2 ms.
+  - **Medida:** `--lab-fps` agora imprime as partes do `_physics_process` do local (PERF3), corpos e nós (PERF2), e com `--lab-perf-malhas` as malhas por peça.
+  - **Quadro, do pck, com vsync (r37b → r39f):**
+    - Forja P: 57 → 57 fps.
+    - Forja G: 35,7 → 57.
+    - Moinho M: 28 → 31,5. O Moinho já era o mais lento no r37b: 4 217 chamadas de desenho, ~960 malhas soltas das peças GLB.
+    - Torre M: 58 → 57,7.
+    - Porto M: 54,5 → 56,5.
+    - Mansão M: 58,2 → 58.
+  - **Mar do Porto:**
+    - Os pontos brancos que piscavam são 8 pixels claros por ladrilho de 64 px da textura da água, repetida a cada 2 m e sem mipmap no import. De longe, cada quadro pegava um texel diferente.
+    - Os `agua_mar_*` e `agua_raso_*` passaram a gerar mipmap. O material já era "nearest com mipmaps": de perto o pixel fica igual, de longe faz média.
+    - Captura antes e depois: `evidencias/auditoria-placeholder/_f_r39f_mar_zoom.png`.
+
+- **r39e: teste de serrilhado (pedido do dono)** (export em `game/build/web-r39e`, BUILD r39e; não publicado). O padrão segue igual.
+  - **Chaves de teste na URL e na linha de comando** (combinam com `?res` e `?passeio`):
+    - **`?aa=2|4`:** MSAA 3D na janela e em toda SubViewport.
+    - **`?mip=1|2`:** os materiais 3D passam a usar o filtro "nearest com mipmaps", em tempo de execução, uma vez por material (o recurso é compartilhado).
+      - 587 de 693 texturas dos modelos já vêm do import com mipmap.
+      - Recorte por alfa fica de fora: a fumaça virava borrão.
+      - Os quadros da água do Porto, gerados em tempo de execução, ganham mipmap.
+  - **Medida e lab:**
+    - `--lab-sem-vsync`; o `--lab-fps` agora imprime também uma linha PERF (process, physics, draw calls).
+    - Em Compatibility, o tempo de GPU medido pelo RenderingServer volta 0.
+    - Rodar do fonte (`--path`) deixa a Forja a ~9 fps; do pck, 35. A medida é sempre do pck.
+  - **Custo no pck nativo (sem vsync):** MSAA 4x e mip saem dentro do ruído.
+    - Porto M, ~11 ms em todas as combinações.
+    - Forja G, 52–58 ms em todas.
+  - **Achado à parte:** a Forja está limitada pela CPU.
+    - 35 fps com vsync contra 55 no r37b;
+    - process ~25 ms, physics 10–15 ms e 3 823 draw calls na Forja G vista de fora.
+
 - **r39c: portas da arte na Mansão, robô levando o artefato a tempo e calibragem pela média de 3 sementes** (export em `game/build/web-r39c`, BUILD r39c; não publicado).
   - **Portas da Mansão:**
     - **Da frente:** a porta_frente_folha_e/d da arte entra como visual das folhas da `PortaVao`. As folhas fixas da fachada e o painel escuro somem; a bandeira fica.
@@ -721,3 +818,44 @@ Feito para mostrar no fim da jam como o jogo foi construído: as ferramentas, as
 - **27/11, r39b publicado na 8124** a pedido do dono ("Publica o r39"): mesmo mapa P/M/G, arte do passeio, portas que abrem e porta ao vento, disco e z-fighting da Torre. Leva junto a interface da frente de UI.
 
 - **27/11, r39c publicado na 8124** a pedido do dono: portas novas da Mansao e robo entregando o artefato antes do fim.
+
+- **27/11, r39d publicado (teste do dono):** `?res=800` / `?res=960` na URL sobe a resolucao-base de 640x360 para comparar o pixelado; sem o parametro, tudo igual ao r39c.
+
+- **27/11, r39e publicado (teste do dono):** `?aa=2|4` (MSAA) e `?mip=1|2` (texturas com mipmap) na URL; sem os parametros, igual ao r39d.
+
+- **27/11, r39f publicado:** Forja de volta a ~57 fps (cache em `Sala.arte_guardar`) e pontos brancos do mar do Porto corrigidos (mipmap nas texturas de agua); testes `?aa`/`?mip`/`?res` mantidos.
+
+- **27/11, r40 publicado (teste do dono):** `?look=1` aplica as dicas de look (D096): 3D na resolucao da janela com MSAA 4x, mipmap anisotropico, glow contido, entardecer frio so na Forja, nevoa de distancia, sombra de contato em faixas e manchas, dither Bayer na penumbra. Sem o parametro, igual ao r39f.
+
+- **27/11, r41b publicado (teste do dono):** `?noite=1` (so na Forja; combina com `look=1`): lua como luz principal, ceu noturno e floresta em silhueta da arte, nevoa ate 48 m, fogo que ilumina a forja. No padrao: tocha consertada acende (D098) e sem contorno depois do conserto (D099).
+
+- **27/11, r41c publicado:** retoque da noite da Forja (D100): sombras mais suaves, raios maiores, anel de pinheiros a 38-54 m, noite e ceu mais escuros. Grama em HD aguarda a arte.
+
+- **27/11, r41e (Forja da noite fechada, sem publicar):** grama HD da arte no lugar do `campo_120m` (128 px por ladrilho de 4 m, `uv1_scale` 30, mipmap anisotropico); a rua da vila volta em faixa de `chao_caminho_hd` (z 27,2, ao longo de X, 4 mm acima da grama); sub-bosque de 613 pecas (`arbusto_escuro`, `toco`, `pedra_musgo`, 3 a 5 por pinheiro do anel, giro e escala 0,8-1,3, MultiMesh, sem colisao e sem sombra).
+- **27/11, r42b (Moinho a noite, D101, sem publicar; no mesmo `?noite=1`):** ceu e mata de varzea da arte (`ceu_noite_moinho`, `mata_noite_*` em aneis a 36/46/60 m em volta de (0; -3), arvoredo e colinas de dia escondidos), lua sobre o rio (-30, 165, 0) com 2 cascatas ate 40 m (4 cascatas ate 100 m dobravam as chamadas: 5.093 para 3.253), grama de varzea HD em 132 x 132 m, riacho com a faixa da lua pintada e estendido ate z -42, sub-bosque de 36 pecas (tronco caido, moita de junco, arbusto, toco, pedra), lampioes com raio maior e menos energia, feixes de sol apagados, trigal e fundo sem luz puxados para o azul-noite. Correcoes: os cartoes repetidos do horizonte nasciam `@MeshInstance3D@N` e a noite so escurecia o primeiro (faixa amarela do trigal); o plano liso de fora (60 x 40 m, y -0,12) cobria a agua do riacho (y -0,25). Moinho a noite ~39 fps contra ~43 de dia (pck, sem vsync).
+
+- **27/11, r42b publicado:** Forja a noite fechada (grama HD, rua, pecas entre as arvores) e Moinho a noite com a arte (ceu do reino, mata em 3 aneis, grama HD, agua com a lua, chao entre as arvores).
+- **27/11, noite, retoque r42 (script e Forge, 0 creditos):** Moinho: os 3 cartoes de mata recortados (massas pequenas em galhos, vazios para o ceu, troncos visiveis, corpo azul-escuro, meio-tom no alto das massas). Forja: `fundo/muro_rua_8m.glb` refeito com relevo que pega o luar (capas em duas aguas, fiada e rodape em rampa, pedras salientes) e pedra um passo mais clara; mesmo contrato. Nada visto no jogo.
+- **27/11, r42c (sem publicar):** o riacho do Moinho aparece de dia (o plano de fora de 60 x 40 m virou 3 pecas, aberto no rio enquanto ha agua); antes o rio era um canal verde liso. Forja recalibrada com 3 sementes (1, 20, 40) pela media, faixa de 70-85% do relogio.
+- **27/11, r43 (Porto a noite, D103, sem publicar; `?noite=1`):** ceu do reino com a lua sobre o mar (azimute 15, elevacao 26), cartoes `_noite` da arte (casario com janelas acesas, morro, horizonte com farol aceso, ilha, navios), mar de noite da arte nos mesmos 4 quadros, faixa de reflexo da lua (`faixa_lua.gd`: quad de 24 x 96 m que segue o olho na direcao da lua, 4 quadros a 0,3 s, na altura da mare), lampioes de poste com luz de verdade, caldeira e armazem com raio maior, nevoa do mar de 22 a 95 m (o horizonte a 140 m fica fora). A mare continua legivel: bola do mastro vermelha acesa com lanterna que sobe e desce com ela, boia acesa fraca, marca das reguas acesa com uma luz no alto. Retoques: mata do Moinho recortada e muro da rua da Forja com relevo (reimport), e um rebote frio fraco no muro, que lia como bloco preto do quintal.
+
+- **27/11, r43 publicado:** Porto a noite (D103) com ceu, cartoes com janelas acesas, mar noturno e reflexo da lua; mata do Moinho recortada; muro da Forja com relevo e luz fria; rio do Moinho visivel de dia; Forja recalibrada com 3 sementes.
+- **27/11, r44 (sem publicar):** o robo so toca o sino depois de entregar o artefato (`lab_tem("artefato_pendente")`, ate 3 tentativas a mais de levar ao carro antes do sino); as medias de relogio dos 5 cenarios foram refeitas com 3 sementes. Torre e Mansao no `?noite=1` recebem so a luz da noite dos outros (D101): lua fria como luz principal com 2 cascatas ate 40 m e borda suave, luzes quentes com raio x1,4 e queda suave, nevoa de 22 a 90 m; cada um fica com o proprio ceu (estrelas e montanhas da Torre, ceu de gala da Mansao, com as estrelas piscando), comparados lado a lado com o ceu do reino (`--lab-noite-ceu=reino`).
+- **27/11, r44, recalibragem com o robo entregando sempre (3 sementes, faixa 70-85%):** Forja toda na faixa; Moinho slime M x1,12 (66,8 para 80,2%), dragao G segue em 86,5% (ruido de layout, como no r39c); Torre slime M x0,88 (90,2 para 73,9%) e slime P x1,08 (68,8 para 70,6%); Torre roubo G fica em 87-95% e Mansao slime P em 69,7%: os multiplicadores nao mudam a contagem (poucas provas), testados e desfeitos. Porto e Mansao P/M na faixa. O Porto e a Mansao nao tem G (o robo caia na Forja).
+
+- **27/11, r44 publicado:** Torre e Mansao com a luz da noite (lua fria, sombras suaves, luzes quentes com raio maior, nevoa); robo so encerra depois de entregar o artefato; faixa de tempo refeita com 3 sementes.
+- **27/11, r44b (sem publicar):** Torre G, roubo: o bau do tesouro foi para o lado leste da biblioteca, perto da porta e do caminho ate a carroca (`tamanhos.G.barril` = [2,6; 1,9]; o obstaculo vai junto; `Sala.barril_pos`). Roubo G de 87-95% para 74,9% (3 sementes: 81,2/69,6/73,9); dragao e slime G seguem na faixa (81,2 e 83,5%). deco_dump refeito e deco_livre OK.
+
+- **27/11, r44b publicado:** Torre G, bau do roubo perto da porta da biblioteca (roubo G 74,9% do relogio).
+- **27/11, r45 (D104, sem publicar):** look e noite viram o padrao nos 5 cenarios (MSAA 4x, mipmap anisotropico, 3D na resolucao da janela, nevoa, sombra de contato, dither e a noite de cada cenario). `?look=0` / `?noite=0` (e `--lab-look=0` / `--lab-noite=0`) voltam ao teste antigo. As chaves visuais (look, noite, aa, mip) sairam do `Jogo.lab` para `Jogo.vis`: com `?look=1` o `lab` deixava de estar vazio e o jogo tratava o dono como laboratorio (captura do mouse, logs). A noite so vale dentro do cenario (titulo, escritorio, laudo e clausula nao mudam). O teste assentar ignora o que o look e a noite acrescentam (meta `so_visual`: faixas de contato, ceu, mata, pecas de chao, faixa da lua); com isso a noite fica igual ao dia no teste. Torre: obstaculos na borda do vao das espirais no laboratorio (as provas nasciam sobre ela: M de 115 para 9 falhas, G de 33 para 10).
+
+- **27/11, r45 publicado (D104):** noite e look viram o padrao nos cinco cenarios; `?noite=0` e `?look=0` voltam ao dia para comparar.
+- **27/11, r45b (sem publicar):** Torre G, o robo estourando o relogio. Causa 1: na galeria, a linha reta do topo da espiral ate a escadinha passava sob os degraus baixos da escadinha e o jogador ficava preso (55 s parado em (-2,6; 0,2)); a ligacao do atalho agora comeca por fora, em (-2,65; 1,41), e o robo ganhou recuo (sem progresso por 2,5 s, volta 0,7 s; na 3a vez pula o ponto). Causa 2: com o artefato ja na mao, o aviso de urgencia mandava "levar ao carro" de novo e o robo soltava o artefato na espiral (quebrava); a urgencia nao vale mais com o artefato na mao. Causa 3 (fica): o roubo G de uma semente leva a erva para o atanor pela espiral e ela prende na parede e cai no poco (98,9%); uma pessoa contorna. Torre G (3 sementes): dragao 85,0%, roubo 81,1%, slime 86,1%, todos entregues. Torre slime P: x1,1 nao muda a contagem (desfeito, 67,6%).
+
+- **27/11, r45b publicado:** robo da Torre G sem ficar preso sob a escadinha e sem largar o artefato na espiral.
+- **28/11, r45c (sem publicar):** Torre, galeria: rodape solido sob a escadinha (do piso da galeria ate o degrau, nos trechos com mais de 25 cm de vao), existe com o atalho fechado tambem; teste novo `vao_teste.py` anda e pula para baixo dela de 4 lados (M e G) e tenta sair: 0 presos. O r45b construia a colisao da rampa a partir dos pontos novos de aproximacao (rampa fora da arte); a rampa volta aos pontos originais (`via_rampa_ini`) e a aproximacao da rota passa por r ~ 2,9. Objeto carregado: a mao recua para antes da parede quando o jogador anda (raio do olho ate a mao) e o objeto preso volta para a mao a 0,9 m / 0,25 s (era 2 m / 0,4 s): a erva nao cai mais no poco. O recuo do robo (r45b) ficou desligado no padrao (atrapalhava a porta ao vento da Mansao). Torre (3 sementes): dragao P 79,8 / M 74,3 / G 82,8; roubo P 80,2 / M 70,9 / G 81,7; slime P 68,6 / M 68,1 / G 87,9; todos entregues, nenhum preso.
+
+- **28/11, r45c publicado:** vao sob a escadinha da Torre fechado (0 presos em 256 tentativas), rampa da escadinha corrigida (erro do r45b), objeto carregado nao fica mais preso atras de quina (todos os cenarios).
+- **28/11, r45d (sem publicar):** artefato largado perto da carroca. Nao era mira do robo: na Forja M e P a carroca fica na porta (D080) e de dentro nao se chega a menos de ~1,35 m do centro dela, fora da area de entrega (1,3 m); quem joga soltava encostado na carroca e nao contava (e o artefato podia quebrar na queda). Agora o artefato largado (nao arremessado) a ate 2,3 m do centro e abaixo de 1,8 m e puxado para dentro e entregue (`Local.puxar_para_carroca`). Robo, 5 cenarios x 3 sementes: todos os artefatos entregues, menos um (Torre slime M, semente 40: um objeto carregado bateu no artefato no chao do laboratorio a 3,9 m/s e ele quebrou, a regra de quebra); 12 puxoes, todos na Forja.
+
+- **28/11, r45d publicado:** artefato largado a ate 2,3 m da carroca e puxado para dentro e entregue (na Forja P/M, com a carroca na porta, nao se alcancava a area antiga de 1,3 m).

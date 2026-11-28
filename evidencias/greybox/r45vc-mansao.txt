@@ -1,0 +1,6 @@
+r45vcma_limpa_dragao_M 2 {'mancha': 3, 'resto': 2, 'dano': [5, 5, 5, 5, 5], 'goteira': [], 'guardar': 5, 'queimar': 3, 'brasa': 1, 'grudado': 0}
+r45vcma_limpa_roubo_M 5 {'mancha': 3, 'resto': 0, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 6, 'queimar': 3, 'brasa': 0, 'grudado': 0}
+r45vcma_limpa_slime_M 1 {'mancha': 4, 'resto': 2, 'dano': [5, 5, 5, 5], 'goteira': [], 'guardar': 6, 'queimar': 2, 'brasa': 0, 'grudado': 1}
+r45vcma_limpa_dragao_M {"erros": 0, "falhas_rota": 0, "rotas": 17, "entregue": true, "quebrou": false, "encerrar": ["sino", "110.50", "29.5", "0"], "laudo": ["924", "649", "0"]}
+r45vcma_limpa_roubo_M {"erros": 0, "falhas_rota": 0, "rotas": 27, "entregue": true, "quebrou": false, "encerrar": ["sino", "120.83", "19.2", "0"], "laudo": ["773", "545", "0"]}
+r45vcma_limpa_slime_M {"erros": 0, "falhas_rota": 3, "rotas": 18, "entregue": false, "quebrou": false, "encerrar": ["relogio", "140.00", "0.0", "3"], "laudo": ["612", "589", "91"]}

@@ -24,6 +24,14 @@ const SLOTS := {
 	"ferramenta": [Vector3(1.35, 1.15, -2.93), Vector3(1.85, 1.15, -2.93), Vector3(2.35, 1.15, -2.93),
 		Vector3(1.35, 1.55, -2.93), Vector3(1.85, 1.55, -2.93), Vector3(2.35, 1.55, -2.93)],
 }
+## r44b: onde fica o barril (ou o baú) do roubo neste cenário/tamanho: "barril" [x, z] no tamanho, ou o padrão.
+static func barril_pos(c: Dictionary) -> Vector3:
+	var b: Array = c.get("barril", [])
+	if b.size() >= 2:
+		return Vector3(float(b[0]), 0.0, float(b[1]))
+	return MODELOS["barril"][0]
+
+
 const MODELOS := {
 	"fornalha": [Vector3(0.0, 0.0, -2.3), 0.0],
 	"bigorna": [Vector3(-0.7, 0.0, -0.1), 25.0],
@@ -177,9 +185,15 @@ func _estante(eo := Vector3.ZERO, po := Vector3.ZERO) -> void:
 
 
 ## r9: a arte da Noct para guardar (estante, painel, objetos) está ligada e presente?
+static var _arte_guardar_cache := -1
+
+
+## r39f: guardada em cache. Era chamada por objeto, por lugar e por quadro (local._checar_slot -> _forma_ok), com dois
+## ResourceLoader.exists cada vez.
 static func arte_guardar() -> bool:
-	return bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists("res://assets/modelos/guardar/estante.glb") \
-		and ResourceLoader.exists("res://assets/modelos/guardar/painel_ferramentas.glb")
+	if _arte_guardar_cache < 0:
+		_arte_guardar_cache = 1 if (bool(Feel.FEEL.get("arte_noct", false)) and ResourceLoader.exists("res://assets/modelos/guardar/estante.glb") 			and ResourceLoader.exists("res://assets/modelos/guardar/painel_ferramentas.glb")) else 0
+	return _arte_guardar_cache == 1
 
 
 ## Quantos lugares a classe tem (estante e painel da Noct: 10 livros, 3 panelas, 6 potes, 6 ferramentas).
@@ -502,17 +516,27 @@ func _glb(caminho: String) -> Node3D:
 	return n
 
 
+## r39g (desempenho): a cópia ajustada de cada material da arte fica em cache e é compartilhada por todas as cópias
+## da mesma peça (antes cada instância ganhava materiais próprios: nada de instanciamento, troca de estado a cada
+## malha e nada para juntar em MultiMesh). Quem precisar mudar o material de uma cópia duplica antes (_sem_luz).
+static var _mat_cache := {}
+
+
 func _nearest(root: Node) -> void:
 	for c: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
 		for i in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(i)
 			if m is BaseMaterial3D:
-				var bm := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
-				bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-				bm.roughness = 1.0
-				bm.metallic = 0.0
-				bm.metallic_specular = 0.2
+				var k := m.get_instance_id()
+				var bm: BaseMaterial3D = _mat_cache.get(k)
+				if bm == null:
+					bm = (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+					bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+					bm.roughness = 1.0
+					bm.metallic = 0.0
+					bm.metallic_specular = 0.2
+					_mat_cache[k] = bm
 				mi.set_surface_override_material(i, bm)
 
 
@@ -1538,7 +1562,7 @@ func _canal_dentro(z0: float, z1: float, tabuas: Array) -> void:
 	var comp := z1 - z0 + 0.6
 	var zc := (z0 + z1) * 0.5
 	var arte := _r2_existe("canal_trecho")
-	_agua(Vector3(0, -0.1 if arte else -0.25, zc), Vector2(1.2, comp))
+	_agua(Vector3(0, -0.1 if arte else -0.25, zc), Vector2(1.2, comp), "agua_canal")
 	if arte:
 		# o módulo corre em X: girado 90° em Y, corre em −Z a partir do pivô (canto de entrada, altura do piso)
 		_r2("canal_fim", Vector3(0, 0, z1), 90)
@@ -1646,7 +1670,7 @@ func _reflexos_agua(zs: Array) -> void:
 
 
 ## Plano de água de largura x comprimento (o comprimento corre em Z) com a textura animada do lote 6.
-func _agua(centro: Vector3, tam: Vector2) -> void:
+func _agua(centro: Vector3, tam: Vector2, nome := "agua_riacho") -> void:
 	var agua := MeshInstance3D.new()
 	var pa := PlaneMesh.new()
 	pa.size = tam
@@ -1665,7 +1689,8 @@ func _agua(centro: Vector3, tam: Vector2) -> void:
 	agua.material_override = ma
 	agua.position = centro
 	agua.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(agua)
+	agua.name = nome
+	add_child(agua, true)
 
 
 ## Mezanino das mós: bloco maciço (não se passa por baixo), guarda-corpo, escada de N degraus (rampa de colisão),
@@ -1838,16 +1863,23 @@ func _riacho_fora(z0: float) -> void:
 			n.rotation_degrees.y = 90.0   # o módulo corre em −Z
 			z -= 4.0
 	# chão de fora (visual) e a barreira das duas margens do riacho (aberta na ponte, no G)
-	var campo := MeshInstance3D.new()
-	var pc := PlaneMesh.new()
-	pc.size = Vector2(60, 40)
-	campo.mesh = pc
+	# r42c: 60 x 40 m em 3 peças, aberto no riacho (|x| < 1,3) enquanto há água (até z0 − 21); antes o plano a
+	# y −0,12 cobria a água (y −0,25) e o rio aparecia como um canal verde liso
+	var campo := Node3D.new()
+	campo.name = "campo_fora"   # r42: a noite troca pela grama HD
+	campo.position = Vector3(0, -0.12, z0 - 20.0)
+	add_child(campo)
 	var mc := StandardMaterial3D.new()
 	mc.albedo_color = Color(0.3, 0.36, 0.22)
 	mc.roughness = 1.0
-	campo.material_override = mc
-	campo.position = Vector3(0, -0.12, z0 - 20.0)
-	add_child(campo)
+	for r: Rect2 in [Rect2(-30, -20, 28.7, 40), Rect2(1.3, -20, 28.7, 40), Rect2(-1.3, -20, 2.6, 19)]:
+		var pmi := MeshInstance3D.new()
+		var pc := PlaneMesh.new()
+		pc.size = r.size
+		pmi.mesh = pc
+		pmi.material_override = mc
+		pmi.position = Vector3(r.position.x + r.size.x * 0.5, 0, r.position.y + r.size.y * 0.5)
+		campo.add_child(pmi)
 	var ponte_z := -15.0
 	var tem_g := (cen["salas"] as Dictionary).has("ponte")
 	for sx: float in [-1.35, 1.35]:
@@ -2184,7 +2216,7 @@ func _torre() -> void:
 	# o barril (o tesouro do roubo mora em cima dele), no térreo, sob o laboratório
 	if _tem_peca("bau_ferro"):
 		_modelos(["fornalha", "bigorna", "barril"])
-		_peca_torre("bau_ferro", MODELOS["barril"][0], MODELOS["barril"][1])   # r23 (D046): baú de ferro no lugar do barril
+		_peca_torre("bau_ferro", barril_pos(cen), MODELOS["barril"][1])   # r23 (D046): baú de ferro no lugar do barril
 	else:
 		_modelos(["fornalha", "bigorna"])
 	var sbb := StaticBody3D.new()
@@ -2195,7 +2227,7 @@ func _torre() -> void:
 	csb.shape = cib
 	sbb.add_child(csb)
 	add_child(sbb)
-	sbb.position = MODELOS["barril"][0] + Vector3(0, 0.45, 0)
+	sbb.position = barril_pos(cen) + Vector3(0, 0.45, 0)
 	# atanor (queimar): no laboratório, θ 250°; o brilho dele aparece do térreo pelo poço
 	var at := Cenario.v3((cen["atanor"] as Dictionary)["pos"])
 	var para_centro := Vector3(-at.x, 0, -at.z).normalized()
@@ -2230,7 +2262,7 @@ func _torre() -> void:
 		var lig: Array = cen.get("ligacoes", [])
 		for l: Dictionary in lig:
 			if str(l.get("tipo", "")) == "atalho":
-				var vias: Array = l["via"]
+				var vias: Array = (l["via"] as Array).slice(int(l.get("via_rampa_ini", 0)))   # r45c: os pontos de aproximação da rota não são degrau
 				var pts: Array = []
 				for v: Array in vias:
 					pts.append(Vector3(float(v[0]), 0, float(v[1])))
@@ -2256,6 +2288,20 @@ func _torre() -> void:
 					_escadinha_col.append(sbr)
 					add_child(sbr)
 					sbr.transform = Transform3D(bas, cc - bas.y * 0.05)
+					# r45c: rodapé sólido sob a escadinha, do piso da galeria até o degrau (por baixo dos degraus baixos o
+					# jogador, ou o que ele carrega, entrava e prendia); existe com o atalho fechado também (a arte está lá)
+					var h_sob := minf(p0.y, p1.y) - 2.4 - 0.12
+					if h_sob > 0.25:
+						var sbb2 := StaticBody3D.new()
+						sbb2.name = "escadinha_rodape"
+						var cs2 := CollisionShape3D.new()
+						var bs2 := BoxShape3D.new()
+						bs2.size = Vector3(0.7, h_sob, Vector2(p1.x - p0.x, p1.z - p0.z).length() + 0.05)
+						cs2.shape = bs2
+						sbb2.add_child(cs2)
+						add_child(sbb2, true)
+						var dirh := Vector3(p1.x - p0.x, 0, p1.z - p0.z).normalized()
+						sbb2.transform = Transform3D(Basis.looking_at(dirh, Vector3.UP), Vector3(cc.x, 2.4 + h_sob * 0.5, cc.z))
 					var mr := MeshInstance3D.new()
 					var bmr := BoxMesh.new()
 					bmr.size = bsr.size
@@ -2994,7 +3040,7 @@ func _anel_cartoes(cam: String, w: float, h: float, dist: float, y0: float, n: i
 		mi.material_override = m
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.name = "cartao_" + cam.get_file().get_basename()
-		add_child(mi)
+		add_child(mi, true)   # r42: nome legível (cartao_x2…); sem isso os repetidos viravam @MeshInstance3D@N e a noite não os achava
 		# a corda do polígono regular fica a "dist" do centro; o cartão cobre a corda (w ≥ 2·dist·tan(π/n) idealmente)
 		mi.position = Vector3(centro.x + sin(ang) * dist, y0, centro.y + cos(ang) * dist)
 		mi.rotation.y = ang + PI   # a frente (+Z do quad) para o centro
@@ -3054,7 +3100,9 @@ func _sem_luz(n: Node) -> void:
 		for i in m.mesh.get_surface_count():
 			var mt := m.get_surface_override_material(i)
 			if mt is BaseMaterial3D:
+				mt = (mt as BaseMaterial3D).duplicate()   # r39g: o material da peça é compartilhado (cache do _nearest)
 				(mt as BaseMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				m.set_surface_override_material(i, mt)
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -3062,6 +3110,8 @@ func _sem_luz(n: Node) -> void:
 ## r38 (D079, arte da Forja): módulo de fundo repetido em grade (pivô no canto de baixo, cresce para +X e +Z),
 ## um MultiMeshInstance3D por malha do GLB (1 draw call por malha). {glb, x: [x0, x1], z: [z0, z1], passo, giros}
 func _fundo_grade(gd: Dictionary) -> void:
+	if Jogo.lab.has("sem-fundo-grade"):
+		return   # r39e: lab, isola o custo da fazenda na medida de desempenho
 	var cam := DIR_MODELOS + str(gd["glb"]) + ".glb"
 	if not ResourceLoader.exists(cam):
 		return
@@ -3463,3 +3513,86 @@ func _mato(m: Dictionary, sid := "quintal") -> void:
 		n.scale = Vector3.ONE * rng.randf_range(0.8, 1.25)
 		_sem_sombra(n)
 		postos += 1
+
+
+## r39g (desempenho do Moinho: 4 217 chamadas, ~960 malhas soltas das peças GLB): as malhas estáticas que se repetem
+## (mesma malha e mesmos materiais em 4+ lugares) viram um MultiMeshInstance3D por malha. Ficam de fora: o que tem
+## script no caminho (provas, portas, corpos que se mexem), o que a sala anima ou troca (roda, chamas, flores, folhas,
+## sebes, disco, estados de dano) e o que está escondido. O original fica escondido (não sai da árvore: o código que
+## guardou a referência continua valendo). Devolve [malhas juntadas, grupos].
+const _JUNTAR_FORA := ["chama", "borbulha", "roda", "flor", "folha", "sebe", "disco", "estado_", "petala", "giro", "polia",
+	"ponteiro", "agua", "espuma", "onda", "fumaca", "vela", "lampada", "porta", "trava", "sino", "relogio", "gaivota", "golfinho"]
+
+
+func juntar_estaticos(minimo := 4) -> Array:
+	var grupos := {}
+	for mi: Node in find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null or not m.is_visible_in_tree() or m.get_script() != null:
+			continue
+		var pula := false
+		var no: Node = m
+		while no != null and no != self:
+			var nm := str(no.name).to_lower()
+			if no.get_script() != null or no is PhysicsBody3D and not (no is StaticBody3D) or no is AnimationPlayer:
+				pula = true
+				break
+			for f: String in _JUNTAR_FORA:
+				if nm.contains(f):
+					pula = true
+					break
+			if pula:
+				break
+			no = no.get_parent()
+		if pula:
+			continue
+		var chave := "%d_%d_%d" % [m.mesh.get_instance_id(), m.material_override.get_instance_id() if m.material_override else 0, int(m.cast_shadow)]
+		for i in m.mesh.get_surface_count():
+			var so := m.get_surface_override_material(i)
+			chave += "_%d" % (so.get_instance_id() if so else 0)
+		if not grupos.has(chave):
+			grupos[chave] = []
+		(grupos[chave] as Array).append(m)
+	var n := 0
+	var g := 0
+	for chave: String in grupos:
+		var lista: Array = grupos[chave]
+		if lista.size() < minimo:
+			continue
+		var m0: MeshInstance3D = lista[0]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		# os materiais da peça (sobrepostos por superfície, compartilhados pelo cache do _nearest) vão para uma cópia
+		# da malha: o MultiMesh não tem material por superfície
+		var malha: Mesh = m0.mesh
+		var tem_sobre := false
+		for i in m0.mesh.get_surface_count():
+			if m0.get_surface_override_material(i) != null:
+				tem_sobre = true
+		if tem_sobre and m0.mesh is ArrayMesh:
+			malha = (m0.mesh as ArrayMesh).duplicate() as ArrayMesh
+			for i in malha.get_surface_count():
+				var so2 := m0.get_surface_override_material(i)
+				if so2:
+					(malha as ArrayMesh).surface_set_material(i, so2)
+		elif tem_sobre:
+			continue
+		mm.mesh = malha
+		mm.instance_count = lista.size()
+		var xfs: Array = []
+		for k in lista.size():
+			var t := global_transform.affine_inverse() * (lista[k] as MeshInstance3D).global_transform
+			mm.set_instance_transform(k, t)
+			xfs.append(t)
+			(lista[k] as MeshInstance3D).visible = false
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "junto_" + str(g)
+		mmi.multimesh = mm
+		mmi.material_override = m0.material_override
+		mmi.cast_shadow = m0.cast_shadow
+		mmi.set_meta("xfs", xfs)   # (headless: o renderizador falso não guarda as transformações; o deco_dump lê daqui)
+		add_child(mmi)
+		n += lista.size()
+		g += 1
+	Jogo.log_lab("LAB juntar_estaticos malhas=%d grupos=%d candidatos=%d chaves=%d total=%d" % [n, g, grupos.values().reduce(func(a: int, l: Array) -> int: return a + l.size(), 0), grupos.size(), find_children("*", "MeshInstance3D", true, false).size()])
+	return [n, g]

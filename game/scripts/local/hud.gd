@@ -1,9 +1,7 @@
 class_name Hud
 extends CanvasLayer
-## HUD do local (GDD §10, FEEL §3–§4). UI r1 (D020): porte do HUD.html — relógio num papel no topo,
-## "Pedido" à esquerda e "Sua parte" à direita em papéis, mira de cantoneiras com o ícone do verbo,
-## dica contextual em papel com o ícone do mouse, "E tocar o sino" discreto. Mais: cursor do esfregão,
-## anel do conserto, barra do fole, pausa (ESC) e debug (F3).
+## HUD de vistoria. O local informa as provas abertas; o laudo usa a mesma lista.
+## Mira e instrumentos continuam a responder ao gesto que o jogador está executando.
 
 var local: Node
 var relogio: Label
@@ -22,6 +20,21 @@ var _acao_pausa := ""
 var _tit_pedido: Label
 var _tit_parte: Label
 var _tit_sino: Label
+var _tit_prazo: Label
+var _tit_tarefas: Label
+var _tarefas_numero: Label
+var _tarefas_atalho: Label
+const Folha := preload("res://scripts/local/folha_vistoria.gd")
+var _folha: Control
+var _rodape: Control
+var _valores: Control
+var _linhas := {}
+var _expandida := false
+const TAREFA_POR_TIPO := {
+	"mancha": "limpar", "brasa": "limpar", "dano": "consertar", "goteira": "consertar",
+	"resto": "recolher", "guardar": "guardar", "queimar": "queimar",
+}
+const GRUPOS_TAREFAS := ["limpar", "consertar", "recolher", "guardar", "queimar", "outros"]
 var _efeitos: Control
 var _bolsa_mostra := 0.0
 var _bolsa_alvo := 0
@@ -64,40 +77,10 @@ func _ready() -> void:
 	add_child(raiz)
 	# palco 640x360 centrado: as peças ficam nas coordenadas do HUD.html
 	var pc := UI.palco(raiz)
-	# r25: o papel estica nas pontas (nine-patch) quando o tempo tem 5 caracteres ("16:34"), para caber
-	var np := NinePatchRect.new()
-	np.texture = UI.spr("papel_relogio")
-	np.patch_margin_left = 10
-	np.patch_margin_right = 10
-	np.position = Vector2(276, 4)
-	np.size = Vector2(88, 38)
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pc.add_child(np)
-	_rel_box = np
-	_rel_box.pivot_offset = Vector2(44, 19)
-	relogio = UI.txt("2:30", "Display40", Vector2(0, 0), _rel_box)
-	# r25: 16 px fixo (a 32 px o Label crescia para 128 px e, depois de encolher a fonte, o texto ficava fora do centro:
-	# o último dígito saía do papel). Centrado no papel, que estica com 5 caracteres.
-	relogio.add_theme_font_size_override("font_size", 16)
-	relogio.size = Vector2(88, 36)
-	relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	relogio.vertical_alignment = VERTICAL_ALIGNMENT_CENTER   # r23c: na grade menor o tempo fica no meio do papel
-	var ped := UI.img("papel_pedido", Vector2(6, 4), pc)
-	_tit_pedido = UI.txt(Txt.t("pedido_t").to_upper(), "Texto10Fraco", Vector2(6, 3), ped)
-	pedido = UI.txt("0", "Display30Cera", Vector2(6, 8), ped)
-	# r5: contador de pistas (pontos de narrativa), pequeno, sob o pedido
-	_pistas = UI.txt("", "Claro10", Vector2(8, 46), pc)
-	atualizar_pistas()
-	_bolsa_box = UI.img("papel_parte", Vector2(556, 4), pc)
-	_bolsa_box.pivot_offset = Vector2(39, 20)
-	var cap := UI.txt(Txt.t("parte_t").to_upper(), "Texto10Fraco", Vector2(0, 3), _bolsa_box)
-	_tit_parte = cap
-	cap.size = Vector2(72, 12)
-	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UI.img("moeda16", Vector2(6, 20), _bolsa_box)
-	bolsa = UI.txt("0", "Display30", Vector2(0, 8), _bolsa_box)
-	bolsa.size = Vector2(72, 30)
-	bolsa.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_montar_ficha(raiz)
+	local.provas_alteradas.connect(_atualizar_tarefas)
+	Txt.mudou.connect(_traduzir_campo)
+	_traduzir_campo()
 	mira = Control.new()
 	mira.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mira.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -128,6 +111,7 @@ func _ready() -> void:
 	verbo.add_theme_constant_override("outline_size", 4)
 	raiz.add_child(verbo)
 	aviso = UI.label("", 14, UI.OURO, HORIZONTAL_ALIGNMENT_CENTER)
+	aviso.add_theme_font_override("font", Folha.TITULO)
 	aviso.set_anchors_preset(Control.PRESET_CENTER)
 	aviso.offset_left = -150
 	aviso.offset_right = 150
@@ -143,9 +127,12 @@ func _ready() -> void:
 	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tecla := PanelContainer.new()
 	tecla.theme_type_variation = "Preco"
-	tecla.add_child(UI.txt("E", "Texto10"))
+	var letra := UI.txt("E", "Texto10")
+	letra.add_theme_font_override("font", Folha.MAQUINA)
+	tecla.add_child(letra)
 	sh.add_child(tecla)
 	_tit_sino = UI.txt(Txt.t("sino_curto"), "Claro10")
+	_tit_sino.add_theme_font_override("font", Folha.TITULO)
 	sh.add_child(_tit_sino)
 	sh.modulate.a = 0.8
 	sh.visible = false
@@ -159,6 +146,7 @@ func _ready() -> void:
 	dh.add_theme_constant_override("separation", 4)
 	dh.add_child(UI.img("mouse16"))
 	_dica = UI.txt("", "Texto12")
+	_dica.add_theme_font_override("font", Folha.TITULO)
 	dh.add_child(_dica)
 	db.add_child(dh)
 	db.visible = false
@@ -194,6 +182,8 @@ func _montar_inicio() -> void:
 	v.add_child(com)
 	var c: Dictionary = local.c
 	v.add_child(UI.label("%s · %s %d · %s" % [Txt.t("sin_" + str(c["sinistro"])), Txt.t("pedido"), int(c["pedido"]) * Jogo.EMPRESA_X, UI.mmss(c["tempo"])], 12, UI.PAPEL, HORIZONTAL_ALIGNMENT_CENTER))
+	for rotulo: Label in v.get_children():
+		rotulo.add_theme_font_override("font", Folha.TITULO)
 	_inicio.visible = not local.iniciado
 
 
@@ -247,18 +237,113 @@ func balde(n: int) -> void:
 		var p := UI.papel9(Rect2(8, 300, 92, 20), "papel9", self)
 		UI.img("balde", Vector2(-4, -12), p)
 		_balde_l = UI.txt("", "Display16", Vector2(22, -2), p)
+		_balde_l.add_theme_font_override("font", Folha.TITULO)
 	_balde_l.get_parent().visible = n > 0
 	_balde_l.text = Txt.t("balde_n", [n + 1, int(local.nv("balde_cap_nv", "balde"))])
 
 
-## r25: largura do papel do relógio pelo texto (16 px por caractere + 12 px de borda de cada lado), centrado em x 320.
-func _rel_largura() -> void:
-	var larg := maxf(88.0, relogio.text.length() * 16.0 + 24.0)
-	_rel_box.size.x = larg
-	_rel_box.position.x = round(320.0 - larg * 0.5)
-	_rel_box.pivot_offset = Vector2(larg * 0.5, 19)
-	relogio.size = Vector2(larg, 36)
-	relogio.set_meta("caber", larg - 16.0)
+## O canhoto registra o trabalho e o extrato. O prazo fica acima da mira.
+func _montar_ficha(raiz: Control) -> void:
+	_folha = Folha.new()
+	_folha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_folha.position = Vector2(7, 6)
+	_folha.size = Vector2(177, 110)
+	raiz.add_child(_folha)
+	var selo := UI.img("brasao", Vector2(9, 4), _folha)
+	selo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	selo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	selo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	selo.size = Vector2(20, 22)
+	_tit_tarefas = Folha.texto(_folha, Rect2(32, 2, 136, 26), Folha.LETRA, 18, Folha.LAPIS)
+	_tit_tarefas.rotation = deg_to_rad(-1.4)
+	_rel_box = Mesa.bloco(raiz, Rect2(), Color.TRANSPARENT)
+	_rel_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_rel_box.offset_left = -50
+	_rel_box.offset_right = 50
+	_rel_box.offset_top = 3
+	_rel_box.offset_bottom = 48
+	_rel_box.draw.connect(Folha.desenhar_prazo.bind(_rel_box))
+	_tit_prazo = Folha.texto(_rel_box, Rect2(4, 1, 92, 12), Folha.TITULO, 10, Folha.VINHO)
+	_tit_prazo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	relogio = Folha.texto(_rel_box, Rect2(2, 9, 96, 35), Folha.MAQUINA, 28)
+	relogio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_pistas = Folha.texto(raiz, Rect2(9, 130, 200, 14), Folha.TITULO, 11, Color.WHITE)
+	for grupo: String in GRUPOS_TAREFAS:
+		var linha := Mesa.bloco(_folha, Rect2(10, 34, 157, 14), Color.TRANSPARENT)
+		var nome := Folha.texto(linha, Rect2(10, -1, 52, 17), Folha.LETRA, 12, Folha.LAPIS)
+		var trilho := Mesa.bloco(linha, Rect2(62, 5, 55, 6), Color.TRANSPARENT)
+		var barra := Folha.Hachura.new()
+		barra.linha = _linhas.size()
+		barra.color = Color.TRANSPARENT
+		barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		trilho.add_child(barra)
+		barra.size = trilho.size
+		var percentual := Folha.texto(linha, Rect2(118, -3, 39, 20), Folha.LETRA, 17, Folha.LAPIS)
+		percentual.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		linha.draw.connect(Folha.desenhar_linha.bind(linha, barra))
+		_linhas[grupo] = {"raiz": linha, "nome": nome, "barra": barra, "percentual": percentual}
+	_rodape = Mesa.bloco(_folha, Rect2(10, 93, 157, 16), Color.TRANSPARENT)
+	Mesa.bloco(_rodape, Rect2(0, 0, 157, 0.65), Folha.REGUA)
+	_tarefas_numero = Folha.texto(_rodape, Rect2(0, 1, 81, 14), Folha.MAQUINA, 9)
+	_tarefas_atalho = Folha.texto(_rodape, Rect2(81, 1, 76, 14), Folha.TITULO, 9, Folha.VINHO)
+	_tarefas_atalho.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_valores = Mesa.bloco(_rodape, Rect2(0, 16, 157, 28), Color.TRANSPARENT)
+	_tit_pedido = Folha.texto(_valores, Rect2(0, 0, 87, 13), Folha.TITULO, 10)
+	pedido = Folha.texto(_valores, Rect2(94, 0, 63, 13), Folha.MAQUINA, 10)
+	pedido.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_tit_parte = Folha.texto(_valores, Rect2(0, 13, 87, 13), Folha.TITULO, 10)
+	_bolsa_box = Mesa.bloco(_valores, Rect2(94, 13, 63, 13), Color.TRANSPARENT)
+	_bolsa_box.pivot_offset = Vector2(61, 6)
+	bolsa = Folha.texto(_bolsa_box, Rect2(0, 0, 63, 13), Folha.MAQUINA, 10, Folha.VINHO)
+	bolsa.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
+func _traduzir_campo() -> void:
+	_tit_pedido.text = Txt.t("hud_a_indenizar")
+	_tit_parte.text = Txt.t("hud_comissao")
+	_tit_prazo.text = Txt.t("hud_prazo")
+	_tit_tarefas.text = Txt.t("hud_trabalho_feito")
+	for grupo: String in GRUPOS_TAREFAS:
+		_linhas[grupo].nome.text = Txt.t("hud_cat_" + grupo)
+	_atualizar_tarefas()
+	atualizar_pistas()
+
+
+func _atualizar_tarefas() -> void:
+	var abertas := {}
+	var concluidas := {}
+	for prova: Node in local.provas:
+		var grupo: String = TAREFA_POR_TIPO.get(prova.tipo, "outros")
+		abertas[grupo] = int(abertas.get(grupo, 0)) + 1
+	for prova: Dictionary in local.fechadas:
+		var grupo: String = TAREFA_POR_TIPO.get(prova.tipo, "outros")
+		concluidas[grupo] = int(concluidas.get(grupo, 0)) + 1
+	var y := 33
+	for grupo: String in GRUPOS_TAREFAS:
+		var linha: Dictionary = _linhas[grupo]
+		var faltam := int(abertas.get(grupo, 0))
+		var feitas := int(concluidas.get(grupo, 0))
+		var total := faltam + feitas
+		linha.raiz.visible = total > 0
+		if total == 0:
+			continue
+		linha.raiz.position.y = y
+		var fracao := float(feitas) / total
+		var porcento := roundi(100.0 * fracao)
+		if faltam > 0 and faltam < total:
+			porcento = clampi(porcento, 1, 99)
+		linha.percentual.text = "%d%%" % porcento
+		linha.barra.size.x = linha.barra.get_parent().size.x * fracao
+		linha.barra.queue_redraw()
+		linha.raiz.queue_redraw()
+		y += 16
+	_rodape.position.y = y + 2
+	_tarefas_numero.text = Txt.t("hud_abertas", local.provas.size()) if not local.provas.is_empty() else Txt.t("hud_em_dia")
+	_tarefas_atalho.text = Txt.t("hud_recolher_lista" if _expandida else "hud_detalhes")
+	_valores.visible = _expandida
+	_folha.size.y = _rodape.position.y + (48 if _expandida else 18)
+	_folha.queue_redraw()
+	_pistas.position.y = _folha.position.y + _folha.size.y + 3
 
 
 func iniciar(pedido_ini: int) -> void:
@@ -276,21 +361,19 @@ func _process(delta: float) -> void:
 	var rt := UI.mmss(t)
 	if relogio.text != rt:
 		relogio.text = rt
-		_rel_largura()
 	var final: bool = t <= Feel.f("alerta_final") and not local.acabou
 	if final:
 		_pulso += real
 		var s := 1.0 + 0.12 * maxf(0.0, cos(_pulso * TAU))   # 1 Hz
-		_rel_box.scale = Vector2.ONE if s < 1.06 else Vector2(1, 1)
-		_rel_box.position.y = 4.0 + (2.0 if s > 1.1 else 0.0)   # tique de 2 px (escala inteira)
-		relogio.add_theme_color_override("font_color", UI.cor("cera_2"))
+		_rel_box.position.y = 3.0 + (1.0 if s > 1.1 else 0.0)   # tique de 2 px (escala inteira)
+		relogio.add_theme_color_override("font_color", Folha.VINHO)
 		var seg := int(ceil(t))
 		if seg != _seg_ant and not get_tree().paused:
 			_seg_ant = seg
 			Som.tocar("tique")
 	else:
-		_rel_box.position.y = 4.0
-		relogio.add_theme_color_override("font_color", UI.cor("frio_2") if local.cha_rest > 0.0 else UI.cor("tinta"))
+		_rel_box.position.y = 3.0
+		relogio.add_theme_color_override("font_color", Color("#22586b") if local.cha_rest > 0.0 else Folha.TINTA)
 	# verbo sob a mira
 	var j: Jogador = local.jog
 	var vb := ""
@@ -514,7 +597,8 @@ func ganho(pos: Vector3, valor: int, novo_pedido: int, nova_bolsa: int, cor_txt 
 	_tween_pedido(novo_pedido)
 	var n := clampi(3 + valor / 8, 3, 8)
 	_bolsa_alvo = nova_bolsa
-	var fim := _bolsa_box.position + Vector2(8, 13)
+	var destino: Control = _bolsa_box if _expandida else _tarefas_numero
+	var fim := destino.get_global_rect().get_center()
 	var origem := p
 	if prefixo == "-":
 		origem = pedido.get_global_rect().get_center()  # o valor sai do pedido e vai para a sua parte
@@ -581,6 +665,7 @@ func _tween_pedido(alvo: int) -> void:
 func texto(p: Vector2, s: String, cor: Color, tam := 16) -> void:
 	# número que voa: display com contorno de 1 px (HUD.html .voa)
 	var l := UI.txt(s, "Voa20Cera" if tam >= 16 else "Voa16Claro")
+	l.add_theme_font_override("font", Folha.TITULO)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_color", cor)
 	l.size = Vector2(80, 20)
@@ -665,8 +750,6 @@ func _fechar_ajustes() -> void:
 	_ajustes = null
 	local.jog.cam.fov = Jogo.fov
 	local.dicas = Jogo.modo_ajuda or Jogo.run_contratos == 0
-	_tit_pedido.text = Txt.t("pedido_t").to_upper()
-	_tit_parte.text = Txt.t("parte_t").to_upper()
 	_tit_sino.text = Txt.t("sino_curto")
 	atualizar_pistas()
 	_pagina_pausa()
@@ -674,6 +757,8 @@ func _fechar_ajustes() -> void:
 func pausar(motivo: String = "?") -> void:
 	if local.acabou:
 		return
+	_expandida = false
+	_atualizar_tarefas()
 	pausa.visible = true
 	_acao_pausa = ""
 	_pagina_pausa()
@@ -705,7 +790,11 @@ func _input(event: InputEvent) -> void:
 			local.comecar()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("pausa"):
+	if not pausa.visible and event.is_action_pressed("tarefas"):
+		_expandida = not _expandida
+		_atualizar_tarefas()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pausa"):
 		if pausa.visible and not _acao_pausa.is_empty():
 			_confirmar("")
 		elif pausa.visible:

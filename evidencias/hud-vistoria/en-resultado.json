@@ -1,0 +1,93 @@
+{
+	"erros": [],
+	"etapas": [
+		{
+			"atalho": "Tab · Details",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 27,
+			"etapa": "entrada",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Collapse",
+			"categorias": {
+				"Clean": 9,
+				"Clear debris": 9,
+				"Put away": 4,
+				"Repair": 5
+			},
+			"detalhes": true,
+			"esperado": 27,
+			"etapa": "lista",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Collapse",
+			"categorias": {
+				"Clean": 8,
+				"Clear debris": 9,
+				"Put away": 4,
+				"Repair": 5
+			},
+			"detalhes": true,
+			"esperado": 26,
+			"etapa": "limpeza",
+			"hud": "26",
+			"provas": 26,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Collapse",
+			"categorias": {
+				"Clean": 9,
+				"Clear debris": 9,
+				"Put away": 4,
+				"Repair": 5
+			},
+			"detalhes": true,
+			"esperado": 27,
+			"etapa": "goteira",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		},
+		{
+			"atalho": "All clear",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 0,
+			"etapa": "zero",
+			"hud": "0",
+			"provas": 0,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Details",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 1,
+			"etapa": "reabertura",
+			"hud": "1",
+			"provas": 1,
+			"titulo": "Tasks remaining",
+			"visivel": true
+		}
+	],
+	"idioma": "en"
+}

@@ -1,0 +1,23 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+BUILD r39f
+LOOK 1: canvas_items, aa=4 mip=2
+ALIASING aa=4 mip=2
+COTA semana=1 soma_pedidos=1657 frac=0.64 cota=1060
+LabProbe: ativo | eventos=0 | passos=17 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=636 provas=34 tempo=180 cenario=forja segurado=gertrude
+CONTAGEM {"brasa":4,"dano":4,"guardar":9,"mancha":8,"queimar":2,"resto":7} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LOOK contato faixas=24 manchas=32
+LAB conserto armario trava o guardar de ferramenta t=0.00
+LAB artefato inicial (4.679717, 0.13, 0.491766) sala=deposito
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=34 pedido=636 tempo=180 seed=2
+TELA local t=8.22 quadro=0
+LAB aquecimento ok t=0.55
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r40_forja_dentro_look1_0.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r40_forja_dentro_look1_1.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r40_forja_dentro_look1_2.png
+LabProbe: 17 passos concluídos em 6.28 s
+LabProbe: concluído em 10.60 s

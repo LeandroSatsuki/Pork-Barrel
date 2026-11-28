@@ -154,12 +154,16 @@ Comissão (por contrato) → soma na semana contra a cota → economias (entre r
 
 ## 10. Interface e idioma
 - Idiomas: inglês (padrão) e português. Todo texto sai de uma tabela de tradução.
-- HUD: relógio `m:ss` no topo central, valor pedido do segurado (diminuindo) em cima à esquerda, bolsa em cima à direita, mira no centro.
+- Durante a vistoria, cada barra da ficha “Trabalho feito” enche conforme o perito conclui provas da categoria. O percentual é a quantidade concluída dividida pela soma de abertas e concluídas. A categoria completa recebe um visto. Uma nova prova reabre a categoria. A ficha mostra o total em aberto. Tab abre o extrato. O cronômetro fica ampliado no centro do topo da tela.
 - Mouse e teclado; o jogo responde ao redimensionar a janela.
 
 ## Changelog
 | Data | Mudança | Motivo |
 |---|---|---|
+| 2026-11-28 | CR-16 (D112), §10. Barras de conclusão e relógio ampliado no centro do topo. | O dono pediu que a porcentagem encha conforme o trabalho avança e que o timer fique maior no centro. |
+| 2026-11-28 | CR-15 (D111), §10. Tab abre o extrato financeiro e a linha de categoria apresenta barra e percentual manuscrito. | O dono pediu porcentagens mais nítidas como indicação suficiente por categoria. |
+| 2026-11-28 | CR-14 (D107), §10. Percentuais restantes sempre visíveis por categoria em uma via da vistoria. | Correção do dono à interpretação do contador de tarefas. |
+| 2026-11-28 | CR-13 (D106), §10. O HUD conta as provas abertas e lista as quantidades por ação ao apertar Tab. Prazo e valores têm posições próprias. | O dono pediu para saber quantas tarefas ainda há durante a partida. |
 | 2026-11-22 | Primeira versão (protótipo) | Portão do conceito assinado (D017) |
 | 2026-11-22 | CR-01: pressa só com 80% limpo; comissão mínima 0; demitido = 50% das comissões da semana | O greybox mostrou que tocar o sino no segundo 0 batia a cota sem limpar nada |
 | 2026-11-22 | CR-02 (crítica de jogabilidade r1): tempos P/M/G 100/140/180 s; pressa 0,5/s; cota = 65% da soma dos pedidos da semana, +15% por semana; custos dos nós ×2,5; pegar/arremessar por clique alternado; dicas do 1º contrato; "clique para começar" no Web | O robô limpava o P em 24–56 s, sem pressão; a árvore fechava na 1ª semana; o arremesso por flick errava 4 de 6 |
@@ -175,3 +179,4 @@ Comissão (por contrato) → soma na semana contra a cota → economias (entre r
 | 2026-11-26 | §4.4: D076 implementada (porta consertada abre e fecha); CR-10 (D077) proposto, não implementado: o vento fecha a porta aberta a cada 25–40 s, só nas portas de passagem, teto de 2 (M) e 3 (G) por contrato | Passeio do dono no Porto (r36), D076–D077 |
 | 2026-11-26 | CR-09 (D067): ramo "Folha" no Plano de Carreira, comissão 10 → 11 → 12% (25 h e 45 h); 15% recusado pelo simulador (coroas paradas +39%) | Pedido do dono (D067) e `evidencias/pacing-r31/` |
 | 2026-11-27 | §4.4: CR-10 implementado no r39. A porta da frente da Mansão (duas folhas, começa aberta; D082 item 3) e a porta quebrada no vão cozinha → serviço (dragão; tranca até o conserto; D082 item 4) entram no sorteio do vento (25–40 s por porta, aviso de 0,6 s, teto 2 no M e 3 no G, nada no P, 10 s depois de uma passagem). O robô abre em 0,45 s, ou larga, abre e pega (~1,5 s) | Pedido do coordenador (r39), D077/D082/D090 |
+| 2026-11-27 | CR-12 (D104): a noite e o look (D096) passam a ser o padrão nos 5 cenários; o Porto à noite substitui o dia de verão da D066 (D103). Só a luz e o fundo mudam: tempos 100/140/180, provas e rotas iguais (robô 3 sementes, faixa 70–85%). Teste de volta: `?noite=0` / `?look=0` | Dono ("Sim, noite padrão") |

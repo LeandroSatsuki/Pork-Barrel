@@ -3054,40 +3054,40 @@
  "densidade_slime": {
   "_sobre": "r33: o slime M fica com a carga de antes (com a do M novo ia a 91% do relogio)",
   "mancha": [
-   0.9,
+   0.972,
    1.0,
    1.0
   ],
   "resto": [
-   1.35,
+   1.458,
    1.0,
    1.0
   ],
   "guardar": [
-   1.17,
+   1.264,
    1.0,
    1.0
   ],
-  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x0.90;"
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x0.90; r42c (3 sementes, media 69,4%): slime P x1.08;"
  },
  "_sobre_r38": "r38 (CR-11, D080/D081): a planta é a do G nos 3 tamanhos. P: depósito com tábuas e cavalete, quintal com o carrinho na porta. M: quintal com o carrinho na porta. G: tudo aberto",
  "densidade_dragao": {
   "mancha": [
-   1.0,
-   0.918,
+   1.187,
+   1.193,
    1.0
   ],
   "resto": [
-   1.5,
-   0.918,
+   1.781,
+   1.193,
    1.15
   ],
   "guardar": [
-   1.3,
-   0.956,
+   1.543,
+   1.242,
    1.15
   ],
-  "_sobre_r38": "r38 (CR-11, recalibragem): dragao M x0.90; r38d: dragao M x0.85;"
+  "_sobre_r38": "r38 (CR-11, recalibragem): dragao M x0.90; r38d: dragao M x0.85; r42c (3 sementes, media 66,8/66,5% do relogio): dragao P x1.12, M x1.13; r42d (o M nao mudou de contagem; P 69,2%): dragao P x1.06, M x1.15 a mais;"
  },
  "densidade_roubo": {
   "mancha": [

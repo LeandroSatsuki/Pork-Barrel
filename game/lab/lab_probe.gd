@@ -56,6 +56,15 @@ var _rota_n := 0
 var _prog_t: float = 0.0
 var _prog_d: float = 1e9
 var _desvio_ate: float = -1.0
+# r45b: recuo quando o desvio de lado não resolve (Torre G: o robô ficava 55 s preso na junção da espiral com a
+# escadinha, na galeria): sem chegar 10 cm mais perto do ponto por 2,5 s, recua 0,7 s para o ponto anterior; na
+# 3ª vez no mesmo ponto, pula para o seguinte
+var _melhor_d: float = 1e9
+var _melhor_t: float = 0.0
+var _recuo_ate: float = -1.0
+var _recuos: int = 0
+var _wp_ant := Vector2.INF
+var _sem_recuo := not ("--lab-recuo" in OS.get_cmdline_user_args())   # r45c: desligado no padrão (na porta ao vento da Mansão o recuo atrapalhava)
 var _desvio_lado: float = 1.0
 
 
@@ -203,6 +212,11 @@ func _run_steps(delta: float) -> void:
 			print("LAB pulou %s (%d passos) t=%.2f" % [st["se_tem"], int(st.get("senao_pula", 0)), _t])
 			_step_i += int(st.get("senao_pula", 0))
 		_advance()
+	elif st.has("shot"):
+		# r40: foto do viewport na resolução da janela (o Movie Maker grava sempre em 640x360)
+		get_viewport().get_texture().get_image().save_png(str(st["shot"]))
+		print("LAB shot %s" % st["shot"])
+		_advance()
 	elif st.has("log"):
 		print("LAB passo: %s t=%.2f" % [st["log"], _t])
 		_advance()
@@ -265,6 +279,11 @@ func _advance() -> void:
 	_prog_t = 0.0
 	_prog_d = 1e9
 	_desvio_ate = -1.0
+	_melhor_d = 1e9
+	_melhor_t = 0.0
+	_recuo_ate = -1.0
+	_recuos = 0
+	_wp_ant = Vector2.INF
 
 
 func _resolver(alvo: Variant) -> Vector3:
@@ -369,7 +388,7 @@ func _goto(st: Dictionary) -> void:
 	# rota por portas: o alvo devolve os pontos de passagem de sala em sala (lab_rota)
 	if _rota == null:
 		_rota = []
-		if goal.size() > 1 and _target.has_method("lab_rota"):
+		if goal.size() > 1 and _target.has_method("lab_rota") and not bool(st.get("direto", false)):   # r45c: "direto" anda em linha reta (teste de vão)
 			_rota = _target.call("lab_rota", pos, Vector3(float(goal[0]), float(goal[2]) if goal.size() > 2 else 0.0, float(goal[1])))
 		_rota_n = (_rota as Array).size()
 		if _rota_n > 0:
@@ -377,10 +396,17 @@ func _goto(st: Dictionary) -> void:
 	var final_goal := goal
 	if not (_rota as Array).is_empty():
 		var wp: Vector2 = (_rota as Array)[0]
-		if Vector2(wp.x - pos.x, wp.y - pos.z).length() < 0.35:
+		var pula := _recuos >= 3 and (_rota as Array).size() > 1
+		if Vector2(wp.x - pos.x, wp.y - pos.z).length() < 0.35 or pula:
+			if pula:
+				print("LAB recuo: pulou o ponto (%.1f,%.1f) t=%.2f" % [wp.x, wp.y, _t])
+			_wp_ant = wp
 			(_rota as Array).pop_front()
 			_prog_t = _step_t
 			_prog_d = 1e9
+			_melhor_d = 1e9
+			_melhor_t = _step_t
+			_recuos = 0
 		if not (_rota as Array).is_empty():
 			wp = (_rota as Array)[0]
 			goal = [wp.x, wp.y]
@@ -408,6 +434,20 @@ func _goto(st: Dictionary) -> void:
 		return
 	var s: float = 1.0 if na_rota else clampf(dist / float(st.get("slow_radius", 1.0)), 0.2, 1.0)
 	var dir := Vector2(dx, dz).normalized()
+	if goal.size() > 1 and bool(st.get("desvio", true)):
+		if dist < _melhor_d - 0.1:
+			_melhor_d = dist
+			_melhor_t = _step_t
+		elif _step_t - _melhor_t > 2.5 and _step_t >= _recuo_ate and not _sem_recuo:
+			_recuo_ate = _step_t + 0.7
+			_recuos += 1
+			_melhor_t = _step_t + 0.7
+			_melhor_d = 1e9
+			print("LAB recuo %d em (%.2f, %.2f, %.2f) t=%.2f" % [_recuos, pos.x, pos.y, pos.z, _t])
+		if _step_t < _recuo_ate:
+			var volta := Vector2(_wp_ant.x - pos.x, _wp_ant.y - pos.z) if _wp_ant != Vector2.INF else -dir
+			dir = volta.normalized() if volta.length() > 0.05 else -dir
+			_desvio_ate = -1.0
 	# desvio simples (3D, "desvio": true por padrão): sem progresso por 0,4 s, contorna pelo lado por 0,5 s
 	if goal.size() > 1 and bool(st.get("desvio", true)):
 		if _step_t - _prog_t > 0.4:
@@ -416,7 +456,7 @@ func _goto(st: Dictionary) -> void:
 				_desvio_lado = -_desvio_lado
 			_prog_t = _step_t
 			_prog_d = dist
-		if _step_t < _desvio_ate:
+		if _step_t < _desvio_ate and _step_t >= _recuo_ate:
 			dir = (dir * 0.3 + Vector2(-dir.y, dir.x) * _desvio_lado).normalized()
 	# "olhar": true — vira a câmera aos poucos para onde anda (carregando, o objeto vai na frente e não bate)
 	if bool(st.get("olhar", false)) and goal.size() > 1 and _target.has_method("lab_aim_delta"):

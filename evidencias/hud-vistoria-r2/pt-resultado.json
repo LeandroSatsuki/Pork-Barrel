@@ -1,0 +1,398 @@
+{
+	"erros": [],
+	"etapas": [
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 4,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 100
+				},
+				"limpar": {
+					"abertas": 9,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 100
+				},
+				"recolher": {
+					"abertas": 9,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 100
+				}
+			},
+			"esperado": 27,
+			"etapa": "entrada",
+			"expandida": false,
+			"hud": "27 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 27,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": true,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 4,
+					"expandida": true,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 100
+				},
+				"limpar": {
+					"abertas": 9,
+					"expandida": true,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 100
+				},
+				"recolher": {
+					"abertas": 9,
+					"expandida": true,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 100
+				}
+			},
+			"esperado": 27,
+			"etapa": "lista",
+			"expandida": true,
+			"hud": "27 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 27,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 4,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 100
+				},
+				"limpar": {
+					"abertas": 8,
+					"expandida": false,
+					"fechadas": 1,
+					"largura": 55.1111106872559,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 89
+				},
+				"recolher": {
+					"abertas": 9,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 100
+				}
+			},
+			"esperado": 26,
+			"etapa": "limpeza",
+			"expandida": false,
+			"hud": "26 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 26,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 4,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 100
+				},
+				"limpar": {
+					"abertas": 9,
+					"expandida": false,
+					"fechadas": 1,
+					"largura": 55.7999992370605,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 90
+				},
+				"recolher": {
+					"abertas": 9,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 100
+				}
+			},
+			"esperado": 27,
+			"etapa": "goteira",
+			"expandida": false,
+			"hud": "27 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 27,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": false,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 4,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 0
+				},
+				"limpar": {
+					"abertas": 5,
+					"expandida": false,
+					"fechadas": 5,
+					"largura": 31.0,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 50
+				},
+				"recolher": {
+					"abertas": 6,
+					"expandida": false,
+					"fechadas": 3,
+					"largura": 41.3333320617676,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 67
+				}
+			},
+			"esperado": 16,
+			"etapa": "parcial",
+			"expandida": false,
+			"hud": "16 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 16,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 5,
+					"expandida": true,
+					"fechadas": 0,
+					"largura": 62.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 100
+				},
+				"guardar": {
+					"abertas": 0,
+					"expandida": true,
+					"fechadas": 4,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 0
+				},
+				"limpar": {
+					"abertas": 5,
+					"expandida": true,
+					"fechadas": 5,
+					"largura": 31.0,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 50
+				},
+				"recolher": {
+					"abertas": 6,
+					"expandida": true,
+					"fechadas": 3,
+					"largura": 41.3333320617676,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 67
+				}
+			},
+			"esperado": 16,
+			"etapa": "parcial-detalhes",
+			"expandida": true,
+			"hud": "16 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 16,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 5,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 0
+				},
+				"guardar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 4,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 0
+				},
+				"limpar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 10,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 0
+				},
+				"recolher": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 9,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 0
+				}
+			},
+			"esperado": 0,
+			"etapa": "zero",
+			"expandida": false,
+			"hud": "Tudo em dia",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 0,
+			"titulo": "Falta resolver",
+			"visivel": true
+		},
+		{
+			"categorias": {
+				"consertar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 5,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Consertos",
+					"percentual": 0
+				},
+				"guardar": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 4,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Guardar",
+					"percentual": 0
+				},
+				"limpar": {
+					"abertas": 1,
+					"expandida": false,
+					"fechadas": 10,
+					"largura": 5.63636350631714,
+					"largura_cheia": 62.0,
+					"nome": "Manchas",
+					"percentual": 9
+				},
+				"recolher": {
+					"abertas": 0,
+					"expandida": false,
+					"fechadas": 9,
+					"largura": 0.0,
+					"largura_cheia": 62.0,
+					"nome": "Restos",
+					"percentual": 0
+				}
+			},
+			"esperado": 1,
+			"etapa": "reabertura",
+			"expandida": false,
+			"hud": "1 em aberto",
+			"largura_rotulo": 91.0,
+			"largura_titulo": 80.0,
+			"provas": 1,
+			"titulo": "Falta resolver",
+			"visivel": true
+		}
+	],
+	"idioma": "pt"
+}

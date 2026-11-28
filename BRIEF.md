@@ -102,3 +102,4 @@ Gênero: <um ou dois de `knowledge/generos/ccgs/chipsets.yaml`> · Tuning: <cami
 - UI11, 27/11. Keep da disposição por setores e da marca do porcão. Avoid de UI10 nas palavras do dono: “só o nome tá pixelado”, “o carimbo tá de cabeça pra baixo” e “você me deu um recibo”. Julgar o contrato lendo o que aconteceu, quem se compromete e o que a assinatura autoriza. Comparar a mesa com as fotografias da fase real.
 
 - UI12, 27/11. Keep da capa de UI11: “o formato do carimbo tá muito bacana, o estilo, a textura que ele é feito tá muito legal”. Avoid dos interiores: “os contratos parecem bilhetes”, “a tela do equipamento de armário parece um jogo de chat”. Pedidos: botões-objeto, marca proporcional nos dois eixos, salas de trabalho ilustradas e retrato de quem atende cada setor.
+- UI18, 28/11. **Avoid**: “não gostei dos 0/0”. Keep do indicador: “a porcentagem por si ja é intitiva”. Pedido de nitidez: “dei mais resolução pra ela ta meio embaçado”.

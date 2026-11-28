@@ -16,7 +16,9 @@ A leitura começa pela massa dos ombros e pelo focinho visto de baixo. O monócu
 
 ## Brasão e cunhagem
 
-No estudo histórico de 26/11, o escudo tem três elementos com hierarquia de redução. Primeiro se lê o livro de apólices aberto. A pena central transforma a dobra do livro em uma assinatura. A pequena estrela identifica a jurisdição do Reino. Na moeda fica só o desenho central em alto-relevo, com serrilha no aro. As duas matrizes têm fonte editável. Usar o escudo na autenticação de um documento e o disco para dinheiro. Horas permanecem uma unidade distinta. [Matriz do brasão](conceito/identidade-agencia/brasao.svg) · [Matriz da moeda](conceito/identidade-agencia/moeda.svg) · [Comparação de uso](evidencias/ui-agencia/insignias.png)
+**Brasão oficial aprovado em D105.** O Barão aparece de frente, com o monóculo à direita de quem olha e as iniciais PB abaixo do queixo. Carimbos, timbres, selos, placas e demais aplicações da identidade usam a mesma matriz. A impressão usa tinta vinho `#8f1c22`. O papel aparece através dos vazados. Aplicar o desenho proporcionalmente e manter PB legível da esquerda para a direita no papel. [Matriz oficial em SVG](docs/ui_prototype/brasoes-da-firma/barao-pb.svg) · [Prova sobre papel](docs/ui_prototype/brasoes-da-firma/barao-pb-no-papel.jpg).
+
+A cunhagem do jogo identifica os valores em coroas. O livro com pena e estrela pertence ao estudo anterior de identidade. [Matriz da moeda](conceito/identidade-agencia/moeda.svg) · [Estudo de 26/11](evidencias/ui-agencia/insignias.png).
 
 ## Organização das telas
 
@@ -28,7 +30,7 @@ O perito volta ao escritório porque ali decide qual sinistro assumir, com quais
 | Escritório e contrato | Chamado, local, condição e risco comparáveis | Ler uma oferta e assinar, ou voltar |
 | Venda, metas e RH | Ferramenta, meta ou curso selecionado e custo na unidade correta | Equipar, assumir uma meta ou fazer o curso |
 | Arquivo | Objeto encontrado e ligação com o caso | Inspecionar o que já se descobriu |
-| HUD e pausa | Tempo, ação contextual e estado da ferramenta | Agir no mundo, suspender, ajustar ou retomar |
+| HUD e pausa | Ficha de tarefas, prazo, ação na mira e via de valores com o brasão PB | Consultar pendências por ação, agir, suspender ou retomar |
 | Laudo | O pedido, o valor pago ao segurado e a comissão do jogador | Ler o efeito do trabalho e avançar uma vez |
 | Cláusula e fim da semana | Consequência da escolha, resultado da cota | Escolher a regra ou continuar a progressão |
 
@@ -70,3 +72,15 @@ O crítico recebe ao mesmo tempo a referência, a página com falas e uma captur
 **CR-ARTE-07 · 27/11 · D100 · Revisão da agência.** O dono pediu que a textura da fase apareça em toda a UI, controles maiores e um documento que conte o sinistro e autorize um serviço. Em UI11 o carimbo levanta na vertical. O jogador vê o cabo, a placa e o lábio de borracha. O papel mostra o rosto do porcão em positivo acima das letras PB. A agência combina azul de fichário, vermelho de tinta e madeira recortada da mesa de trabalho da Mansão. Títulos e corpo usam Jersey 10 e Pixelify Sans, presentes no jogo. O brasão proposto reaparece na identificação da agência e no papel timbrado. As fotografias vêm da fase executada. No papiro ficam as partes, a narrativa, o mandato e a assinatura. O dono ainda avalia a composição, a legibilidade e o desenho do brasão.
 
 **CR-ARTE-08 · 27/11 · D101.** Revisão solicitada pelo dono. Desativadas a paleta institucional azul e as escolhas de fonte, armário e folha de UI11 como norte para os setores. Os cinco estudos de funcionário ganham status de retrato provisório. A capa mantém o tratamento do material. A revisão deve comparar largura e profundidade da impressão sob a projeção da peça, direção da luz e leitura do focinho no tamanho final.
+
+**CR-ARTE-09 · 27/11 · D104 (com D096, D097, D100, D101, D102 e D103).** O dono aprovou: "Sim, noite padrão". Os 5 cenários abrem à noite com o look das dicas: 3D na resolução da janela com MSAA 4x, mipmap anisotrópico, névoa de distância, sombra de contato e dither na penumbra. A noite usa lua fria como luz principal, sombras suaves, luzes quentes de raio grande e névoa que não engole a silhueta. O Porto deixa de ser dia de verão (D066 substituída pela D103). A Torre e a Mansão mantêm o próprio céu. A noite vale só dentro do cenário: título, escritório, laudo e cláusula não mudam. Teste de volta: `?noite=0` e `?look=0`.
+
+**CR-ARTE-10 · 27/11 · D105.** A pedido do dono, UI15 passa a ser o brasão oficial da empresa. A matriz monocromática com PB autentica documentos e carimbos e identifica a agência nas demais superfícies.
+
+**CR-ARTE-11 · 28/11 · D106.** A ficha de vistoria destaca o número em uma casa de tinta vinho. O papel se estende para baixo ao abrir os detalhes. O prazo tem seu próprio fundo escuro, e o comprovante com o brasão PB reúne os valores no canto inferior direito. A mira e os gestos de ferramenta ocupam o centro.
+
+**CR-ARTE-12 · 28/11 · D107.** A revisão reúne prazo, pendências e valores em um canhoto dobrado da repartição. Barlow Condensed Bold dá nome às categorias. Courier Prime registra as porcentagens ao lado das barras de tinta vinho. O brasão autentica o cabeçalho. Tab desdobra a mesma folha para ler as quantidades e o extrato.
+
+**CR-ARTE-13 · 28/11 · D109.** O perito escreve as categorias e os percentuais à mão sobre o canhoto da firma. A caligrafia Patrick Hand vem das anotações do menu de referência. Lápis vinho hachura a parcela restante. Ao zerar, o perito dá um visto no quadrinho da linha. A marca desaparece se houver novo serviço. O prazo e o extrato continuam datilografados.
+
+**Revisão da ficha de campo · D112 · UI20.** A hachura mede trabalho concluído e o visto aparece quando a barra enche. A etiqueta de vencimento no centro do topo usa Courier Prime de 28 px lógicos. A ficha manuscrita permanece no canto esquerdo.

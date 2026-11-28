@@ -1,0 +1,32 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+BUILD r41e
+LOOK 1: canvas_items, aa=4 mip=2
+ALIASING aa=4 mip=2
+COTA semana=1 soma_pedidos=1979 frac=0.64 cota=1267
+LabProbe: ativo | eventos=0 | passos=22 | saída=C:/Users/lpsan/AppData/Roaming/Godot/app_userdata/Pork Barrel/lab_probe.csv
+CONTRATO semana=1 dia=2 sinistro=dragao tamanho=G seed=2 pedido=718 provas=23 tempo=180 cenario=moinho segurado=mafalda
+CONTAGEM {"brasa":2,"dano":4,"guardar":3,"mancha":6,"queimar":2,"resto":6} pregos=[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]
+LOOK contato faixas=48 manchas=25
+NOITE Moinho: 1 luzes pontuais com sombra
+NOITE água do riacho: 1 planos com a faixa da lua
+NOITE sub-bosque do Moinho: 36 peças
+NOITE: Moinho à noite (céu da arte, mata da arte)
+LAB juntar_estaticos malhas=844 grupos=95 candidatos=1534 chaves=664 total=1754
+LAB artefato inicial (5.078942, 0.13, -11.48161) sala=terreiro
+LAB copinho em (-1.95, 0.0, -2.4) (PB)
+LAB comecou t=0.00
+LAB entrou_local sinistro=dragao tamanho=G provas=23 pedido=718 tempo=180 seed=2
+TELA local t=6.66 quadro=0
+LAB aquecimento ok t=0.45
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42c_moinho_0.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42c_moinho_1.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42c_moinho_2.png
+LAB shot E:/Laboratory Game/projetos/frame-and-deny-jam/evidencias/auditoria-placeholder/r42c_moinho_3.png
+LabProbe: 22 passos concluídos em 7.60 s
+LabProbe: concluído em 12.80 s
+ERROR: Texture with GL ID of 165: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 166: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)

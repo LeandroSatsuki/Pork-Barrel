@@ -341,6 +341,83 @@
       -1.85
      ],
      0.85
+    ],
+    [
+     [
+      98.801,
+      -2.967
+     ],
+     0.4
+    ],
+    [
+     [
+      99.335,
+      -3.13
+     ],
+     0.4
+    ],
+    [
+     [
+      99.888,
+      -3.198
+     ],
+     0.4
+    ],
+    [
+     [
+      100.445,
+      -3.169
+     ],
+     0.4
+    ],
+    [
+     [
+      100.989,
+      -3.043
+     ],
+     0.4
+    ],
+    [
+     [
+      101.502,
+      -2.825
+     ],
+     0.4
+    ],
+    [
+     [
+      101.97,
+      -2.522
+     ],
+     0.4
+    ],
+    [
+     [
+      102.378,
+      -2.141
+     ],
+     0.4
+    ],
+    [
+     [
+      102.714,
+      -1.696
+     ],
+     0.4
+    ],
+    [
+     [
+      102.967,
+      -1.199
+     ],
+     0.4
+    ],
+    [
+     [
+      103.13,
+      -0.665
+     ],
+     0.4
     ]
    ],
    "paredes": {},
@@ -351,7 +428,8 @@
     ]
    },
    "danos_chao": false,
-   "_sobre_obst_r38": "r38 (teste assentar): as provas do laboratório nasciam dentro da colisão da escadinha que chega da galeria (r ≈ 3,1, θ ≈ 216°)"
+   "_sobre_obst_r38": "r38 (teste assentar): as provas do laboratório nasciam dentro da colisão da escadinha que chega da galeria (r ≈ 3,1, θ ≈ 216°)",
+   "_sobre_obst_r45": "r45 (teste assentar): as provas do laboratório nasciam sobre a borda do vão das espirais (r 3,2, θ 246–352°); obstáculos de 0,4 m ao longo dela"
   },
   "terraco": {
    "montagem": "nenhuma",
@@ -1295,8 +1373,8 @@
      "requer": "atalho",
      "de": [
       1,
-      -1.632,
-      1.322
+      -2.85,
+      0.75
      ],
      "para": [
       2,
@@ -1304,6 +1382,18 @@
       -1.118
      ],
      "via": [
+      [
+       -2.5,
+       1.45
+      ],
+      [
+       -2.0,
+       1.6
+      ],
+      [
+       -1.632,
+       1.322
+      ],
       [
        -1.732,
        1.0
@@ -1341,7 +1431,9 @@
        -0.877
       ]
      ],
-     "mao_unica": false
+     "mao_unica": false,
+     "_sobre_r45b": "r45b: o caminho da espiral até a escadinha contorna por fora (r ≈ 3); em linha reta o jogador passava sob os degraus baixos da escadinha e ficava preso (robô da Torre G/M, 55 s parado em (-2,6; 0,2)); r45c: aproximação por r ≈ 2,9 (a 3,4 m o robô encostava na borda da espiral)",
+     "via_rampa_ini": 3
     }
    ],
    "luz": "noite",
@@ -1604,8 +1696,8 @@
      "requer": "atalho",
      "de": [
       1,
-      -1.632,
-      1.322
+      -2.85,
+      0.75
      ],
      "para": [
       2,
@@ -1613,6 +1705,18 @@
       -1.118
      ],
      "via": [
+      [
+       -2.5,
+       1.45
+      ],
+      [
+       -2.0,
+       1.6
+      ],
+      [
+       -1.632,
+       1.322
+      ],
       [
        -1.732,
        1.0
@@ -1650,7 +1754,9 @@
        -0.877
       ]
      ],
-     "mao_unica": false
+     "mao_unica": false,
+     "_sobre_r45b": "r45b: o caminho da espiral até a escadinha contorna por fora (r ≈ 3); em linha reta o jogador passava sob os degraus baixos da escadinha e ficava preso (robô da Torre G/M, 55 s parado em (-2,6; 0,2)); r45c: aproximação por r ≈ 2,9 (a 3,4 m o robô encostava na borda da espiral)",
+     "via_rampa_ini": 3
     },
     {
      "tipo": "espiral",
@@ -1725,7 +1831,12 @@
     }
    ],
    "luz": "noite",
-   "espiral2": true
+   "espiral2": true,
+   "barril": [
+    2.6,
+    1.9
+   ],
+   "_sobre_barril": "r44b (decisão do coordenador): no G o baú do roubo vai para o lado leste da biblioteca, perto da porta e do caminho até a carroça (era -1,5/-1,9, atrás do poço)"
   }
  },
  "pocos": [
@@ -2222,26 +2333,27 @@
  "_sobre_r38": "r38 (CR-11): planta do G nos 3 tamanhos (teto pontudo e o alto sempre). P: o laboratório fica sem prova mas aberto (o atanor, o único fogo da Torre, mora nele); terraço com grade e selo; pátio com o carrinho na porta. M: terraço com grade; carrinho na porta. G: tudo aberto",
  "densidade_slime": {
   "mancha": [
-   0.562,
-   0.58,
-   0.15
+   0.607,
+   0.51,
+   0.12
   ],
   "resto": [
-   0.75,
-   0.662,
-   0.22
+   0.81,
+   0.583,
+   0.176
   ],
   "guardar": [
-   0.5,
-   0.552,
-   0.15
+   0.54,
+   0.486,
+   0.12
   ],
   "queimar": [
    1.0,
    1.104,
    0.3
   ],
-  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.25; r38 (CR-11, recalibragem): slime M x1.15; r38b: slime M x1.20 (62% no r38r);"
+  "_sobre_r38": "r38 (CR-11, recalibragem): slime P x1.25; r38 (CR-11, recalibragem): slime M x1.15; r38b: slime M x1.20 (62% no r38r);",
+  "_sobre_r44": "r44 (robô só encerra depois de entregar; 3 sementes): slime M x0,88 (90,2%), slime P x1,08 (68,8%); r45: slime G x0,8 (91,1% depois dos obstáculos da borda do vão no laboratório); r45b: slime P x1,1 testado sem mudar a contagem; desfeito;"
  },
  "densidade_dragao": {
   "mancha": [
@@ -2288,6 +2400,7 @@
    1.0,
    0.255
   ],
-  "_sobre_r38": "r38b: roubo M x1.25 (56% no r38r: com o objeto da mão voltando quando preso, a Torre M ficou mais rápida) r39c: roubo G x0,85 (média de 3 sementes 87,5%);"
+  "_sobre_r38": "r38b: roubo M x1.25 (56% no r38r: com o objeto da mão voltando quando preso, a Torre M ficou mais rápida) r39c: roubo G x0,85 (média de 3 sementes 87,5%);",
+  "_sobre_r44": "r44: roubo G testado x0,88 e x0,92 sem mudar contagem (3 manchas, 4 guardar); desfeito. A média de 3 sementes (87–95%) é a ida e volta do artefato da biblioteca e a variação do robô, não a carga."
  }
 }

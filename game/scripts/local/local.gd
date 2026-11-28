@@ -3,6 +3,8 @@ extends Node3D
 ## levar o artefato. Relógio, provas que crescem, cláusulas e nós da árvore agem aqui.
 ## Bolsa = valor pedido inicial − pedido atual + extras (artefato e consertos perfeitos).
 
+signal provas_alteradas
+
 var c: Dictionary
 var sala: Sala
 var jog: Jogador
@@ -127,6 +129,7 @@ func _arvore_passo(delta: float) -> void:
 ## (sorteio por porta), no máximo 2 no M e 3 no G (nenhuma no P), nunca nos 10 s depois de uma passagem do jogador.
 ## O robô abre a porta fechada no caminho como uma ação de 0,45 s.
 var portas_vao: Array = []
+var perf_us := {}   # r39f: --lab-fps soma o tempo das partes do _physics_process
 var _vento_fechou := 0
 
 
@@ -322,6 +325,18 @@ func _ready() -> void:
 	add_child(sala)
 	Cenario.atual = Cenario.de(str(c.get("cenario", "forja")), str(c["tamanho"]))
 	sala.montar(Cenario.atual)
+	var antes_look := {}
+	for ch0: Node in sala.get_children():
+		antes_look[ch0] = true
+	if Jogo.vis.get("look", "1") == "1":
+		Look.aplicar(sala, self)   # r40 (D096); r45 (D104): padrão
+	if Jogo.vis.get("noite", "1") == "1":
+		Look.noite(sala)   # r41 (D097); r45 (D104): padrão
+	for ch1: Node in sala.get_children():
+		if not antes_look.has(ch1):
+			ch1.set_meta("so_visual", true)   # r45: céu, mata, peças de chão, faixas de contato: não é apoio nem obstáculo
+	if Jogo.lab.has("juntar") or (str(Cenario.atual.get("id", "")) == "moinho" and not Jogo.lab.has("sem-juntar")):
+		sala.juntar_estaticos()   # r39g: o Moinho junta as malhas estáticas repetidas por padrão   # r39g: teste de desempenho (malhas estáticas repetidas viram MultiMesh)
 	portas_vao = sala.portas_vao   # r39 (CR-10)
 	for pv in portas_vao:
 		pv.set("local", self)
@@ -761,12 +776,43 @@ func _estado_conserto(inst: Node3D, consertado: bool) -> void:
 				mi.material_override = m
 
 
+## r41 (D098): a tocha, o lampião (e o que mais for fogo) consertados acendem de verdade: uma luz quente, pequena,
+## sem sombra (o Web tem teto de luzes por objeto), no nó da chama do estado consertado.
+const LUZ_DO_CONSERTO := {"p_dano_tocha": ["chama", 3.2, 1.0], "p_dano_lampiao": ["vidro", 3.0, 0.9]}
+
+
+func _acender_conserto(inst: Node3D, nome: String) -> void:
+	var cfg: Array = LUZ_DO_CONSERTO[nome]
+	var est := inst.find_child("estado_consertado", true, false)
+	var alvo: Node3D = null
+	if est:
+		for n: Node in est.find_children("*", "Node3D", true, false):
+			if str(n.name).begins_with(str(cfg[0])):
+				alvo = n as Node3D
+				break
+	var luz := OmniLight3D.new()
+	luz.name = "luz_conserto"
+	luz.light_color = Color(1.0, 0.6, 0.28)
+	luz.light_energy = float(cfg[2])
+	luz.omni_range = float(cfg[1])
+	luz.omni_attenuation = 1.5
+	luz.shadow_enabled = false
+	if Jogo.vis.get("noite", "1") == "1":
+		luz.omni_range *= 1.4   # r41c (D100): à noite, raio maior e queda mais suave
+		luz.omni_attenuation = 0.9
+	inst.add_child(luz)
+	luz.global_position = (alvo.global_position if alvo else inst.global_position + Vector3(0, 0.4, 0)) + inst.global_basis.z * 0.15
+	Jogo.log_lab("LAB conserto acende %s em %s" % [nome, luz.global_position])
+
+
 func _consertou(dn: Dano) -> void:
 	var inst: Variant = dn.get_meta("conserto_arte", null)
 	if inst is Node3D:
 		_estado_conserto(inst as Node3D, true)
 	var nome := str(dn.d["nome"])
 	Jogo.log_lab("LAB conserto vivo %s t=%.2f" % [nome, t_local])
+	if inst is Node3D and nome in LUZ_DO_CONSERTO:
+		_acender_conserto(inst as Node3D, nome)
 	if dn == _aparador:
 		_aparador_ok = true   # r30: as portas fecham e as prateleiras da prata aparecem
 		dn.collision_layer = 16   # r31b: a prata entra nas prateleiras (o objeto na mão batia na caixa); o jogador continua barrado
@@ -1019,6 +1065,7 @@ func arrancar(r: Resto, t_segurou: float) -> void:
 		pedido_atual += int(vals[mini(k, 1)])
 		if _final:
 			pr.brilhar(true)
+	provas_alteradas.emit()
 	Jogo.log_lab("LAB arrancou %s segurou=%.2f t=%.2f pedacos=%d" % [r.d["nome"], t_segurou, t_local, pcs.size()])
 
 
@@ -1075,12 +1122,22 @@ func _physics_process(delta: float) -> void:
 			m.brasa_t += delta
 			if m.brasa_t >= Feel.f("brasa_prazo"):
 				_espalhar(m)
+	var t0 := Time.get_ticks_usec()
 	_arvore_passo(delta)
+	var t1 := Time.get_ticks_usec()
 	_restos(delta)
+	var t2 := Time.get_ticks_usec()
 	_fogo(delta)
+	var t3 := Time.get_ticks_usec()
 	_brilho_slots()
+	var t4 := Time.get_ticks_usec()
 	if _final and tem_no("corvo"):
 		_corvo(delta)
+	if Jogo.lab.has("fps"):
+		# r39f (bissecção do desempenho): soma de cada parte do _physics_process do local
+		for par: Array in [["arvore", t1 - t0], ["restos", t2 - t1], ["fogo", t3 - t2], ["slots", t4 - t3]]:
+			perf_us[par[0]] = int(perf_us.get(par[0], 0)) + int(par[1])
+		perf_us["n"] = int(perf_us.get("n", 0)) + 1
 
 
 func _restos(_delta: float) -> void:
@@ -1605,6 +1662,16 @@ static var _as_dia_i := 0
 const AS_CEL := 0.5
 
 
+## r45: o que o look e a noite acrescentam (faixas de contato, céu, mata, peças de chão, faixa da lua) é só visual.
+func _so_visual(n: Node) -> bool:
+	var a: Node = n
+	while a != null and a != sala:
+		if a.has_meta("so_visual"):
+			return true
+		a = a.get_parent()
+	return false
+
+
 func _as_triangulos() -> Dictionary:
 	var k := "%s/%s" % [str(c.get("cenario", "")), str(c["tamanho"])]
 	if _as_tri.has(k):
@@ -1616,12 +1683,12 @@ func _as_triangulos() -> Dictionary:
 	var fontes: Array = []   # [dono, faces, xf]
 	for n: Node in sala.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
-		if mi.mesh == null or not mi.is_visible_in_tree():
+		if mi.mesh == null or not mi.is_visible_in_tree() or _so_visual(mi):
 			continue
 		fontes.append([str(sala.get_path_to(mi)), mi.mesh.get_faces(), mi.global_transform])
 	for n: Node in sala.find_children("*", "MultiMeshInstance3D", true, false):
 		var mm := n as MultiMeshInstance3D
-		if mm.multimesh == null or mm.multimesh.mesh == null or not mm.is_visible_in_tree():
+		if mm.multimesh == null or mm.multimesh.mesh == null or not mm.is_visible_in_tree() or _so_visual(mm):
 			continue
 		var fm: PackedVector3Array = mm.multimesh.mesh.get_faces()
 		var xfs: Array = mm.get_meta("xfs", [])
@@ -1939,6 +2006,7 @@ func _teste_lab(nome: String) -> void:
 				var d := {"tipo": tp[0], "nome": tp[1], "pos": Vector3(0, 1.6, 0), "tam": tp[2], "forma": "caixa", "rot": 0.0, "valor": 10, "sup": "chao", "classe": "livro", "forma_lugar": "livro"}
 				var r := _criar_resto(d, Color(0.8, 0.3, 0.8), str(tp[0]))
 				provas.append(r)
+				provas_alteradas.emit()
 				itens[tp[1]] = r
 				await get_tree().create_timer(2.5).timeout
 			var art_ok := artefato != null and is_instance_valid(artefato)
@@ -1986,6 +2054,7 @@ func _teste_lab(nome: String) -> void:
 				add_child(alvo)
 				alvo.setup(d2, self, Color(0.6, 0.4, 0.3))
 				provas.append(alvo)
+				provas_alteradas.emit()
 			var antes := alvo.pregos_txt()
 			alvo.pre_pregar()   # um prego já batido: o canteiro dorme com a batida pela metade
 			var meio := alvo.pregos_txt()
@@ -2300,7 +2369,8 @@ func _teste_lab(nome: String) -> void:
 			var depois_c := inst_t != null and (inst_t.find_child("estado_consertado", true, false) as Node3D).visible
 			var ch := inst_t.find_child("chama_0", true, false) as MeshInstance3D if inst_t else null
 			var emite := ch != null and ch.material_override is StandardMaterial3D and (ch.material_override as StandardMaterial3D).emission_enabled
-			print("TESTE conserto_tocha_acende %s apagada_antes=%s acesa_depois=%s chama_emissiva=%s" % ["OK" if antes_e and depois_c and emite else "FALHOU", antes_e, depois_c, emite])
+			var luz_t := inst_t.find_child("luz_conserto", true, false) as OmniLight3D if inst_t else null   # r41 (D098)
+			print("TESTE conserto_tocha_acende %s apagada_antes=%s acesa_depois=%s chama_emissiva=%s luz=%s" % ["OK" if antes_e and depois_c and emite and luz_t != null else "FALHOU", antes_e, depois_c, emite, luz_t != null])
 		"conserto_destrava_guardar":
 			# r24: ferramenta no armário quebrado é recusada com aviso; consertado, entra
 			if _armario == null:
@@ -2444,6 +2514,7 @@ func _fechar(p: Node, modo: String, extra := 0) -> void:
 	var dur := t_local - float(p.t_inicio) if float(p.t_inicio) >= 0.0 else 0.0
 	fechadas.append({"tipo": p.tipo, "nome": p.d["nome"], "valor": p.valor, "dur": dur, "t": t_local, "modo": modo, "extra": extra,
 		"pregos": int(p.d.get("pregos", 0)) if p is Dano else 0, "vivo": p is Dano and (p.has_meta("conserto_arte") or p == _armario or str(p.d["nome"]) in PORTO_VIVOS)})
+	provas_alteradas.emit()
 	if bool((p.d as Dictionary).get("selo", false)):
 		sala.abrir_atalho()   # r20: a estante da galeria gira à vista e abre a escadinha
 		Jogo.log_lab("LAB atalho abriu t=%.2f" % t_local)
@@ -2498,6 +2569,22 @@ func _arroto(r: Resto) -> void:
 	Som.tocar("arroto", _rng.randf_range(0.9, 1.15))
 	_particulas(sala.boca + Vector3(0, 0.2, 0.1), Color(1.0, 0.6, 0.2), 10, 2.5)
 	r.visible = false
+
+
+## r45d: largado (não arremessado) a até ~1 m da área de entrega da carroça (raio 1,3 m), o artefato é puxado para
+## dentro: quem joga solta encostado na carroça e conta como entregue (antes caía ao lado e podia quebrar).
+const PUXAR_CARROCA := 2.3
+
+
+func puxar_para_carroca(r: Resto) -> void:
+	if artefato_entregue or r.engolido or not restos_vivos.has(r):
+		return
+	var p := r.global_position
+	var dh := Vector2(p.x - sala.carroca.x, p.z - sala.carroca.z).length()
+	if dh < PUXAR_CARROCA and p.y < 1.8 and p.y > sala.carroca.y - 0.3:
+		if dh >= 1.3:
+			Jogo.log_lab("LAB artefato puxado para a carroca d=%.2f t=%.2f" % [dh, t_local])
+		_entregar(r)
 
 
 func _entregar(r: Resto) -> void:
@@ -2714,7 +2801,7 @@ func quebrar_artefato(r: Resto, v: float) -> void:
 func tesouro_no_barril() -> bool:
 	if c["sinistro"] != "roubo" or artefato_entregue or artefato_quebrado or artefato == null:
 		return false
-	var b: Vector3 = Sala.MODELOS["barril"][0]
+	var b: Vector3 = Sala.barril_pos(Cenario.atual)
 	return Vector2(artefato.global_position.x - b.x, artefato.global_position.z - b.z).length() < 0.8
 
 
@@ -2777,6 +2864,7 @@ func _crescer(d: Dictionary, substitui: Mancha) -> void:
 	if _final:
 		m.brilhar(true)
 	pedido_atual += int(d["valor"])
+	provas_alteradas.emit()
 	hud.perda(m.global_position, maxi(delta_v, 0), pedido_atual, bolsa())
 	Jogo.log_lab("LAB prova_cresceu nome=%s valor=%d t=%.2f" % [d["nome"], d["valor"], t_local])
 
@@ -3579,6 +3667,8 @@ var _lab_urgente_log := false
 func _lab_urgente() -> bool:
 	if artefato_entregue or artefato == null or not is_instance_valid(artefato) or artefato.engolido:
 		return false
+	if jog.segurado == artefato:
+		return false   # r45b: já está levando; pular para "levar ao carro" soltava o artefato na espiral (quebrava)
 	if _deslizando or not jog.is_on_floor():
 		return false   # no disco (ou no ar) a conta da ida não vale: espera pousar
 	var a := artefato.global_position
@@ -3605,7 +3695,7 @@ func lab_urgente_agora() -> bool:
 
 
 func lab_tem(n: String) -> bool:
-	if n not in ["fogo_aceso", "esfregando", "arrancar", "mao_vazia", "segurando_guardar", "balde_cabe", "onda_fechada"] 			and Jogo.lab.has("scenario") and _lab_urgente():
+	if n not in ["fogo_aceso", "esfregando", "arrancar", "mao_vazia", "segurando_guardar", "balde_cabe", "onda_fechada", "artefato_pendente"] 			and Jogo.lab.has("scenario") and _lab_urgente():
 		return false
 	if n == "fogo_aceso":
 		return queimando != null and is_instance_valid(queimando)   # r28: ainda há prova no fogo (o breu pede o dobro)
@@ -3619,6 +3709,9 @@ func lab_tem(n: String) -> bool:
 		return jog.segurado != null and jog.segurado.tipo == "guardar"   # r31: não encaixou de 1,25 m; chega mais perto
 	if n == "balde_cabe":
 		return tem_no("balde") and jog.segurado != null and jog.segurado.tipo == "resto" 			and jog.balde.size() + 1 < int(nv("balde_cap_nv", "balde")) and _tem_candidato("resto", jog.global_position)   # r29: mancha alta (parede) ainda aberta depois da 1ª passada do robô
+	if n == "artefato_pendente":
+		# r44: o robô só toca o sino depois de entregar o artefato (as médias do relógio passam a valer)
+		return not artefato_entregue and not artefato_quebrado and artefato != null and is_instance_valid(artefato) and not artefato.engolido
 	if n == "onda_fechada":
 		return onda != null and not onda.todas_abertas()   # r29: o robô espera a porta de onda antes da repassada
 	var de := jog.global_position

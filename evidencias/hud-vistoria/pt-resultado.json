@@ -1,0 +1,93 @@
+{
+	"erros": [],
+	"etapas": [
+		{
+			"atalho": "Tab · Detalhes",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 27,
+			"etapa": "entrada",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Recolher",
+			"categorias": {
+				"Consertar": 5,
+				"Guardar": 4,
+				"Limpar": 9,
+				"Retirar restos": 9
+			},
+			"detalhes": true,
+			"esperado": 27,
+			"etapa": "lista",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Recolher",
+			"categorias": {
+				"Consertar": 5,
+				"Guardar": 4,
+				"Limpar": 8,
+				"Retirar restos": 9
+			},
+			"detalhes": true,
+			"esperado": 26,
+			"etapa": "limpeza",
+			"hud": "26",
+			"provas": 26,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Recolher",
+			"categorias": {
+				"Consertar": 5,
+				"Guardar": 4,
+				"Limpar": 9,
+				"Retirar restos": 9
+			},
+			"detalhes": true,
+			"esperado": 27,
+			"etapa": "goteira",
+			"hud": "27",
+			"provas": 27,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		},
+		{
+			"atalho": "Tudo em dia",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 0,
+			"etapa": "zero",
+			"hud": "0",
+			"provas": 0,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		},
+		{
+			"atalho": "Tab · Detalhes",
+			"categorias": {
+
+			},
+			"detalhes": false,
+			"esperado": 1,
+			"etapa": "reabertura",
+			"hud": "1",
+			"provas": 1,
+			"titulo": "Tarefas pendentes",
+			"visivel": true
+		}
+	],
+	"idioma": "pt"
+}

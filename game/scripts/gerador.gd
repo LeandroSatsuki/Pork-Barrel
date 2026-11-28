@@ -595,7 +595,7 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 			art["forma"] = "caixa"
 			art["tam"] = Vector3(0.4, 0.26, 0.28)
 			if not bool(_cen_bruto.get("sem_barril", false)):   # r29: a Mansão não tem o barril (fica sob a escadaria)
-				art["pos"] = Sala.MODELOS["barril"][0] + Vector3(0, 1.05, 0)
+				art["pos"] = Sala.barril_pos(_cen) + Vector3(0, 1.05, 0)
 				art["no_barril"] = true
 	var aa := arte_de(str(art["nome"]), rng)
 	var art_cen: Dictionary = (_cen_bruto.get("artefatos", {}) as Dictionary).get(sin, {})
@@ -609,7 +609,7 @@ static func gerar_seed(seed_c: int, dia: int, clausulas: Array, cen_id := "forja
 		if not art.get("no_barril", false):
 			art["pos"] = Vector3((art["pos"] as Vector3).x, (aa[1] as Vector3).y * 0.5 + 0.02, (art["pos"] as Vector3).z)
 		else:
-			art["pos"] = Sala.MODELOS["barril"][0] + Vector3(0, 0.92 + (aa[1] as Vector3).y * 0.5, 0)
+			art["pos"] = Sala.barril_pos(_cen) + Vector3(0, 0.92 + (aa[1] as Vector3).y * 0.5, 0)
 	c["artefato"] = art
 	_desvirtualizar(provas, art)
 	# r28: provas de chão numa rampa (a carreira do Porto) ficam na altura do chão dela

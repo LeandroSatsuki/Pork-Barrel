@@ -1,0 +1,3076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORK BARREL ASSURANCE — Diegetic Office Prototype (Refined)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       CLEAN VISUAL HIERARCHY & PALETTE TOKENS
+       - Fonts aligned with project studies (Pixelify Sans + Barlow Condensed +
+         Crimson Pro for actual contract print — zero unreadable 7px pixel blocks!)
+       - Rule of 1 Primary Action per screen (Crimson Stamp Button).
+       - Secondary elements have NO heavy competing boxes.
+       ========================================================================= */
+    :root {
+      --navy-abyss: #0a1320;
+      --navy-deep: #132238;
+      --navy-mid: #1d3354;
+      --navy-soft: #2b4975;
+
+      --paper-bright: #f5edd6;
+      --paper-warm: #eadbc0;
+      --paper-aged: #d7c39c;
+      --ink-main: #17202b;
+      --ink-muted: #556273;
+
+      --crimson-primary: #c1121f;
+      --crimson-dark: #870b14;
+      --crimson-hover: #dd1d2b;
+
+      --wood-dark: #28160d;
+      --wood-mid: #472918;
+      --wood-warm: #6a3f25;
+      --cork-bg: #a97c50;
+      --cork-dot: #865e36;
+      --brass: #cfa355;
+      --brass-dark: #8c6829;
+
+      /* Post-it colors for HR Career Board */
+      --postit-yellow: #f3df81;
+      --postit-pink: #efb0a1;
+      --postit-blue: #b7d3e8;
+      --postit-done: #d4e6b5;
+
+      /* Strictly gated Intruder Neon (Magic Slime & Coach's Energy Can ONLY) */
+      --slime-neon: #70e000;
+
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-ui: 'Barlow Condensed', sans-serif;
+      --font-serif: 'Crimson Pro', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--navy-abyss);
+      color: var(--paper-bright);
+      font-family: var(--font-ui);
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       1. CONTINUOUS OFFICE FLOOR HUB (PERSPECTIVE ROOM)
+       - Grand Executive Table upstairs on the mezzanine (Baron)
+       - Tiny cramped CLT desk for the player tucked in the corner!
+       - Claims Dispatch Counter with the Mission Dispatcher
+       - Exit Door on the left wall ("Step out to Edna's Corner")
+       - Story Exclamation (!) markers above characters when plot beats trigger
+       ========================================================================= */
+    .viewport-shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #172b47 0%, #070d17 88%);
+      overflow: hidden;
+    }
+
+    .office-world {
+      position: relative;
+      width: min(100vw, 177.78vh);
+      height: min(100vh, 56.25vw);
+      min-width: 980px;
+      min-height: 550px;
+      background: var(--navy-deep);
+      overflow: hidden;
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.9);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .office-world.dimmed-bg {
+      filter: grayscale(0.75) brightness(0.38);
+      pointer-events: none;
+    }
+
+    .office-world.zoomed-room {
+      filter: brightness(0.35) saturate(0.75);
+      pointer-events: none;
+    }
+
+    .architecture-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Soft ceiling light cones */
+    .light-cone {
+      position: absolute;
+      top: 4%;
+      width: 28%;
+      height: 72%;
+      background: linear-gradient(to bottom, rgba(245, 237, 214, 0.1) 0%, transparent 90%);
+      clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .light-cone.c1 { left: 9%; }
+    .light-cone.c2 { left: 36%; background: linear-gradient(to bottom, rgba(245, 237, 214, 0.14) 0%, transparent 92%); }
+    .light-cone.c3 { right: 8%; }
+
+    /* Architectural Crest Plaque built into Upper Wall */
+    .wall-crest {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 24px;
+      background: linear-gradient(to bottom, #472918 0%, #28160d 100%);
+      border: 2px solid var(--brass);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+
+    .wall-crest-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.5vw, 22px);
+      letter-spacing: 1px;
+      color: var(--paper-bright);
+      line-height: 1;
+    }
+
+    .wall-crest-sub {
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-top: 2px;
+    }
+
+    /* Spatial Hotspots (Characters & Doors in the room — ZERO rectangular card frames) */
+    .hotspot {
+      position: absolute;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      outline: none;
+    }
+
+    .hotspot svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 0 10px rgba(245, 237, 214, 0.35)) drop-shadow(0 8px 14px rgba(0,0,0,0.75));
+      z-index: 25;
+    }
+
+    /* Clean hover tooltip tag */
+    .hotspot-tag {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(10, 19, 32, 0.94);
+      border-bottom: 3px solid var(--brass);
+      padding: 5px 12px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.65);
+    }
+
+    .hotspot-tag strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--paper-bright);
+    }
+
+    .hotspot-tag span {
+      font-size: 14px;
+      color: var(--brass);
+      letter-spacing: 0.4px;
+    }
+
+    .hotspot:hover .hotspot-tag,
+    .hotspot:focus-visible .hotspot-tag {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* STORY NOTIFICATION BUBBLE (? / !) — Click triggers Greyscale Story Cutscene! */
+    .story-alert-pin {
+      position: absolute;
+      top: -12px;
+      right: 18%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson-primary);
+      color: var(--paper-bright);
+      border: 2.5px solid var(--paper-bright);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+      animation: alertPulse 1.3s ease-in-out infinite;
+      z-index: 30;
+      cursor: pointer;
+    }
+
+    @keyframes alertPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+
+    /* Station Coordinates inside Perspective Office */
+    /* 1. Baron's Grand Mezzanine Table (Open elevated balcony upstairs!) */
+    #spot-boss {
+      top: 13%;
+      left: 31%;
+      width: 38%;
+      height: 25%;
+      z-index: 9;
+    }
+
+    /* 2. Street Exit Door -> Edna's Corner Shop (Left Wall) */
+    #spot-edna-door {
+      top: 25%;
+      left: 1.8%;
+      width: 13.5%;
+      height: 44%;
+      z-index: 12;
+    }
+
+    /* 3. Junior's Stockroom & Collectibles Shelf (Mid-Left) */
+    #spot-junior {
+      top: 38%;
+      left: 16.5%;
+      width: 19%;
+      height: 30%;
+      z-index: 13;
+    }
+
+    /* 4. Coach Max's 7AM Whiteboard (Mid-Right) */
+    #spot-coach {
+      top: 36%;
+      left: 61%;
+      width: 19%;
+      height: 31%;
+      z-index: 13;
+    }
+
+    /* 5. Rhonda's HR Counter & Post-it Career Wall (Right Wall) */
+    #spot-hr {
+      top: 28%;
+      right: 1.8%;
+      width: 17%;
+      height: 42%;
+      z-index: 14;
+    }
+
+    /* 6. Claims Dispatch Counter (Center Foreground — Mission Guy!) */
+    #spot-dispatch {
+      bottom: 8.5%;
+      left: 33%;
+      width: 34%;
+      height: 29%;
+      z-index: 18;
+    }
+
+    /* 7. Player's Tiny Cramped CLT Desk in the Bottom-Left Corner! */
+    #spot-my-desk {
+      bottom: 7.5%;
+      left: 7%;
+      width: 17%;
+      height: 20%;
+      z-index: 19;
+    }
+
+    /* =========================================================================
+       CLEAN BOTTOM STATUS STRIP (MINIMAL, ZERO CLUTTER)
+       ========================================================================= */
+    .bottom-hud {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: rgba(15, 24, 38, 0.95);
+      border-top: 2px solid var(--brass-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 40;
+    }
+
+    .hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 19px;
+    }
+
+    .hud-metric {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--paper-warm);
+    }
+
+    .hud-metric strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--paper-bright);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subtle-hud-btn {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 3px;
+      color: var(--paper-warm);
+      border: 1px solid rgba(207, 163, 85, 0.45);
+      background: rgba(29, 51, 84, 0.55);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .subtle-hud-btn:hover {
+      background: var(--navy-soft);
+      color: var(--paper-bright);
+    }
+    .subtle-hud-btn.accent {
+      background: var(--crimson-primary);
+      border-color: var(--crimson-primary);
+      color: var(--paper-bright);
+    }
+
+    /* =========================================================================
+       2. STORY CUTSCENE OVERLAY (GREYED-OUT OFFICE + BIG FRONT CHARACTER)
+       Triggered by clicking any (?) / (!) Story Marker or Job Interview!
+       ========================================================================= */
+    .story-cutscene-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 350;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 44px;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 22, 30, 0.55) 0%, rgba(8, 12, 18, 0.88) 100%);
+    }
+
+    .story-cutscene-layer.open {
+      display: flex;
+      animation: fadeFast 0.25s ease-out;
+    }
+
+    @keyframes fadeFast {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .story-actor-spotlight {
+      width: 340px;
+      height: 310px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: -14px;
+      z-index: 2;
+      filter: drop-shadow(0 16px 32px rgba(0,0,0,0.85));
+      animation: actorRise 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes actorRise {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .story-dialogue-box {
+      width: min(860px, 92vw);
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      border-top: 5px solid var(--crimson-primary);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      padding: 22px 28px;
+      z-index: 3;
+      position: relative;
+    }
+
+    .story-speaker-badge {
+      position: absolute;
+      top: -20px;
+      left: 24px;
+      background: var(--navy-abyss);
+      color: var(--paper-bright);
+      border: 2px solid var(--brass);
+      font-family: var(--font-display);
+      font-size: 17px;
+      padding: 4px 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .story-text {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.32;
+      color: var(--ink-main);
+      min-height: 68px;
+      margin-top: 4px;
+    }
+
+    .story-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .story-choices-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       3. SECTOR ROOM VIEW (LEFT: AFFECTION CHAT · RIGHT: CLEAN DIEGETIC OBJECT)
+       ========================================================================= */
+    .sector-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 26px 60px;
+      background: rgba(8, 14, 24, 0.72);
+    }
+
+    .sector-layer.open {
+      display: flex;
+      animation: fadeFast 0.22s ease-out;
+    }
+
+    .sector-layout {
+      width: min(1280px, 96vw);
+      height: min(720px, calc(100vh - 84px));
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Column: Clean Character Companion & Extra Affection Chat */
+    .companion-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(15, 27, 45, 0.92);
+      border-left: 4px solid var(--brass);
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+    }
+
+    .back-office-link {
+      align-self: flex-start;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--brass);
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-office-link:hover {
+      color: var(--paper-bright);
+    }
+
+    .companion-art-wrap {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-bottom: 2px solid rgba(207, 163, 85, 0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .affection-pill {
+      position: absolute;
+      top: 6px;
+      right: 4px;
+      font-size: 14px;
+      color: var(--brass);
+      background: rgba(10, 19, 32, 0.8);
+      padding: 2px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(207, 163, 85, 0.4);
+    }
+
+    .companion-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      color: var(--paper-bright);
+    }
+
+    .companion-role {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+
+    .companion-speech {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--paper-bright);
+      min-height: 86px;
+    }
+
+    .chat-topics {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .topic-link-btn {
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 11px;
+      color: var(--paper-warm);
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--brass);
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .topic-link-btn:hover {
+      background: rgba(207, 163, 85, 0.18);
+      color: var(--paper-bright);
+      transform: translateX(3px);
+    }
+
+    /* THE ONLY PRIMARY ACTION BUTTON STYLE IN THE GAME (Clear Focal Point!) */
+    .primary-action-btn {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 0.6px;
+      padding: 12px 24px;
+      background: var(--crimson-primary);
+      color: var(--paper-bright);
+      border-radius: 3px;
+      box-shadow: 0 5px 0 var(--crimson-dark), 0 8px 20px rgba(0,0,0,0.45);
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .primary-action-btn:hover:not(:disabled) {
+      background: var(--crimson-hover);
+      transform: translateY(-2px);
+    }
+    .primary-action-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--crimson-dark);
+    }
+    .primary-action-btn:disabled {
+      background: #8a7f6d;
+      box-shadow: none;
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .quiet-link-btn {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      padding: 8px 12px;
+      border-bottom: 2px solid transparent;
+    }
+    .quiet-link-btn:hover {
+      color: var(--ink-main);
+      border-bottom-color: var(--ink-main);
+    }
+    .quiet-link-btn.active {
+      color: var(--crimson-primary);
+      border-bottom-color: var(--crimson-primary);
+    }
+
+    /* Right Column Stage */
+    .object-stage {
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+
+    .diegetic-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .diegetic-view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       VIEW A: CLAIMS DISPATCH COUNTER (LEFT TABS + CLEAN CONTRACT SHEET)
+       Zero overlapping stamps, big photo, crystal-clear primary numbers vs fine print!
+       ========================================================================= */
+    .dispatch-counter-surface {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .mission-slips-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    .mission-slip {
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--paper-warm);
+      color: var(--ink-main);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      transform: rotate(-1deg);
+      transition: transform 0.14s ease, background 0.14s ease;
+      position: relative;
+    }
+    .mission-slip:nth-child(2) { transform: rotate(0.8deg); }
+    .mission-slip:hover {
+      background: var(--paper-bright);
+      transform: translateX(5px) rotate(0deg);
+    }
+    .mission-slip.selected {
+      background: var(--paper-bright);
+      transform: translateX(10px) rotate(0deg);
+      border-left: 6px solid var(--crimson-primary);
+    }
+
+    .slip-site {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink-main);
+    }
+    .slip-incident {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .slip-badge-risky {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--crimson-primary);
+      text-transform: uppercase;
+    }
+
+    /* Clean Official Contract Sheet */
+    .contract-sheet {
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      padding: 26px 32px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .contract-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink-main);
+      padding-bottom: 12px;
+    }
+
+    .contract-hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      margin: 18px 0;
+      align-items: center;
+    }
+
+    .location-photo-frame {
+      background: var(--paper-warm);
+      padding: 8px 8px 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      transform: rotate(-1.5deg);
+    }
+
+    .contract-key-numbers {
+      display: flex;
+      gap: 28px;
+      margin: 12px 0 14px;
+      border-bottom: 1px solid var(--paper-aged);
+      padding-bottom: 12px;
+    }
+
+    .big-stat span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .big-stat strong {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--ink-main);
+    }
+    .big-stat.highlight strong {
+      color: var(--crimson-primary);
+    }
+
+    .verb-icons-clean {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+    .verb-pill-clean {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .verb-pill-clean i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      display: inline-block;
+    }
+
+    .contract-statement {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink-main);
+      padding-left: 14px;
+      border-left: 3px solid var(--paper-aged);
+    }
+
+    .contract-fine-print {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Dedicated Signature & Stamp Zone at Bottom (NEVER overlaps body text!) */
+    .contract-sign-zone {
+      border-top: 2px solid var(--ink-main);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stamp-Dedicated-slot {
+      position: relative;
+      min-width: 190px;
+      height: 54px;
+      border-bottom: 2px dashed var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clean-stamp-mark {
+      border: 3px solid var(--crimson-primary);
+      color: var(--crimson-primary);
+      font-family: var(--font-display);
+      font-size: 17px;
+      padding: 4px 12px;
+      transform: rotate(-5deg) scale(1.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.14s ease-out, opacity 0.1s ease;
+    }
+    .clean-stamp-mark.stamped {
+      opacity: 1;
+      transform: rotate(-5deg) scale(1);
+    }
+
+    /* =========================================================================
+       VIEW B: HR (RHONDA) — TRUE BRANCHING POST-IT CORPORATE ACADEMY TREE!
+       ========================================================================= */
+    .hr-board-surface {
+      height: 100%;
+      background:
+        radial-gradient(rgba(0,0,0,0.2) 1px, transparent 1px) 0 0 / 14px 14px,
+        #253342;
+      border: 10px solid var(--wood-mid);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.7);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .hr-top-switch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      padding: 7px 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      z-index: 5;
+    }
+
+    .hr-policy-ribbon {
+      font-size: 15px;
+      color: var(--paper-warm);
+      opacity: 0.9;
+      text-align: center;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .postit-wall-canvas {
+      position: relative;
+      flex: 1;
+      margin: 6px 0 8px;
+      min-height: 360px;
+    }
+
+    .postit-links-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .career-postit {
+      position: absolute;
+      width: 128px;
+      min-height: 70px;
+      padding: 9px 9px 7px;
+      color: var(--ink-main);
+      box-shadow: 3px 6px 12px rgba(0,0,0,0.48);
+      z-index: 3;
+      text-align: left;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .career-postit.root-node {
+      background: var(--paper-bright) !important;
+      border: 2px solid var(--ink-main);
+      width: 132px;
+    }
+    .career-postit::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--crimson-primary);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .career-postit:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      z-index: 12;
+    }
+    .career-postit.selected-note {
+      outline: 3px solid var(--paper-bright);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.75);
+      z-index: 11;
+    }
+    .career-postit.locked-note {
+      filter: brightness(0.72) saturate(0.45);
+    }
+
+    .postit-code {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1px;
+    }
+    .postit-title {
+      display: block;
+      font-weight: 800;
+      font-size: 14.5px;
+      line-height: 1.08;
+      margin-bottom: 4px;
+    }
+    .postit-hours {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--crimson-dark);
+    }
+    .postit-stamp-done {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1f5c2e;
+      border: 1.5px solid #1f5c2e;
+      padding: 0 4px;
+      transform: rotate(-3deg);
+    }
+
+    .hr-inspector-strip {
+      background: rgba(10, 19, 32, 0.95);
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 5;
+      border-left: 4px solid var(--brass);
+    }
+
+    /* Clean Time Card View (Sub-view of HR) */
+    .clean-timecard-sheet {
+      flex: 1;
+      margin: 14px 0;
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      padding: 22px 28px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       VIEW C: BARON'S GRAND MEZZANINE TABLE (CLEAN SEALED CLAUSES, ZERO GRID!)
+       ========================================================================= */
+    .baron-grand-desk {
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 40%, #59331e 0%, #2a160c 100%);
+      border: 8px solid var(--wood-dark);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.55);
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .baron-quota-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid rgba(207, 163, 85, 0.4);
+      padding-bottom: 14px;
+    }
+
+    .clause-parchments-row {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin: 18px 0;
+      flex: 1;
+      align-items: center;
+    }
+
+    .clause-scroll {
+      width: 240px;
+      min-height: 250px;
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      padding: 22px 20px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      transform: rotate(-1.5deg);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+    .clause-scroll:nth-child(2) { transform: rotate(0.5deg) translateY(-6px); }
+    .clause-scroll:nth-child(3) { transform: rotate(2deg); }
+    .clause-scroll:hover {
+      transform: translateY(-10px) rotate(0deg);
+    }
+    .clause-scroll.sealed {
+      border-top: 6px solid var(--crimson-primary);
+      background: #fbf5e4;
+    }
+
+    .wax-medallion {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #b5a589;
+      color: var(--ink-main);
+      font-family: var(--font-display);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+    }
+    .clause-scroll.sealed .wax-medallion {
+      background: radial-gradient(circle at 35% 35%, var(--crimson-hover), var(--crimson-dark));
+      color: var(--paper-bright);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    }
+
+    /* =========================================================================
+       VIEW D: JUNIOR'S STOCKROOM & VISUAL COLLECTIBLES SHELF
+       Visual item illustrations on wooden shelves — NOT walls of text!
+       ========================================================================= */
+    .stockroom-shelves {
+      height: 100%;
+      background: linear-gradient(to bottom, #3a2316 0%, #24140b 100%);
+      border: 8px solid var(--wood-mid);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.75);
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shelf-plank-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 14px 0;
+      flex: 1;
+      align-items: center;
+    }
+
+    .pedestal-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 10px 10px;
+      border-bottom: 8px solid var(--wood-warm);
+      transition: transform 0.14s ease;
+    }
+    .pedestal-slot:hover {
+      transform: translateY(-5px);
+    }
+    .pedestal-slot.selected-relic {
+      background: rgba(245, 237, 214, 0.09);
+      border-radius: 6px 6px 0 0;
+      border-bottom-color: var(--brass);
+    }
+
+    .pedestal-tag {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--paper-warm);
+    }
+
+    /* =========================================================================
+       VIEW E: EDNA'S CORNER SHOP (VISUAL PRODUCT SHELF BY IMAGE!)
+       You stepped OUTSIDE the office to the corner store! Click product images!
+       ========================================================================= */
+    .edna-storefront {
+      height: 100%;
+      background: linear-gradient(to bottom, #243547 0%, #3d2719 68%, #2a190f 100%);
+      border: 8px solid var(--wood-warm);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.75);
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-display-shelf {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      padding: 18px 12px 12px;
+      border-bottom: 10px solid var(--wood-warm);
+      background: rgba(10, 19, 32, 0.38);
+    }
+
+    .product-visual-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 6px;
+      border-radius: 6px;
+      transition: transform 0.14s ease, background 0.14s ease;
+      position: relative;
+    }
+    .product-visual-item:hover {
+      transform: translateY(-6px);
+      background: rgba(245, 237, 214, 0.1);
+    }
+    .product-visual-item.selected-prod {
+      background: rgba(207, 163, 85, 0.22);
+      outline: 2px solid var(--brass);
+    }
+
+    .prod-stars {
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: var(--brass);
+      margin-top: 4px;
+    }
+
+    .prod-price-tag {
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      font-family: var(--font-display);
+      font-size: 14px;
+      padding: 2px 8px;
+      margin-top: 4px;
+      transform: rotate(-2deg);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .edna-counter-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+      background: var(--paper-bright);
+      color: var(--ink-main);
+      padding: 16px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    /* =========================================================================
+       VIEW F: COACH MAX'S 07:00 AM TARGETS & LIVE KPI GRAPH WHITEBOARD
+       Instant "Targets Dashboard" silhouette: Left = Checkable Target Rows,
+       Right = Live Reactive KPI & Banked-Hours Trajectory Chart + Energy Can!
+       ========================================================================= */
+    .clean-whiteboard {
+      height: 100%;
+      background:
+        linear-gradient(to right, rgba(23,32,43,0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(to bottom, rgba(23,32,43,0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        #f7f3e6;
+      color: var(--ink-main);
+      border: 11px solid #8693a2;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.72), inset 0 0 0 2px #525f6e;
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .coach-split-board {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      margin: 12px 0;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .coach-targets-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .target-check-row {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(234, 219, 192, 0.45);
+      border-left: 4px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .target-check-row:hover {
+      transform: translateX(4px);
+      background: rgba(234, 219, 192, 0.8);
+    }
+    .target-check-row.active-goal {
+      background: #fffdf5;
+      border-left-color: var(--crimson-primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .marker-checkbox {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--ink-main);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--crimson-primary);
+      background: #fffdf5;
+    }
+
+    .target-bar-track {
+      height: 9px;
+      background: #d8cdb8;
+      margin-top: 5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .target-bar-fill {
+      height: 100%;
+      background: var(--crimson-primary);
+      transition: width 0.25s ease;
+    }
+
+    .tripled-marker-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--paper-bright);
+      background: var(--crimson-primary);
+      padding: 1px 6px;
+      margin-left: 6px;
+      transform: rotate(-3deg);
+    }
+
+    .coach-graph-panel {
+      background: #efe8d5;
+      border: 2px dashed #8c96a3;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .wb-tray-props {
+      position: absolute;
+      bottom: -8px;
+      left: 260px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    /* Clean Floating Toast */
+    .clean-toast {
+      position: fixed;
+      bottom: 58px;
+      left: 170px;
+      transform: translateY(10px);
+      background: var(--navy-abyss);
+      color: var(--paper-bright);
+      border-left: 4px solid var(--brass);
+      padding: 9px 18px;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.75);
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .clean-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="viewport-shell">
+    <!-- =======================================================================
+         CONTINUOUS PERSPECTIVE OFFICE FLOOR
+         ======================================================================= -->
+    <section class="office-world" id="office-world">
+
+      <svg class="architecture-svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <!-- Ceiling -->
+        <polygon points="0,0 1600,0 1340,125 260,125" fill="#0d1829" />
+        <rect x="295" y="34" width="200" height="8" fill="#f5edd6" opacity="0.85" />
+        <rect x="700" y="28" width="200" height="8" fill="#f5edd6" />
+        <rect x="1105" y="34" width="200" height="8" fill="#eadbc0" opacity="0.8" />
+
+        <!-- Left Wall (Leads to Street Exit Door for Edna's Corner) -->
+        <polygon points="0,0 260,125 260,545 0,765" fill="#182c49" />
+        <polygon points="0,485 260,395 260,545 0,765" fill="#382114" />
+        <line x1="0" y1="485" x2="260" y2="395" stroke="#cfa355" stroke-width="3" />
+
+        <!-- Right Wall (HR Partition) -->
+        <polygon points="1600,0 1340,125 1340,545 1600,765" fill="#162944" />
+        <polygon points="1600,485 1340,395 1340,545 1600,765" fill="#382114" />
+        <line x1="1600" y1="485" x2="1340" y2="395" stroke="#cfa355" stroke-width="3" />
+
+        <!-- Back Wall & Open Mezzanine Balcony for Baron's Grand Table -->
+        <rect x="260" y="125" width="1080" height="420" fill="#1f375b" />
+        <rect x="260" y="395" width="1080" height="150" fill="#3b2316" />
+        <rect x="260" y="391" width="1080" height="5" fill="#cfa355" />
+
+        <!-- Wide Mezzanine Balcony Platform Upstairs -->
+        <rect x="450" y="335" width="700" height="22" fill="#28160d" />
+        <rect x="450" y="331" width="700" height="4" fill="#cfa355" />
+
+        <!-- Perspective Office Floor -->
+        <polygon points="260,545 1340,545 1600,765 1600,900 0,900 0,765" fill="#132238" />
+        <g stroke="#1b2f4d" stroke-width="2">
+          <line x1="260" y1="545" x2="0" y2="765" />
+          <line x1="530" y1="545" x2="360" y2="900" />
+          <line x1="1070" y1="545" x2="1240" y2="900" />
+          <line x1="1340" y1="545" x2="1600" y2="765" />
+          <line x1="140" y1="645" x2="1460" y2="645" />
+          <line x1="30" y1="755" x2="1570" y2="755" />
+        </g>
+
+        <!-- Crimson Carpet Runner leading from Dispatch Counter to Mezzanine -->
+        <polygon points="715,545 885,545 975,900 625,900" fill="#780d16" />
+        <line x1="725" y1="545" x2="640" y2="900" stroke="#cfa355" stroke-width="3" />
+        <line x1="875" y1="545" x2="960" y2="900" stroke="#cfa355" stroke-width="3" />
+      </svg>
+
+      <div class="light-cone c1"></div>
+      <div class="light-cone c2"></div>
+      <div class="light-cone c3"></div>
+
+      <!-- Architectural Crest Embedded on Top Wall -->
+      <div class="wall-crest">
+        <svg viewBox="0 0 128 128" width="42" height="42">
+          <path fill="#e8d8ab" stroke="#141d29" stroke-width="4" d="m64 6 12 9 24 7-4 44c-2 21-14 37-32 49C46 103 34 87 32 66l-4-44 24-7Z"/>
+          <path fill="#132238" d="m64 14 10 8 18 6-4 38c-2 17-12 31-24 40-12-9-22-23-24-40l-4-38 18-6Z"/>
+          <path fill="#c1121f" d="m64 20 20 12-20 30-20-30Z"/>
+          <path fill="#f5edd6" d="m64 42 11 16-11 25-11-25Z"/>
+        </svg>
+        <div>
+          <div class="wall-crest-title">PORK BARREL ASSURANCE</div>
+          <div class="wall-crest-sub">Claims Suppression &amp; Pre-Denial Floor</div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           1. UPSTAIRS MEZZANINE: BARON HOGSWORTH AT HIS GRAND EXECUTIVE TABLE
+           Includes (?) Story Notification Pin!
+           ===================================================================== -->
+      <div class="hotspot" id="spot-boss" tabindex="0" role="button" aria-label="Baron Hogsworth's Grand Mezzanine Table">
+        <div class="story-alert-pin" id="story-pin-boss" title="Story Event Available! Click to trigger Story Mode">!</div>
+        <div class="hotspot-tag">
+          <strong>Baron Hogsworth</strong>
+          <span>Grand Mezzanine Desk · Weekly Clauses</span>
+        </div>
+        <svg viewBox="0 0 460 200">
+          <!-- Baron seated behind a WIDE, imposing mahogany table overlooking the whole floor -->
+          <polygon points="168,145 190,74 270,74 292,145" fill="#132238" stroke="#0a1320" stroke-width="3"/>
+          <polygon points="222,76 238,76 234,136 226,136" fill="#c1121f"/>
+          <!-- Boar Head + Monocle -->
+          <rect x="196" y="34" width="68" height="44" rx="4" fill="#d49684" stroke="#141d29" stroke-width="3"/>
+          <polygon points="196,38 186,22 206,32" fill="#c48371" stroke="#141d29" stroke-width="2.5"/>
+          <polygon points="264,38 274,22 254,32" fill="#c48371" stroke="#141d29" stroke-width="2.5"/>
+          <rect x="216" y="52" width="28" height="16" rx="3" fill="#e4ab9a" stroke="#141d29" stroke-width="2.5"/>
+          <circle cx="246" cy="46" r="8" fill="#f5edd6" stroke="#cfa355" stroke-width="3"/>
+          <rect x="208" y="45" width="9" height="4" fill="#141d29"/>
+          <!-- Grand Executive Table Spanning the Balcony -->
+          <polygon points="30,132 430,132 452,154 8,154" fill="#6a3f25" stroke="#141d29" stroke-width="3"/>
+          <rect x="28" y="154" width="404" height="38" fill="#3c2214" stroke="#141d29" stroke-width="3"/>
+          <!-- Clauses Scrolls & Cigar Ashtray on the Grand Table -->
+          <rect x="95" y="136" width="42" height="12" fill="#f5edd6" transform="rotate(-4 116 142)"/>
+          <rect x="315" y="136" width="42" height="12" fill="#f5edd6" transform="rotate(5 336 142)"/>
+          <!-- The Cat sleeping on the right corner of Baron's Grand Table -->
+          <ellipse cx="392" cy="134" rx="22" ry="10" fill="#7c8796" stroke="#141d29" stroke-width="2"/>
+          <circle cx="376" cy="128" r="9" fill="#8f9aa8" stroke="#141d29" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           2. LEFT WALL STREET EXIT DOOR -> STEP OUT TO EDNA'S CORNER SHOP
+           ===================================================================== -->
+      <div class="hotspot" id="spot-edna-door" tabindex="0" role="button" aria-label="Side Exit Door: Walk to Edna's Corner Store">
+        <div class="story-alert-pin" id="story-pin-edna" style="right:10%; top:14%; background:#cfa355; color:#141d29;" title="Street Gossip Available!">?</div>
+        <div class="hotspot-tag">
+          <strong>Side Street Exit</strong>
+          <span>Sneak out to Edna's Corner (Tools &amp; Gossip)</span>
+        </div>
+        <svg viewBox="0 0 170 330">
+          <!-- Perspective Exit Door with Warm Streetlight spilling under the crack -->
+          <polygon points="16,34 148,10 148,278 16,318" fill="#28160d" stroke="#cfa355" stroke-width="4"/>
+          <polygon points="26,44 138,22 138,268 26,304" fill="#472918" stroke="#141d29" stroke-width="3"/>
+          <!-- Frosted Upper Door Glass with warm street glow -->
+          <polygon points="38,62 126,46 126,148 38,168" fill="#d9a75c" stroke="#141d29" stroke-width="3"/>
+          <!-- EXIT Sign above door -->
+          <rect x="52" y="2" width="58" height="20" rx="2" fill="#c1121f" stroke="#f5edd6" stroke-width="2"/>
+          <text x="81" y="16" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="14" fill="#f5edd6">CORNER &rarr;</text>
+          <!-- Brass Push Bar -->
+          <line x1="34" y1="202" x2="132" y2="182" stroke="#cfa355" stroke-width="6"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           3. JUNIOR'S STOCKROOM & COLLECTIBLES SHELF
+           ===================================================================== -->
+      <div class="hotspot" id="spot-junior" tabindex="0" role="button" aria-label="Junior the Intern: Stockroom and Collectibles">
+        <div class="hotspot-tag">
+          <strong>Junior (Stock &amp; Archive)</strong>
+          <span>Found Collectibles &amp; Office Stock</span>
+        </div>
+        <svg viewBox="0 0 250 220">
+          <!-- Wooden Stockroom Shelf with Visual Relics -->
+          <rect x="14" y="14" width="146" height="126" fill="#382114" stroke="#6a3f25" stroke-width="5"/>
+          <line x1="14" y1="76" x2="160" y2="76" stroke="#6a3f25" stroke-width="5"/>
+          <!-- Top Hat, Slipper & Mystery Silhouette on Shelf -->
+          <rect x="34" y="36" width="24" height="28" fill="#17202b"/>
+          <rect x="28" y="60" width="36" height="6" fill="#17202b"/>
+          <rect x="82" y="50" width="26" height="14" rx="4" fill="#c1121f"/>
+          <circle cx="132" cy="50" r="12" fill="#132238" opacity="0.7"/>
+          <!-- Junior holding Coffee -->
+          <rect x="162" y="108" width="56" height="66" rx="4" fill="#eadbc0" stroke="#141d29" stroke-width="3"/>
+          <rect x="186" y="112" width="8" height="44" fill="#c1121f"/>
+          <circle cx="166" cy="74" r="13" fill="#b8a189" stroke="#141d29" stroke-width="3"/>
+          <circle cx="214" cy="74" r="13" fill="#b8a189" stroke="#141d29" stroke-width="3"/>
+          <rect x="168" y="72" width="44" height="38" rx="4" fill="#d8c3aa" stroke="#141d29" stroke-width="3"/>
+          <circle cx="181" cy="86" r="3" fill="#141d29"/>
+          <circle cx="199" cy="86" r="3" fill="#141d29"/>
+          <path d="M181,97 Q190,104 199,97" fill="none" stroke="#141d29" stroke-width="2.5"/>
+          <!-- Desk -->
+          <polygon points="8,162 242,162 248,204 2,204" fill="#472918" stroke="#141d29" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           4. COACH MAX'S 7:00 AM STRETCH GOALS BOARD
+           ===================================================================== -->
+      <div class="hotspot" id="spot-coach" tabindex="0" role="button" aria-label="Coach Max: Weekly Stretch Goals">
+        <div class="hotspot-tag">
+          <strong>Coach Max Rally</strong>
+          <span>Stretch Goals (+Banked Hours)</span>
+        </div>
+        <svg viewBox="0 0 250 220">
+          <!-- Whiteboard -->
+          <rect x="88" y="18" width="150" height="104" fill="#f5edd6" stroke="#7f8c9b" stroke-width="6"/>
+          <polyline points="104,96 136,84 162,88 224,32" fill="none" stroke="#c1121f" stroke-width="5"/>
+          <!-- Coach Max with Headset & Neon Can -->
+          <rect x="30" y="112" width="64" height="62" fill="#eadbc0" stroke="#141d29" stroke-width="3"/>
+          <rect x="58" y="114" width="9" height="48" fill="#c1121f"/>
+          <rect x="38" y="68" width="48" height="44" rx="4" fill="#e2b494" stroke="#141d29" stroke-width="3"/>
+          <polygon points="36,70 48,52 62,64 74,50 88,68" fill="#472918"/>
+          <line x1="38" y1="92" x2="64" y2="98" stroke="#cfa355" stroke-width="3"/>
+          <rect x="50" y="94" width="24" height="8" fill="#f5edd6" stroke="#141d29" stroke-width="2"/>
+          <polygon points="18,162 240,162 246,204 12,204" fill="#472918" stroke="#141d29" stroke-width="3"/>
+          <!-- Intruder Neon Energy Can -->
+          <rect x="116" y="136" width="16" height="26" fill="#132238" stroke="#141d29" stroke-width="2"/>
+          <rect x="118" y="142" width="12" height="14" fill="#70e000"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           5. RHONDA'S HR BOOTH & POST-IT CAREER PLAN
+           ===================================================================== -->
+      <div class="hotspot" id="spot-hr" tabindex="0" role="button" aria-label="Rhonda from HR: Career Post-it Board and Time Clock">
+        <div class="hotspot-tag">
+          <strong>Rhonda (HR &amp; Legal)</strong>
+          <span>Post-it Career Board &amp; Time Audit</span>
+        </div>
+        <svg viewBox="0 0 210 300">
+          <polygon points="36,18 198,0 198,288 36,256" fill="#182c48" stroke="#472918" stroke-width="6"/>
+          <polygon points="50,48 182,36 182,184 50,190" fill="#243f66" stroke="#cfa355" stroke-width="3"/>
+          <!-- Post-its visible behind her on the HR board -->
+          <rect x="60" y="60" width="18" height="18" fill="#f3df81"/>
+          <rect x="84" y="64" width="18" height="18" fill="#efb0a1"/>
+          <rect x="62" y="86" width="18" height="18" fill="#b7d3e8"/>
+          <!-- Rhonda (Roz from Monsters Inc vibe: heavy-lidded, dry, horned glasses, zero emotion) -->
+          <circle cx="124" cy="72" r="15" fill="#3a2820" stroke="#141d29" stroke-width="3"/>
+          <rect x="98" y="84" width="52" height="52" rx="6" fill="#d5be9f" stroke="#141d29" stroke-width="3"/>
+          <!-- Heavy half-closed eyelids + sharp cat-eye frames -->
+          <polygon points="92,98 120,104 118,114 94,108" fill="#f5edd6" stroke="#870b14" stroke-width="3"/>
+          <polygon points="156,98 128,104 130,114 154,108" fill="#f5edd6" stroke="#870b14" stroke-width="3"/>
+          <line x1="112" y1="124" x2="136" y2="125" stroke="#5e2129" stroke-width="3"/>
+          <rect x="90" y="136" width="68" height="50" fill="#132238"/>
+          <polygon points="40,186 190,180 190,196 40,202" fill="#6a3f25" stroke="#141d29" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           6. CLAIMS DISPATCH COUNTER (CENTER FOREGROUND — MISSION DISPATCHER!)
+           ===================================================================== -->
+      <div class="hotspot" id="spot-dispatch" tabindex="0" role="button" aria-label="Claims Dispatch Counter: Pick a Contract">
+        <div class="hotspot-tag">
+          <strong>Claims Dispatch Counter</strong>
+          <span>Pick Mission, Get Field Tip &amp; Sign</span>
+        </div>
+        <svg viewBox="0 0 480 220">
+          <ellipse cx="240" cy="204" rx="220" ry="15" fill="rgba(0,0,0,0.65)"/>
+          <!-- Dispatcher behind the counter handing over files -->
+          <rect x="196" y="42" width="88" height="56" rx="4" fill="#8b97a8" stroke="#141d29" stroke-width="3"/>
+          <rect x="200" y="56" width="80" height="18" fill="#232c38"/>
+          <circle cx="222" cy="65" r="8" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+          <circle cx="258" cy="65" r="8" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+          <polygon points="180,98 300,98 312,130 168,130" fill="#eadbc0" stroke="#141d29" stroke-width="3"/>
+          <rect x="235" y="100" width="10" height="28" fill="#c1121f"/>
+          <!-- Long Reception / Dispatch Counter -->
+          <polygon points="44,114 436,114 468,150 12,150" fill="#6a3f25" stroke="#141d29" stroke-width="3.5"/>
+          <rect x="24" y="150" width="432" height="56" fill="#3c2214" stroke="#141d29" stroke-width="3.5"/>
+          <!-- 3 Claim Folders & Raised Wooden Stamp on Counter -->
+          <rect x="135" y="120" width="58" height="24" fill="#f5edd6" stroke="#141d29" stroke-width="2" transform="rotate(-3 164 132)"/>
+          <rect x="208" y="118" width="64" height="26" fill="#f5edd6" stroke="#c1121f" stroke-width="2.5"/>
+          <rect x="288" y="120" width="58" height="24" fill="#eadbc0" stroke="#141d29" stroke-width="2" transform="rotate(3 317 132)"/>
+          <rect x="378" y="124" width="32" height="12" fill="#c1121f" stroke="#141d29" stroke-width="2"/>
+          <rect x="388" y="108" width="12" height="16" fill="#472918" stroke="#141d29" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           7. PLAYER'S TINY CRAMPED CLT DESK IN THE CORNER!
+           ===================================================================== -->
+      <div class="hotspot" id="spot-my-desk" tabindex="0" role="button" aria-label="Your Tiny Junior Adjuster Desk">
+        <div class="hotspot-tag">
+          <strong>Your Tiny CLT Desk</strong>
+          <span>Cramped Corner · Tool Case &amp; Rent Bill</span>
+        </div>
+        <svg viewBox="0 0 210 150">
+          <ellipse cx="105" cy="138" rx="92" ry="10" fill="rgba(0,0,0,0.6)"/>
+          <!-- Laughably small, wobbly Junior CLT desk squeezed in the corner -->
+          <polygon points="24,62 176,62 192,86 10,86" fill="#593722" stroke="#141d29" stroke-width="3"/>
+          <rect x="22" y="86" width="14" height="48" fill="#382114" stroke="#141d29" stroke-width="2"/>
+          <rect x="164" y="86" width="14" height="48" fill="#382114" stroke="#141d29" stroke-width="2"/>
+          <!-- Pile of unpaid forms, cracked mug & 2-slot Field Case -->
+          <rect x="42" y="46" width="34" height="24" fill="#f5edd6" stroke="#141d29" stroke-width="2"/>
+          <rect x="46" y="40" width="34" height="24" fill="#eadbc0" stroke="#141d29" stroke-width="2"/>
+          <rect x="108" y="96" width="52" height="34" fill="#28160d" stroke="#cfa355" stroke-width="2.5"/>
+          <rect x="142" y="52" width="16" height="18" fill="#c1121f" stroke="#141d29" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- =====================================================================
+           CLEAN MINIMAL BOTTOM BAR
+           ===================================================================== -->
+      <footer class="bottom-hud">
+        <div class="hud-metrics">
+          <div class="hud-metric" title="Commission Balance — Spend at Edna's Corner">
+            <span>Crowns:</span>
+            <strong id="hud-crowns">480</strong>
+          </div>
+          <div class="hud-metric" title="Unpaid Overtime Hours — Spend on HR Career Post-its">
+            <span>Banked Hours:</span>
+            <strong id="hud-hours">42h</strong>
+          </div>
+          <div class="hud-metric" title="Friday Quota Target">
+            <span>Week 1 Quota:</span>
+            <strong id="hud-quota">290 / 450</strong>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button class="subtle-hud-btn accent" id="btn-play-interview" type="button">
+            &#9654; Play Job Interview Intro
+          </button>
+          <button class="subtle-hud-btn" id="btn-sim-run" type="button">
+            + Simulate Finished Mission
+          </button>
+          <button class="subtle-hud-btn" id="btn-sfx-toggle" type="button">
+            SFX: ON
+          </button>
+        </div>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       STORY CUTSCENE MODE (GREYED BACKGROUND + BIG CHARACTER FRONT & CENTER)
+       Used for Job Interview Intro AND (!) Story Events!
+       ========================================================================= -->
+  <div class="story-cutscene-layer" id="story-layer" role="dialog" aria-modal="true">
+    <div class="story-actor-spotlight" id="story-actor-svg"></div>
+
+    <div class="story-dialogue-box">
+      <div class="story-speaker-badge" id="story-speaker">RHONDA · HR INTAKE</div>
+      <div class="story-text" id="story-text"></div>
+      <div class="story-footer">
+        <div class="story-choices-row" id="story-choices"></div>
+        <button class="quiet-link-btn" id="btn-close-story" type="button">Skip / Return</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SECTOR ROOM ENCOUNTER (LEFT: EXTRA AFFECTION DIALOGUE · RIGHT: CLEAN OBJECT)
+       ========================================================================= -->
+  <div class="sector-layer" id="sector-layer" role="dialog" aria-modal="true">
+    <div class="sector-layout">
+
+      <!-- Left Column: Character Companion + Extra Affection Dialogues -->
+      <aside class="companion-panel">
+        <div>
+          <button class="back-office-link" id="btn-back-hub" type="button">&larr; Back to Office Floor (ESC)</button>
+
+          <div class="companion-art-wrap">
+            <span class="affection-pill" id="comp-rapport">Rapport: Lv 1</span>
+            <div id="comp-svg-slot" style="width:200px; height:200px;"></div>
+          </div>
+
+          <div class="companion-name" id="comp-name">Arthur (Dispatch)</div>
+          <div class="companion-role" id="comp-role">Claims Counter</div>
+          <div class="companion-speech" id="comp-speech"></div>
+        </div>
+
+        <div class="chat-topics" id="comp-topics"></div>
+      </aside>
+
+      <!-- Right Column: Clean, Focal-Hierarchy Diegetic Object -->
+      <section class="object-stage">
+
+        <!-- 1. CLAIMS DISPATCH COUNTER -->
+        <div class="diegetic-view" id="view-dispatch">
+          <div class="dispatch-counter-surface">
+            <div class="mission-slips-col" id="dispatch-slips"></div>
+
+            <div class="contract-sheet">
+              <div>
+                <div class="contract-top-bar">
+                  <div>
+                    <div style="font-family:var(--font-display); font-size:22px;" id="cnt-title">The Forge — Slime Incident</div>
+                    <div style="font-size:15px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:1px;" id="cnt-holder">
+                      Policyholder: Master Ulrich, Blacksmith
+                    </div>
+                  </div>
+                  <span style="font-size:15px; font-weight:700; color:var(--ink-muted);" id="cnt-code">CLAIM #101</span>
+                </div>
+
+                <div class="contract-hero">
+                  <div class="location-photo-frame">
+                    <div id="cnt-photo"></div>
+                    <div style="text-align:center; font-size:15px; font-weight:700; margin-top:6px; color:var(--ink-muted);" id="cnt-photo-cap">
+                      The Forge · Size S
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="contract-key-numbers">
+                      <div class="big-stat highlight">
+                        <span>Your Commission (<em id="cnt-cut-pct">10%</em>)</span>
+                        <strong id="cnt-your-cut">280 Crowns</strong>
+                      </div>
+                      <div class="big-stat">
+                        <span>Time Limit</span>
+                        <strong id="cnt-clock">1:40</strong>
+                      </div>
+                      <div class="big-stat">
+                        <span>Claim Total</span>
+                        <strong id="cnt-total" style="color:var(--ink-muted); font-size:22px;">2,800</strong>
+                      </div>
+                    </div>
+
+                    <div class="verb-icons-clean" id="cnt-verbs"></div>
+                    <p style="margin-top:10px; font-size:17px; color:var(--crimson-dark); font-weight:700;" id="cnt-special"></p>
+                  </div>
+                </div>
+
+                <blockquote class="contract-statement" id="cnt-quote"></blockquote>
+                <p class="contract-fine-print" id="cnt-fineprint">
+                  Fine Print (§14-B): Adjuster assumes all liability for dragon soot inhalation, slime adhesion, and unpaid overtime above 180s.
+                </p>
+              </div>
+
+              <div class="contract-sign-zone">
+                <div class="stamp-Dedicated-slot">
+                  <div class="clean-stamp-mark" id="cnt-stamp-mark">AUTHORIZED · PB</div>
+                </div>
+                <button class="primary-action-btn" id="btn-sign-dispatch" type="button">
+                  Sign &amp; Dispatch
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. RHONDA'S HR WALL: LINKED POST-IT CAREER PLAN + CLEAN TIME AUDIT -->
+        <div class="diegetic-view" id="view-hr">
+          <div class="hr-board-surface">
+            <div class="hr-top-switch">
+              <div style="display:flex; gap:16px;">
+                <button class="quiet-link-btn active" data-hrmode="postits" type="button">Career Post-it Board</button>
+                <button class="quiet-link-btn" data-hrmode="timecard" type="button">Time Card Audit</button>
+              </div>
+              <div style="font-family:var(--font-display); font-size:19px;">
+                Available: <strong style="color:var(--crimson-primary);" id="hr-banked-readout">42h Banked</strong>
+              </div>
+            </div>
+
+            <!-- Linked Branching Post-it Tree -->
+            <div class="hr-policy-ribbon" id="hr-policy-ribbon">
+              CORPORATE POLICY: Unpaid overtime is NEVER cashed out—redeem your Banked Hours for mandatory work-efficiency seminars below.
+            </div>
+            <div class="postit-wall-canvas" id="hr-postit-canvas">
+              <svg class="postit-links-svg" id="hr-postit-svg" viewBox="0 0 860 400" preserveAspectRatio="none"></svg>
+              <div id="hr-postit-nodes"></div>
+            </div>
+
+            <!-- Clean Time Card Sub-view -->
+            <div class="clean-timecard-sheet" id="hr-timecard-sheet" style="display:none;">
+              <div>
+                <div style="font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--ink-muted);">
+                  Statutory Shift Compliance (Article 7-B)
+                </div>
+                <div style="font-family:var(--font-display); font-size:32px; margin:6px 0 14px;">
+                  80% Cleanliness Gate
+                </div>
+                <p style="font-family:var(--font-serif); font-size:20px; line-height:1.35; margin-bottom:16px;">
+                  Spare seconds at the bell convert to <strong>0.5h Banked Hours</strong> (capped at 15h/shift) strictly when claim evidence is reduced by 80% or more.
+                </p>
+                <div id="hr-shifts-summary" style="font-size:18px; line-height:1.6;"></div>
+              </div>
+
+              <div style="border-left:2px solid var(--paper-aged); padding-left:26px;">
+                <div style="font-family:var(--font-display); font-size:20px; color:var(--crimson-primary); margin-bottom:10px;">
+                  Recorded Payroll Deductions
+                </div>
+                <div style="font-size:18px; line-height:1.65; color:var(--ink-main); margin-bottom:20px;">
+                  &bull; Broken Salvage (&gt;3.5 m/s): <strong>-50% Value</strong><br/>
+                  &bull; Off-ring Bent Nails: <strong>Logged on Report</strong><br/>
+                  &bull; 3+ Leftover Proofs: <strong>Mandatory HR Summons</strong>
+                </div>
+                <button class="primary-action-btn" id="btn-punch-card" type="button">
+                  Punch Shift Card (+4h)
+                </button>
+              </div>
+            </div>
+
+            <div class="hr-inspector-strip" id="hr-inspector-strip">
+              <div>
+                <div style="font-family:var(--font-display); font-size:20px; color:var(--paper-bright);" id="hr-note-title">
+                  Blame the Cat (14h)
+                </div>
+                <div style="font-size:18px; color:var(--paper-warm);" id="hr-note-desc">
+                  Priciest forgotten proof on the report becomes "the cat did it" (0 paid).
+                </div>
+              </div>
+              <button class="primary-action-btn" id="btn-enroll-postit" type="button">
+                Enroll (14h)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BARON'S GRAND MEZZANINE TABLE (WEEKLY CLAUSES) -->
+        <div class="diegetic-view" id="view-boss">
+          <div class="baron-grand-desk">
+            <div class="baron-quota-banner">
+              <div>
+                <div style="font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--brass);">
+                  Mezzanine Executive Table
+                </div>
+                <div style="font-family:var(--font-display); font-size:28px; color:var(--paper-bright);">
+                  Weekly Clauses &amp; Friday Quota
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:15px; color:var(--paper-warm);">Friday Target (64% Quota)</div>
+                <div style="font-family:var(--font-display); font-size:26px; color:var(--brass);" id="boss-quota-num">
+                  290 / 450 Crowns
+                </div>
+              </div>
+            </div>
+
+            <div class="clause-parchments-row" id="boss-scrolls-row"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:18px; color:var(--paper-warm);" id="boss-slots-label">
+                Active Clauses: 2 / 2 Sealed on the Baron's Table
+              </span>
+              <button class="primary-action-btn" id="btn-test-friday" type="button">
+                Evaluate Friday Quota
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. JUNIOR'S VISUAL STOCKROOM & COLLECTIBLES -->
+        <div class="diegetic-view" id="view-junior">
+          <div class="stockroom-shelves">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div style="font-family:var(--font-display); font-size:26px;">
+                Stockroom &amp; Recovered Collectibles
+              </div>
+              <span style="font-size:17px; color:var(--brass);" id="junior-count-label">4 / 6 Found in Missions</span>
+            </div>
+
+            <div class="shelf-plank-grid" id="junior-shelf-grid"></div>
+
+            <div class="hr-inspector-strip">
+              <div>
+                <div style="font-family:var(--font-display); font-size:20px;" id="junior-item-name">Top Hat (Size XXL)</div>
+                <div style="font-size:18px; color:var(--paper-warm);" id="junior-item-note"></div>
+              </div>
+              <button class="primary-action-btn" id="btn-ask-junior-item" type="button">
+                Ask About Item
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. EDNA'S CORNER STORE (VISUAL PRODUCT SHELF BY IMAGE + GOSSIP!) -->
+        <div class="diegetic-view" id="view-edna">
+          <div class="edna-storefront">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-family:var(--font-display); font-size:26px;">Edna's Corner Store</div>
+                <div style="font-size:16px; color:var(--brass);">Click a tool on the shelf to inspect &amp; upgrade</div>
+              </div>
+              <div style="font-family:var(--font-display); font-size:22px;">
+                Wallet: <strong style="color:var(--brass);" id="edna-wallet">480 Crowns</strong>
+              </div>
+            </div>
+
+            <!-- Visual Shelf of Illustrated Tools -->
+            <div class="product-display-shelf" id="edna-visual-shelf"></div>
+
+            <div class="edna-counter-bottom">
+              <div>
+                <div style="font-family:var(--font-display); font-size:24px;" id="edna-prod-name">Iron Bucket</div>
+                <div style="font-size:19px; color:var(--ink-muted); margin:4px 0 12px;" id="edna-prod-effect">
+                  Carry 3 scraps at once; dump in furnace for Triple Burp.
+                </div>
+                <div style="display:flex; gap:14px; align-items:center;">
+                  <button class="primary-action-btn" id="btn-buy-prod" type="button">Upgrade · 300 Crowns</button>
+                  <button class="quiet-link-btn" id="btn-toggle-case" type="button">In Field Case (Remove)</button>
+                </div>
+              </div>
+
+              <!-- Visual 2-Slot Tool Case Preview -->
+              <div style="background:var(--wood-dark); color:var(--paper-bright); padding:14px 16px; border:2px solid var(--brass);">
+                <div style="font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--brass); margin-bottom:6px;">
+                  Your 2-Slot Field Case
+                </div>
+                <div id="edna-case-visual" style="display:flex; gap:12px; align-items:center; font-size:18px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. COACH MAX'S 07:00 AM TARGETS & LIVE KPI GRAPH WHITEBOARD -->
+        <div class="diegetic-view" id="view-coach">
+          <div class="clean-whiteboard">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--crimson-primary); padding-bottom:8px;">
+              <div>
+                <div style="font-family:var(--font-display); font-weight:800; font-size:28px; color:var(--crimson-primary); letter-spacing:0.5px;">
+                  07:00 AM DAILY KPI &amp; STRETCH TARGETS
+                </div>
+                <div style="font-size:16px; color:var(--ink-muted);">
+                  Check up to 3 targets &middot; Pays Banked Hours per slice &middot; Hitting 100% triggers Coach's 3x Stretch Rule!
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display); font-weight:800; font-size:22px; color:var(--navy-deep);" id="coach-active-count">2 / 3 LOCKED IN</div>
+                <div style="font-size:14px; font-weight:700; color:var(--crimson-primary);" id="coach-swap-note">1 WEEKLY SWAP AVAILABLE</div>
+              </div>
+            </div>
+
+            <div class="coach-split-board">
+              <!-- Left: Checkable Whiteboard Target List -->
+              <div class="coach-targets-col" id="coach-magnets-row"></div>
+
+              <!-- Right: Live Reactive KPI & Synergy Graph -->
+              <div class="coach-graph-panel">
+                <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                  <strong style="font-size:16px; text-transform:uppercase; letter-spacing:0.8px; color:var(--crimson-primary);">
+                    Live Productivity &amp; Hours Projection
+                  </strong>
+                  <span style="font-weight:800; font-size:16px; color:var(--navy-deep);" id="coach-yield-tag">+48h Projected</span>
+                </div>
+
+                <div id="coach-kpi-svg-wrap" style="margin:6px 0;"></div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #d4cab4; padding-top:8px; font-size:16px;">
+                  <span style="color:var(--ink-muted);">Test whiteboard feedback:</span>
+                  <button class="quiet-link-btn" id="btn-coach-slice" type="button" style="color:var(--navy-deep); font-weight:800;">
+                    + Log +15% Field Progress
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:2px solid #dcd3be; padding-top:10px;">
+              <span style="font-family:var(--font-serif); font-style:italic; font-size:19px; color:var(--ink-muted);">
+                "It's not unpaid overtime, team—it's pre-investing in your corporate self!"
+              </span>
+              <button class="primary-action-btn" id="btn-coach-test100" type="button">
+                Hit 100% Target (Watch 3x Rule!)
+              </button>
+            </div>
+
+            <!-- Physical Dry-Erase Marker + Intruder Neon Energy Can on Tray -->
+            <div class="wb-tray-props" aria-hidden="true">
+              <svg viewBox="0 0 64 14" width="64" height="14">
+                <rect x="0" y="3" width="46" height="8" fill="#ffffff" stroke="#17202b" stroke-width="2"/>
+                <rect x="46" y="2" width="16" height="10" fill="#c1121f" stroke="#17202b" stroke-width="2"/>
+              </svg>
+              <svg viewBox="0 0 22 38" width="24" height="42">
+                <rect x="2" y="4" width="18" height="32" rx="2" fill="#132238" stroke="#17202b" stroke-width="2"/>
+                <rect x="4" y="10" width="14" height="19" fill="#70e000"/>
+                <polygon points="12,12 8,19 12,19 9,26 15,18 11,18" fill="#132238"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <div class="clean-toast" id="clean-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. TACTILE WEB AUDIO SFX
+       ========================================================================= */
+    const SFX = (() => {
+      let ctx = null;
+      let on = true;
+      function get() {
+        if (!on) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function beep(f, d, type = 'triangle', v = 0.04, to = null) {
+        const c = get();
+        if (!c) return;
+        const t = c.currentTime;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, t);
+        if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+        g.gain.setValueAtTime(v, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + d);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + d);
+      }
+      return {
+        toggle() { on = !on; return on; },
+        hover() { beep(340, 0.035, 'triangle', 0.02, 430); },
+        open() { beep(210, 0.09, 'triangle', 0.04, 310); },
+        close() { beep(260, 0.07, 'triangle', 0.03, 160); },
+        stamp() { beep(115, 0.14, 'sawtooth', 0.1, 42); },
+        bell() { beep(660, 0.14, 'sine', 0.05, 880); }
+      };
+    })();
+
+    /* =========================================================================
+       2. GAME STATE & REAL REPOSITORY DATA
+       ========================================================================= */
+    const STATE = {
+      crowns: 480,
+      hours: 42,
+      quota: 450,
+      earnedWeek: 290,
+      rapport: { boss: 1, hr: 1, dispatch: 2, junior: 2, edna: 3, coach: 1 },
+
+      // Story flags
+      bossStoryUnread: true,
+      ednaGossipUnread: true,
+
+      // Dispatch Contracts
+      selectedClaim: 'forge',
+      signedClaims: new Set(),
+
+      // HR Post-it Career Tree (True branching tree starting from Onboarding!)
+      ownedPostits: new Set(['root_onboard', 'lupa', 'cafe']),
+      selectedPostit: 'culpar_gato',
+
+      // Baron's Grand Desk Clauses
+      sealedClauses: new Set(['letra_miuda', 'fornalha_faminta']),
+
+      // Junior's Visual Stockroom
+      selectedRelic: 'tophat',
+
+      // Edna's Visual Product Shelf
+      tools: { balde: 0, carrinho: -1, esfregao: 0, martelo: 0, fole: 0 },
+      caseSlots: ['balde'],
+      selectedTool: 'balde',
+
+      // Coach Max Goals
+      activeGoals: ['manchas', 'pregos'],
+      goalProg: { manchas: 180, pregos: 420, restos: 90, queimados: 35, artefatos: 14 },
+      goalMax: { manchas: 500, pregos: 1000, restos: 300, queimados: 100, artefatos: 50 },
+      goalTripled: {},
+      swapUsed: false
+    };
+
+    const CLAIMS = [
+      {
+        id: 'forge', code: 'CLAIM #101', site: 'The Forge', size: 'S', clock: '1:40',
+        incident: 'Slime Attack', total: 2800, baseCut: 280,
+        holder: 'Master Ulrich, Blacksmith',
+        verbs: ['Scrub', 'Repair', 'Put Away', 'Toss', 'Carry Salvage'],
+        special: 'Slime Rule: Objects stuck in goo — scrub puddle (2.2s) or rip into 2 scraps.',
+        quote: '"A slime turned my workshop into a pond. Right before it came through the window, a chubby fellow in a top hat ran past."',
+        dispatcherTip: '"Ulrich\'s roof has a slime drip every 20s. Bring the hammer to nail the ceiling leak first, kid."',
+        color: '#472918', accent: '#70e000'
+      },
+      {
+        id: 'mill', code: 'CLAIM #204', site: 'The Mill', size: 'M', clock: '2:20',
+        incident: 'Dragon Sneeze', total: 4200, baseCut: 420,
+        holder: 'Old Grist, Miller',
+        verbs: ['Scrub', 'Repair', 'Put Away', 'Burn', 'Carry Salvage'],
+        special: 'Millstream Rule: Toss small scraps anywhere in the water; big sacks jam the hopper!',
+        quote: '"A dragon sneezed into my millstones. Funny thing—someone left an open sack of black pepper right outside my door."',
+        dispatcherTip: '"Live embers spread soot in 30s if you ignore \'em. Clear the floor flames before touching the gears."',
+        color: '#2c3e50', accent: '#c1121f'
+      },
+      {
+        id: 'harbor', code: 'CLAIM #309', site: 'The Harbor', size: 'L', clock: '3:00',
+        incident: 'Quay Burglary', total: 7600, baseCut: 760, risky: true,
+        holder: 'Quay Harbormaster',
+        verbs: ['Scrub', 'Repair', 'Put Away', 'Burn', 'Carry Salvage'],
+        special: 'RISKY (+35% Value, Same Clock) · 40s Tide Cycle: Sea returns non-scraps soaking wet!',
+        quote: '"Warehouse turned upside down! And the burglar left a warm Pork Barrel Assurance coffee cup on the slipway!"',
+        dispatcherTip: '"Bonus bounty on this one: bring the customs safe salvage intact to the cart for +20% commission."',
+        color: '#1d3354', accent: '#cfa355'
+      }
+    ];
+
+    // HR Career Plan: Pompous Fortune-500 Seminar Names for Ridiculous Field Tricks, arranged as a TRUE BRANCHING TREE!
+    const POSTITS = [
+      // Root Node (Left-Center) -> Branches out into 3 main trunks + Y-forks!
+      {
+        id: 'root_onboard', code: 'HR-100', name: 'Mandatory Onboarding', cost: 0,
+        x: 2, y: 40, rot: -1.5, isRoot: true, color: 'var(--paper-bright)',
+        desc: 'Congratulations: your unpaid spare shift seconds may now be spent on internal company coursework.'
+      },
+
+      // Upper Trunk & Y-Fork: Legal Loopholes & Field Optics (Yellow Post-its)
+      {
+        id: 'lupa', code: 'SOP-101', name: 'Forensic Asset Visibility', cost: 9, req: 'root_onboard',
+        x: 22, y: 12, rot: -2, color: 'var(--postit-yellow)',
+        desc: 'Idiotic reality: You squint through a brass magnifier (Press F to highlight missed mess for 3s).'
+      },
+      {
+        id: 'culpar_gato', code: 'LEG-202', name: 'Feline Liability Attribution', cost: 14, req: 'lupa',
+        x: 43, y: 3, rot: 2, color: 'var(--postit-yellow)',
+        desc: 'Idiotic reality: Writes "the cat did it" on the Inspector\'s Report so the priciest leftover proof costs 0.'
+      },
+      {
+        id: 'relogio_bolso', code: 'OPS-205', name: 'Temporal Audit Suspension', cost: 20, req: 'lupa',
+        x: 43, y: 25, rot: -2, color: 'var(--postit-yellow)',
+        desc: 'Idiotic reality: Distracts the Inspector\'s watch—hold T once per claim to freeze the clock for 10s.'
+      },
+      {
+        id: 'carimbo_ouro', code: 'EXEC-301', name: 'Zero-Payout Seal Mastery', cost: 36, req: 'culpar_gato',
+        x: 64, y: 4, rot: 1.8, color: 'var(--postit-yellow)',
+        desc: 'Idiotic reality: Leave 0 evidence behind to slam a flashy Golden Stamp that DOUBLES your commission.'
+      },
+      {
+        id: 'contrato_duplo', code: 'EXEC-400', name: 'Dual-Catastrophe Intake', cost: 50, req: 'carimbo_ouro',
+        x: 83, y: 12, rot: -2, color: 'var(--postit-yellow)',
+        desc: 'Idiotic reality: Adds a 4th folder where TWO disasters hit the client at once so you work twice as hard.'
+      },
+
+      // Center Trunk: Payroll & Retention (Pink Post-its)
+      {
+        id: 'comissao_11', code: 'PAY-110', name: 'Variable Merit Tier I', cost: 25, req: 'root_onboard',
+        x: 25, y: 44, rot: 1.5, color: 'var(--postit-pink)',
+        desc: 'HR raises your commission from 10% to 11% instead of ever paying your banked overtime in cash.'
+      },
+      {
+        id: 'comissao_12', code: 'PAY-220', name: 'Senior Retention Bracket', cost: 45, req: 'comissao_11',
+        x: 63, y: 43, rot: -2, color: 'var(--postit-pink)',
+        desc: 'Top adjuster bracket: 12% commission per claim (15% was vetoed for threatening Baron\'s yacht).'
+      },
+
+      // Lower Trunk & Y-Fork: Workplace Exploitation & Nepotism (Blue Post-its)
+      {
+        id: 'cafe', code: 'WEL-104', name: 'Caffeinated Velocity Lab', cost: 7, req: 'root_onboard',
+        x: 22, y: 74, rot: 2, color: 'var(--postit-blue)',
+        desc: 'Idiotic reality: Chug burnt breakroom coffee to sprint 1.4x faster for the first 20s of a shift.'
+      },
+      {
+        id: 'rato', code: 'SAN-201', name: 'Bio-Rodent Sanitation', cost: 14, req: 'cafe',
+        x: 43, y: 65, rot: -1.8, color: 'var(--postit-blue)',
+        desc: 'Idiotic reality: Lets a hungry office rat loose on site to eat small scraps off the floor.'
+      },
+      {
+        id: 'juninho', code: 'INT-208', name: 'Intern Synergy Delegation', cost: 20, req: 'cafe',
+        x: 43, y: 84, rot: 2.2, color: 'var(--postit-blue)',
+        desc: 'Idiotic reality: Dump trash by the front door and make unpaid Junior haul it to the fire.'
+      },
+      {
+        id: 'lareira', code: 'LUX-310', name: 'Executive Hearth Protocol', cost: 45, req: 'juninho',
+        x: 72, y: 76, rot: -1.5, color: 'var(--postit-blue)',
+        desc: 'Idiotic reality: You spend 45h building the Baron a cozy fireplace so he lets you seal a 3rd Clause.'
+      }
+    ];
+
+    const BARON_CLAUSES = [
+      { id: 'letra_miuda', name: 'Fine Print', desc: 'Floor & wall stains count for double erased value.' },
+      { id: 'fornalha_faminta', name: 'Hungry Furnace', desc: 'Furnaces & drains pull scraps within 1.5m.' },
+      { id: 'contrato_relampago', name: 'Lightning Shift', desc: '-30s on shift clock, +50% total payout.' }
+    ];
+
+    const RELICS = [
+      { id: 'tophat', found: true, name: 'XXL Top Hat', note: 'Found at The Forge. Has the Baron\'s initials—planted right in plain sight.', color: '#17202b' },
+      { id: 'slipper', found: true, name: 'Hoof Slipper', note: 'Baron\'s stolen Secret Santa gift. Tiny footprints inside the plush lining.', color: '#c1121f' },
+      { id: 'cup', found: true, name: 'PB Coffee Cup', note: 'Found warm at three crime scenes. Junior brews this exact roast.', color: '#f5edd6' },
+      { id: 'stamp', found: true, name: 'HR Stamp', note: 'Found in the Mill flour. Junior borrowed Rhonda\'s ink pad that morning.', color: '#870b14' },
+      { id: 'bust', found: false, name: '??? (Hidden)', note: 'Hidden collectible in The Baron\'s Mansion. Not yet recovered.', color: '#0d1829' },
+      { id: 'moon', found: false, name: '??? (Hidden)', note: 'Secret observatory curio from The Wizard\'s Tower.', color: '#0d1829' }
+    ];
+
+    const EDNA_PRODUCTS = [
+      { id: 'balde', name: 'Iron Bucket', optional: true, prices: [150, 300, 500], desc: ['Carry 3 scraps + Triple Burp', 'Carry 4 scraps at once', 'Carry 5 scraps at once'], unowned: 'Buy to carry 3 scraps at once' },
+      { id: 'carrinho', name: 'Wheelbarrow', optional: true, prices: [350, 450, 650], desc: ['Carry heavy salvage at full speed', '3x bump durability', '4x bump durability'], unowned: 'Buy to carry heavy salvage fast' },
+      { id: 'esfregao', name: 'Wide Mop', optional: false, prices: [0, 300, 600], desc: ['Standard 1x mop head', '1.5x wider mop head', '2x Three-Headed Mop!'] },
+      { id: 'martelo', name: 'Heavy Hammer', optional: false, prices: [0, 350, 650], desc: ['1 nail per timed ring', 'Perfect hit drives 2 nails', 'Good hits drive 2 nails!'] },
+      { id: 'fole', name: 'Brass Bellows', optional: false, prices: [0, 300, 550], desc: ['8 pumps to burn proof', '6 pumps to burn proof', '4 pumps + burns in torches!'] }
+    ];
+
+    const COACH_GOALS = [
+      { id: 'manchas', name: 'Scrub Floor & Wall Stains', totalH: 200, unitH: 0.4 },
+      { id: 'pregos', name: 'Drive Perfect Repair Nails', totalH: 200, unitH: 0.2 },
+      { id: 'restos', name: 'Dispose Debris in Drains', totalH: 240, unitH: 0.8 },
+      { id: 'queimados', name: 'Incinerate Evidence', totalH: 200, unitH: 2.0 }
+    ];
+
+    /* =========================================================================
+       3. CHARACTER PORTRAITS & AUTHENTIC PERSONALITY DIALOGUES
+       - Baron: Outrageous out-of-touch CLT boss ("faint outside client property")
+       - Rhonda: Dry, monotone, legalistic Roz from Monsters Inc.
+       - Edna: Warm neighborhood gossip trading rumors from outside the company!
+       ========================================================================= */
+    function actorSVG(who) {
+      if (who === 'boss') {
+        return `<svg viewBox="0 0 220 210">
+          <polygon points="24,210 52,110 168,110 196,210" fill="#132238" stroke="#0a1320" stroke-width="4"/>
+          <polygon points="102,114 118,114 122,195 98,195" fill="#c1121f"/>
+          <rect x="58" y="44" width="104" height="70" rx="6" fill="#d49684" stroke="#141d29" stroke-width="4"/>
+          <polygon points="56,48 40,24 72,40" fill="#c48371" stroke="#141d29" stroke-width="3"/>
+          <polygon points="164,48 180,24 148,40" fill="#c48371" stroke="#141d29" stroke-width="3"/>
+          <rect x="88" y="74" width="44" height="26" rx="4" fill="#e4ab9a" stroke="#141d29" stroke-width="3"/>
+          <circle cx="138" cy="64" r="13" fill="#f5edd6" stroke="#cfa355" stroke-width="4"/>
+          <rect x="74" y="62" width="14" height="5" fill="#141d29"/>
+          <rect x="136" y="62" width="5" height="5" fill="#141d29"/>
+        </svg>`;
+      }
+      if (who === 'hr') {
+        return `<svg viewBox="0 0 220 210">
+          <polygon points="44,210 62,130 158,130 176,210" fill="#132238" stroke="#0a1320" stroke-width="4"/>
+          <circle cx="110" cy="36" r="20" fill="#3a2820" stroke="#141d29" stroke-width="3.5"/>
+          <rect x="74" y="52" width="72" height="78" rx="8" fill="#d5be9f" stroke="#141d29" stroke-width="3.5"/>
+          <polygon points="66,76 106,84 104,96 70,90" fill="#f5edd6" stroke="#870b14" stroke-width="3.5"/>
+          <polygon points="154,76 114,84 116,96 150,90" fill="#f5edd6" stroke="#870b14" stroke-width="3.5"/>
+          <line x1="96" y1="114" x2="124" y2="115" stroke="#5e2129" stroke-width="3.5"/>
+        </svg>`;
+      }
+      if (who === 'edna') {
+        return `<svg viewBox="0 0 220 210">
+          <polygon points="38,210 56,124 164,124 182,210" fill="#2b4975" stroke="#141d29" stroke-width="4"/>
+          <rect x="76" y="128" width="68" height="82" fill="#f5edd6"/>
+          <rect x="68" y="54" width="84" height="72" rx="10" fill="#9c8b7a" stroke="#141d29" stroke-width="3.5"/>
+          <circle cx="94" cy="84" r="10" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+          <circle cx="126" cy="84" r="10" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+          <path d="M96,108 Q110,118 124,108" fill="none" stroke="#141d29" stroke-width="3"/>
+        </svg>`;
+      }
+      if (who === 'junior') {
+        return `<svg viewBox="0 0 220 210">
+          <polygon points="50,210 66,132 154,132 170,210" fill="#eadbc0" stroke="#141d29" stroke-width="3.5"/>
+          <rect x="105" y="134" width="10" height="64" fill="#c1121f"/>
+          <circle cx="70" cy="68" r="20" fill="#b8a189" stroke="#141d29" stroke-width="3.5"/>
+          <circle cx="150" cy="68" r="20" fill="#b8a189" stroke="#141d29" stroke-width="3.5"/>
+          <rect x="74" y="64" width="72" height="68" rx="8" fill="#d8c3aa" stroke="#141d29" stroke-width="3.5"/>
+          <circle cx="94" cy="90" r="4" fill="#141d29"/><circle cx="126" cy="90" r="4" fill="#141d29"/>
+          <path d="M94,108 Q110,120 126,108" fill="none" stroke="#141d29" stroke-width="3"/>
+        </svg>`;
+      }
+      if (who === 'coach') {
+        return `<svg viewBox="0 0 220 210">
+          <polygon points="38,210 54,126 166,126 182,210" fill="#eadbc0" stroke="#141d29" stroke-width="3.5"/>
+          <rect x="104" y="128" width="12" height="72" fill="#c1121f"/>
+          <rect x="68" y="54" width="84" height="72" rx="6" fill="#e2b494" stroke="#141d29" stroke-width="3.5"/>
+          <polygon points="66,56 82,30 100,48 118,26 136,48 154,34 154,56" fill="#472918"/>
+          <line x1="68" y1="92" x2="102" y2="102" stroke="#cfa355" stroke-width="4"/>
+          <rect x="86" y="100" width="48" height="13" fill="#f5edd6" stroke="#141d29" stroke-width="2.5"/>
+        </svg>`;
+      }
+      // Dispatcher / Rocco
+      return `<svg viewBox="0 0 220 210">
+        <polygon points="44,210 62,130 158,130 176,210" fill="#eadbc0" stroke="#141d29" stroke-width="3.5"/>
+        <rect x="105" y="132" width="10" height="64" fill="#c1121f"/>
+        <rect x="68" y="58" width="84" height="72" rx="6" fill="#8b97a8" stroke="#141d29" stroke-width="3.5"/>
+        <rect x="72" y="76" width="76" height="22" fill="#232c38"/>
+        <circle cx="92" cy="87" r="9" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+        <circle cx="128" cy="87" r="9" fill="#f5edd6" stroke="#cfa355" stroke-width="2.5"/>
+        <line x1="96" y1="114" x2="124" y2="112" stroke="#141d29" stroke-width="3"/>
+      </svg>`;
+    }
+
+    const COMPANIONS = {
+      dispatch: {
+        name: 'Arthur · Dispatch',
+        role: 'Claims Counter',
+        greeting: '"Pick a folder off the counter, kid. Read the local hazard, check my field tip, and sign the bottom line."',
+        topics: [
+          { q: 'Ask for a tip on the selected claim', a: () => CLAIMS.find(c => c.id === STATE.selectedClaim).dispatcherTip },
+          { q: 'Chat: "How long have you worked this counter?"', a: () => '"Twelve years. Never filed a claim myself—I know what we do to \'em."' }
+        ]
+      },
+      hr: {
+        name: 'Rhonda',
+        role: 'Legal & Human Resources',
+        greeting: '"Badge visible. Sub-clause 9-C: unused shift seconds convert strictly to training credits. Don\'t lean on the glass."',
+        topics: [
+          { q: '"Can I take Friday afternoon off?"', a: () => '"..." (She doesn\'t look up.) "Form 44-D. Six weeks\' notice. Denied in advance."' },
+          { q: '"Did you get the coffee I left?"', a: () => '"Gifts above two Crowns violate compliance. ...Leave it by the stapler."' }
+        ]
+      },
+      boss: {
+        name: 'Baron Hogsworth',
+        role: 'Managing Director',
+        greeting: '"Look at this mezzanine view, kid. Remember: if you pass out from dragon fumes on site, roll onto the sidewalk first—client liability."',
+        topics: [
+          { q: '"About my Tiny Desk in the corner..."', a: () => '"Open-concept humility! Studies I invented show cramped knees boost scrubbing speed by 14%."' },
+          { q: '"Are we getting a holiday bonus?"', a: () => '"Your bonus is still having a badge on Monday. Pick your Weekly Clauses and get moving."' }
+        ]
+      },
+      junior: {
+        name: 'Junior',
+        role: 'Stockroom Intern',
+        greeting: '"I dusted all the weird relics you brought back in the cart, sir! Anything missing still has an empty spot on the shelf!"',
+        topics: [
+          { q: '"Why are you here at 6:30 AM every day?"', a: () => '"Someone has to brew the Baron\'s roast and keep an eye on the keys! Coffee, sir?"' },
+          { q: '"Check inventory status"', a: () => '"Four curios logged, two secret spots still empty on the top plank!"' }
+        ]
+      },
+      edna: {
+        name: 'Edna',
+        role: 'Corner Shop & Neighborhood Gossip',
+        greeting: '"Come in, sweetheart, shut the alley door! Tell me everything—is it true the Royal Guards came asking about Hogsworth?"',
+        topics: [
+          { q: 'Gossip: "What are folks outside saying?"', a: () => '"The baker swore he saw someone TINY carrying a sack of pepper toward the Mill before the dragon sneezed. Tiny! Not fat like your boss!"' },
+          { q: 'Confide: "They pay our overtime in HR classes..."', a: () => '"Lord have mercy, honey. Take a peppermint off the jar—at least my buckets actually hold water."' }
+        ]
+      },
+      coach: {
+        name: 'Coach Max Rally',
+        role: 'Team Lead',
+        greeting: '"YES, YES, YES! Morning, champ! Lock three magnets on the board—every stain scrubbed is mindset in the bank!"',
+        topics: [
+          { q: '"Do you actually know what insurance is?"', a: () => '"Insurance is believing in ZERO, bro! Zero payouts, infinite hustle!"' },
+          { q: '"Why do you triple goals at 100%?"', a: () => '"Comfort zones are where quotas go to die! Hit 100% and watch me 3x it!"' }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       4. STORY CUTSCENE ENGINE (JOB INTERVIEW INTRO + (!) STORY BEATS)
+       ========================================================================= */
+    const officeWorld = document.getElementById('office-world');
+    const storyLayer = document.getElementById('story-layer');
+
+    function runStorySequence(steps, onDone = null) {
+      let idx = 0;
+      officeWorld.classList.add('dimmed-bg');
+      storyLayer.classList.add('open');
+      SFX.bell();
+
+      function renderBeat() {
+        const beat = steps[idx];
+        document.getElementById('story-actor-svg').innerHTML = actorSVG(beat.who);
+        document.getElementById('story-speaker').textContent = beat.speaker;
+        document.getElementById('story-text').textContent = beat.text;
+
+        const choicesEl = document.getElementById('story-choices');
+        choicesEl.innerHTML = '';
+        (beat.options || [{ label: 'Continue \u2192' }]).forEach(opt => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'primary-action-btn';
+          b.textContent = opt.label;
+          b.addEventListener('click', () => {
+            SFX.open();
+            if (idx + 1 < steps.length) {
+              idx++;
+              renderBeat();
+            } else {
+              closeStory();
+              if (onDone) onDone();
+            }
+          });
+          choicesEl.appendChild(b);
+        });
+      }
+
+      renderBeat();
+    }
+
+    function closeStory() {
+      storyLayer.classList.remove('open');
+      officeWorld.classList.remove('dimmed-bg');
+    }
+    document.getElementById('btn-close-story').addEventListener('click', closeStory);
+
+    // Playable Job Interview Intro (Rhonda legal filter -> Baron absurd stamp!)
+    function startJobInterview() {
+      runStorySequence([
+        {
+          who: 'hr',
+          speaker: 'RHONDA · HR INTAKE',
+          text: '"Applicant #19. Sit. Question one under Kingdom Labor Code: are you allergic to dragon soot, cursed mold, or unpaid Saturdays?"',
+          options: [
+            { label: '"No allergies. Very flexible."' },
+            { label: '"Wait—unpaid Saturdays?"' }
+          ]
+        },
+        {
+          who: 'hr',
+          speaker: 'RHONDA · HR INTAKE',
+          text: '"Noted as \'enthusiastic consent\'. Question two: if a policyholder cries, do you hand them a tissue or Form 7-B?"',
+          options: [
+            { label: '"Form 7-B. Tissues cost money."' }
+          ]
+        },
+        {
+          who: 'boss',
+          speaker: 'BARON HOGSWORTH · BARGING IN',
+          text: '"Rhonda, stop wasting ink—he has two arms and a mop! Listen up, kid: we sell peace of mind, and WE NEVER PAY A SINGLE CROWN. Your tiny desk is in the corner. Start scrubbing!"',
+          options: [
+            { label: 'Accept Badge & Enter Office' }
+          ]
+        }
+      ], () => showToast('Hired as Junior Claims Adjuster! Click any station in the office.'));
+    }
+
+    document.getElementById('btn-play-interview').addEventListener('click', startJobInterview);
+
+    // Baron (!) Story Notification Beat
+    document.getElementById('story-pin-boss').addEventListener('click', (e) => {
+      e.stopPropagation();
+      STATE.bossStoryUnread = false;
+      e.currentTarget.style.display = 'none';
+      runStorySequence([
+        {
+          who: 'boss',
+          speaker: 'BARON HOGSWORTH · CHAPTER 1 BRIEFING',
+          text: '"The Kingdom Gazette printed a sketch of some \'saboteur in a top hat\' letting slimes loose! They claim it looks like ME! Keep scrubbing those scenes clean—and bring back anything suspicious in the cart!"',
+          options: [{ label: '"On it, Baron."' }]
+        }
+      ]);
+    });
+
+    // Edna (?) Street Gossip Story Beat
+    document.getElementById('story-pin-edna').addEventListener('click', (e) => {
+      e.stopPropagation();
+      STATE.ednaGossipUnread = false;
+      e.currentTarget.style.display = 'none';
+      runStorySequence([
+        {
+          who: 'edna',
+          speaker: 'EDNA · STREET RUMOR',
+          text: '"Psst! Come here, honey. Folks at the tavern say the person sabotaging your clients wears giant hoof-slippers—but steps light as a mouse. Watch your back inside that office..."',
+          options: [{ label: 'Keep Rumor in Mind & Enter Shop' }]
+        }
+      ], () => openSector('edna', '12% 48%'));
+    });
+
+    /* =========================================================================
+       5. SECTOR NAVIGATION & EXTRA AFFECTION DIALOGUE
+       ========================================================================= */
+    const sectorLayer = document.getElementById('sector-layer');
+
+    function openSector(key, origin = '50% 50%') {
+      SFX.open();
+      officeWorld.style.transformOrigin = origin;
+      officeWorld.style.transform = 'scale(1.32)';
+      officeWorld.classList.add('zoomed-room');
+
+      const c = COMPANIONS[key];
+      const svgKey = key === 'dispatch' ? 'dispatch' : key;
+      document.getElementById('comp-svg-slot').innerHTML = actorSVG(svgKey);
+      document.getElementById('comp-name').textContent = c.name;
+      document.getElementById('comp-role').textContent = c.role;
+      document.getElementById('comp-rapport').textContent = `Rapport: Lv ${STATE.rapport[key] || 1}`;
+      document.getElementById('comp-speech').textContent = c.greeting;
+
+      const topicsEl = document.getElementById('comp-topics');
+      topicsEl.innerHTML = '';
+      c.topics.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'topic-link-btn';
+        b.textContent = t.q;
+        b.addEventListener('click', () => {
+          SFX.hover();
+          STATE.rapport[key] = Math.min(5, (STATE.rapport[key] || 1) + 1);
+          document.getElementById('comp-rapport').textContent = `Rapport: Lv ${STATE.rapport[key]}`;
+          document.getElementById('comp-speech').textContent = t.a();
+        });
+        topicsEl.appendChild(b);
+      });
+
+      document.querySelectorAll('.diegetic-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${key}`).classList.add('active');
+
+      if (key === 'dispatch') renderDispatch();
+      if (key === 'hr') renderHR();
+      if (key === 'boss') renderBoss();
+      if (key === 'junior') renderJunior();
+      if (key === 'edna') renderEdna();
+      if (key === 'coach') renderCoach();
+
+      sectorLayer.classList.add('open');
+    }
+
+    function closeSector() {
+      if (!sectorLayer.classList.contains('open')) return;
+      SFX.close();
+      sectorLayer.classList.remove('open');
+      officeWorld.style.transform = 'scale(1)';
+      officeWorld.classList.remove('zoomed-room');
+      syncHUD();
+    }
+
+    document.getElementById('btn-back-hub').addEventListener('click', closeSector);
+    sectorLayer.addEventListener('click', (e) => { if (e.target === sectorLayer) closeSector(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeStory(); closeSector(); }
+    });
+
+    document.getElementById('spot-boss').addEventListener('click', () => openSector('boss', '50% 24%'));
+    document.getElementById('spot-edna-door').addEventListener('click', () => openSector('edna', '12% 48%'));
+    document.getElementById('spot-junior').addEventListener('click', () => openSector('junior', '26% 52%'));
+    document.getElementById('spot-coach').addEventListener('click', () => openSector('coach', '70% 50%'));
+    document.getElementById('spot-hr').addEventListener('click', () => openSector('hr', '88% 48%'));
+    document.getElementById('spot-dispatch').addEventListener('click', () => openSector('dispatch', '50% 78%'));
+    document.getElementById('spot-my-desk').addEventListener('click', () => {
+      SFX.hover();
+      showToast(`Your Tiny CLT Desk: Case holds [${STATE.caseSlots.join(', ') || 'Nothing'}] · Rent due Friday!`);
+    });
+
+    /* =========================================================================
+       6. RENDERERS FOR EACH REFINED DIEGETIC STATION
+       ========================================================================= */
+    function getCutPct() {
+      if (STATE.ownedPostits.has('comissao_12')) return 12;
+      if (STATE.ownedPostits.has('comissao_11')) return 11;
+      return 10;
+    }
+
+    function syncHUD() {
+      document.getElementById('hud-crowns').textContent = STATE.crowns;
+      document.getElementById('hud-hours').textContent = `${STATE.hours}h`;
+      document.getElementById('hud-quota').textContent = `${STATE.earnedWeek} / ${STATE.quota}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('clean-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // --- A. CLAIMS DISPATCH ---
+    function renderDispatch() {
+      const slips = document.getElementById('dispatch-slips');
+      slips.innerHTML = '';
+      CLAIMS.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `mission-slip ${STATE.selectedClaim === c.id ? 'selected' : ''}`;
+        b.innerHTML = `
+          ${c.risky ? '<span class="slip-badge-risky">Risky +35%</span>' : ''}
+          <div class="slip-site">${c.site}</div>
+          <div class="slip-incident">${c.incident} &middot; ${c.clock}</div>
+        `;
+        b.addEventListener('click', () => {
+          SFX.hover();
+          STATE.selectedClaim = c.id;
+          document.getElementById('comp-speech').textContent = c.dispatcherTip;
+          renderDispatch();
+        });
+        slips.appendChild(b);
+      });
+
+      const cur = CLAIMS.find(x => x.id === STATE.selectedClaim) || CLAIMS[0];
+      const cutPct = getCutPct();
+      const myCut = Math.round(cur.baseCut * (cutPct / 10));
+      const signed = STATE.signedClaims.has(cur.id);
+
+      document.getElementById('cnt-title').textContent = `${cur.site} — ${cur.incident}`;
+      document.getElementById('cnt-holder').textContent = `Policyholder: ${cur.holder}`;
+      document.getElementById('cnt-code').textContent = cur.code;
+      document.getElementById('cnt-photo-cap').textContent = `${cur.site} · Size ${cur.size}`;
+      document.getElementById('cnt-photo').innerHTML = `
+        <svg viewBox="0 0 180 110" width="100%" height="110">
+          <rect width="180" height="110" fill="${cur.color}"/>
+          <rect x="22" y="26" width="76" height="62" fill="#28160d"/>
+          <rect x="34" y="42" width="36" height="36" fill="${cur.accent}"/>
+          <circle cx="136" cy="58" r="22" fill="#eadbc0" opacity="0.85"/>
+        </svg>`;
+
+      document.getElementById('cnt-cut-pct').textContent = `${cutPct}%`;
+      document.getElementById('cnt-your-cut').textContent = `${myCut} Crowns`;
+      document.getElementById('cnt-clock').textContent = cur.clock;
+      document.getElementById('cnt-total').textContent = `${cur.total.toLocaleString()} C`;
+      document.getElementById('cnt-verbs').innerHTML = cur.verbs.map(v => `<span class="verb-pill-clean"><i></i>${v}</span>`).join('');
+      document.getElementById('cnt-special').textContent = cur.special;
+      document.getElementById('cnt-quote').textContent = cur.quote;
+
+      document.getElementById('cnt-stamp-mark').classList.toggle('stamped', signed);
+      const btn = document.getElementById('btn-sign-dispatch');
+      btn.disabled = signed;
+      btn.textContent = signed ? 'Dispatched' : 'Sign & Dispatch';
+    }
+
+    document.getElementById('btn-sign-dispatch').addEventListener('click', () => {
+      const cur = CLAIMS.find(x => x.id === STATE.selectedClaim);
+      if (!cur || STATE.signedClaims.has(cur.id)) return;
+      SFX.stamp();
+      STATE.signedClaims.add(cur.id);
+      renderDispatch();
+      showToast(`Signed ${cur.site}! Heading out with your Field Case.`);
+    });
+
+    // --- B. RHONDA'S LINKED POST-IT CAREER WALL ---
+    let hrMode = 'postits';
+    document.querySelectorAll('[data-hrmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.hover();
+        hrMode = btn.dataset.hrmode;
+        document.querySelectorAll('[data-hrmode]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('hr-postit-canvas').style.display = hrMode === 'postits' ? 'block' : 'none';
+        document.getElementById('hr-policy-ribbon').style.display = hrMode === 'postits' ? 'block' : 'none';
+        document.getElementById('hr-inspector-strip').style.display = hrMode === 'postits' ? 'flex' : 'none';
+        document.getElementById('hr-timecard-sheet').style.display = hrMode === 'timecard' ? 'grid' : 'none';
+        renderHR();
+      });
+    });
+
+    function renderHR() {
+      document.getElementById('hr-banked-readout').textContent = `${STATE.hours}h Banked`;
+
+      // Draw curved branching yarn/chalk connectors from pin to pin
+      const lines = [];
+      POSTITS.forEach(p => {
+        if (!p.req) return;
+        const parent = POSTITS.find(x => x.id === p.req);
+        if (!parent) return;
+        const x1 = (parent.x + 7.4) * 8.6;
+        const y1 = (parent.y + 8) * 4.0;
+        const x2 = (p.x + 7.4) * 8.6;
+        const y2 = (p.y + 8) * 4.0;
+        const mx = (x1 + x2) * 0.5;
+        const unlocked = STATE.ownedPostits.has(parent.id);
+        const bothOwned = unlocked && STATE.ownedPostits.has(p.id);
+        lines.push(`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${bothOwned ? '#c1121f' : (unlocked ? '#f5edd6' : '#657587')}" stroke-width="${bothOwned ? '3.5' : '2.5'}" stroke-dasharray="${unlocked ? 'none' : '6 5'}"/>`);
+      });
+      document.getElementById('hr-postit-svg').innerHTML = lines.join('');
+
+      const nodesEl = document.getElementById('hr-postit-nodes');
+      nodesEl.innerHTML = '';
+      POSTITS.forEach(p => {
+        const owned = STATE.ownedPostits.has(p.id);
+        const locked = p.req && !STATE.ownedPostits.has(p.req);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `career-postit ${p.isRoot ? 'root-node' : ''} ${STATE.selectedPostit === p.id ? 'selected-note' : ''} ${locked ? 'locked-note' : ''}`;
+        btn.style.left = `${p.x}%`;
+        btn.style.top = `${p.y}%`;
+        btn.style.transform = `rotate(${p.rot}deg)`;
+        btn.style.background = owned && !p.isRoot ? 'var(--postit-done)' : p.color;
+        btn.innerHTML = `
+          <span class="postit-code">${p.code}</span>
+          <span class="postit-title">${p.name}</span>
+          ${owned ? '<span class="postit-stamp-done">CERTIFIED</span>' : `<span class="postit-hours">${p.cost}h Unpaid</span>`}
+        `;
+        btn.addEventListener('click', () => {
+          SFX.hover();
+          STATE.selectedPostit = p.id;
+          renderHR();
+        });
+        nodesEl.appendChild(btn);
+      });
+
+      const sel = POSTITS.find(x => x.id === STATE.selectedPostit) || POSTITS[0];
+      const owned = STATE.ownedPostits.has(sel.id);
+      const locked = sel.req && !STATE.ownedPostits.has(sel.req);
+      const parentObj = sel.req ? POSTITS.find(x => x.id === sel.req) : null;
+      document.getElementById('hr-note-title').textContent = `${sel.code}: ${sel.name} (${sel.cost}h Banked)`;
+      document.getElementById('hr-note-desc').textContent = locked && parentObj
+        ? `Requires Prerequisite Seminar: "${parentObj.name}" — ${sel.desc}`
+        : sel.desc;
+
+      const enrollBtn = document.getElementById('btn-enroll-postit');
+      enrollBtn.disabled = owned || locked || STATE.hours < sel.cost;
+      enrollBtn.textContent = owned ? 'Certified' : (locked ? 'Locked' : `Redeem ${sel.cost}h`);
+
+      document.getElementById('hr-shifts-summary').innerHTML = `
+        &bull; <strong>Monday (The Forge):</strong> 92% Clean &rarr; <strong>+14h Banked</strong><br/>
+        &bull; <strong>Wednesday (The Mill):</strong> 84% Clean &rarr; <strong>+7h Banked</strong><br/>
+        &bull; <strong>Last Friday (Tower):</strong> 71% Clean &rarr; <strong style="color:var(--crimson-primary);">0h (Below 80%)</strong>
+      `;
+    }
+
+    document.getElementById('btn-enroll-postit').addEventListener('click', () => {
+      const sel = POSTITS.find(x => x.id === STATE.selectedPostit);
+      if (!sel || STATE.ownedPostits.has(sel.id) || STATE.hours < sel.cost) return;
+      if (sel.req && !STATE.ownedPostits.has(sel.req)) return;
+      SFX.stamp();
+      STATE.hours -= sel.cost;
+      STATE.ownedPostits.add(sel.id);
+      document.getElementById('comp-speech').textContent = `"Form stamped. '${sel.name}' is active on your file. Next."`;
+      renderHR();
+      syncHUD();
+      showToast(`Approved: ${sel.name} (-${sel.cost}h)`);
+    });
+
+    document.getElementById('btn-punch-card').addEventListener('click', () => {
+      SFX.stamp();
+      STATE.hours += 4;
+      document.getElementById('comp-speech').textContent = '"Four spare hours logged. Do not confuse training credits with actual money."';
+      renderHR();
+      syncHUD();
+      showToast('Time Card Punched: +4h Banked');
+    });
+
+    // --- C. BARON'S GRAND MEZZANINE TABLE ---
+    function renderBoss() {
+      const maxSlots = STATE.ownedPostits.has('lareira') ? 3 : 2;
+      document.getElementById('boss-quota-num').textContent = `${STATE.earnedWeek} / ${STATE.quota} Crowns`;
+      document.getElementById('boss-slots-label').textContent = `Active Clauses: ${STATE.sealedClauses.size} / ${maxSlots} Sealed on the Baron's Table`;
+
+      const row = document.getElementById('boss-scrolls-row');
+      row.innerHTML = '';
+      BARON_CLAUSES.forEach(cl => {
+        const sealed = STATE.sealedClauses.has(cl.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `clause-scroll ${sealed ? 'sealed' : ''}`;
+        card.innerHTML = `
+          <div style="font-family:var(--font-display); font-size:22px;">${cl.name}</div>
+          <p style="font-family:var(--font-serif); font-size:19px; line-height:1.3;">${cl.desc}</p>
+          <div class="wax-medallion">${sealed ? 'SEALED' : 'TAP'}</div>
+        `;
+        card.addEventListener('click', () => {
+          if (sealed) {
+            STATE.sealedClauses.delete(cl.id);
+            SFX.hover();
+          } else {
+            if (STATE.sealedClauses.size >= maxSlots) {
+              showToast(`Maximum ${maxSlots} Clauses active! Tap one to unseal first.`);
+              return;
+            }
+            STATE.sealedClauses.add(cl.id);
+            SFX.stamp();
+          }
+          renderBoss();
+        });
+        row.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-test-friday').addEventListener('click', () => {
+      SFX.stamp();
+      if (STATE.earnedWeek >= STATE.quota) {
+        document.getElementById('comp-speech').textContent = '"Quota met! Zero unnecessary payouts! Enjoy keeping 100% of your commissions—because Monday\'s quota goes up 15%."';
+        showToast('PROMOTED! 100% of weekly commissions kept.');
+      } else {
+        document.getElementById('comp-speech').textContent = '"Short of quota?! You\'re FIRED! ...Rhonda, rehire him Monday morning as an independent contractor at 50% pay."';
+        showToast('Short of Quota: Rehired Monday at 50% pay!');
+      }
+    });
+
+    // --- D. JUNIOR'S VISUAL COLLECTIBLES SHELF ---
+    function relicArtSVG(r) {
+      if (!r.found) {
+        return `<svg viewBox="0 0 90 76" width="90" height="76">
+          <circle cx="45" cy="40" r="28" fill="#141d29" opacity="0.65"/>
+          <text x="45" y="49" text-anchor="middle" font-family="Pixelify Sans" font-size="28" fill="#cfa355">?</text>
+        </svg>`;
+      }
+      if (r.id === 'tophat') {
+        return `<svg viewBox="0 0 90 76" width="90" height="76">
+          <rect x="26" y="14" width="38" height="44" fill="#17202b" stroke="#cfa355" stroke-width="2"/>
+          <rect x="14" y="54" width="62" height="10" rx="3" fill="#17202b" stroke="#cfa355" stroke-width="2"/>
+          <rect x="26" y="46" width="38" height="8" fill="#c1121f"/>
+        </svg>`;
+      }
+      if (r.id === 'slipper') {
+        return `<svg viewBox="0 0 90 76" width="90" height="76">
+          <path d="M18,52 Q20,28 48,32 L72,42 Q76,58 60,60 L20,60 Z" fill="#c1121f" stroke="#f5edd6" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (r.id === 'cup') {
+        return `<svg viewBox="0 0 90 76" width="90" height="76">
+          <polygon points="28,20 62,20 56,64 34,64" fill="#f5edd6" stroke="#141d29" stroke-width="2.5"/>
+          <rect x="30" y="34" width="30" height="14" fill="#c1121f"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 90 76" width="90" height="76">
+        <rect x="24" y="44" width="42" height="16" fill="#c1121f" stroke="#141d29" stroke-width="2.5"/>
+        <rect x="38" y="20" width="14" height="24" fill="#6a3f25" stroke="#141d29" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    function renderJunior() {
+      const grid = document.getElementById('junior-shelf-grid');
+      grid.innerHTML = '';
+      RELICS.forEach(r => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `pedestal-slot ${STATE.selectedRelic === r.id ? 'selected-relic' : ''}`;
+        b.innerHTML = `
+          ${relicArtSVG(r)}
+          <span class="pedestal-tag">${r.name}</span>
+        `;
+        b.addEventListener('click', () => {
+          SFX.hover();
+          STATE.selectedRelic = r.id;
+          renderJunior();
+        });
+        grid.appendChild(b);
+      });
+
+      const cur = RELICS.find(x => x.id === STATE.selectedRelic) || RELICS[0];
+      document.getElementById('junior-item-name').textContent = cur.name;
+      document.getElementById('junior-item-note').textContent = cur.note;
+    }
+
+    document.getElementById('btn-ask-junior-item').addEventListener('click', () => {
+      const cur = RELICS.find(x => x.id === STATE.selectedRelic);
+      SFX.hover();
+      document.getElementById('comp-speech').textContent = cur.id === 'cup'
+        ? '"Oh! Everyone drinks our roast, sir... I\'ll just rinse that cup out so nobody gets confused!"'
+        : `"I logged '${cur.name}' right on the stock ledger! Let me know if you find the hidden Mansion curios!"`;
+    });
+
+    // --- E. EDNA'S CORNER STORE (VISUAL PRODUCT ILLUSTRATIONS!) ---
+    function toolIllustrationSVG(id, owned) {
+      const op = owned ? 1 : 0.45;
+      if (id === 'balde') {
+        return `<svg viewBox="0 0 80 74" width="76" height="70" opacity="${op}">
+          <path d="M22,26 Q40,8 58,26" fill="none" stroke="#cfa355" stroke-width="3"/>
+          <polygon points="18,24 62,24 54,64 26,64" fill="#8fa1b3" stroke="#141d29" stroke-width="3"/>
+          <line x1="21" y1="36" x2="59" y2="36" stroke="#141d29" stroke-width="2"/>
+        </svg>`;
+      }
+      if (id === 'carrinho') {
+        return `<svg viewBox="0 0 80 74" width="76" height="70" opacity="${op}">
+          <polygon points="12,28 58,24 66,46 22,48" fill="#c1121f" stroke="#141d29" stroke-width="3"/>
+          <circle cx="60" cy="56" r="10" fill="#28160d" stroke="#cfa355" stroke-width="3"/>
+          <line x1="8" y1="34" x2="26" y2="54" stroke="#6a3f25" stroke-width="4"/>
+        </svg>`;
+      }
+      if (id === 'esfregao') {
+        return `<svg viewBox="0 0 80 74" width="76" height="70">
+          <line x1="40" y1="8" x2="40" y2="50" stroke="#8c6829" stroke-width="5"/>
+          <path d="M22,50 L58,50 L64,66 L16,66 Z" fill="#eadbc0" stroke="#141d29" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (id === 'martelo') {
+        return `<svg viewBox="0 0 80 74" width="76" height="70">
+          <line x1="40" y1="24" x2="40" y2="66" stroke="#8c6829" stroke-width="6"/>
+          <rect x="20" y="14" width="40" height="16" rx="2" fill="#7c8796" stroke="#141d29" stroke-width="3"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 80 74" width="76" height="70">
+        <polygon points="20,20 56,34 56,42 20,56" fill="#6a3f25" stroke="#cfa355" stroke-width="3"/>
+        <rect x="56" y="35" width="14" height="6" fill="#cfa355"/>
+      </svg>`;
+    }
+
+    function renderEdna() {
+      document.getElementById('edna-wallet').textContent = `${STATE.crowns} Crowns`;
+      const shelf = document.getElementById('edna-visual-shelf');
+      shelf.innerHTML = '';
+
+      EDNA_PRODUCTS.forEach(p => {
+        const lv = STATE.tools[p.id];
+        const nextIdx = lv + 1;
+        const nextPrice = nextIdx < p.prices.length ? p.prices[nextIdx] : -1;
+        const stars = lv < 0 ? '\u2606\u2606\u2606' : '\u2605'.repeat(lv + 1) + '\u2606'.repeat(2 - lv);
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `product-visual-item ${STATE.selectedTool === p.id ? 'selected-prod' : ''}`;
+        item.innerHTML = `
+          ${toolIllustrationSVG(p.id, lv >= 0)}
+          <div style="font-family:var(--font-display); font-size:16px; margin-top:4px;">${p.name}</div>
+          <div class="prod-stars">${stars}</div>
+          <div class="prod-price-tag">${nextPrice < 0 ? 'MAX' : `${nextPrice} C`}</div>
+        `;
+        item.addEventListener('click', () => {
+          SFX.hover();
+          STATE.selectedTool = p.id;
+          renderEdna();
+        });
+        shelf.appendChild(item);
+      });
+
+      const cur = EDNA_PRODUCTS.find(x => x.id === STATE.selectedTool) || EDNA_PRODUCTS[0];
+      const lv = STATE.tools[cur.id];
+      const nextIdx = lv + 1;
+      const nextPrice = nextIdx < cur.prices.length ? cur.prices[nextIdx] : -1;
+
+      document.getElementById('edna-prod-name').textContent = cur.name;
+      document.getElementById('edna-prod-effect').textContent = lv < 0 ? cur.unowned : cur.desc[lv];
+
+      const buyBtn = document.getElementById('btn-buy-prod');
+      buyBtn.disabled = nextPrice < 0 || STATE.crowns < nextPrice;
+      buyBtn.textContent = nextPrice < 0 ? 'Max Quality' : `${lv < 0 ? 'Buy' : 'Upgrade'} · ${nextPrice} Crowns`;
+
+      const caseBtn = document.getElementById('btn-toggle-case');
+      if (cur.optional && lv >= 0) {
+        caseBtn.style.display = 'inline-block';
+        const packed = STATE.caseSlots.includes(cur.id);
+        caseBtn.textContent = packed ? 'Remove from Case' : 'Pack in Case';
+      } else {
+        caseBtn.style.display = 'none';
+      }
+
+      document.getElementById('edna-case-visual').innerHTML = [0, 1].map(slotIdx => {
+        const tid = STATE.caseSlots[slotIdx];
+        const tObj = EDNA_PRODUCTS.find(x => x.id === tid);
+        return `<div style="flex:1; background:rgba(255,255,255,0.07); padding:8px; text-align:center; border:1px dashed rgba(207,163,85,0.5);">
+          ${tObj ? `<strong>${tObj.name}</strong>` : '<span style="opacity:0.5;">Empty Slot</span>'}
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('btn-buy-prod').addEventListener('click', () => {
+      const cur = EDNA_PRODUCTS.find(x => x.id === STATE.selectedTool);
+      const nextIdx = STATE.tools[cur.id] + 1;
+      if (nextIdx >= cur.prices.length) return;
+      const price = cur.prices[nextIdx];
+      if (STATE.crowns < price) return;
+
+      SFX.stamp();
+      STATE.crowns -= price;
+      STATE.tools[cur.id] = nextIdx;
+      if (cur.optional && !STATE.caseSlots.includes(cur.id) && STATE.caseSlots.length < 2) {
+        STATE.caseSlots.push(cur.id);
+      }
+      document.getElementById('comp-speech').textContent = `"Wrapped and ready, sweetheart! Oh—and between us, Master Ulrich told the whole bakery somebody let that slime in on purpose!"`;
+      renderEdna();
+      syncHUD();
+      showToast(`Bought ${cur.name}!`);
+    });
+
+    document.getElementById('btn-toggle-case').addEventListener('click', () => {
+      const id = STATE.selectedTool;
+      if (STATE.caseSlots.includes(id)) {
+        STATE.caseSlots = STATE.caseSlots.filter(x => x !== id);
+      } else if (STATE.caseSlots.length < 2) {
+        STATE.caseSlots.push(id);
+      }
+      SFX.hover();
+      renderEdna();
+    });
+
+    // --- F. COACH MAX TARGETS & REACTIVE KPI GRAPH ---
+    function renderCoach() {
+      document.getElementById('coach-active-count').textContent = `${STATE.activeGoals.length} / 3 LOCKED IN`;
+      document.getElementById('coach-swap-note').textContent = STATE.swapUsed ? 'WEEKLY SWAP USED' : '1 WEEKLY SWAP AVAILABLE';
+
+      const row = document.getElementById('coach-magnets-row');
+      row.innerHTML = '';
+
+      let projectedHours = 0;
+      COACH_GOALS.forEach(g => {
+        const active = STATE.activeGoals.includes(g.id);
+        const prog = STATE.goalProg[g.id];
+        const max = STATE.goalMax[g.id];
+        const pct = Math.min(100, Math.round((prog / max) * 100));
+        if (active) projectedHours += Math.round(prog * g.unitH);
+
+        const card = document.createElement('div');
+        card.className = `target-check-row ${active ? 'active-goal' : ''}`;
+        card.innerHTML = `
+          <div class="marker-checkbox">${active ? '&#10003;' : ''}</div>
+          <div>
+            <div style="font-weight:800; font-size:19px; line-height:1.1;">
+              ${g.name}
+              ${STATE.goalTripled[g.id] ? '<span class="tripled-marker-tag">3x STRETCH!</span>' : ''}
+            </div>
+            <div class="target-bar-track">
+              <div class="target-bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+          <div style="text-align:right; min-width:86px;">
+            <div style="font-family:var(--font-display); font-weight:800; font-size:20px;">${prog} / ${max}</div>
+            <div style="font-size:14px; font-weight:700; color:var(--crimson-primary);">+${g.totalH}h Pool</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (active) {
+            if (STATE.swapUsed) { showToast('Weekly swap already used!'); return; }
+            STATE.activeGoals = STATE.activeGoals.filter(x => x !== g.id);
+            STATE.swapUsed = true;
+          } else {
+            if (STATE.activeGoals.length >= 3) { showToast('Maximum 3 active targets! Uncheck one to use your weekly swap.'); return; }
+            STATE.activeGoals.push(g.id);
+          }
+          SFX.hover();
+          renderCoach();
+        });
+        row.appendChild(card);
+      });
+
+      document.getElementById('coach-yield-tag').textContent = `+${projectedHours}h Earned Slice`;
+
+      // Dynamic Whiteboard Bar + Red Trajectory Graph reacting to live progress!
+      const barsMarkup = COACH_GOALS.map((g, idx) => {
+        const active = STATE.activeGoals.includes(g.id);
+        const pct = Math.min(100, Math.round((STATE.goalProg[g.id] / STATE.goalMax[g.id]) * 100));
+        const barH = Math.max(10, Math.round(pct * 1.15));
+        const bx = 46 + idx * 64;
+        const by = 148 - barH;
+        return `
+          <rect x="${bx}" y="${by}" width="34" height="${barH}" fill="${active ? '#1d3354' : '#c5bba6'}" stroke="#17202b" stroke-width="2"/>
+          <text x="${bx + 17}" y="${by - 6}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="14" fill="${active ? '#c1121f' : '#556273'}">${pct}%</text>
+          <text x="${bx + 17}" y="166" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="13" fill="#17202b">${g.name.split(' ')[0]}</text>
+        `;
+      }).join('');
+
+      const avgActivePct = STATE.activeGoals.length
+        ? Math.round(STATE.activeGoals.reduce((acc, id) => acc + (STATE.goalProg[id] / STATE.goalMax[id]) * 100, 0) / STATE.activeGoals.length)
+        : 15;
+      const tipY = Math.max(14, 138 - Math.round(avgActivePct * 1.18));
+
+      document.getElementById('coach-kpi-svg-wrap').innerHTML = `
+        <svg viewBox="0 0 310 176" width="100%" height="186">
+          <!-- Target 100% Dashed Line -->
+          <line x1="28" y1="32" x2="294" y2="32" stroke="#c1121f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="34" y="26" font-family="Barlow Condensed" font-weight="800" font-size="13" fill="#c1121f">100% GOAL = "I AIMED LOW" (AUTO 3x!)</text>
+          <!-- Axes -->
+          <line x1="28" y1="18" x2="28" y2="148" stroke="#17202b" stroke-width="3"/>
+          <line x1="28" y1="148" x2="296" y2="148" stroke="#17202b" stroke-width="3"/>
+          ${barsMarkup}
+          <!-- Coach's Red Dry-Erase Synergy Trajectory Line -->
+          <polyline points="34,138 95,${Math.min(134, tipY + 42)} 165,${Math.min(128, tipY + 22)} 284,${tipY}" fill="none" stroke="#c1121f" stroke-width="4.5"/>
+          <polygon points="292,${tipY - 5} 276,${tipY - 2} 285,${tipY + 10}" fill="#c1121f"/>
+        </svg>
+      `;
+    }
+
+    document.getElementById('btn-coach-slice').addEventListener('click', () => {
+      if (!STATE.activeGoals.length) { showToast('Check at least 1 target on the left first!'); return; }
+      STATE.activeGoals.forEach(gid => {
+        const step = Math.max(10, Math.round(STATE.goalMax[gid] * 0.15));
+        STATE.goalProg[gid] = Math.min(STATE.goalMax[gid] - 1, STATE.goalProg[gid] + step);
+      });
+      STATE.hours += 8;
+      SFX.open();
+      document.getElementById('comp-speech').textContent = '"LOOK AT THAT RED LINE CLIMB! +8 Banked Hours straight into your HR training account! YES, YES, YES!"';
+      renderCoach();
+      syncHUD();
+      showToast('+15% Target Progress logged (+8h Banked)!');
+    });
+
+    document.getElementById('btn-coach-test100').addEventListener('click', () => {
+      if (!STATE.activeGoals.length) { showToast('Check at least 1 target first!'); return; }
+      const gid = STATE.activeGoals[0];
+      const oldMax = STATE.goalMax[gid];
+      STATE.goalProg[gid] = oldMax;
+      STATE.goalMax[gid] = oldMax * 3;
+      STATE.goalTripled[gid] = true;
+      STATE.hours += 20;
+      SFX.stamp();
+      document.getElementById('comp-speech').textContent = `"100% ALREADY?! Then I aimed WAY too low, champ! New stretch target: ${oldMax * 3}! Enjoy +20h in the bank!"`;
+      renderCoach();
+      syncHUD();
+      showToast(`100% Hit! Target tripled to ${oldMax * 3} (+20h Banked)!`);
+    });
+
+    // Global Simulate Mission Button
+    document.getElementById('btn-sim-run').addEventListener('click', () => {
+      SFX.stamp();
+      STATE.crowns += 210;
+      STATE.earnedWeek += 210;
+      STATE.hours += 12;
+      syncHUD();
+      showToast('Mission Cleared: +210 Crowns, +12h Banked!');
+    });
+
+    document.getElementById('btn-sfx-toggle').addEventListener('click', (e) => {
+      const on = SFX.toggle();
+      e.currentTarget.textContent = on ? 'SFX: ON' : 'SFX: OFF';
+    });
+
+    syncHUD();
+  </script>
+</body>
+</html>

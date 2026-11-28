@@ -84,7 +84,10 @@ static func de(id: String, tam: String) -> Dictionary:
 		s["rect"] = Rect2(float(r[0]), float(r[1]), float(r[2]) - float(r[0]), float(r[3]) - float(r[1]))
 		var obst: Array = []
 		for o: Array in s.get("obst", []):
-			obst.append([v2(o[0]), float(o[1])])
+			var op := v2(o[0])
+			if t.has("barril") and op.distance_to(Vector2(-1.5, -1.9)) < 0.05:
+				op = v2(t["barril"])   # r44b: o baú/barril do roubo mudou de lugar neste tamanho; o obstáculo vai junto
+			obst.append([op, float(o[1])])
 		for o: Array in (mob.get("obst", {}) as Dictionary).get(sid, []):
 			obst.append([v2(o[0]), float(o[1])])
 		s["obst"] = obst
@@ -150,7 +153,7 @@ static func de(id: String, tam: String) -> Dictionary:
 		"carroca": v3(t.get("carroca", [0, 0, 4.6])), "estante_off": v3(mob.get("estante_off", [0, 0, 0])),
 		"painel_off": v3(mob.get("painel_off", [0, 0, 0])), "mobilia": str(t.get("mobilia", "oficina")),
 		"estante_pos": mob.get("estante_pos", []), "estante_rot": float(mob.get("estante_rot", -90.0)),
-		"trilha_roubo": trilha, "luz": str(t.get("luz", "")), "ceu_fora": str(t.get("ceu_fora", "")), "pecas": b.get("pecas", {}), "fundo": t.get("fundo", {}),
+		"trilha_roubo": trilha, "barril": t.get("barril", []), "luz": str(t.get("luz", "")), "ceu_fora": str(t.get("ceu_fora", "")), "pecas": b.get("pecas", {}), "fundo": t.get("fundo", {}),
 		"ambiente": b.get("ambiente", []),
 		"kit": str(b.get("kit", "res://assets/modelos/kit")), "canais": t.get("canais", []), "densidade": b.get("densidade", {}), "andares": t.get("andares", []), "ligacoes": t.get("ligacoes", []),
 		"devolucao": t.get("devolucao", []), "rampas": b.get("rampas", []), "mare": b.get("mare", {}),   # r28: o Porto

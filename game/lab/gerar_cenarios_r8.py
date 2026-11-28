@@ -122,6 +122,9 @@ def passos(sin, ct):
     for _ in range(40):   # até 40 s (o teto da onda é 85 s)
         p += [{"se_tem": "onda_fechada", "senao_pula": 1}, {"wait": 1.0}]
     p += [{"log": "repasse 1"}] + rodada(ct, "rep:")
+    # r44: o sino só depois do artefato na carroça: até 3 tentativas a mais (pulam se já foi entregue ou quebrou)
+    for _ in range(3):
+        p += se_tem("artefato_pendente", [{"release": "left"}, {"wait": 0.3}] + levar())
     p += r3.fim()
     return p
 
